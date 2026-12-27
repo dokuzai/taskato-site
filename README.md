@@ -8,7 +8,7 @@ Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las pág
 
 Un día de trabajo en una ciudad en miniatura. Al bajar, la cámara y la hora avanzan (9:06, 10:30, 12:05, 19:10, 21:30 y el amanecer).
 
-- `src/lib/city/`: `cities.ts` tiene la ciudad de cada idioma (Las Palmas en español, Londres en inglés, Roma en italiano, Estambul en turco, Dubái en árabe) con sus colores, su agua y sus monumentos, hechos con las piezas de `shapes.ts`. `town.ts` coloca los edificios (las mismas calles en las cinco), `shaders.ts` los pinta, `engine.ts` pone la cámara y la luz de cada hora (`HOURS`).
+- `src/lib/city/`: `cities.ts` tiene la ciudad de cada idioma (Las Palmas en español, Londres en inglés, Roma en italiano, Estambul en turco, Dubái en árabe, Moscú en ruso) con sus colores, su agua y sus monumentos, hechos con las piezas de `shapes.ts`. `town.ts` coloca los edificios (las mismas calles en las seis), `shaders.ts` los pinta, `engine.ts` pone la cámara y la luz de cada hora (`HOURS`).
 - `src/scripts/day.ts`: une el desplazamiento con la cámara (`SHOTS`), los marcadores y la prueba de dictado.
 - `src/scripts/town.ts`: la ciudad en las demás páginas. Cada sección `data-view` es un lugar y una hora; `src/scripts/stage.ts` tiene lo que comparten todas.
 - `src/lib/dictation.ts`: entiende la frase de la prueba con reglas sencillas, en el navegador. No llama a ninguna IA ni envía nada.
@@ -17,7 +17,7 @@ Un día de trabajo en una ciudad en miniatura. Al bajar, la cámara y la hora av
 
 ## Idiomas
 
-El español vive en la raíz; el inglés en `/en/`, el italiano en `/it/`, el turco en `/tr/` y el árabe en `/ar/`, con direcciones propias en cada idioma (`/precios/`, `/en/pricing/`, `/it/prezzi/`, `/tr/fiyatlar/`, `/ar/pricing/`).
+El español vive en la raíz; el inglés en `/en/`, el italiano en `/it/`, el turco en `/tr/`, el árabe en `/ar/` y el ruso en `/ru/`, con direcciones propias en cada idioma (`/precios/`, `/en/pricing/`, `/it/prezzi/`, `/tr/fiyatlar/`, `/ar/pricing/`, `/ru/ceny/`).
 
 - `src/i18n/es.ts`, `en.ts`, `it.ts`, `tr.ts`, `ar.ts`: todos los textos. El español define la forma; si falta una clave en otro idioma, `npm test` falla.
 - `src/i18n/routes.ts`: la dirección de cada página en cada idioma y qué páginas no van a buscadores (`HIDDEN`).
@@ -27,7 +27,7 @@ El español vive en la raíz; el inglés en `/en/`, el italiano en `/it/`, el tu
 - Las capturas de `public/img/app/{en,it,tr}/` son las españolas con los textos traducidos encima (los mismos textos de la app); cambiarlas por capturas reales cuando las haya.
 - A quien llega con el navegador en otro de los cinco idiomas se le ofrece la página en el suyo (`Offer.astro`). Nunca se le redirige.
 
-El árabe se lee de derecha a izquierda: `dirOf` pone `dir="rtl"` en la página, los estilos usan propiedades lógicas (`margin-inline-start`, `--side` para los degradados), la cámara de la ciudad se refleja (`SIDE` en `engine.ts`) y la letra es Readex Pro, que solo se descarga en `/ar/`. La app y su dictado no están en árabe ni en turco: esas páginas lo dicen y enseñan las pantallas en inglés.
+El árabe se lee de derecha a izquierda: `dirOf` pone `dir="rtl"` en la página, los estilos usan propiedades lógicas (`margin-inline-start`, `--side` para los degradados), la cámara de la ciudad se refleja (`SIDE` en `engine.ts`) y la letra es Readex Pro, que solo se descarga en `/ar/`. El ruso usa Onest para el cirílico (Familjen Grotesk no lo tiene), que solo se descarga en `/ru/`. La app y su dictado no están en árabe, turco ni ruso: esas páginas lo dicen y enseñan las pantallas en inglés.
 
 Para añadir un idioma: `src/i18n/lang.ts`, un diccionario, sus rutas, sus textos legales, las reglas de `dictation.ts` y `ask.ts`, los textos de `lead.ts`, una ciudad en `cities.ts` y sus imágenes (cielos, `og-image`, pantallas de la app).
 

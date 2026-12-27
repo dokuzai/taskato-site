@@ -53,6 +53,8 @@ export function buildTown(): Town {
       add('box', [x, 0.2, z], [0.18, h, 0.18], hex('#9C7A5F'), KIND.tree); add('ball', [x, 0.35 + h, z], [r * 1.75, r * 0.62, r * 1.75], leaf, KIND.tree);
     } else if (style === 'cypress') {
       add('ball', [x, 0.2 + 1.9 * k, z], [0.42 * k, 2 * k, 0.42 * k], leaf, KIND.tree);
+    } else if (style === 'fir') {
+      for (const [y, w, h] of [[0.6, 1.7, 1.7], [1.5, 1.3, 1.5], [2.3, 0.9, 1.3]]) add('cone', [x, y * k, z], [w * k, h * k, w * k], leaf, KIND.tree);
     } else {
       add('box', [x, 0.2, z], [0.14, 0.9 * k, 0.14], bark, KIND.tree); add('ball', [x, 0.75 * k + r, z], [r, r * 1.15, r], leaf, KIND.tree);
     }

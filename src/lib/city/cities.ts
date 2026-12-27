@@ -18,7 +18,7 @@ export type Kit = {
   tree: (x: number, z: number, k?: number, style?: Tree) => void;
   rnd: () => number;
 };
-export type Tree = 'round' | 'palm' | 'pine' | 'cypress';
+export type Tree = 'round' | 'palm' | 'pine' | 'cypress' | 'fir';
 
 export type City = {
   walls: V3[]; roofs: V3[]; flats: V3[]; leaves: V3[]; trees: Tree[];
@@ -403,4 +403,127 @@ const dubai: City = {
   },
 };
 
-export const CITIES: Record<Lang, City> = { es: palmas, it: roma, en: london, tr: istanbul, ar: dubai };
+/* ---------- Moscow: Saint Basil's and the Kremlin by the river, golden domes and towers with spires ---------- */
+
+const moscow: City = {
+  walls: all('#F6D98F', '#F3E3BE', '#FFFFFF', '#CFE3CF', '#F4CDB8', '#BFD8E8', '#F0BE96', '#EDE6DA', '#F7E7A8', '#DDCFE3', '#E3A88F'),
+  roofs: all('#8FB39C', '#7FA58E', '#A3AEBB', '#C38D78', '#94A5B5'), flats: all('#E4E4E0', '#D6DADF', '#EFEAE0'), leaves: all('#6BA673', '#5B9968', '#86B66F', '#4F8B60'),
+  trees: ['round', 'round', 'fir'], flat: 0.22, chimneys: 0.4,
+  height: (rnd) => 3 + rnd() * 3.4,
+  cars: [['#FFFFFF', 1.5, 0.55], ['#F7CB3B', 1.5, 0.58], ['#2F6FC4', 4.2, 1.1], ['#2B3040', 1.6, 0.66], ['#F7CB3B', 1.5, 0.58], ['#A9B6C6', 1.5, 0.55]].map(([c, l, h]) => [hex(c as string), l as number, h as number]),
+  blind: hex('#FFFFFF'), blindTint: 0.45, water: 2, haze: 0.68, told: hex('#FFFFFF'), crown: hex('#86AD96'), heights: { direccion: 8.4 }, aim: 13,
+  clear: [[20.5, -36, 9], [-5, -61, 7], [3, -71, 11], [-15, -70, 10], [47, -51, 11], [-38, -52, 9], [33, -86, 10], [13, -23, 4]],
+  monuments({ add: put, tree, rnd }) {
+    // Saint Basil's is drawn a fifth larger than its measures, so it stands out among the houses.
+    let grow = 1; const bx = 20.5, bz = -36;
+    const add: Kit['add'] = (shape, [x, y, z], [w, h, d], c, kind) => put(shape, [bx + (x - bx) * grow, y * grow, bz + (z - bz) * grow], [w * grow, h * grow, d * grow], c, kind);
+    const brick = hex('#D18467'), white = hex('#FFFFFF'), pale = hex('#F5EFE2'), gold = hex('#EDBE4F'), green = hex('#6BA48A'), paving = hex('#E9E2D6'), ruby = hex('#FF6A55');
+    /** The tip of a dome: a small ball and its spire. */
+    const tip = (x: number, y: number, z: number, r: number) => { add('ball', [x, y, z], [r * 0.16, r * 0.16, r * 0.16], gold, KIND.stone); add('box', [x, y, z], [r * 0.09, r * 1.05, r * 0.09], gold, KIND.stone); add('box', [x, y + r * 0.66, z], [r * 0.5, r * 0.09, r * 0.09], gold, KIND.stone); };
+    const onion = (x: number, y: number, z: number, r: number, c: V3) => {
+      add('ball', [x, y + r * 0.72, z], [r, r * 0.98, r], c, KIND.stone); add('cone', [x, y + r * 1.22, z], [r * 1.72, r * 1.5, r * 1.72], c, KIND.stone); tip(x, y + r * 2.62, z, r);
+    };
+    /** Saint Basil's domes are turbans of two colours. */
+    const TURBAN = [0.74, 0.92, 1, 1.02, 0.97, 0.87, 0.73, 0.57, 0.41, 0.27, 0.16, 0.08];
+    const turban = (x: number, y: number, z: number, r: number, a: V3, b: V3) => {
+      TURBAN.forEach((w, k) => add('cylinder', [x, y + k * r * 0.2, z], [w * r * 2, r * 0.2, w * r * 2], k % 2 ? b : a, KIND.stone)); tip(x, y + r * 2.42, z, r);
+    };
+
+    // Saint Basil's: eight chapels around a tall tent, no two domes alike.
+    add('cylinder', [bx, 0, bz], [17, 0.2, 17], paving, KIND.slab);
+    grow = 1.2;
+    add('box', [bx, 0.2, bz], [11.4, 2.3, 11.4], brick, KIND.arches); add('box', [bx, 2.5, bz], [11.7, 0.3, 11.7], white, KIND.stone);
+    const chapel = (x: number, z: number, w: number, h: number, r: number, a: V3, b: V3) => {
+      add('cylinder', [x, 2.6, z], [w, h, w], brick, KIND.archesRound);
+      for (const k of [0.42, 0.98]) add('cylinder', [x, 2.6 + h * k, z], [w + 0.28, 0.26, w + 0.28], white, KIND.stone);
+      add('cylinder', [x, 2.8 + h, z], [w * 0.66, r * 0.7, w * 0.66], pale, KIND.stone);
+      turban(x, 2.8 + h + r * 0.6, z, r, a, b);
+    };
+    chapel(bx - 4.1, bz, 2.7, 5.4, 1.5, hex('#4F9BC9'), white); chapel(bx + 4.1, bz, 2.7, 5.4, 1.5, hex('#E9B44C'), hex('#4F9A78'));
+    chapel(bx, bz + 4.1, 2.8, 5.8, 1.6, hex('#4F9A78'), hex('#F0C257')); chapel(bx, bz - 4.1, 2.7, 5.4, 1.5, hex('#D98268'), white);
+    chapel(bx - 3.9, bz + 3.9, 2.1, 3.2, 1.15, hex('#D98268'), hex('#F3DFA8')); chapel(bx + 3.9, bz + 3.9, 2.1, 3.2, 1.15, hex('#5AA0CC'), hex('#F0C257'));
+    chapel(bx - 3.9, bz - 3.9, 2.1, 3.6, 1.15, hex('#4F9A78'), white); chapel(bx + 3.9, bz - 3.9, 2.1, 3.6, 1.15, hex('#D98268'), hex('#6BA48A'));
+    add('box', [bx, 2.6, bz], [3.4, 8.8, 3.4], brick, KIND.gothic); add('box', [bx, 11.4, bz], [3.8, 0.35, 3.8], white, KIND.stone);
+    add('cylinder', [bx, 11.7, bz], [3, 1.6, 3], pale, KIND.archesRound); add('cone', [bx, 13.3, bz], [3.3, 7, 3.3], brick, KIND.stone);
+    for (const [k, w] of [[0.12, 3.02], [0.34, 2.3], [0.56, 1.58]]) add('cylinder', [bx, 13.3 + 7 * k, bz], [w, 0.24, w], white, KIND.stone);
+    add('cylinder', [bx, 18.9, bz], [0.95, 0.9, 0.95], pale, KIND.stone); onion(bx, 19.6, bz, 0.85, gold);
+    grow = 1;
+    for (const [x, z] of [[-8, 6.6], [-8.2, 2], [-8, -6.2], [0, 8.3], [6, 7.6]]) tree(bx + x, bz + z, 0.9, 'round');
+
+    // The Kremlin: its wall with swallow-tailed merlons, and the towers with green tents and a star.
+    const wall = (x1: number, z1: number, x2: number, z2: number) => {
+      const long = Math.hypot(x2 - x1, z2 - z1), onX = z1 === z2;
+      add('box', [(x1 + x2) / 2, 0, (z1 + z2) / 2], onX ? [long, 3.6, 1] : [1, 3.6, long], brick, KIND.stone);
+      for (let d = 0.5; d < long; d += 1) { const x = onX ? x1 + d : x1, z = onX ? z1 : z1 - d; for (const s of [-0.2, 0.2]) add('box', [x + (onX ? s : 0), 3.6, z + (onX ? 0 : s)], onX ? [0.2, 0.75, 0.6] : [0.6, 0.75, 0.2], brick, KIND.stone); }
+    };
+    const tower = (x: number, z: number, w: number, h: number, clock = false) => {
+      add('box', [x, 0, z], [w, h * 0.46, w], brick, KIND.gothic); add('box', [x, h * 0.46, z], [w * 1.12, 0.45, w * 1.12], white, KIND.stone);
+      for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('pyramid', [x + a * w * 0.46, h * 0.46 + 0.4, z + b * w * 0.46], [w * 0.22, h * 0.1, w * 0.22], white, KIND.stone);
+      add('box', [x, h * 0.46, z], [w * 0.72, h * 0.22, w * 0.72], brick, clock ? KIND.stone : KIND.arches);
+      if (clock) for (const [a, b] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+        add('ball', [x + a * w * 0.37, h * 0.59, z + b * w * 0.37], [a ? 0.09 : w * 0.27, w * 0.27, b ? 0.09 : w * 0.27], hex('#2D3850'), KIND.stone);
+        add('ball', [x + a * w * 0.385, h * 0.59, z + b * w * 0.385], [a ? 0.09 : w * 0.2, w * 0.2, b ? 0.09 : w * 0.2], hex('#F4D27A'), KIND.lamp);
+      }
+      add('box', [x, h * 0.68, z], [w * 0.8, 0.3, w * 0.8], white, KIND.stone); add('box', [x, h * 0.7, z], [w * 0.5, h * 0.07, w * 0.5], pale, KIND.arches);
+      add('pyramid', [x, h * 0.76, z], [w * 0.66, h * 0.23, w * 0.66], green, KIND.stone); add('box', [x, h * 0.96, z], [0.14, h * 0.07, 0.14], gold, KIND.stone);
+      add('ball', [x, h * 1.045, z], [0.42, 0.42, 0.16], ruby, KIND.lamp);
+    };
+    add('box', [-5, 0, -68], [32, 0.18, 18], hex('#C9DDBB'), KIND.slab);
+    wall(-21, -60, 10, -60); wall(10, -60, 10, -76); wall(-21, -60, -21, -76); 
+    tower(-4, -59.6, 4, 23, true); tower(10, -60, 2.8, 15); tower(-21, -60, 2.8, 15); tower(-13, -60, 2.4, 12); tower(4, -60, 2.2, 11); tower(10, -75, 2.8, 14);
+    // Inside: a cathedral with five golden domes, the bell tower and the yellow palace.
+    const church = (x: number, z: number, k: number, wide: number) => {
+      add('box', [x, 0.2, z], [wide * k, 7 * k, wide * k], white, KIND.gothic); add('box', [x, 0.2 + 7 * k, z], [(wide + 0.5) * k, 0.4 * k, (wide + 0.5) * k], pale, KIND.stone);
+      const d = wide * 0.3;
+      for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { add('cylinder', [x + a * d * k, 7.5 * k, z + b * d * k], [1.7 * k, 2.3 * k, 1.7 * k], white, KIND.archesRound); onion(x + a * d * k, 9.6 * k, z + b * d * k, 1.15 * k, gold); }
+      add('cylinder', [x, 7.5 * k, z], [wide * 0.36 * k, 3.8 * k, wide * 0.36 * k], white, KIND.archesRound); onion(x, 11.1 * k, z, wide * 0.235 * k, gold);
+    };
+    church(-13.5, -68, 0.95, 8);
+    add('box', [4, 0.2, -70], [8.5, 6, 6], hex('#F3D287'), KIND.gothic); add('gableX', [4, 6.2, -70], [8.8, 1.7, 6.3], green, KIND.stone);
+    for (const [y, w, h] of [[0.2, 3.6, 9], [9.2, 3, 5], [14.2, 2.4, 3.4]]) { add('cylinder', [-3.4, y, -70], [w, h, w], white, KIND.archesRound); add('cylinder', [-3.4, y + h - 0.2, -70], [w + 0.4, 0.3, w + 0.4], pale, KIND.stone); }
+    onion(-3.4, 17.4, -70, 1.6, gold);
+    for (let x = -19; x < 9; x += 2.6) if (Math.abs(x + 4) > 2.4) tree(x, -57.6, 0.95, 'fir');
+
+    // Christ the Saviour, white and gold, across the river.
+    add('box', [47, 0, -51], [20, 0.2, 20], paving, KIND.slab); add('box', [47, 0.2, -51], [15, 1, 15], pale, KIND.stone);
+    for (const [w, d] of [[8, 13.4], [13.4, 8]]) add('box', [47, 1.2, -51], [w, 9, d], white, KIND.gothic);
+    add('box', [47, 1.2, -51], [10.6, 8.4, 10.6], pale, KIND.arches);
+    add('gableZ', [47, 10.2, -51], [8.2, 1.6, 13.6], pale, KIND.stone); add('gableX', [47, 10.2, -51], [13.6, 1.6, 8.2], pale, KIND.stone);
+    add('cylinder', [47, 10.4, -51], [7, 5, 7], white, KIND.archesRound); add('cylinder', [47, 15.4, -51], [7.3, 0.35, 7.3], pale, KIND.stone); onion(47, 14.9, -51, 3.7, gold);
+    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { add('cylinder', [47 + a * 4.3, 9.6, -51 + b * 4.3], [2.5, 3, 2.5], white, KIND.archesRound); onion(47 + a * 4.3, 12.4, -51 + b * 4.3, 1.4, gold); }
+    for (const x of [-8.6, 8.6]) for (const z of [-6, -1, 4, 8.6]) tree(47 + x, -51 + z, 1);
+
+    // Two of the seven tall sisters: steps, corner turrets and a spire with its star.
+    const sister = (x: number, z: number, k: number, c: V3) => {
+      add('box', [x, 0, z], [17 * k, 0.2, 14 * k], paving, KIND.slab); add('box', [x, 0.2, z], [15 * k, 8 * k, 6 * k], c, KIND.gothic);
+      for (const s of [-1, 1]) { add('box', [x + s * 6 * k, 0.2, z], [3.6 * k, 12 * k, 6.6 * k], c, KIND.gothic); add('box', [x + s * 6 * k, 12.2 * k, z], [2 * k, 2 * k, 2 * k], pale, KIND.arches); add('pyramid', [x + s * 6 * k, 14.2 * k, z], [1.8 * k, 4.4 * k, 1.8 * k], gold, KIND.stone); }
+      for (const [w, y, h] of [[7.4, 0.2, 18], [5.8, 18.2, 6], [4.2, 24.2, 4], [2.6, 28.2, 3]]) {
+        add('box', [x, y * k, z], [w * k, h * k, w * k * 0.92], c, KIND.gothic); add('box', [x, (y + h) * k, z], [(w + 0.4) * k, 0.4 * k, (w + 0.2) * k], white, KIND.stone);
+        if (w > 3) for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('pyramid', [x + a * w * 0.42 * k, (y + h) * k, z + b * w * 0.38 * k], [0.8 * k, 2.6 * k, 0.8 * k], pale, KIND.stone);
+      }
+      add('pyramid', [x, 31.2 * k, z], [1.8 * k, 12 * k, 1.8 * k], gold, KIND.stone); add('ball', [x, 43.4 * k, z], [0.7 * k, 0.7 * k, 0.3 * k], hex('#FFE08A'), KIND.lamp);
+    };
+    sister(33, -86, 0.95, hex('#F0E2C8')); sister(-38, -52, 0.72, hex('#EFD9C0'));
+
+    // The Bolshoi: eight columns and the chariot on top.
+    add('box', [13, 0, -26], [10, 0.2, 10], paving, KIND.slab); add('box', [13, 0.2, -28], [7.4, 6, 5.6], hex('#F6E3C2'), KIND.gothic); add('gableX', [13, 6.2, -28], [7.7, 1.4, 5.9], green, KIND.stone);
+    add('box', [13, 0.2, -24], [6.6, 0.4, 2.8], pale, KIND.stone); for (let k = 0; k < 8; k++) add('cylinder', [10.2 + k * 0.8, 0.6, -23.1], [0.42, 3.8, 0.42], white, KIND.stone);
+    add('box', [13, 4.4, -24], [6.6, 0.6, 2.8], white, KIND.stone); add('gableZ', [13, 5, -24], [6.8, 1.4, 2.9], pale, KIND.stone);
+    for (const s of [-0.75, -0.25, 0.25, 0.75]) add('box', [13 + s, 6.3, -22.9], [0.26, 0.8, 0.9], hex('#7F9C8C'), KIND.stone); add('box', [13, 6.3, -23.8], [0.9, 1.1, 0.5], hex('#7F9C8C'), KIND.stone);
+
+    // A white bridge of one arch, boats, and trees along the embankment.
+    const mz = -47, mx = 12 + 30 * smooth(-100, -10, mz);
+    add('box', [mx, 2.4, mz], [24, 0.5, 2.6], pale, KIND.stone);
+    for (let k = -14; k <= 14; k++) { const t = k / 14, y = 7.4 * (1 - t * t); add('box', [mx + t * 9.4, y + 0.5, mz + 1.2], [0.75, 0.55, 0.4], white, KIND.stone); if (k % 2 === 0 && y > 2.2) add('box', [mx + t * 9.4, 2.7, mz + 1.2], [0.1, y - 2, 0.1], white, KIND.stone); }
+    for (let z = 24; z > -84; z -= 3.6) for (const s of [-1, 1]) { const c = 12 + 30 * smooth(-100, -10, z); if (rnd() < 0.75 && Math.abs(z - mz) > 3 && !(s < 0 && z < -26 && z > -46)) tree(c + s * 8.6, z, 0.85, 'round'); }
+    for (const [x, z] of [[41, -6], [37.5, -30], [25.5, -58], [18, -76]]) { add('box', [x, 0.02, z], [1.4, 0.6, 5], white, KIND.stone); add('box', [x, 0.6, z + 0.2], [1.15, 0.6, 3.6], hex('#CFE2F0'), KIND.gothic); add('box', [x, 1.2, z + 0.2], [1.3, 0.12, 3.8], hex('#3F7FC6'), KIND.stone); }
+
+    // Moscow City beyond, with the tower that turns as it rises, and the television tower on its own.
+    const GLASS = all('#A9C7DE', '#BCD3E4', '#93B8D3', '#D8B48C', '#C6D9E6');
+    for (const [x, z, w, h, c] of [[-24, -112, 6, 38, 0], [-16, -106, 5, 30, 3], [-9, -114, 6, 46, 1], [6, -112, 6, 34, 2], [13, -118, 5, 40, 4], [-31, -106, 5, 26, 2]]) { add('box', [x, 0, z], [w, h, w], GLASS[c], KIND.glass); add('pyramid', [x, h, z], [w, 4, w], GLASS[c], KIND.glass); }
+    for (let k = 0; k < 16; k++) add('box', [-1.5 + Math.sin(k * 0.42) * 0.7, k * 2.1, -108 + Math.cos(k * 0.42) * 0.7], [4.6 - Math.abs(Math.sin(k * 0.42)) * 0.7, 2.14, 4.6 - Math.abs(Math.cos(k * 0.42)) * 0.7], GLASS[k % 2], KIND.glass);
+    add('cone', [-62, 0, -104], [8, 14, 8], pale, KIND.stone); add('cylinder', [-62, 8, -104], [1.8, 26, 1.8], pale, KIND.stone); add('cylinder', [-62, 31, -104], [4, 3.4, 4], hex('#BFD0DE'), KIND.archesRound); add('cone', [-62, 34, -104], [1.5, 20, 1.5], pale, KIND.stone);
+  },
+};
+
+export const CITIES: Record<Lang, City> = { es: palmas, it: roma, en: london, tr: istanbul, ar: dubai, ru: moscow };

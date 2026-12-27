@@ -9,6 +9,8 @@ type Spot = { kind: string; at: string; said?: string } | null;
 type Rules = {
   nick: Record<string, string>;
   days: string[];
+  /** The days as they sound inside a sentence, where they change their ending. */
+  spoken?: string[];
   today: string; tomorrow: string;
   client: (t: string, isTeam: (word: string) => boolean) => string;
   place: (t: string) => Spot;
@@ -26,13 +28,14 @@ export const TEAMS: Record<Lang, readonly string[]> = {
   it: ['Carlo Ruggeri', 'Giuseppina Martini', 'Lucia Ferrari', 'Andrea Moretti'],
   tr: ['Cem Aydın', 'Ayşegül Şahin', 'Leyla Arslan', 'Emre Yıldız'],
   ar: ['عمر حداد', 'فاطمة الزرعوني', 'ليلى حسن', 'سامي نصار'],
+  ru: ['Кирилл Рябов', 'Екатерина Соколова', 'Алина Фомина', 'Андрей Мельников'],
 };
 
 /** Without accents, nor the vowels and hamzas that Arabic may write or leave out; its own figures become 0-9. */
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f\u0640\u064b-\u0655]/g, '').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/’/g, "'").toLowerCase().replace(/ı/g, 'i');
 /** In Turkish the capital of «i» is «İ». */
 const cap = (s: string, lang: Lang = 'en') => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);
-const word = (w: string) => new RegExp(`(^|[^a-z\\u0621-\\u064a])[ولف]?${w}([^a-z\\u0621-\\u064a]|$)`);
+const word = (w: string) => new RegExp(`(^|[^a-zа-я\\u0621-\\u064a])[ولف]?${w}([^a-zа-я\\u0621-\\u064a]|$)`);
 const NAME = "\\p{Lu}[\\p{Ll}'’]+(?:\\p{Lu}\\p{Ll}+)?";
 /** «A las cinco», in an office, is the afternoon. */
 const office = (h: number) => (h >= 1 && h <= 7 ? h + 12 : h);
@@ -53,6 +56,14 @@ const AR = {
 };
 const AR_KIND = 'بنتهاوس|شقة|فيلا|محل|مكتب|استوديو|ستوديو|مستودع|بيت|منزل|أرض|تاون هاوس|دوبلكس';
 const AR_DAY = 'غد[اً]*|اليوم|بعد|يوم|الساعة|الليلة|مساء|صباح|الأحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت';
+const RU = { ...numbers('час два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать'), один: 1 };
+/** «В половине шестого»: the hour that is on its way. */
+const RU_NEXT = numbers('первого второго третьего четвертого пятого шестого седьмого восьмого девятого десятого одиннадцатого двенадцатого');
+/** A kind of property by the start of its name, as it is, shown to someone and photographed. */
+const RU_KIND: [string, string, string][] = [
+  ['пентхаус', 'пентхаус', 'пентхаус'], ['квартир', 'квартира', 'квартиру'], ['студи', 'студия', 'студию'], ['вилл', 'вилла', 'виллу'], ['офис', 'офис', 'офис'], ['магазин', 'магазин', 'магазин'],
+  ['помещени', 'помещение', 'помещение'], ['апартамент', 'апартаменты', 'апартаменты'], ['таунхаус', 'таунхаус', 'таунхаус'], ['склад', 'склад', 'склад'], ['участ', 'участок', 'участок'], ['дом', 'дом', 'дом'],
+];
 const any = (o: Record<string, number>) => Object.keys(o).join('|');
 
 const RULES: Record<Lang, Rules> = {
@@ -236,6 +247,48 @@ const RULES: Record<Lang, Rules> = {
     },
     lead: /^(يا\s+)?(NAME[،,:]?\s*)?/i,
   },
+  ru: {
+    nick: {
+      'кирилл(?:а|у|ом)': 'Кирилл Рябов', 'екатерин(?:ы|е|у|ои)': 'Екатерина Соколова', 'кат(?:я|и|е|ю|еи)': 'Екатерина Соколова', 'катюш(?:а|и|е|у|еи)': 'Екатерина Соколова',
+      'алин(?:ы|е|у|ои)': 'Алина Фомина', 'андре(?:я|ю|ем)': 'Андрей Мельников',
+    },
+    days: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'], today: 'Сегодня', tomorrow: 'Завтра',
+    spoken: ['воскресенье', 'понедельник', 'вторник', 'сред[ау]', 'четверг', 'пятниц[ау]', 'суббот[ау]'],
+    // Names keep the ending they were said with: «позвони господину Лебедеву», «семье Беловых».
+    client(t, isTeam) {
+      const name = `${NAME}(?:\\s+${NAME})*`;
+      const m = t.match(new RegExp(`(?<!\\p{L})(?:со?\\s+)?(?:семь(?:е|ёй|ей|ю|я)|господин(?:у|ом|а)?|госпож(?:е|ой|у|а)|клиент(?:у|ом|а|ке|кой|ку)?)\\s+${name}`, 'u'));
+      if (m) return m[0];
+      const place = this.place(t), rest = place ? t.replace(place.at, ' ') : t;
+      for (const c of rest.matchAll(new RegExp(`(?<=\\p{L}\\S*\\s+)(?:со?\\s+)?(${name})`, 'gu'))) if (!isTeam(fold(c[1].split(' ')[0])) && /[уюеймя]$/.test(c[1])) return c[0];
+      return '';
+    },
+    place(t) {
+      const road = '(?:улице|проспекте|площади|переулке|набережной|бульваре|шоссе|валу)', name = '\\p{Lu}\\p{Ll}+(?:-\\p{Lu}\\p{Ll}+)?';
+      const p = t.match(new RegExp(`(?<!\\p{L})(${RU_KIND.map((k) => k[0]).join('|')})\\p{Ll}*\\s+((?:на|во?)\\s+(?:${road}\\s+)?(?:${name}(?:\\s+${name})?(?=(?:\\s+${road})?,?\\s*(?:дом\\s+)?\\d)|${name})(?:\\s+${road})?(?:,?\\s*(?:дом\\s+)?\\d+)?)`, 'u'));
+      return p && { kind: RU_KIND.find((k) => k[0] === p[1])![1], at: p[2] };
+    },
+    day: (f) => (/послезавтра/.test(f) ? 2 : word('завтра').test(f) ? 1 : word('сегодня').test(f) ? 0 : null),
+    hour(f) {
+      if (word('(?:в|к) полдень').test(f)) return { h: 12, m: 0 };
+      const half = f.match(new RegExp(`(?:половине |пол)(${any(RU_NEXT)})(?: (утра|вечера))?`)), less = f.match(new RegExp(`без (?:четверти|пятнадцати) (${any(RU)})(?![а-я])(?: (утра|вечера))?`));
+      const h = half ?? less ?? f.match(new RegExp(`(?<![а-я])(?:в|к) (\\d{1,2}|${any(RU)})(?![а-я\\d])(?::(\\d{2}))?(?: час(?:а|ов)?)?(?: (тридцать|пятнадцать))?(?: (утра|дня|вечера|ночи))?`));
+      if (!h) return null;
+      const n = (half ? RU_NEXT[h[1]] : (RU as Record<string, number>)[h[1]]) ?? Number(h[1]), part = half || less ? h[2] : h[4];
+      const hour = part ? (!/утра|ночи/.test(part) && n < 12 ? n + 12 : n) : office(n);
+      return half || less ? { h: hour - 1, m: half ? 30 : 45 } : { h: hour, m: h[2] ? Number(h[2]) : h[3] === 'тридцать' ? 30 : h[3] ? 15 : 0 };
+    },
+    task(f, { client: c }, p) {
+      const it = p ? `${RU_KIND.find((k) => k[1] === p.kind)![2]} ${p.at}` : '', to = c && ` ${c}`;
+      if (/покаж|показ|просмотр/.test(f)) return `Показать${to} ${it || 'объект'}`;
+      if (/позвон|звонок|набер/.test(f)) return `Позвонить${to}`;
+      if (/фото|снимк|сними/.test(f)) return it ? `Сфотографировать ${it}` : 'Сделать фото';
+      if (/выписк|егрн/.test(f)) return `Заказать выписку из ЕГРН${p ? `: ${it}` : ''}`;
+      if (/договор/.test(f)) return `Отправить договор${to}`;
+      return '';
+    },
+    lead: /^((эи|слушаи|пожалуиста),?\s*)?(((попроси|скажи|пусть)\s+)?NAME,?\s*(чтобы\s+)?)?/i,
+  },
 };
 
 export function read(text: string, lang: Lang, now = new Date()): Reading {
@@ -246,14 +299,14 @@ export function read(text: string, lang: Lang, now = new Date()): Reading {
   const names = [...TEAMS[lang].map((n) => [fold(n.split(' ')[0]), n] as const), ...Object.entries(r.nick)];
   const said = names.map(([k, n]) => [f.search(word(k)), n, k] as const).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0];
   out.who = said?.[1] ?? '';
-  out.client = r.client(t, (w) => names.some(([k]) => k === w));
+  out.client = r.client(t, (w) => names.some(([k]) => new RegExp(`^${k}$`).test(w)));
   const p = r.place(t);
   const comma = lang === 'ar' ? '،' : ',';
   if (p) out.place = `${cap(p.at, lang)}${comma} ${p.kind}`;
 
   // When: a day, an hour, or both.
   let days = r.day(f);
-  if (days === null) { const i = r.days.findIndex((x) => word(fold(x)).test(f)); if (i >= 0) days = (i - now.getDay() + 7) % 7 || 7; }
+  if (days === null) { const i = (r.spoken ?? r.days).findIndex((x) => word(fold(x)).test(f)); if (i >= 0) days = (i - now.getDay() + 7) % 7 || 7; }
   const h = r.hour(f, t), timed = h && h.h < 24 && h.m < 60;
   if (days === null && timed) days = 0;
   if (days !== null) {
