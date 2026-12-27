@@ -71,7 +71,7 @@ const cut = (s: string) => { const i = s.indexOf(' '); return [s.slice(0, i), s.
           ) : (
             <div class="card" data-below>
               <p class="dim">{h.card.title}</p>
-              {h.card.quote && <p class="quote" aria-label={h.card.quote}>{h.card.quote.split(' ').map((w, n) => <span aria-hidden="true" style={`--n:${n}`}>{w} </span>)}</p>}
+              {h.card.quote && <p class="quote"><span class="sr">{h.card.quote}</span>{h.card.quote.split(' ').map((w, n) => <span aria-hidden="true" style={`--n:${n}`}>{w} </span>)}</p>}
               <dl>{h.card.rows.map(([what, detail, tone]) => <div><dt>{what}</dt><dd class={tone}>{detail}</dd></div>)}</dl>
               {h.card.note && <p class="tiny">{h.card.note}</p>}
             </div>
