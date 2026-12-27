@@ -28,6 +28,7 @@ const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={desc} />
+    <meta name="color-scheme" content="only light" />
     <meta name="theme-color" content="#F5F9FF" />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     {found ? <link rel="canonical" href={at(lang)} /> : <meta name="robots" content="noindex" />}

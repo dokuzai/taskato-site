@@ -43,6 +43,16 @@ export function mistAt(hour: number): { color: string; dark: boolean } {
   return { color: css(L.hor), dark: L.hor[0] * 0.2126 + L.hor[1] * 0.7152 + L.hor[2] * 0.0722 < 0.2 };
 }
 
+/** Around a building with open rooms the shadows cover a small piece of the town: what is far from it goes to the end of the list. */
+function nearFirst(data: Float32Array): { data: Float32Array; near: number } {
+  const all = data.length / 11;
+  if (!CITY.rooms) return { data, near: all };
+  const each = Array.from({ length: all }, (_, i) => data.subarray(i * 11, i * 11 + 11)), close = (d: Float32Array) => Math.abs(d[0] - 13) - d[3] / 2 < 40 && Math.abs(d[2]) - d[5] / 2 < 40;
+  const near = each.filter(close), out = new Float32Array(data.length);
+  [...near, ...each.filter((d) => !close(d))].forEach((d, i) => out.set(d, i * 11));
+  return { data: out, near: near.length };
+}
+
 /** The route with its corners rounded, as points with the distance walked so far. */
 function walkway() {
   const pts: [number, number][] = [];
@@ -93,7 +103,7 @@ const PICTURE = [1024, 320];
 export class City {
   private gl: WebGL2RenderingContext;
   private prog: Record<'town' | 'shadow' | 'sky' | 'way' | 'sign', { p: WebGLProgram; u: Record<string, WebGLUniformLocation> }>;
-  private parts: { vao: WebGLVertexArrayObject; verts: number; count: number }[] = [];
+  private parts: { vao: WebGLVertexArrayObject; verts: number; count: number; /** how many of them, the first ones, can cast a shadow that is seen */ near: number }[] = [];
   private moving = new Map<Shape, { vao: WebGLVertexArrayObject; buf: WebGLBuffer; verts: number; data: Float32Array; n: number }>();
   private signs?: { vao: WebGLVertexArrayObject; tex: WebGLTexture; count: number; g: CanvasRenderingContext2D };
   private live?: Live;
@@ -136,15 +146,16 @@ export class City {
       const vao = gl.createVertexArray()!;
       gl.bindVertexArray(vao);
       fill(geo[k]); attr(0, 3, 6, 0); attr(1, 3, 6, 3);
-      fill(town[k]); attr(2, 3, 11, 0, 1); attr(3, 3, 11, 3, 1); attr(4, 3, 11, 6, 1); attr(5, 2, 11, 9, 1);
-      this.parts.push({ vao, verts: geo[k].length / 6, count: town[k].length / 11 });
+      const { data, near } = nearFirst(town[k]);
+      fill(data); attr(2, 3, 11, 0, 1); attr(3, 3, 11, 3, 1); attr(4, 3, 11, 6, 1); attr(5, 2, 11, 9, 1);
+      this.parts.push({ vao, verts: geo[k].length / 6, count: data.length / 11, near });
     }
     // The ground under everything is one more box, drawn with the rest.
     const ground = gl.createVertexArray()!;
     gl.bindVertexArray(ground);
     fill(geo.box); attr(0, 3, 6, 0); attr(1, 3, 6, 3);
     fill(new Float32Array([0, -0.5, -40, 700, 0.5, 700, 0.62, 0.66, 0.74, 0, 0])); attr(2, 3, 11, 0, 1); attr(3, 3, 11, 3, 1); attr(4, 3, 11, 6, 1); attr(5, 2, 11, 9, 1);
-    this.parts.push({ vao: ground, verts: geo.box.length / 6, count: 1 });
+    this.parts.push({ vao: ground, verts: geo.box.length / 6, count: 1, near: 1 });
 
     const strip: number[] = [];
     WAY.pts.forEach((p, i) => {
@@ -241,7 +252,7 @@ export class City {
     const sunVP = mul(ortho(H ? 26 : 62, 10, 260), lookAt(sunEye, centre));
 
     const common = (u: Record<string, WebGLUniformLocation>) => { gl.uniform1fv(u.uVoice, this.voice); gl.uniform1f(u.uPhase, this.phase); gl.uniform2f(u.uFrom, this.from[0], this.from[2]); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uWater, CITY.water); gl.uniformMatrix4fv(u.uSunVP, false, sunVP); };
-    const all = () => { for (const p of this.parts) { gl.bindVertexArray(p.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, p.verts, p.count); } for (const m of this.moving.values()) if (m.n) { gl.bindVertexArray(m.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, m.verts, m.n); } };
+    const all = (casting = false) => { for (const p of this.parts) { gl.bindVertexArray(p.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, p.verts, casting ? p.near : p.count); } for (const m of this.moving.values()) if (m.n) { gl.bindVertexArray(m.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, m.verts, m.n); } };
 
     // The shadows are drawn again only when the sun or a building has moved.
     const cast = this.quiet ? sunVP.join() : '';
@@ -249,7 +260,7 @@ export class City {
     if (!cast || cast !== this.cast || (H && this.odd)) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow.fb);
       gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT);
-      gl.useProgram(this.prog.shadow.p); common(this.prog.shadow.u); all();
+      gl.useProgram(this.prog.shadow.p); common(this.prog.shadow.u); all(true);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
     this.cast = cast;

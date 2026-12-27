@@ -39,24 +39,26 @@ export function stateOf(n: number, h: number, list: Turn[]): State {
 export type Act = 'stand' | 'clean' | 'sleep' | 'serve' | 'sit' | 'fix' | 'wait' | 'gone';
 type Stop = { a: number; b: number; at: Spot | null; act: Act };
 export type Person = { id: string; staff: boolean; look: number; bag: boolean; dx: number; stops: Stop[] };
-export type Now = { p: P; seen: boolean; size: number; walk: number; dir: number; act: Act; /** How far this stop has gone, 0 to 1. */ k: number; ride: boolean; bag: boolean };
+export type Now = { p: P; seen: boolean; size: number; walk: number; dir: number; act: Act; /** How far this stop has gone, 0 to 1. */ k: number; ride: boolean; bag: boolean; /** On the way: what they come from, what they go to, and how far they are. */ way?: { from: Act; to: Act; t: number } };
 
 const TRIP = 0.4, OUTING = 0.5;
 const spot = (f: number, b: number, u: number, w: number): Spot => ({ f, b, u, w });
 const inRoom = (n: number, u = 1.6, w = 2.3): Spot => { const r = ROOMS[roomOf(n)]; return spot(r.f, r.b, u, w); };
+/** The breakfast tables; two people sit at each, SEAT to either side of its middle. */
+export const SEAT = 0.62, TABLES = [spot(0, 0, 0.98, 1.6), spot(0, 0, 2.5, 2.5), spot(0, 1, 0.9, 2.1)];
 const DESK = spot(0, 3, 1.9, 1.2), LOBBY = spot(0, 3, 1.7, 2.75), LAUNDRY = spot(0, 4, 1.9, 1.9), COUNTER = spot(0, 1, 2.2, 1.1), ROOF = spot(4, 3, 1.2, 2.6);
 
 export function people(c: Choice): Person[] {
   const T = turns(c), t = (n: number) => T.find((x) => x.n === n)!, own = t(STORY), out: Person[] = [];
   const staff = (id: string, look: number, stops: [number, number, Spot | null, Act][], dx = 0) => out.push({ id, staff: true, look, bag: false, dx, stops: stops.map(([a, b, at, act]) => ({ a, b, at, act })) });
-  staff('giulia', 0, [[0, 9.8, spot(0, 0, 2.6, 2.7), 'serve'], [10.2, own.clean[0] - 0.4, LAUNDRY, 'serve'], [own.clean[0], own.ready, inRoom(STORY), 'clean'], [own.ready + TRIP, 17.2, LAUNDRY, 'serve'], [17.7, 99, null, 'gone']]);
+  staff('giulia', 0, [[0, 9.8, spot(0, 0, 1.15, 3.1), 'serve'], [10.2, own.clean[0] - 0.4, LAUNDRY, 'serve'], [own.clean[0], own.ready, inRoom(STORY), 'clean'], [own.ready + TRIP, 17.2, LAUNDRY, 'serve'], [17.7, 99, null, 'gone']]);
   const fix = Math.max(14, c.two ? own.clean[1] + TRIP : 0);
   staff('marco', 1, [
     [0, 10, COUNTER, 'serve'],
     ...(c.two ? [[10.4, own.clean[0] - TRIP, DESK, 'stand'], [own.clean[0], own.clean[1], inRoom(STORY), 'clean']] : [[10.4, 13.6, DESK, 'stand']]) as [number, number, Spot, Act][],
     [fix, fix + 0.45, inRoom(303, 2.75, 1.5), 'fix'], [fix + 0.45 + TRIP, 19.4, DESK, 'stand'], [19.9, 99, null, 'gone'],
   ], 0.7);
-  staff('elena', 2, [[0, 9.9, DESK, 'stand'], [10.75, 13.35, inRoom(303), 'clean'], [13.8, 14.3, spot(0, 2, 0.8, 2.6), 'stand'], [14.8, 20.2, LAUNDRY, 'stand'], [20.7, 99, ROOF, 'stand']]);
+  staff('elena', 2, [[0, 9.9, DESK, 'stand'], [10.75, 13.35, inRoom(303), 'clean'], [13.8, 14.3, spot(0, 2, 0.8, 2.6), 'stand'], [14.8, 20.2, spot(0, 4, 2.9, 2.5), 'stand'], [20.7, 99, ROOF, 'stand']]);
   staff('sara', 3, [[0, 9.3, LAUNDRY, 'serve'], [9.75, 11.4, inRoom(102), 'clean'], [11.75, 13.85, inRoom(101), 'clean'], [14.75, 99, null, 'gone']]);
 
   let look = 0;
@@ -68,8 +70,7 @@ export function people(c: Choice): Person[] {
     else pair(`in${x.n}`, true, [[0, x.in - OUTING, null, 'gone'], [x.in, ALL, inRoom(x.n, 1.2, 2.7), 'stand']]);
   }
   // Those who stay: breakfast, the beach, and back in the evening.
-  const table = (b: number, u: number) => spot(0, b, u, 2.05);
-  for (const [n, up, back, first] of [[103, 9.0, 16.75, table(0, 0.62)], [202, 9.6, 17.6, table(1, 0.45)], [304, 8.9, 18.1, table(0, 2.05)], [201, 9.9, 18.6, 0], [104, 12.35, 19.1, 0], [302, 8.45, 19.6, 0], [203, 13.0, 20.1, 0], [301, 15.0, 17.85, 0]] as [number, number, number, Spot | 0][])
+  for (const [n, up, back, first] of [[103, 9.0, 16.75, TABLES[0]], [202, 9.6, 17.6, TABLES[2]], [304, 8.9, 18.1, TABLES[1]], [201, 9.9, 18.6, 0], [104, 12.35, 19.1, 0], [302, 8.45, 19.6, 0], [203, 13.0, 20.1, 0], [301, 15.0, 17.85, 0]] as [number, number, number, Spot | 0][])
     pair(`stay${n}`, false, [[0, up, first || inRoom(n, 1.2, 2.7), first ? 'sit' : 'stand'], [up + OUTING, back - OUTING, null, 'gone'], [back, ALL, inRoom(n, 1.2, 2.7), 'stand']]);
   return out;
 }
@@ -101,7 +102,7 @@ export function whereIs(who: Person, h: number): Now {
   if (h < from) return still;
   const k = (h - from) / (next.a - from), legs = trip(s.at, next.at), j = Math.max(0, Math.min(legs.length - 2, legs.findLastIndex((l) => k >= l.k))), a = legs[j], b = legs[j + 1], q = Math.min(1, (k - a.k) / (b.k - a.k || 1));
   const p = a.p.map((v, d) => v + (b.p[d] - v) * q) as P, far = Math.max(0, Math.min(1, (p[0] - AWAY[0]) / 2.5));
-  return { p, seen: a.seen, size: far, walk: a.ride ? 0 : 1, dir: Math.sign(b.p[0] - a.p[0]), act: 'stand', k: 0, ride: !!a.ride, bag: who.bag };
+  return { p, seen: a.seen, size: far, walk: a.ride ? 0 : 1, dir: Math.sign(b.p[0] - a.p[0]), act: 'stand', k: 0, ride: !!a.ride, bag: who.bag, way: { from: s.act, to: next.act, t: k } };
 }
 
 /* ---------- the lamps ---------- */

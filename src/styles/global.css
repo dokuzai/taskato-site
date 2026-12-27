@@ -13,7 +13,8 @@
   --fg:var(--ink); --fg-soft:var(--soft); --link:var(--blue);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--air);scroll-behavior:smooth;scroll-padding-top:88px}
+/* The town is a picture: if a browser darkens the page around it (Safari 27.3 does), the words can't be read. */
+html{color-scheme:only light;-webkit-text-size-adjust:100%;background:var(--air);scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;font:400 1.125rem/1.5 var(--font);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:clip}
 main:focus{outline:none}
 h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
@@ -96,12 +97,15 @@ strong{font-weight:600}
 .arcs{position:absolute;inset:0;width:100%;height:100%}
 .arcs path{fill:none;stroke:#0A7BFF;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 11}
 .arcs path.wait{stroke:#FFB23E}
-.pin{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden}
+/* its own layer: Safari leaves a trail behind what moves over the canvas if it has to paint it again */
+.pin{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;will-change:transform}
 .pin>*{position:absolute;bottom:14px;opacity:0;transition:opacity .25s}
 .pin.in{visibility:visible}
 .pin.in>*{opacity:1}
 .pin::after{content:"";position:absolute;left:-1.5px;bottom:0;width:3px;height:16px;border-radius:2px;background:#fff}
-.pin .mark,.pin b{left:-24px;width:48px;height:48px;filter:drop-shadow(0 8px 14px rgb(15 27 61/.3))}
+.pin .mark,.pin b{left:-24px;width:48px;height:48px}
+.pin .mark{filter:drop-shadow(0 8px 14px rgb(15 27 61/.3))}
+.pin b{box-shadow:0 8px 14px rgb(15 27 61/.3)}
 .pin.in .mark,.pin.in b{animation:land .6s var(--ease)}
 @keyframes land{from{transform:translateY(-34px) scale(.6)}60%{transform:translateY(3px) scale(1.04)}}
 .pin b{display:grid;place-items:center;border-radius:50%;background:#26A65B;color:#fff;font-weight:600;border:3px solid #fff}
