@@ -4,6 +4,7 @@ import '../styles/global.css';
 import font from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
 import fontExt from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-ext-wght-normal.woff2?url'; // ğ, ı, İ, ş
 import fontAr from '@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2?url';
+import fontRu from '@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -42,6 +43,7 @@ const ld = [
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     {lang === 'tr' && <link rel="preload" href={fontExt} as="font" type="font/woff2" crossorigin />}
     {lang === 'ar' && <link rel="preload" href={fontAr} as="font" type="font/woff2" crossorigin />}
+    {lang === 'ru' && <link rel="preload" href={fontRu} as="font" type="font/woff2" crossorigin />}
     {!hidden && <link rel="canonical" href={canonical} />}
     {!hidden && LANGS.map((l) => <link rel="alternate" hreflang={l} href={at(id, l)} />)}
     {!hidden && <link rel="alternate" hreflang="x-default" href={at(id, FALLBACK)} />}

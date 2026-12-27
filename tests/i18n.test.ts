@@ -5,17 +5,18 @@ import { ar } from '../src/i18n/ar.ts';
 import { en } from '../src/i18n/en.ts';
 import { it } from '../src/i18n/it.ts';
 import { tr } from '../src/i18n/tr.ts';
+import { ru } from '../src/i18n/ru.ts';
 import { HIDDEN, PAGE_IDS, pageAt, ROUTES } from '../src/i18n/routes.ts';
 import { LANGS } from '../src/i18n/lang.ts';
 
 /** Every text with its path, and what must match between languages: placeholders and links. */
 const texts = (o: unknown, at = ''): [string, string][] => (typeof o === 'string' ? [[at, o]] : Object.entries(o as object).flatMap(([k, v]) => texts(v, `${at}.${k}`)));
 const marks = (s: string) => [...s.matchAll(/\{\w+\}|<\/?\w+[^>]*>/g)].map((m) => m[0]).sort().join(' ');
-const DICT = { es, en, it, tr, ar };
+const DICT = { es, en, it, tr, ar, ru };
 
-test('English, Italian, Turkish and Arabic have every text, with the same gaps and links', () => {
+test('English, Italian, Turkish, Arabic and Russian have every text, with the same gaps and links', () => {
   const base = texts(es);
-  for (const other of [en, it, tr, ar]) {
+  for (const other of [en, it, tr, ar, ru]) {
     const t = texts(other);
     assert.deepEqual(t.map((x) => x[0]), base.map((x) => x[0]));
     t.forEach(([at, s], i) => { assert.ok(s.trim(), at); assert.equal(marks(s), marks(base[i][1]), at); });

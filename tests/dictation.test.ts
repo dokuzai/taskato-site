@@ -6,9 +6,10 @@ import { ar } from '../src/i18n/ar.ts';
 import { en } from '../src/i18n/en.ts';
 import { it } from '../src/i18n/it.ts';
 import { tr } from '../src/i18n/tr.ts';
+import { ru } from '../src/i18n/ru.ts';
 
 const monday = new Date(2027, 0, 4, 9, 0);
-const is = (lang: 'es' | 'en' | 'it' | 'tr' | 'ar', text: string, want: Partial<ReturnType<typeof read>>) => {
+const is = (lang: 'es' | 'en' | 'it' | 'tr' | 'ar' | 'ru', text: string, want: Partial<ReturnType<typeof read>>) => {
   const r = read(text, lang, monday);
   assert.deepEqual(Object.fromEntries(Object.keys(want).map((k) => [k, r[k as keyof typeof r]])), want, text);
 };
@@ -49,6 +50,21 @@ test('other ways to say it in Arabic', () => {
   is('ar', 'ليلى تتصل بالسيد راشد اليوم الساعة الخامسة', { who: 'ليلى حسن', task: 'الاتصال بالسيد راشد', when: 'اليوم، 17:00' });
   is('ar', 'سامي، خذ المفاتيح إلى كاتب العدل', { who: 'سامي نصار', task: 'خذ المفاتيح إلى كاتب العدل', when: '' });
   is('ar', 'على أحدكم تصوير المحل', { who: '', when: '', place: '', task: 'التقاط الصور' });
+});
+test('the examples in Russian', () => {
+  const [visit, call, photos] = ru.home.say.examples.map((e) => e[1]);
+  is('ru', visit, { who: 'Кирилл Рябов', task: 'Показать семье Беловых пентхаус на Арбате, 14', place: 'На Арбате, 14, пентхаус', when: 'Завтра, 11:00' });
+  is('ru', call, { who: 'Екатерина Соколова', task: 'Позвонить господину Лебедеву', when: 'Сегодня, 17:00', place: '' });
+  is('ru', photos, { who: 'Алина Фомина', task: 'Сфотографировать магазин на Пятницкой', place: 'На Пятницкой, магазин', when: 'Пятница 8' });
+});
+test('other ways to say it in Russian', () => {
+  is('ru', 'Скажи Андрею, чтобы показал квартиру на Большой Полянке, 5 Анне Петровой послезавтра в половине десятого утра', { who: 'Андрей Мельников', task: 'Показать Анне Петровой квартиру на Большой Полянке, 5', when: 'Среда 6, 9:30' });
+  is('ru', 'Катюша, набери Сергею в среду в 16:15', { who: 'Екатерина Соколова', task: 'Позвонить Сергею', when: 'Среда 6, 16:15' });
+  is('ru', 'Кирилл, показ дома в Химках с госпожой Орловой сегодня в семь вечера', { place: 'В Химках, дом', when: 'Сегодня, 19:00' });
+  is('ru', 'Андрей, закажи выписку из ЕГРН к без четверти пять', { task: 'Заказать выписку из ЕГРН', when: 'Сегодня, 16:45' });
+  is('ru', 'Алина, отвези ключи нотариусу', { who: 'Алина Фомина', task: 'Отвези ключи нотариусу', when: '' });
+  is('ru', 'Пусть Кирилл купит кофе', { who: 'Кирилл Рябов', task: 'Купит кофе', client: '' });
+  is('ru', 'Кто-нибудь, сфотографируйте магазин', { who: '', when: '', place: '', task: 'Сделать фото' });
 });
 test('hours said in different ways', () => {
   is('es', 'Lupita, llama al señor Pérez hoy a las 5 y media', { when: 'Hoy, 17:30' });

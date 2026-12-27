@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal draft={false} title="Удалить аккаунт Taskato" lead={`Taskato — это приложение компании ${SITE.company}. Попросить нас удалить аккаунт можно в любой момент.`}>
+  <h2>Как это сделать</h2>
+  <ol>
+    <li><strong>В приложении</strong> (iPhone или Android): откройте <strong>Settings</strong>, нажмите <strong>Delete my account</strong> и подтвердите.</li>
+    <li><strong>В браузере</strong>: войдите, откройте <strong>Settings</strong>, раздел <strong>Your account</strong>, отметьте поле и нажмите “Request deletion”.</li>
+    <li><strong>По почте</strong>: напишите на <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Удалить мой аккаунт Taskato')}`}>{SITE.email}</a> с адреса, с которым вы входите в Taskato.</li>
+  </ol>
+  <p>Мы удалим его <strong>не позже чем через 30 дней</strong> и подтвердим это письмом.</p>
+  <h2>Что стирается</h2>
+  <ul>
+    <li>Ваш профиль: почта, имя и принадлежность к агентству.</li>
+    <li>Ваши голосовые записи (аудио и расшифровка), которые ещё хранятся.</li>
+    <li>Связь с Telegram.</li>
+  </ul>
+  <h2>Что остаётся</h2>
+  <p>Задачи, которые дало вам агентство или создали вы, остаются в его истории <strong>без вашего имени</strong>, потому что это рабочие записи компании. Если вы хотите стереть и их, обратитесь в агентство или напишите нам, и мы передадим просьбу.</p>
+  <p class="small muted">Подробнее на странице <a href={to('app')}>о конфиденциальности приложения</a>.</p>
+</Legal>
