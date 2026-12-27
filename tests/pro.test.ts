@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ARRIVE, clock, LAST_OUT, plan } from '../src/pro/plan.ts';
-import { people, ROOMS, stateOf, STORY, turns, whereIs, type Choice } from '../src/pro/day.ts';
+import { people, ROOMS, SEAT, stateOf, STORY, TABLES, turns, whereIs, type Choice } from '../src/pro/day.ts';
 import { PRO_FOUND, PRO_LANGS, PRO_PAGES, PRO_ROUTES, proPageAt, proPath } from '../src/pro/routes.ts';
 import { PRO_TEXT } from '../src/pro/text.ts';
 import { pageAt, ROUTES } from '../src/i18n/routes.ts';
@@ -82,4 +82,12 @@ test('a message from Taskato Pro is told apart', () => {
 test('its styles stay on its own pages', () => {
   const css = readFileSync(new URL('../src/pro/pro.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
   for (const [, sel] of css.matchAll(/([^{};]+)\{/g)) if (!sel.trim().startsWith('@')) for (const one of sel.split(/,(?![^([]*[)\]])/)) assert.match(one, /\.pro\b(?!-)/, sel.trim());
+});
+test('no page lets the browser darken it: the town would stay light under dark words', () => {
+  for (const f of ['../src/layouts/Base.astro', '../src/pro/Layout.astro']) assert.match(readFileSync(new URL(f, import.meta.url), 'utf8'), /<meta name="color-scheme" content="only light" \/>/);
+  assert.match(readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8'), /html\{color-scheme:only light/);
+});
+test('at breakfast nobody sits inside somebody else', () => {
+  const seats = TABLES.flatMap((t) => [-1, 1].map((s) => ({ b: t.b, x: t.b * 3.5 + t.u + s * SEAT, w: t.w })));
+  seats.forEach((a, i) => seats.slice(i + 1).forEach((b) => assert.ok(Math.abs(a.x - b.x) > 0.62 || Math.abs(a.w - b.w) > 0.5, `${a.x} ${b.x}`)));
 });

@@ -112,7 +112,8 @@ function describe(i: number) {
 
 let trade: Trade = 0; // only at the end: the story is about apartments
 const inside = (p: V3, i: number) => { const [a, , c] = Life.corners(i); return p[0] > a[0] && p[0] < c[0] && Math.abs(p[1] - a[1]) < 1; };
-let now = FROM, alive = false;
+const haze = $('.mist'), upright = matchMedia('(max-width:820px),(max-aspect-ratio:21/20)');
+let now = FROM, alive = false, edge = -1;
 const { draw } = town(VIEWS, (city, f, name, far, dt) => {
   if (near !== city) { near = city; city.enliven(life); void document.fonts.ready.then(() => city.relabel()); }
   if (scene !== name) { scene = name; room = -1; root.dataset.now = name; if (name !== 'h1') shown = null; $$('[data-view]').forEach((el) => el.classList.toggle('on', el.dataset.view === name)); }
@@ -133,7 +134,7 @@ const { draw } = town(VIEWS, (city, f, name, far, dt) => {
 
   // Who is where.
   floor = Math.max(70, $(`[data-view=${name}] [data-words]`).getBoundingClientRect().bottom + 50);
-  root.style.setProperty('--words', `${Math.round(VIEWS[name].gap!()[0])}px`);
+  { const to = VIEWS[name].gap!()[0] + 46; edge = calm || edge < 0 ? to : edge + (to - edge) * (1 - Math.exp(-dt / 260)); haze.style.transform = upright.matches ? `translateY(${edge.toFixed(1)}px)` : ''; }
   crew.forEach((el, i) => {
     const n = life.where(IDS[i]), on = (WITH[name] ?? []).includes(i) && n.seen && n.size > 0.6 && !(name === 'h1' && i === 1 && !both) && !(name === 'hero' && r >= 0 && inside(n.p, r));
     el.classList.toggle('small', name === 'hero'); el.classList.toggle('mute', name === 'h1' && both);

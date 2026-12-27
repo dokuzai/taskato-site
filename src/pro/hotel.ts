@@ -3,7 +3,7 @@
 import { hex, KIND, type Kit } from '../lib/city/cities';
 import type { Add, Live } from '../lib/city/engine';
 import type { V3 } from '../lib/city/math';
-import { HOTEL as H, lamps, people, point, ROOMS, stateOf, turns, whereIs, type Choice, type Now, type Person, type State, type Turn } from './day';
+import { HOTEL as H, lamps, people, point, ROOMS, SEAT, stateOf, TABLES, turns, whereIs, type Choice, type Now, type Person, type State, type Turn } from './day';
 import { STAFF } from './look';
 
 const { x: X, y: Y, front: F, bay: B, floor: FH, deep: D } = H, BACK = F - D, W = H.bays * B, TOP = Y + H.floors * FH, MID = X + W / 2;
@@ -21,7 +21,7 @@ export function shell({ add, tree }: Kit) {
   for (const [i, x] of [-1.2, 0.2].entries()) { add('soft', [MID + x, Y, 6.9], [0.6, 0.3, 1.5], WHITE, S); add('soft', [MID + x, Y + 0.24, 6.3], [0.6, 0.36, 0.4], WHITE, S); if (!i) box(MID - 0.5, Y, 6.4, 0.07, 1.7, 0.07, WOOD); }
   // Slabs and walls: the front is missing, that is the point.
   for (let f = 0; f <= H.floors; f++) box(MID, Y + f * FH - 0.16, (BACK + F) / 2 - 0.65, W + 0.36, 0.16, D + 1.5, WHITE, KIND.plain + S);
-  box(MID, Y, BACK - 1.45, W + 0.36, H.floors * FH, 0.2, CREAM, KIND.wall);
+  box(MID, Y, BACK - 1.45, W + 0.3, H.floors * FH - 0.05, 0.2, CREAM, KIND.wall); // a little inside the slabs and the side walls: two faces on one plane flicker
   for (const s of [0, 1]) box(X + (s ? W + 0.09 : -0.09), Y, (BACK + F) / 2 - 0.7, 0.18, H.floors * FH, D + 1.4, WHITE);
   for (let f = 0; f < H.floors; f++) {
     const y = Y + f * FH, h = FH - 0.16;
@@ -39,10 +39,10 @@ export function shell({ add, tree }: Kit) {
   }
   // Ground floor: breakfast on the left.
   const g = (b: number, u: number, w: number, y = 0): V3 => { const p = point({ f: 0, b, u, w }); return [p[0], p[1] + y, p[2]]; };
-  for (const [b, u] of [[0, 0.95], [0, 2.4], [1, 0.8]]) {
-    add('cylinder', g(b, u, 2.1, 0.55), [0.85, 0.06, 0.85], WHITE, S); add('cylinder', g(b, u, 2.1), [0.1, 0.55, 0.1], WOOD, S);
-    for (const s of [-1, 1]) { add('soft', g(b, u + s * 0.62, 2.1, 0.28), [0.34, 0.1, 0.36], WOOD, S); add('soft', g(b, u + s * 0.78, 2.1, 0.3), [0.07, 0.55, 0.36], WOOD, S); box(...g(b, u + s * 0.62, 2.1), 0.2, 0.3, 0.2, DARK); }
-    add('soft', g(b, u - 0.12, 2.15, 0.61), [0.2, 0.05, 0.2], c('#F2B84B'), S); add('cylinder', g(b, u + 0.14, 2, 0.61), [0.09, 0.11, 0.09], c('#5DB5D6'), S);
+  for (const { b, u, w } of TABLES) {
+    add('cylinder', g(b, u, w, 0.55), [0.85, 0.06, 0.85], WHITE, S); add('cylinder', g(b, u, w), [0.1, 0.55, 0.1], WOOD, S);
+    for (const s of [-1, 1]) { add('soft', g(b, u + s * SEAT, w - 0.05, 0.12), [0.36, 0.1, 0.32], WOOD, S); add('soft', g(b, u + s * SEAT, w - 0.25, 0.14), [0.36, 0.6, 0.07], WOOD, S); box(...g(b, u + s * SEAT, w - 0.05), 0.2, 0.14, 0.2, DARK); }
+    add('soft', g(b, u - 0.12, w + 0.05, 0.61), [0.2, 0.05, 0.2], c('#F2B84B'), S); add('cylinder', g(b, u + 0.14, w - 0.1, 0.61), [0.09, 0.11, 0.09], c('#5DB5D6'), S);
   }
   box(...g(1, 2.2, 0.55), 1.9, 0.75, 0.55, OAK); box(...g(1, 2.2, 0.55, 0.75), 2, 0.06, 0.65, WHITE);
   add('soft', g(1, 1.55, 0.5, 0.81), [0.42, 0.42, 0.34], STEEL, S); add('soft', g(1, 2.15, 0.6, 0.81), [0.5, 0.12, 0.26], c('#D99A57'), S); add('cylinder', g(1, 2.8, 0.55, 0.81), [0.3, 0.1, 0.3], c('#F2A07C'), S);
@@ -126,7 +126,7 @@ export class Life implements Live {
       this.person(add, who, n, time);
     }
     const x = X + 2 * B + 2.62, y = this.cabin = cabin ?? this.cabin;
-    add('box', [x, y - 0.05, BACK + 0.95], [1.15, 0.08, 1], STEEL, S); add('box', [x, y + 1.85, BACK + 0.95], [1.15, 0.08, 1], STEEL, S); add('box', [x, y, BACK + 0.42], [1.15, 1.9, 0.05], this.own, S);
+    add('box', [x, y - 0.035, BACK + 0.95], [1.15, 0.08, 1], STEEL, S); add('box', [x, y + 1.85, BACK + 0.95], [1.15, 0.08, 1], STEEL, S); add('box', [x, y, BACK + 0.42], [1.15, 1.9, 0.05], this.own, S);
     if (this.drip) { const [dx, dy, dz] = TAP, q = (time * 0.9) % 1; add('puff', [dx, dy - q * q * 0.62, dz], [0.035, 0.05, 0.035], c('#2FA8E0'), S); add('cylinder', [dx - 0.02, dy - 0.79, dz + 0.1], [0.55, 0.015, 0.4], c('#7CCBEA'), S); }
   }
   private cabin: number = Y;
@@ -194,17 +194,29 @@ export class Life implements Live {
     }
   }
 
+  /** Where someone stands around their spot, from what they do there: `k` is how much of it is done. */
+  private around(who: Person, act: Now['act'], k: number): { u: number; w: number; low?: boolean; walk?: number } {
+    if (act === 'clean') { // from the bed to the bathroom, around its wall, to the floor
+      if (who.dx) return { u: -0.55, w: 0.75 }; // the one who comes to help folds, out of the other's way
+      const stops = [[0.35, -0.75], [-0.5, -0.7], [0.3, 0.2], [1.38, 0.2], [1.38, -0.5], [1.38, 0.2], [0, 0.3], [-0.35, 0.2]], q = k * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(q)), f = Math.min(1, Math.max(0, (q - i - 0.7) / 0.3));
+      return { u: stops[i][0] + (stops[i + 1][0] - stops[i][0]) * f, w: stops[i][1] + (stops[i + 1][1] - stops[i][1]) * f, walk: f > 0 && f < 1 ? 1 : 0 };
+    }
+    if (act === 'sit') return { u: who.dx ? SEAT : -SEAT, w: 0, low: true };
+    if (who.staff) return { u: act === 'fix' ? who.dx : 0, w: 0 };
+    if (act !== 'stand') return { u: who.dx, w: 0 };
+    const way = (who.look >> 1) % 3; // at home, each does their own thing
+    return who.dx ? { u: [-0.72, 1.05, 0.55][way], w: [-0.05, -0.2, 0.35][way], low: way === 0 } : { u: way * 0.2, w: way === 2 ? -0.35 : 0.05 };
+  }
   private person(add: Add, who: Person, n: Now, time: number) {
     const [x, y, z] = n.p, k = n.size, phase = time * 1.3 + who.look * 1.9 + who.dx;
-    let u = who.dx, w = 0, low = n.act === 'sit';
-    if (n.act === 'clean') { // from the bed to the bathroom to the floor
-      const stops = [[0.35, -0.75], [-0.5, -0.7], [0.15, -0.6], [1.35, -0.55], [1.3, -0.3], [0, 0.35], [-0.35, 0.2]], q = n.k * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(q)), f = Math.min(1, Math.max(0, (q - i - 0.7) / 0.3));
-      u = stops[i][0] + (stops[i + 1][0] - stops[i][0]) * f + Math.sin(phase) * 0.05 + (who.dx && n.act === 'clean' ? 0.35 : 0); w = stops[i][1] + (stops[i + 1][1] - stops[i][1]) * f + (who.dx ? 0.9 : 0);
-    } else if (n.act === 'stand' && !who.staff && !n.walk && !n.ride) { // at home, each does their own thing
-      const way = (who.look >> 1) % 3; if (who.dx) { u = way === 0 ? -0.72 : way === 1 ? 1.05 : 0.55; w = way === 0 ? -0.05 : way === 1 ? -0.2 : 0.35; low = way === 0; } else { u = way * 0.2; w = way === 2 ? -0.35 : 0.05; }
-    } else if (n.act === 'sit') u = who.dx ? 0.92 : -0.3; else if (n.act === 'serve') u = Math.sin(time * 0.35 + who.look) * 0.55; else if (who.staff && n.act !== 'fix') u = 0; else if (n.walk) u = who.dx * 0.6;
+    let { u, w, low, walk = n.walk } = this.around(who, n.act, n.k);
+    if (n.way) { // side by side on the way; they leave one place and reach the other without a jump
+      const { from, to, t } = n.way, a = Math.min(1, t / 0.18), b = Math.min(1, (1 - t) / 0.18), A = this.around(who, from, 1), B = this.around(who, to, 0), side = -who.dx * 0.8;
+      u = side + (from === 'gone' ? 0 : (A.u - side) * (1 - a)) + (to === 'gone' ? 0 : (B.u - side) * (1 - b));
+      w = (from === 'gone' ? 0 : A.w * (1 - a)) + (to === 'gone' ? 0 : B.w * (1 - b)); low = false;
+    }
     const put: Add = (shape, p, s, col, kind) => add(shape, [x + p[0] * k, y + p[1] * k, z + p[2] * k], [s[0] * k, s[1] * k, s[2] * k], col, kind);
-    this.figure(put, [u, low ? 0.02 : 0, w], who.look, who.staff, n.walk, n.walk ? time * 2.2 + who.dx : phase, low ? 'sit' : n.act, who.staff ? c(STAFF[who.look]) : SHIRT[(who.look * 3) % SHIRT.length]);
+    this.figure(put, [u, low ? 0.02 : 0, w], who.look, who.staff, walk, walk ? time * 2.2 + who.dx : phase, low ? 'sit' : n.act, who.staff ? c(STAFF[who.look]) : SHIRT[(who.look * 3) % SHIRT.length]);
     if (n.bag) { put('soft', [u - 0.42, 0.04, w + 0.1], [0.38, 0.58, 0.24], [c('#F2B84B'), c('#5DB5D6'), c('#E98F6B')][who.look % 3], S); put('box', [u - 0.42, 0.62, w + 0.1], [0.18, 0.2, 0.04], DARK, S); }
   }
   /** One of the little people: legs, body, two arms and a head. */

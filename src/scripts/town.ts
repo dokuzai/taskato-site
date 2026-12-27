@@ -64,7 +64,7 @@ export function town(views: Record<string, View>, each?: Each) {
     each?.(city, f, name, far, dt);
     city.draw(f, clock);
 
-    const m = mistAt(f.hour);
+    const m = mistAt(Math.round(f.hour * 16) / 16); // in small steps: each new colour paints the page again
     if (m.color !== mist) root.style.setProperty('--mist', mist = m.color);
     if (root.classList.contains('night') !== m.dark) { root.classList.toggle('night', m.dark); header(); }
     // A bubble on a tall roof must not cover the words: on a phone they stand above the town, elsewhere beside it.
