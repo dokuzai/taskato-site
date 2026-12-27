@@ -5,7 +5,7 @@ import Faq from '../components/Faq.astro';
 import Mark from '../components/Mark.astro';
 import Say from '../components/Say.astro';
 import { here } from '../i18n';
-import { fill, LANGS } from '../i18n/lang';
+import { fill, region } from '../i18n/lang';
 import { AI_PRICE } from '../lib/price';
 import { TEAMS } from '../lib/dictation';
 import { faq } from '../lib/faq';
@@ -14,10 +14,10 @@ import { LINKS, SITE, img } from '../lib/site';
 const { t, to, lang } = here(Astro.url), h = t.home, TEAM = TEAMS[lang];
 const DONE = [88, 64, 57, 49];
 const PHONES = ['dictar', 'agente', 'direccion'];
-// The app is in Spanish, English and Italian: the Turkish page shows its English screens.
+// The app is in Spanish, English and Italian: the Turkish and Arabic pages show its English screens.
 const app = {
   '@type': 'SoftwareApplication', name: SITE.name, description: t.pages.home.desc, applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web, iOS, Android', inLanguage: LANGS,
+  operatingSystem: 'Web, iOS, Android', inLanguage: ['es', 'en', 'it'],
   offers: [
     { '@type': 'Offer', name: 'Taskato', price: '0', priceCurrency: 'EUR' },
     { '@type': 'Offer', name: h.price.offer, price: String(AI_PRICE), priceCurrency: 'EUR', description: h.price.per },
@@ -83,7 +83,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: faq(t).filter((f) => f.home).map
             {'wait' in c && <p class="wait-line">{c.wait}</p>}
             {'no' in c && <p class="pair"><span>{c.no}</span><span class="yes">{c.yes}</span></p>}
             {'quote' in c && <><p class="quote">{c.quote}</p><p class="done">{c.done}</p><p class="next"><span class="dim">{c.next}</span>{c.then}</p></>}
-            {'offices' in c && <><p class="dim">{c.title}</p><ul class="bars">{c.offices.map((n, j) => <li><span>{n}</span><b>{(DONE[j] / 100).toLocaleString(lang, { style: 'percent' })}</b><i style={`--v:${DONE[j]}%`}></i></li>)}</ul><p class="tiny">{c.note}</p></>}
+            {'offices' in c && <><p class="dim">{c.title}</p><ul class="bars">{c.offices.map((n, j) => <li><span>{n}</span><b>{(DONE[j] / 100).toLocaleString(region(lang), { style: 'percent' })}</b><i style={`--v:${DONE[j]}%`}></i></li>)}</ul><p class="tiny">{c.note}</p></>}
           </div>
         </div>
       </section>

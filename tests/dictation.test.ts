@@ -2,12 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { read, TEAMS } from '../src/lib/dictation.ts';
 import { es } from '../src/i18n/es.ts';
+import { ar } from '../src/i18n/ar.ts';
 import { en } from '../src/i18n/en.ts';
 import { it } from '../src/i18n/it.ts';
 import { tr } from '../src/i18n/tr.ts';
 
 const monday = new Date(2027, 0, 4, 9, 0);
-const is = (lang: 'es' | 'en' | 'it' | 'tr', text: string, want: Partial<ReturnType<typeof read>>) => {
+const is = (lang: 'es' | 'en' | 'it' | 'tr' | 'ar', text: string, want: Partial<ReturnType<typeof read>>) => {
   const r = read(text, lang, monday);
   assert.deepEqual(Object.fromEntries(Object.keys(want).map((k) => [k, r[k as keyof typeof r]])), want, text);
 };
@@ -35,6 +36,19 @@ test('the examples in Turkish', () => {
   is('tr', visit, { who: 'Cem Aydın', task: 'Bağdat Caddesi 14’teki çatı katını Demir ailesine göster', place: 'Bağdat Caddesi 14, çatı katı', when: 'Yarın, 11:00' });
   is('tr', call, { who: 'Ayşegül Şahin', task: 'Kemal Bey’i ara', when: 'Bugün, 17:00', place: '' });
   is('tr', photos, { who: 'Leyla Arslan', task: 'Moda’daki dükkânın fotoğraflarını çek', place: 'Moda, dükkân', when: '8 Cuma' });
+});
+test('the examples in Arabic', () => {
+  const [visit, call, photos] = ar.home.say.examples.map((e) => e[1]);
+  is('ar', visit, { who: 'عمر حداد', task: 'عرض البنتهاوس في شارع الوصل 14 على عائلة الشامسي', place: 'شارع الوصل 14، بنتهاوس', when: 'غدًا، 11:00' });
+  is('ar', call, { who: 'فاطمة الزرعوني', task: 'الاتصال بالسيد كمال', when: 'اليوم، 17:00', place: '' });
+  is('ar', photos, { who: 'ليلى حسن', task: 'تصوير المحل في جميرا', place: 'جميرا، محل', when: 'الجمعة 8' });
+});
+test('other ways to say it in Arabic', () => {
+  is('ar', 'يا سامي اعرض الشقة في دبي مارينا للسيدة نورة المري بعد غد الساعة ٩ والنصف صباحًا', { who: 'سامي نصار', task: 'عرض الشقة في دبي مارينا على السيدة نورة المري', when: 'الأربعاء 6، 9:30' });
+  is('ar', 'عمر، اتصل بكمال يوم الأربعاء الساعة 4 إلا ربعًا', { task: 'الاتصال بكمال', when: 'الأربعاء 6، 15:45' });
+  is('ar', 'ليلى تتصل بالسيد راشد اليوم الساعة الخامسة', { who: 'ليلى حسن', task: 'الاتصال بالسيد راشد', when: 'اليوم، 17:00' });
+  is('ar', 'سامي، خذ المفاتيح إلى كاتب العدل', { who: 'سامي نصار', task: 'خذ المفاتيح إلى كاتب العدل', when: '' });
+  is('ar', 'على أحدكم تصوير المحل', { who: '', when: '', place: '', task: 'التقاط الصور' });
 });
 test('hours said in different ways', () => {
   is('es', 'Lupita, llama al señor Pérez hoy a las 5 y media', { when: 'Hoy, 17:30' });

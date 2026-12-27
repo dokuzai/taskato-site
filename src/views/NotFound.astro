@@ -6,7 +6,7 @@ import { LANGS } from '../i18n/lang';
 import { ROUTES } from '../i18n/routes';
 import { u } from '../lib/site';
 const { t, to, lang } = here(Astro.url), n = t.notfound;
-// The host has one page for wrong addresses, in Spanish: under /en/, /it/ or /tr/ it moves on to the one in that language.
+// The host has one page for wrong addresses, in Spanish: under /en/, /it/, /tr/ or /ar/ it moves on to the one in that language.
 const others = lang === 'es' ? LANGS.filter((l) => l !== 'es').map((l) => [u(`/${l}/`), u(ROUTES.notfound[l])]) : [];
 ---
 <Base city="night">

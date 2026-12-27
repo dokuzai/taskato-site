@@ -63,6 +63,10 @@ export function buildTown(): Town {
     if (flat) {
       add('box', [x, 0.2 + h, z], [w + 0.16, 0.3, d + 0.16], pick(CITY.flats), KIND.roof);
       if (rnd() < 0.7) add('box', [x + (rnd() - 0.5) * w * 0.4, 0.5 + h, z + (rnd() - 0.5) * d * 0.4], [0.9, 0.7, 0.8], pick(CITY.flats), KIND.roof);
+      if (CITY.wind && h < 5.2 && rnd() < CITY.wind) { // the old way to cool a house: a tower open to the wind
+        const a = x + w * 0.24, b = z - d * 0.22, c = pick(CITY.walls);
+        add('box', [a, 0.5 + h, b], [1.25, 1, 1.25], c, KIND.roof); add('box', [a, 1.5 + h, b], [1.25, 1.9, 1.25], c, KIND.arches); add('box', [a, 3.4 + h, b], [1.5, 0.22, 1.5], pick(CITY.flats), KIND.stone);
+      }
       if (rnd() < 0.3) add('ball', [x + (rnd() - 0.5) * w * 0.5, 0.75 + h, z + (rnd() - 0.5) * d * 0.5], [0.4, 0.4, 0.4], pick(CITY.leaves), KIND.roof);
     } else {
       const along = w > d;

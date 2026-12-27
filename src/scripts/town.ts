@@ -5,7 +5,7 @@ import { lerp, mix3, type V3 } from '../lib/city/math';
 import { calm, header, run, steady } from './stage';
 
 export type View = { wide: Shot; tall?: Partial<Shot> };
-const root = document.documentElement;
+const root = document.documentElement, rtl = root.dir === 'rtl';
 
 export function town(views: Record<string, View>) {
   const stage = document.querySelector<HTMLElement>('[data-stage]')!, canvas = stage.querySelector('canvas')!;
@@ -20,7 +20,10 @@ export function town(views: Record<string, View>) {
   const narrow = () => innerHeight > innerWidth * 1.05 || innerWidth <= 820;
   const shotOf = (name: string): Frame => {
     const v = views[name], s: Shot = narrow() ? { ...v.wide, shift: [0, 0], ...v.tall } : v.wide;
-    return { ...blend(s, s, 0), lit: s.lit };
+    const f = { ...blend(s, s, 0), lit: s.lit };
+    // The pins spread to the right of what the camera looks at: with the text on that side they need more room.
+    if (rtl && !narrow()) f.shift[0] = Math.max(-0.5, f.shift[0] - 0.14);
+    return f;
   };
   let now: Frame | null = null, was = '', last = 0, clock = 0, mist = '';
   const settle = steady(stage);
@@ -57,17 +60,21 @@ export function town(views: Record<string, View>) {
     const m = mistAt(f.hour);
     if (m.color !== mist) root.style.setProperty('--mist', mist = m.color);
     root.classList.toggle('night', m.dark);
-    // On a phone the words stand above the town: a bubble on a tall roof must not cover them.
-    const words = narrow() ? seen.el.querySelector('.lead')?.getBoundingClientRect().bottom ?? 0 : 0;
+    // A bubble on a tall roof must not cover the words: on a phone they stand above the town, elsewhere beside it.
+    const words = seen.el.querySelector('.lead')?.getBoundingClientRect(), above = narrow();
     for (const p of pins) {
       const on = !p.el.hidden && (!p.views || p.views.includes(name));
       let xy = on ? city.toScreen(p.at) : null;
-      if (xy && p.label && xy.y - p.label.offsetHeight - 16 < words) xy = null;
+      const w = p.label?.offsetWidth ?? 0, room = p.el.classList.contains('in') ? 4 : 16; // once hidden it needs more room to come back
+      if (xy && p.label && words && xy.y - p.label.offsetHeight - 16 < words.bottom) {
+        const left = rtl ? xy.x + 26 - w : xy.x - 26;
+        if (above || (xy.y > words.top && left < words.right + room && left + w > words.left - room)) xy = null;
+      }
       p.el.classList.toggle('in', !!xy);
       if (xy && p.label) { // a speech bubble slides over its tail to stay on the screen
-        const w = p.label.offsetWidth, dx = Math.max(12 - xy.x, Math.min(-26, innerWidth - 12 - w - xy.x));
+        const dx = Math.max(12 - xy.x, Math.min(rtl ? 26 - w : -26, innerWidth - 12 - w - xy.x));
         p.el.style.setProperty('--dx', `${dx.toFixed(1)}px`);
-      } else p.el.classList.toggle('flip', !!xy && xy.x > innerWidth - 230);
+      } else p.el.classList.toggle('flip', !!xy && (rtl ? xy.x > 230 : xy.x > innerWidth - 230));
       if (xy) p.el.style.transform = `translate(${xy.x.toFixed(1)}px,${xy.y.toFixed(1)}px)`;
     }
     settle(city, dt, gap > 0.5);

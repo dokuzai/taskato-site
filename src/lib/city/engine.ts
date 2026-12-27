@@ -64,6 +64,8 @@ export function onRoute(t: number): V3 {
   return [lerp(a[0], b[0], k), 0.9, lerp(a[1], b[1], k)];
 }
 
+/** Where the text reads from right to left, the town makes room for it on the right. */
+const SIDE = document.documentElement.dir === 'rtl' ? -1 : 1;
 export type Shot = { eye: V3; look: V3; fov: number; hour: number; route?: number; glow?: number; glowAt?: Place; shift?: [number, number]; /** share of lit windows, instead of what the hour says */ lit?: number };
 export type Frame = Required<Omit<Shot, 'glowAt' | 'lit'>> & { glowPos: V3; lit?: number };
 
@@ -72,7 +74,7 @@ export function blend(a: Shot, b: Shot, t: number): Frame {
   return {
     eye: mix3(a.eye, b.eye, t), look: mix3(a.look, b.look, t), fov: lerp(a.fov, b.fov, t), hour: lerp(a.hour, b.hour, t),
     route: lerp(a.route ?? 0, b.route ?? 0, t), glow: lerp(a.glow ?? 0, b.glow ?? 0, t), glowPos: mix3(ga, gb, t),
-    shift: [lerp(a.shift?.[0] ?? 0, b.shift?.[0] ?? 0, t), lerp(a.shift?.[1] ?? 0, b.shift?.[1] ?? 0, t)],
+    shift: [lerp(a.shift?.[0] ?? 0, b.shift?.[0] ?? 0, t) * SIDE, lerp(a.shift?.[1] ?? 0, b.shift?.[1] ?? 0, t)],
   };
 }
 
