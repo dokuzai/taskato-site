@@ -63,6 +63,7 @@ const es: ProText = {
     ['Elena', 've el sábado entero: quién sale, quién entra y quién se encarga.', 'Pantalla de apartamentos: el sábado, con las salidas, las limpiezas y las llegadas de cada apartamento y quién hace cada una.'],
     ['Elena', 'revisa lo que ha salido de la foto antes de crearlo.', 'Pantalla de revisión: cuatro tareas leídas de la página, cada una con su persona, su día y su apartamento.'],
     ['Marco', 'encuentra las llaves del 204 dentro de la tarea, y sabe qué viene después.', 'Pantalla de tareas: el check-out del apartamento 204, con dónde están las llaves y la limpieza que espera a que termine.'],
+    ['Quien limpia', 'marca la lista del 204 y acaba con una foto.', 'Pantalla de tareas: la limpieza del apartamento 204, con seis de ocho puntos de la lista ya marcados.'],
   ] },
   yours: {
     h2: 'Con tu nombre, a tu manera', lead: 'Empezamos por el alojamiento. Los demás oficios vienen después, y cada uno trae los datos que necesita.', name: 'Cómo se llama tu negocio', first: 'Casas del Puerto', sign: 'Escríbelo y mira la azotea.', colour: 'Tu color', colours: ['Azul', 'Verde', 'Violeta', 'Ocre', 'Tinta'], trade: 'A qué te dedicas', today: 'Hoy', who: 'Para ti, 11:15', confirm: 'Hecha', later: 'Más tarde',
@@ -78,7 +79,7 @@ const es: ProText = {
   state: {
     h2: 'En qué punto estamos', lead: 'Taskato Pro todavía no está abierto a todo el mundo. Lo que está en pruebas ya está hecho, pero aún no lo hemos usado con reservas de verdad.',
     done: ['Ya funciona', ['Tareas con persona, hora y avisos', 'Tareas enlazadas: una espera a otra y se mueven juntas', 'Dictado en español, inglés e italiano', 'Fotos y notas en cada tarea', 'Datos a medida de cada oficio', 'Tu nombre, tu logotipo y tu color', 'Web y iPhone']],
-    trying: ['En pruebas', ['Tareas que nacen solas de las reservas de Airbnb y Booking', 'Trabajo repartido entre el equipo, según quién está libre', 'Ficha de cada casa, con horarios, llaves y códigos', 'Aviso de averías desde la tarea', 'Dictado en griego y albanés']],
+    trying: ['En pruebas', ['Tareas que nacen solas de las reservas de Airbnb y Booking', 'Trabajo repartido entre el equipo, según quién está libre', 'Ficha de cada casa, con horarios, llaves y códigos', 'Lista de limpieza de cada casa, con foto final', 'Aviso de averías desde la tarea', 'Dictado en griego y albanés']],
     doing: ['En construcción', ['Llaves y averías en la app de iPhone', 'App para Android']],
     photo: 'Tareas a partir de una foto del cuaderno',
   },
@@ -132,6 +133,7 @@ const en: ProText = {
     ['Ellen', 'sees the whole Saturday: who leaves, who arrives and who takes care of it.', 'Apartments screen: Saturday, with the check-outs, cleaning and arrivals of each flat and who does each one.'],
     ['Ellen', 'checks what came out of the photo before creating it.', 'Review screen: four tasks read from the page, each with its person, day and flat.'],
     ['Mark', 'finds the keys to 204 inside the task, and knows what comes next.', 'Tasks screen: the check-out of flat 204, with where the keys are and the cleaning that waits for it.'],
+    ['Whoever cleans', 'ticks off the list for 204 and ends with a photo.', 'Tasks screen: the cleaning of flat 204, with six of the eight points on the list ticked.'],
   ] },
   yours: {
     h2: 'Your name, your way', lead: 'We’re starting with hospitality. Other trades come next, each with the details it needs.', name: 'What’s your business called?', first: 'Harbour Homes', sign: 'Type it and look at the roof.', colour: 'Your colour', colours: ['Blue', 'Green', 'Violet', 'Ochre', 'Ink'], trade: 'What do you do?', today: 'Today', who: 'For you, 11:15', confirm: 'Done', later: 'Later',
@@ -147,7 +149,7 @@ const en: ProText = {
   state: {
     h2: 'Where we are', lead: 'Taskato Pro isn’t open to everyone yet. What’s being tested is built, but we haven’t used it with real bookings yet.',
     done: ['Already works', ['Tasks with a person, a time and alerts', 'Linked tasks: one waits for another, and they move together', 'Dictation in English, Spanish and Italian', 'Photos and notes on every task', 'Details to suit each trade', 'Your name, your logo and your colour', 'Web and iPhone']],
-    trying: ['Being tested', ['Tasks that create themselves from Airbnb and Booking reservations', 'Work shared out across the team, by who is free', 'A page for each house, with times, keys and codes', 'Fault reports from inside the task', 'Dictation in Greek and Albanian']],
+    trying: ['Being tested', ['Tasks that create themselves from Airbnb and Booking reservations', 'Work shared out across the team, by who is free', 'A page for each house, with times, keys and codes', 'A cleaning checklist for each house, with a final photo', 'Fault reports from inside the task', 'Dictation in Greek and Albanian']],
     doing: ['Being built', ['Keys and faults in the iPhone app', 'Android app']],
     photo: 'Tasks from a photo of the notebook',
   },
@@ -201,6 +203,7 @@ const it: ProText = {
     ['Elena', 'vede il sabato intero: chi esce, chi entra e chi se ne occupa.', 'Schermata degli appartamenti: il sabato, con le uscite, le pulizie e gli arrivi di ogni appartamento e chi se ne occupa.'],
     ['Elena', 'controlla quello che è uscito dalla foto prima di crearlo.', 'Schermata di controllo: quattro attività lette dalla pagina, ognuna con persona, giorno e appartamento.'],
     ['Marco', 'trova le chiavi del 204 dentro l’attività, e sa cosa viene dopo.', 'Schermata delle attività: il check-out dell’appartamento 204, con il posto delle chiavi e la pulizia che aspetta.'],
+    ['Chi pulisce', 'spunta la lista del 204 e chiude con una foto.', 'Schermata delle attività: la pulizia dell’appartamento 204, con sei punti su otto della lista già spuntati.'],
   ] },
   yours: {
     h2: 'Con il tuo nome, a modo tuo', lead: 'Cominciamo dall’ospitalità. Gli altri mestieri vengono dopo, ognuno con i dati che gli servono.', name: 'Come si chiama la tua attività?', first: 'Case del Porto', sign: 'Scrivilo e guarda il tetto.', colour: 'Il tuo colore', colours: ['Blu', 'Verde', 'Viola', 'Ocra', 'Inchiostro'], trade: 'Di cosa ti occupi?', today: 'Oggi', who: 'Per te, 11:15', confirm: 'Fatta', later: 'Più tardi',
@@ -216,7 +219,7 @@ const it: ProText = {
   state: {
     h2: 'A che punto siamo', lead: 'Taskato Pro non è ancora aperto a tutti. Quello che è in prova è già fatto, ma non l’abbiamo ancora usato con prenotazioni vere.',
     done: ['Funziona già', ['Attività con persona, ora e avvisi', 'Attività collegate: una aspetta l’altra e si spostano insieme', 'Dettatura in italiano, spagnolo e inglese', 'Foto e note su ogni attività', 'Dati su misura per ogni mestiere', 'Il tuo nome, il tuo logo e il tuo colore', 'Web e iPhone']],
-    trying: ['In prova', ['Attività che nascono da sole dalle prenotazioni di Airbnb e Booking', 'Lavoro diviso tra il team, secondo chi è libero', 'Scheda di ogni casa, con orari, chiavi e codici', 'Segnalazione dei guasti dall’attività', 'Dettatura in greco e albanese']],
+    trying: ['In prova', ['Attività che nascono da sole dalle prenotazioni di Airbnb e Booking', 'Lavoro diviso tra il team, secondo chi è libero', 'Scheda di ogni casa, con orari, chiavi e codici', 'Lista delle pulizie di ogni casa, con foto finale', 'Segnalazione dei guasti dall’attività', 'Dettatura in greco e albanese']],
     doing: ['In costruzione', ['Chiavi e guasti nell’app per iPhone', 'App per Android']],
     photo: 'Attività da una foto del quaderno',
   },
