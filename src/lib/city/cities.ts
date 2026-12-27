@@ -1,0 +1,305 @@
+import type { Lang } from '../../i18n/lang';
+import type { V3 } from './math';
+import type { Shape } from './shapes';
+
+/** What each instance is; the shader reads it to decide windows, movement and light. */
+export const KIND = {
+  plain: 0, wall: 1, roof: 2, tree: 3, carX: 4, carZ: 5, slab: 6,
+  // Monuments: these stand still when the voice goes by.
+  stone: 7, arches: 8, archesRound: 9, glass: 10, lamp: 11, gothic: 12,
+} as const;
+
+export const hex = (h: string): V3 => [1, 3, 5].map((i) => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2)) as V3;
+const all = (...h: string[]) => h.map(hex);
+
+/** The tools a city builds its monuments with. */
+export type Kit = {
+  add: (shape: Shape, p: V3, s: V3, c: V3, kind: number) => void;
+  tree: (x: number, z: number, k?: number, style?: Tree) => void;
+  rnd: () => number;
+};
+export type Tree = 'round' | 'palm' | 'pine' | 'cypress';
+
+export type City = {
+  walls: V3[]; roofs: V3[]; flats: V3[]; leaves: V3[]; trees: Tree[];
+  /** Share of flat roofs, and of chimneys on the others. */
+  flat: number; chimneys: number;
+  height: (rnd: () => number, i: number, j: number) => number;
+  /** Cars and buses: colour, length, height. */
+  cars: [V3, number, number][];
+  /** The shutters, and how much of their own colour they have. */
+  blind: V3; blindTint: number;
+  /** 0 dry land, 1 the sea in front of the town, 2 a river through it, 3 a strait with land across. The shapes are in `shore`, here and in the shader. */
+  water: 0 | 1 | 2 | 3;
+  /** Thickness of the haze: 1 hides what is 150 units away. */
+  haze: number;
+  /** The buildings the story names: their walls, and the pitched roof they have in some cities. */
+  told: V3; crown?: V3;
+  /** Their heights, where they differ from PLACES. */
+  heights?: Partial<Record<string, number>>;
+  /** Where the first view looks on a phone, too narrow to show everything: x. */
+  aim?: number;
+  /** Circles left free of blocks: x, z, radius. */
+  clear: V3[];
+  monuments: (kit: Kit) => void;
+};
+
+const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+/** Distance to the water, positive on land. The shader has its twin: change both. */
+export function shore(water: number, x: number, z: number): number {
+  if (water === 1 || water === 3) {
+    const d = (z + 62 - 46 * smooth(5, 60, x) - Math.sin(x * 0.11) * 1.2) * 0.75;
+    return water === 1 ? d : Math.max(d, Math.min(x - 70 - Math.sin(z * 0.09) * 3, -34 - z));
+  }
+  if (water === 2) return Math.abs(x - (12 + 30 * smooth(-100, -10, z))) - 7;
+  return 99;
+}
+
+/* ---------- Las Palmas de Gran Canaria: the bay, the beach and the painted houses ---------- */
+
+const palmas: City = {
+  walls: all('#FFFFFF', '#FFFFFF', '#FFF6E3', '#F9CF62', '#F2A07C', '#8CCBDD', '#A5D6B4', '#F6BFC6', '#F7DDA6', '#9DBDE6', '#EF8F72'),
+  roofs: all('#E0A07C', '#D99570'), flats: all('#F6F1E6', '#EFE6D6', '#E9D2B8', '#F8F5EE'), leaves: all('#5FAE6E', '#79BC72', '#4C9C66'),
+  trees: ['palm', 'palm', 'palm', 'round'], flat: 0.9, chimneys: 0.1,
+  height: (rnd, i, j) => { const beach = Math.max(0, 1 - Math.abs(shore(1, i * 13, j * 13) - 14) / 12); return 2.4 + rnd() * 3.2 + (rnd() < (i < -1 ? beach * 0.55 : 0) ? 5 + rnd() * 4 : 0); },
+  cars: [['#FFFFFF', 1.5, 0.55], ['#4FA6D8', 1.5, 0.55], ['#F2B84B', 1.5, 0.55], ['#FFFFFF', 1.5, 0.55], ['#F6D24A', 2.8, 0.95]].map(([c, l, h]) => [hex(c as string), l as number, h as number]),
+  blind: hex('#8A6A4B'), blindTint: 0.35, water: 1, haze: 0.62, told: hex('#FFFFFF'), heights: { direccion: 12 },
+  aim: 11, clear: [[-13, -39, 6]],
+  monuments({ add, tree, rnd }) {
+    const stone = hex('#CFC3AE'), pale = hex('#F3E9D6'), dark = hex('#A99C86');
+    // The cathedral of Santa Ana, with its two bell towers, and the square in front.
+    add('box', [-13, 0, -39], [12, 0.2, 13], hex('#F1E8D8'), KIND.slab);
+    add('box', [-13, 0.2, -42], [6.6, 7, 9], pale, KIND.gothic);
+    add('gableZ', [-13, 7.2, -42], [6.6, 1.8, 9], stone, KIND.stone);
+    add('box', [-13, 0.2, -37.2], [8.6, 8, 1.4], stone, KIND.arches);
+    for (const x of [-16.6, -9.4]) {
+      add('box', [x, 0.2, -37.2], [2.5, 11.5, 2.5], stone, KIND.arches);
+      add('box', [x, 11.7, -37.2], [2.9, 0.4, 2.9], dark, KIND.stone);
+      add('cylinder', [x, 12.1, -37.2], [2, 2.2, 2], stone, KIND.archesRound);
+      add('ball', [x, 14.3, -37.2], [1.05, 1.3, 1.05], dark, KIND.stone);
+      add('cone', [x, 15.4, -37.2], [0.35, 1.3, 0.35], dark, KIND.stone);
+    }
+    add('cylinder', [-13, 8, -43], [4, 2.4, 4], stone, KIND.archesRound);
+    add('ball', [-13, 10.4, -43], [2, 1.9, 2], hex('#D8A06F'), KIND.stone);
+    for (const x of [-17.5, -15, -11, -8.5]) tree(x, -33.6, 1);
+
+    // The promenade: palms along the sand, and parasols on it.
+    const PAR = all('#FFFFFF', '#F9CF62', '#5DB5D6', '#F2937A');
+    for (let x = -88; x < 84; x += 3.4) {
+      let z = -75; while (shore(1, x, z) < 8.6 && z < 20) z += 0.5;
+      if (z < 20) tree(x, z, 1.05 + rnd() * 0.3, 'palm');
+      if (z < 20 && rnd() < 0.8) {
+        const px = x + rnd() * 2, pz = z - 4.4 - rnd() * 3.2, d = shore(1, px, pz);
+        if (d > 1.6 && d < 7) { add('box', [px, 0.05, pz], [0.09, 1.1, 0.09], hex('#EFE6D6'), KIND.stone); add('cone', [px, 0.95, pz], [1.7, 0.5, 1.7], PAR[Math.floor(rnd() * PAR.length)], KIND.stone); }
+      }
+    }
+    // The lighthouse on its rock, at the end of the bay.
+    add('ball', [47, 0, -78], [9, 2.6, 6], hex('#B79C80'), KIND.stone);
+    add('ball', [55, 0, -80], [7, 1.8, 5], hex('#A98D72'), KIND.stone);
+    add('box', [51, 1.6, -79], [4, 2, 2.6], hex('#FFFFFF'), KIND.stone);
+    add('cylinder', [47, 2, -78], [2.6, 14, 2.6], hex('#FFFFFF'), KIND.stone);
+    add('cylinder', [47, 16, -78], [3.4, 0.4, 3.4], hex('#D9DEE4'), KIND.stone);
+    add('cylinder', [47, 16.4, -78], [1.8, 1.7, 1.8], hex('#FFE9A8'), KIND.lamp);
+    add('cone', [47, 18.1, -78], [2.4, 1.3, 2.4], hex('#E2795A'), KIND.stone);
+    // Sails.
+    for (const [x, z, k] of [[22, -72, 1.1], [32, -92, 1.5], [6, -96, 1.4], [66, -62, 1.2], [-22, -88, 1.3], [44, -56, 0.9], [18, -122, 2], [72, -100, 1.8]]) {
+      add('box', [x, 0.02, z], [2.6 * k, 0.45 * k, 0.8 * k], hex('#FFFFFF'), KIND.stone);
+      add('pyramid', [x - 0.35 * k, 0.6 * k, z], [1.7 * k, 3.6 * k, 0.12 * k], hex('#FFFFFF'), KIND.stone);
+      add('pyramid', [x + 0.75 * k, 0.6 * k, z], [1 * k, 2.5 * k, 0.12 * k], hex('#F4E3C4'), KIND.stone);
+    }
+    // La Isleta: old volcanoes across the water.
+    const lava = all('#B08D76', '#A5836F', '#BC9A7F');
+    for (const [x, z, w, h] of [[-46, -150, 70, 22], [-12, -160, 56, 15], [-84, -140, 60, 17], [20, -172, 60, 10]]) add('cone', [x, -0.5, z], [w, h, w * 0.7], lava[Math.floor(rnd() * 3)], KIND.stone);
+  },
+};
+
+/* ---------- Rome: ochre walls, tiles, domes and umbrella pines ---------- */
+
+const roma: City = {
+  walls: all('#F2C894', '#EDB482', '#F6DDB5', '#E9A67E', '#F8E8CC', '#F0BF9A', '#F5D39F', '#E8B690', '#FBF1DF'),
+  roofs: all('#DC9C78', '#D6906C', '#E4AC8A', '#DDA283'), flats: all('#EFE0C8', '#E7D3B6'), leaves: all('#5E9A6A', '#6FA873', '#4F8B60'),
+  trees: ['pine', 'pine', 'cypress', 'round'], flat: 0.14, chimneys: 0.35,
+  height: (rnd) => 3 + rnd() * 3.1,
+  cars: [['#FFFFFF', 1.5, 0.55], ['#F4F1EA', 1.5, 0.55], ['#D9674F', 1.2, 0.6], ['#5D83B8', 1.5, 0.55], ['#8FBF9A', 1.1, 0.6]].map(([c, l, h]) => [hex(c as string), l as number, h as number]),
+  blind: hex('#5D8A72'), blindTint: 0.6, water: 0, haze: 0.7, told: hex('#FFF3DC'), crown: hex('#D98F68'), heights: { direccion: 9.4, goya: 9, oficina: 7.6 },
+  clear: [[29, -62, 15], [1, -76, 13], [13, -26, 5], [-26, -52, 4], [-39, -26, 4]],
+  monuments({ add, tree, rnd }) {
+    const trav = hex('#EAD3AE'), warm = hex('#DDBE93'), lead = hex('#A9BEC6'), pale = hex('#F7EDDC'), paving = hex('#EFE3CD');
+    // The Colosseum: the inner ring whole, the outer one broken as it is.
+    const cx = 29, cz = -62;
+    add('cylinder', [cx, 0, cz], [31, 0.2, 28], paving, KIND.slab);
+    add('ring', [cx, 0.2, cz], [24, 9, 20], warm, KIND.archesRound);
+    add('ring', [cx, 0.2, cz], [19.6, 6, 15.8], trav, KIND.stone);
+    add('ring', [cx, 0.2, cz], [15.8, 3.4, 12.2], warm, KIND.stone);
+    add('arc', [cx, 0.2, cz], [26.6, 13.4, 22.6], trav, KIND.archesRound);
+    for (let a = 0; a < 6.2; a += 0.42) tree(cx + Math.sin(a) * 16.4, cz + Math.cos(a) * 14.6, 0.9 + rnd() * 0.3, a > 2 && a < 4.4 ? 'cypress' : 'pine');
+
+    // Saint Peter's, with its square and the obelisk.
+    const px = 1, pz = -78;
+    add('box', [px, 0, pz + 4], [26, 0.2, 26], paving, KIND.slab);
+    add('box', [px, 0.2, pz], [17, 8.4, 13], pale, KIND.gothic);
+    add('box', [px, 0.2, pz + 7.2], [19, 9.4, 1.8], trav, KIND.arches);
+    add('gableX', [px, 9.6, pz + 7.2], [7, 1.6, 2], pale, KIND.stone);
+    add('box', [px, 9.6, pz + 7.2], [19.4, 0.5, 2.1], pale, KIND.stone);
+    add('cylinder', [px, 8.6, pz], [10.6, 5.6, 10.6], trav, KIND.archesRound);
+    add('cylinder', [px, 14.2, pz], [11.4, 0.6, 11.4], pale, KIND.stone);
+    add('ball', [px, 14.8, pz], [5.1, 7.4, 5.1], lead, KIND.stone);
+    add('cylinder', [px, 21.6, pz], [1.9, 2.4, 1.9], pale, KIND.archesRound);
+    add('cone', [px, 24, pz], [2.1, 2.2, 2.1], lead, KIND.stone);
+    add('box', [px, 26, pz], [0.18, 1.7, 0.18], hex('#E7C46A'), KIND.stone); add('box', [px, 26.9, pz], [0.9, 0.18, 0.18], hex('#E7C46A'), KIND.stone);
+    for (const s of [-1, 1]) {
+      add('cylinder', [px + s * 6.3, 8.6, pz + 3.6], [3.2, 2.2, 3.2], trav, KIND.archesRound); add('ball', [px + s * 6.3, 10.8, pz + 3.6], [1.6, 2, 1.6], lead, KIND.stone);
+      add('box', [px + s * 11, 0.2, pz + 12], [1.6, 3.4, 10], trav, KIND.arches);
+    }
+    add('pyramid', [px, 0.2, pz + 14], [1.1, 9, 1.1], hex('#D9A98C'), KIND.stone);
+
+    // The Pantheon, among the houses.
+    add('box', [13, 0, -26], [10, 0.2, 10], paving, KIND.slab);
+    add('cylinder', [13, 0.2, -27.2], [8, 4.4, 8], warm, KIND.archesRound);
+    add('cylinder', [13, 4.6, -27.2], [7.2, 0.6, 7.2], hex('#CDB28C'), KIND.stone);
+    add('ball', [13, 5, -27.2], [3.4, 1.9, 3.4], hex('#C9C4B8'), KIND.stone);
+    add('box', [13, 0.2, -22.6], [5.8, 3.4, 2.4], trav, KIND.arches);
+    add('gableZ', [13, 3.6, -22.6], [6.2, 1.6, 2.7], pale, KIND.stone);
+
+    // Two baroque churches.
+    for (const [x, z] of [[-26, -52], [-39, -26]]) {
+      add('box', [x, 0, z], [10, 0.2, 10], paving, KIND.slab);
+      add('box', [x, 0.2, z], [6, 6, 8], pale, KIND.gothic); add('box', [x, 0.2, z + 4.2], [6.8, 7.4, 0.9], trav, KIND.arches); add('gableZ', [x, 7.6, z + 4.2], [4.4, 1.2, 0.9], pale, KIND.stone);
+      add('cylinder', [x, 6.2, z - 0.6], [4.6, 2.6, 4.6], trav, KIND.archesRound); add('ball', [x, 8.8, z - 0.6], [2.3, 2.9, 2.3], lead, KIND.stone); add('cylinder', [x, 11.4, z - 0.6], [0.7, 1.2, 0.7], pale, KIND.stone); add('cone', [x, 12.6, z - 0.6], [0.9, 1, 0.9], lead, KIND.stone);
+      for (const s of [-1, 1]) tree(x + s * 4.4, z + 2, 1, 'cypress');
+    }
+    // A fountain in the first garden.
+    add('cylinder', [0, 0.2, 0], [4, 0.45, 4], pale, KIND.stone); add('cylinder', [0, 0.62, 0], [3.5, 0.05, 3.5], hex('#7FC2DA'), KIND.stone);
+    add('cylinder', [0, 0.2, 0], [0.5, 1.9, 0.5], pale, KIND.stone); add('cylinder', [0, 1.9, 0], [1.7, 0.25, 1.7], pale, KIND.stone);
+  },
+};
+
+/* ---------- London: brick terraces, the Thames and its landmarks ---------- */
+
+const london: City = {
+  walls: all('#D0937A', '#C68A72', '#DBA486', '#E8CBA4', '#DDBB92', '#FFFFFF', '#F6F0E4', '#C6896F', '#EADCC6', '#BCD0E4', '#F2D7D9'),
+  roofs: all('#93A3BC', '#8797B2', '#A3AFC2', '#C08C74', '#9DABC0'), flats: all('#D9DCE0', '#C9CFD8'), leaves: all('#6BA673', '#7DB37E', '#5B9968'),
+  trees: ['round'], flat: 0.16, chimneys: 0.95,
+  height: (rnd) => 3 + rnd() * 2.6,
+  cars: [['#D8342B', 2.7, 1.35], ['#22262E', 1.5, 0.62], ['#D8342B', 2.7, 1.35], ['#FFFFFF', 1.5, 0.55], ['#22262E', 1.5, 0.62], ['#5B7FB0', 1.5, 0.55]].map(([c, l, h]) => [hex(c as string), l as number, h as number]),
+  blind: hex('#FFFFFF'), blindTint: 0.75, water: 2, haze: 0.74, told: hex('#FFFFFF'), crown: hex('#9DADC4'), heights: { direccion: 9 },
+  aim: 11, clear: [[23, -37, 8], [47, -52, 8], [-1, -80, 8], [15, -84, 5]],
+  monuments({ add, tree, rnd }) {
+    const gold = hex('#E2C08C'), sand = hex('#D9B783'), slate = hex('#6F7E92'), white = hex('#FFFFFF'), stone = hex('#EDE6D8'), blue = hex('#7DB4DC');
+    // Westminster, on the bank, and the clock tower at its end.
+    add('box', [22.4, 0, -39], [11, 0.2, 18], hex('#C9DDBB'), KIND.slab);
+    add('box', [24.6, 0.2, -41], [4.6, 6.2, 13], gold, KIND.gothic);
+    add('gableZ', [24.6, 6.4, -41], [4.6, 1.6, 13], slate, KIND.stone);
+    for (let z = -47; z <= -35; z += 3) for (const x of [22.2, 27]) { add('box', [x, 0.2, z], [0.55, 8, 0.55], sand, KIND.stone); add('pyramid', [x, 8.2, z], [0.7, 1.5, 0.7], sand, KIND.stone); }
+    add('box', [24.6, 0.2, -48.6], [4.4, 13.5, 4.4], gold, KIND.gothic);
+    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add('pyramid', [24.6 + a * 1.9, 13.7, -48.6 + b * 1.9], [0.8, 2.6, 0.8], sand, KIND.stone);
+    const bx = 24.4, bz = -31.6;
+    add('box', [bx, 0.2, bz], [3, 16, 3], gold, KIND.gothic);
+    add('box', [bx, 16.2, bz], [3.5, 3.6, 3.5], sand, KIND.stone);
+    for (const [x, z, sx, sz] of [[0, 1.78, 1.36, 0.1], [0, -1.78, 1.36, 0.1], [1.78, 0, 0.1, 1.36], [-1.78, 0, 0.1, 1.36]]) add('ball', [bx + x, 18, bz + z], [sx, 1.36, sz], hex('#FFF9E8'), KIND.lamp);
+    add('box', [bx + 0.0, 18, bz + 1.9], [0.13, 1.05, 0.06], hex('#1F2937'), KIND.stone); add('box', [bx - 0.36, 17.94, bz + 1.9], [0.74, 0.13, 0.06], hex('#1F2937'), KIND.stone);
+    add('box', [bx - 1.9, 18, bz], [0.06, 1.05, 0.13], hex('#1F2937'), KIND.stone);
+    add('pyramid', [bx, 19.8, bz], [3.7, 3.2, 3.7], slate, KIND.stone); add('box', [bx, 21.6, bz], [1.5, 1.5, 1.5], gold, KIND.arches); add('pyramid', [bx, 23.1, bz], [1.8, 5, 1.8], slate, KIND.stone);
+
+    // The big wheel, across the river.
+    add('wheel', [46, 1.4, -52], [21, 21, 0.7], white, KIND.stone);
+    for (const s of [-1, 1]) for (let k = 0; k < 6; k++) add('box', [46 + s * (0.7 + k * 0.75), 11.4 - (k + 1) * 1.9, -51], [0.42, 2.1, 0.42], white, KIND.stone);
+    add('ball', [46, 11.9, -51.6], [0.8, 0.8, 1], white, KIND.stone);
+    for (let k = 0; k < 20; k++) { const a = (k / 20) * Math.PI * 2; add('ball', [46 + Math.cos(a) * 10.9, 11.9 + Math.sin(a) * 10.9, -51.6], [0.62, 0.5, 0.5], hex('#CFE4F4'), KIND.lamp); }
+
+    // Tower Bridge.
+    const mz = -68, mx = 12 + 30 * smooth(-100, -10, mz);
+    add('box', [mx, 2.2, mz], [30, 0.6, 2.6], blue, KIND.stone);
+    add('box', [mx, 10, mz], [8, 0.7, 1.2], blue, KIND.stone); add('box', [mx, 11.6, mz], [8, 0.4, 1.2], white, KIND.stone);
+    for (const s of [-1, 1]) {
+      const x = mx + s * 4.6;
+      add('box', [x, 0, mz], [4, 2.2, 4.6], stone, KIND.stone); add('box', [x, 2.2, mz], [3, 11, 3], stone, KIND.gothic);
+      add('pyramid', [x, 13.2, mz], [2.6, 4.4, 2.6], slate, KIND.stone);
+      for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { add('box', [x + a * 1.4, 2.2, mz + b * 1.4], [0.6, 12, 0.6], stone, KIND.stone); add('pyramid', [x + a * 1.4, 14.2, mz + b * 1.4], [0.7, 2, 0.7], slate, KIND.stone); }
+      for (let k = 0; k < 7; k++) { const t = k / 7; add('box', [x + s * (1.8 + t * 8), 2.6, mz], [0.28, 7.2 * (1 - t) * (1 - t) + 0.5, 0.28], blue, KIND.stone); add('box', [x + s * (2.3 + t * 8), 2.7 + 7.2 * (1 - t) * (1 - t), mz], [1.3, 0.35, 0.5], blue, KIND.stone); }
+    }
+    // Saint Paul's.
+    const px = -1, pz = -80;
+    add('box', [px, 0, pz], [15, 0.2, 15], hex('#E9E6DF'), KIND.slab); add('box', [px, 0.2, pz], [8, 7, 14], stone, KIND.gothic);
+    add('cylinder', [px, 7.2, pz], [7.4, 4.6, 7.4], stone, KIND.archesRound); add('ball', [px, 11.8, pz], [3.7, 5, 3.7], hex('#A9B8C2'), KIND.stone);
+    add('cylinder', [px, 16.4, pz], [1.3, 2, 1.3], stone, KIND.archesRound); add('cone', [px, 18.4, pz], [1.1, 2.6, 1.1], hex('#E3C16E'), KIND.stone);
+    for (const s of [-1, 1]) { add('box', [px + s * 3.2, 0.2, pz + 7.4], [2, 9.4, 2], stone, KIND.arches); add('cone', [px + s * 3.2, 9.6, pz + 7.4], [1.8, 2.8, 1.8], slate, KIND.stone); }
+    // The City, beyond: the glass pyramid, the cucumber and their neighbours.
+    add('pyramid', [15, 0, -84], [8.4, 40, 8.4], hex('#A9CDE8'), KIND.glass);
+    add('ball', [4.5, 10, -101], [4.6, 19, 4.6], hex('#8FBFD9'), KIND.glass);
+    for (const [x, z, w, h] of [[12, -104, 7, 27], [-8, -106, 6, 22], [22, -108, 6, 32], [-3, -112, 7, 30]]) add('box', [x, 0, z], [w, h, w], hex('#B4CFE4'), KIND.glass);
+    // Trees along the embankment, and boats.
+    for (let z = 24; z > -64; z -= 3.6) for (const s of [-1, 1]) { const c = 12 + 30 * smooth(-100, -10, z); if (rnd() < 0.75 && !(s < 0 && z < -28 && z > -52)) tree(c + s * 8.6, z, 0.85); }
+    for (const [x, z] of [[41, -4], [38, -30], [28, -58]]) { add('box', [x, 0.02, z], [1.3, 0.6, 4.4], white, KIND.stone); add('box', [x, 0.6, z + 0.3], [1, 0.55, 2.8], hex('#C94A3F'), KIND.stone); }
+  },
+};
+
+/* ---------- Istanbul: mosques, the Galata tower and the bridge between two continents ---------- */
+
+const istanbul: City = {
+  walls: all('#F5E2C4', '#F0CBAA', '#F8EDDA', '#EBBB9F', '#E1E6E9', '#F4D596', '#CCDEE4', '#F5CDC4', '#FFFFFF', '#E7C9A8'),
+  roofs: all('#CF8C6C', '#D89A78', '#C58264', '#D6977A'), flats: all('#EFE6D8', '#E3E0DA'), leaves: all('#6AA875', '#5B9A69', '#7DB57F', '#E7A9C6'),
+  trees: ['round', 'round', 'cypress'], flat: 0.24, chimneys: 0.45,
+  height: (rnd) => 3 + rnd() * 3.6,
+  cars: [['#F7C52B', 1.5, 0.58], ['#F7C52B', 1.5, 0.58], ['#D9473C', 4.4, 1.1], ['#FFFFFF', 1.5, 0.55], ['#F7C52B', 1.5, 0.58], ['#5D83B8', 1.5, 0.55]].map(([c, l, h]) => [hex(c as string), l as number, h as number]),
+  blind: hex('#8E6E58'), blindTint: 0.3, water: 3, haze: 0.68, told: hex('#FFF8EA'), crown: hex('#D4937A'), heights: { direccion: 8.4 }, aim: 12,
+  clear: [[0, -47, 11], [-34, -46, 11], [13, -26, 4]],
+  monuments({ add, tree, rnd }) {
+    const stone = hex('#EDE4D3'), lead = hex('#A7B4BF'), gold = hex('#E7C46A'), paving = hex('#EEE6D8');
+    const minaret = (x: number, z: number, h: number) => {
+      add('box', [x, 0.2, z], [1.5, h * 0.3, 1.5], stone, KIND.stone); add('cylinder', [x, 0.2 + h * 0.3, z], [1.05, h * 0.5, 1.05], stone, KIND.stone);
+      for (const k of [0.52, 0.72]) add('cylinder', [x, h * k, z], [1.75, 0.42, 1.75], stone, KIND.stone);
+      add('cone', [x, 0.2 + h * 0.8, z], [1.25, h * 0.24, 1.25], lead, KIND.stone); add('box', [x, h * 1.03, z], [0.12, 0.8, 0.12], gold, KIND.stone);
+    };
+    // A great mosque: domes stepping down from the middle one, a courtyard and its minarets.
+    const mosque = (x: number, z: number, wall: V3, k: number, towers: number) => {
+      add('box', [x, 0, z + 2], [20 * k, 0.2, 24 * k], paving, KIND.slab);
+      add('box', [x, 0.2, z], [14 * k, 5.4 * k, 14 * k], wall, KIND.arches);
+      add('box', [x, 5.6 * k, z], [10.6 * k, 2 * k, 10.6 * k], wall, KIND.gothic);
+      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) add('ball', [x + a * 5 * k, 6 * k, z + b * 5 * k], [3.5 * k, 3 * k, 3.5 * k], lead, KIND.stone);
+      for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { add('ball', [x + a * 5.5 * k, 5.6 * k, z + b * 5.5 * k], [1.5 * k, 1.5 * k, 1.5 * k], lead, KIND.stone); }
+      add('cylinder', [x, 7.6 * k, z], [9 * k, 1.7 * k, 9 * k], wall, KIND.archesRound);
+      add('ball', [x, 9.2 * k, z], [4.5 * k, 4 * k, 4.5 * k], lead, KIND.stone); add('box', [x, 13 * k, z], [0.16, 1.5, 0.16], gold, KIND.stone);
+      add('box', [x, 0.2, z + 10.2 * k], [14 * k, 2.6 * k, 6.4 * k], wall, KIND.arches);
+      for (let i = -2; i <= 2; i++) add('ball', [x + i * 2.7 * k, 2.8 * k, z + 12.4 * k], [1.15 * k, 1 * k, 1.15 * k], lead, KIND.stone);
+      const h = 23 * k; minaret(x - 8 * k, z + 7 * k, h); minaret(x + 8 * k, z + 7 * k, h);
+      if (towers > 2) { minaret(x - 8 * k, z - 7 * k, h); minaret(x + 8 * k, z - 7 * k, h); }
+      for (const s of [-1, 1]) for (let i = 0; i < 3; i++) tree(x + s * 9.4 * k, z + (i * 4 + 9) * k, 1, 'cypress');
+    };
+    mosque(0, -49, stone, 1, 4);
+    mosque(-34, -48, hex('#E9B79C'), 0.92, 4);
+
+    // The Galata tower.
+    add('cylinder', [13, 0, -26], [9.6, 0.2, 9.6], paving, KIND.slab);
+    add('cylinder', [13, 0.2, -26], [5, 11, 5], hex('#E2D3BB'), KIND.stone); add('cylinder', [13, 3.4, -26], [5.15, 0.3, 5.15], stone, KIND.stone);
+    add('cylinder', [13, 11.2, -26], [5.4, 2.6, 5.4], hex('#E9DDC8'), KIND.archesRound); add('cylinder', [13, 13.8, -26], [6, 0.35, 6], stone, KIND.stone);
+    add('cylinder', [13, 14.1, -26], [4.3, 1.7, 4.3], hex('#E2D3BB'), KIND.archesRound); add('cone', [13, 15.8, -26], [5, 5, 5], hex('#7F93A6'), KIND.stone); add('box', [13, 20.6, -26], [0.14, 1.2, 0.14], gold, KIND.stone);
+
+    // The bridge from Europe to Asia.
+    const z = -62, a = 30, b = 66, steel = hex('#D7DEE6'), top = 21, deck = 7;
+    add('box', [47, deck, z], [74, 0.6, 2.4], steel, KIND.stone);
+    for (const x of [a, b]) { for (const s of [-1, 1]) add('box', [x, 0, z + s * 1.5], [1.1, top, 0.8], steel, KIND.stone); for (const y of [9, 14.5, 20]) add('box', [x, y, z], [1, 0.9, 3], steel, KIND.stone); add('box', [x, 0, z], [3.4, 1.4, 5], stone, KIND.stone); }
+    const cable = (x: number) => { const t = (x - a) / (b - a); return t < 0 ? top + (x - a) * 0.95 : t > 1 ? top - (x - b) * 0.95 : deck + 1.4 + (top - deck - 1.4) * (2 * t - 1) ** 2; };
+    for (let x = 16; x < 81; x += 0.75) { const y = cable(x), y2 = cable(x + 0.75), low = Math.min(y, y2); if (low > deck) add('box', [x + 0.375, low, z + 1.3], [0.78, Math.abs(y2 - y) + 0.22, 0.2], steel, KIND.stone); }
+    for (let x = a + 2; x < b; x += 2) add('box', [x, deck, z + 1.3], [0.1, cable(x) - deck, 0.1], steel, KIND.stone);
+
+    // The Maiden's Tower on its islet.
+    add('cylinder', [47, 0, -44], [7, 0.7, 6], hex('#CFC4B2'), KIND.stone); add('box', [46, 0.7, -44], [3.6, 2, 3], hex('#FFFFFF'), KIND.gothic); add('gableX', [46, 2.7, -44], [3.8, 0.9, 3.2], hex('#C98566'), KIND.stone);
+    add('box', [48.3, 0.7, -44], [1.8, 5.2, 1.8], hex('#FFFFFF'), KIND.gothic); add('cylinder', [48.3, 5.9, -44], [2, 0.8, 2], hex('#FFE9A8'), KIND.lamp); add('ball', [48.3, 6.7, -44], [0.95, 1, 0.95], lead, KIND.stone); add('box', [48.3, 7.6, -44], [0.1, 1.4, 0.1], gold, KIND.stone);
+    // Ferries, white with their yellow funnels.
+    for (const [x, zz, k] of [[36, -46, 1], [57, -30, 1.1], [18, -78, 1.2], [48, -84, 1.2], [-14, -84, 1.2]]) {
+      add('box', [x, 0.02, zz], [6.4 * k, 0.7 * k, 1.7 * k], hex('#33465E'), KIND.stone); add('box', [x, 0.7 * k, zz], [5.6 * k, 0.75 * k, 1.6 * k], hex('#FFFFFF'), KIND.gothic); add('box', [x + 0.2, 1.45 * k, zz], [3.6 * k, 0.6 * k, 1.3 * k], hex('#FFFFFF'), KIND.stone);
+      add('cylinder', [x + 0.4, 2 * k, zz], [0.7 * k, 1.1 * k, 0.7 * k], hex('#F2B632'), KIND.stone);
+    }
+    // Asia: green hills with houses, and one more mosque on the skyline.
+    const far = (x: number, zz: number, y: number) => { const w = 2.4 + rnd() * 2, h = 2 + rnd() * 2.4; add('box', [x, y, zz], [w, h, 2.6], istanbul.walls[Math.floor(rnd() * 10)], KIND.gothic); add('gableX', [x, y + h, zz], [w + 0.2, 0.9, 2.8], istanbul.roofs[Math.floor(rnd() * 4)], KIND.stone); };
+    for (const [x, zz, w, h, d] of [[98, -92, 40, 15, 44], [54, -146, 60, 13, 24], [-6, -152, 66, 11, 24], [-66, -146, 56, 14, 24]]) {
+      add('ball', [x, -1, zz], [w, h, d], hex('#7FB18A'), KIND.stone);
+      for (let i = 0; i < 46; i++) { const u = (rnd() - 0.5) * 1.7, v = rnd() * 0.85, r = 1 - u * u - v * v; if (r > 0.05) far(x + u * w, zz + v * d, Math.max(0, -1 + h * Math.sqrt(r) - 0.5)); }
+    }
+    for (let i = 0; i < 34; i++) { const x = 73 + rnd() * 22, zz = -40 - rnd() * 40; if (shore(3, x, zz) > 2.5) far(x, zz, 0.1); }
+    for (let x = -88; x < 40; x += 4) { let q = -75; while (shore(3, x, q) < 3.2 && q < 20) q += 0.5; if (rnd() < 0.7) tree(x, q, 0.9, 'round'); }
+  },
+};
+
+export const CITIES: Record<Lang, City> = { es: palmas, it: roma, en: london, tr: istanbul };

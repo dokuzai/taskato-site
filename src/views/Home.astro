@@ -14,6 +14,7 @@ import { LINKS, SITE, img } from '../lib/site';
 const { t, to, lang } = here(Astro.url), h = t.home, TEAM = TEAMS[lang];
 const DONE = [88, 64, 57, 49];
 const PHONES = ['dictar', 'agente', 'direccion'];
+// The app is in Spanish, English and Italian: the Turkish page shows its English screens.
 const app = {
   '@type': 'SoftwareApplication', name: SITE.name, description: t.pages.home.desc, applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, iOS, Android', inLanguage: LANGS,
@@ -26,16 +27,16 @@ const faqLd = { '@type': 'FAQPage', mainEntity: faq(t).filter((f) => f.home).map
 ---
 <Base jsonld={[app, faqLd]} city>
   <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}</style></noscript>
-  <div class="stage open" data-stage style={`--poster:url(${img('cielo-manana.webp')})`} aria-hidden="true">
+  <div class="stage open" data-stage style={`--poster:url(${img(`cielo-manana-${lang}.webp`)})`} aria-hidden="true">
     <canvas data-city></canvas>
     <div class="mist"></div>
     <svg class="arcs"><path data-arc /></svg>
-    <div class="pin person" data-pin="oficina"><b>JO</b><span>{h.pins.office}</span></div>
+    <div class="pin person" data-pin="oficina"><b>{h.pins.initials[0]}</b><span>{h.pins.office}</span></div>
     <div class="pin" data-pin="goya"><Mark /><span>{h.pins.goya}</span></div>
     <div class="pin" data-pin="encargo"><Mark /><span data-landed></span></div>
-    <div class="pin person carlos" data-pin="carlos"><b>CR</b><span>{h.pins.carlos}</span></div>
-    <div class="pin person wait" data-pin="hortaleza"><b>AM</b><span>{h.pins.wait}</span></div>
-    <div class="pin person" data-pin="direccion"><b>MG</b><span>{h.pins.head}</span></div>
+    <div class="pin person carlos" data-pin="carlos"><b>{h.pins.initials[1]}</b><span>{h.pins.carlos}</span></div>
+    <div class="pin person wait" data-pin="hortaleza"><b>{h.pins.initials[2]}</b><span>{h.pins.wait}</span></div>
+    <div class="pin person" data-pin="direccion"><b>{h.pins.initials[3]}</b><span>{h.pins.head}</span></div>
   </div>
 
   <div data-story>
@@ -82,7 +83,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: faq(t).filter((f) => f.home).map
             {'wait' in c && <p class="wait-line">{c.wait}</p>}
             {'no' in c && <p class="pair"><span>{c.no}</span><span class="yes">{c.yes}</span></p>}
             {'quote' in c && <><p class="quote">{c.quote}</p><p class="done">{c.done}</p><p class="next"><span class="dim">{c.next}</span>{c.then}</p></>}
-            {'offices' in c && <><p class="dim">{c.title}</p><ul class="bars">{c.offices.map((n, j) => <li><span>{n}</span><b>{DONE[j]} %</b><i style={`--v:${DONE[j]}%`}></i></li>)}</ul><p class="tiny">{c.note}</p></>}
+            {'offices' in c && <><p class="dim">{c.title}</p><ul class="bars">{c.offices.map((n, j) => <li><span>{n}</span><b>{(DONE[j] / 100).toLocaleString(lang, { style: 'percent' })}</b><i style={`--v:${DONE[j]}%`}></i></li>)}</ul><p class="tiny">{c.note}</p></>}
           </div>
         </div>
       </section>

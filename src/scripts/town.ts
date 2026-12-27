@@ -1,6 +1,6 @@
 // The town behind the inner pages. Each [data-view] section is a place and an hour; what covers the town hides the move.
 import { City, blend, mistAt, type Frame, type Shot } from '../lib/city/engine';
-import { at, type Place } from '../lib/city/town';
+import { at, onRoof, type Place } from '../lib/city/town';
 import { lerp, mix3, type V3 } from '../lib/city/math';
 import { calm, header, run, steady } from './stage';
 
@@ -12,14 +12,14 @@ export function town(views: Record<string, View>) {
   const sections = [...document.querySelectorAll<HTMLElement>('[data-view]')];
   const pins = [...document.querySelectorAll<HTMLElement>('[data-pin]')].map((el) => {
     const p = el.dataset.pin!;
-    return { el, at: (p.includes(',') ? p.split(',').map(Number) : at(p as Place)) as V3, views: el.dataset.in?.split(' '), label: el.classList.contains('bubble') ? el.querySelector('span') : null };
+    return { el, at: p.includes(',') ? p.split(',').map(Number) as V3 : at(p as Place), views: el.dataset.in?.split(' '), label: el.classList.contains('bubble') ? el.querySelector('span') : null };
   });
   let city: City | null = null;
-  try { city = new City(canvas); } catch { root.classList.add('no-city'); header(); }
+  try { city = new City(canvas); for (const p of pins) if (p.el.dataset.pin!.includes(',')) p.at = onRoof(p.at); } catch { root.classList.add('no-city'); header(); }
 
+  const narrow = () => innerHeight > innerWidth * 1.05 || innerWidth <= 820;
   const shotOf = (name: string): Frame => {
-    const v = views[name], tall = innerHeight > innerWidth * 1.05 || innerWidth <= 820;
-    const s: Shot = tall ? { ...v.wide, shift: [0, 0], ...v.tall } : v.wide;
+    const v = views[name], s: Shot = narrow() ? { ...v.wide, shift: [0, 0], ...v.tall } : v.wide;
     return { ...blend(s, s, 0), lit: s.lit };
   };
   let now: Frame | null = null, was = '', last = 0, clock = 0, mist = '';
@@ -57,8 +57,12 @@ export function town(views: Record<string, View>) {
     const m = mistAt(f.hour);
     if (m.color !== mist) root.style.setProperty('--mist', mist = m.color);
     root.classList.toggle('night', m.dark);
+    // On a phone the words stand above the town: a bubble on a tall roof must not cover them.
+    const words = narrow() ? seen.el.querySelector('.lead')?.getBoundingClientRect().bottom ?? 0 : 0;
     for (const p of pins) {
-      const on = !p.el.hidden && (!p.views || p.views.includes(name)), xy = on ? city.toScreen(p.at) : null;
+      const on = !p.el.hidden && (!p.views || p.views.includes(name));
+      let xy = on ? city.toScreen(p.at) : null;
+      if (xy && p.label && xy.y - p.label.offsetHeight - 16 < words) xy = null;
       p.el.classList.toggle('in', !!xy);
       if (xy && p.label) { // a speech bubble slides over its tail to stay on the screen
         const w = p.label.offsetWidth, dx = Math.max(12 - xy.x, Math.min(-26, innerWidth - 12 - w - xy.x));

@@ -1,6 +1,6 @@
 # Taskato, sitio web
 
-Sitio web público (en **español, inglés e italiano**) de **Taskato**, la app de tareas para inmobiliarias. Un producto de DOKUZ AI FZCO. La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
+Sitio web público (en **español, inglés, italiano y turco**) de **Taskato**, la app de tareas para inmobiliarias. Un producto de DOKUZ AI FZCO. La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
 
 Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las páginas son estáticas salvo una función serverless (`/api/lead/`) que envía el formulario con [Resend](https://resend.com). CSS plano y una sola tipografía (Familjen Grotesk). La ciudad de la portada es WebGL 2 propio, sin librerías.
 
@@ -8,25 +8,26 @@ Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las pág
 
 Un día de trabajo en una ciudad en miniatura. Al bajar, la cámara y la hora avanzan (9:06, 10:30, 12:05, 19:10, 21:30 y el amanecer).
 
-- `src/lib/city/`: `town.ts` coloca los edificios (siempre los mismos), `shaders.ts` los pinta, `engine.ts` pone la cámara y la luz de cada hora (`HOURS`).
+- `src/lib/city/`: `cities.ts` tiene la ciudad de cada idioma (Las Palmas en español, Londres en inglés, Roma en italiano, Estambul en turco) con sus colores, su agua y sus monumentos, hechos con las piezas de `shapes.ts`. `town.ts` coloca los edificios (las mismas calles en las cuatro), `shaders.ts` los pinta, `engine.ts` pone la cámara y la luz de cada hora (`HOURS`).
 - `src/scripts/day.ts`: une el desplazamiento con la cámara (`SHOTS`), los marcadores y la prueba de dictado.
 - `src/scripts/town.ts`: la ciudad en las demás páginas. Cada sección `data-view` es un lugar y una hora; `src/scripts/stage.ts` tiene lo que comparten todas.
 - `src/lib/dictation.ts`: entiende la frase de la prueba con reglas sencillas, en el navegador. No llama a ninguna IA ni envía nada.
 - «Mueve la ciudad con tu voz» usa solo el volumen del micrófono: no graba ni envía audio.
-- Sin WebGL 2 se ve una imagen fija (`cielo-manana.webp`); con «reducir movimiento» la ciudad solo se redibuja al desplazarse.
+- Sin WebGL 2 se ve una imagen fija (`cielo-manana-{idioma}.webp`, `cielo-noche-{idioma}.webp`); con «reducir movimiento» la ciudad solo se redibuja al desplazarse.
 
 ## Idiomas
 
-El español vive en la raíz; el inglés en `/en/` y el italiano en `/it/`, con direcciones propias en cada idioma (`/precios/`, `/en/pricing/`, `/it/prezzi/`).
+El español vive en la raíz; el inglés en `/en/`, el italiano en `/it/` y el turco en `/tr/`, con direcciones propias en cada idioma (`/precios/`, `/en/pricing/`, `/it/prezzi/`, `/tr/fiyatlar/`).
 
-- `src/i18n/es.ts`, `en.ts`, `it.ts`: todos los textos. El español define la forma; si falta una clave en otro idioma, `npm test` falla.
+- `src/i18n/es.ts`, `en.ts`, `it.ts`, `tr.ts`: todos los textos. El español define la forma; si falta una clave en otro idioma, `npm test` falla.
 - `src/i18n/routes.ts`: la dirección de cada página en cada idioma y qué páginas no van a buscadores (`HIDDEN`).
-- `src/views/`: una vista por página, la misma para los tres idiomas. `src/legal/{es,en,it}/`: textos legales completos.
+- `src/views/`: una vista por página, la misma para los cuatro idiomas. `src/legal/{es,en,it,tr}/`: textos legales completos.
 - `src/pages/[...path].astro` genera todas las páginas a partir de lo anterior.
-- Las capturas de `public/img/app/{en,it}/` son las españolas con los textos traducidos encima (los mismos textos de la app); cambiarlas por capturas reales cuando las haya.
-- A quien llega con el navegador en otro de los tres idiomas se le ofrece la página en el suyo (`Offer.astro`). Nunca se le redirige.
+- **La app no está en turco**: solo en español, inglés e italiano, y el dictado también. Las páginas turcas lo dicen y enseñan las pantallas en inglés. Cuando la app lo tenga, cambiar `where`, la pregunta `langs` y la ayuda en `tr.ts`.
+- Las capturas de `public/img/app/{en,it,tr}/` son las españolas con los textos traducidos encima (los mismos textos de la app); cambiarlas por capturas reales cuando las haya.
+- A quien llega con el navegador en otro de los cuatro idiomas se le ofrece la página en el suyo (`Offer.astro`). Nunca se le redirige.
 
-Para añadir un idioma: `src/i18n/lang.ts`, un diccionario, sus rutas, sus textos legales y las reglas de `dictation.ts`.
+Para añadir un idioma: `src/i18n/lang.ts`, un diccionario, sus rutas, sus textos legales, las reglas de `dictation.ts` y `ask.ts`, los textos de `lead.ts`, una ciudad en `cities.ts` y sus imágenes (cielos, `og-image`, pantallas de la app).
 
 ## Buscadores
 
@@ -97,7 +98,7 @@ Precios: Taskato es gratis para siempre; las funciones de IA cuestan 20 € al m
 - [ ] **Vercel**: crear el proyecto, configurar variables y retirar GitHub Pages (Settings → Pages → desactivar; borrar la rama `gh-pages`).
 - [ ] **Resend**: verificar el dominio del remitente, crear la API key y (opcional) el segmento de novedades.
 - [ ] **GA4**: crear la propiedad, poner `PUBLIC_GA_ID`, aceptar las condiciones de tratamiento de datos y fijar la retención.
-- [ ] **Contratar la IA**: cuando la app tenga cobro, cambiar «Escríbenos para activarla» en los tres diccionarios.
+- [ ] **Contratar la IA**: cuando la app tenga cobro, cambiar «Escríbenos para activarla» en los cuatro diccionarios.
 - [ ] **WhatsApp**: hoy se anuncia como «en preparación»; actualizar cuando funcione.
 - [ ] **Dominio propio** (ver «Buscadores»).
 - [ ] **Textos legales**: aviso legal, privacidad, cookies y términos son **BORRADORES** con campos `[PENDIENTE: …]`; requieren revisión jurídica (incluido representante en la UE, art. 27 RGPD, y normativa de cada país de LatAm) antes de publicar el servicio.

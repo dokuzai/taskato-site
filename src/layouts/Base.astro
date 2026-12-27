@@ -2,6 +2,7 @@
 import '@fontsource-variable/familjen-grotesk/index.css';
 import '../styles/global.css';
 import font from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
+import fontExt from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-ext-wght-normal.woff2?url'; // ğ, ı, İ, ş
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -38,6 +39,7 @@ const ld = [
     <meta name="theme-color" content="#F5F9FF" />
     {hidden && <meta name="robots" content="noindex" />}
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    {lang === 'tr' && <link rel="preload" href={fontExt} as="font" type="font/woff2" crossorigin />}
     {!hidden && <link rel="canonical" href={canonical} />}
     {!hidden && LANGS.map((l) => <link rel="alternate" hreflang={l} href={at(id, l)} />)}
     {!hidden && <link rel="alternate" hreflang="x-default" href={at(id, FALLBACK)} />}

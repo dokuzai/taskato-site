@@ -39,7 +39,7 @@ export const en: Dict = {
     h1: ['You say it.', 'It’s done.'],
     lead: 'Taskato turns what you say into tasks for each agent in your estate agency, and follows them until they’re done.',
     day: 'Watch a day',
-    pins: { office: 'James, at the office', goya: '14 Mill Lane', carlos: 'Charlie', wait: 'Not accepted', head: 'Martha, management' },
+    pins: { office: 'James, at the office', goya: '14 Mill Lane', carlos: 'Charlie', wait: 'Not accepted', head: 'Martha, director', initials: ['JO', 'CR', 'AM', 'MG'] },
     say: {
       label: 'Give your team something to do', who: 'For', when: 'When', place: 'Where', ask: 'Who is it for?',
       examples: [
@@ -55,7 +55,7 @@ export const en: Dict = {
     },
     accept: { h2: 'Charlie accepts it with one tap', p: 'It reaches him on his phone or on Telegram. If he can’t make it, he suggests another time. James sees it right away.', now: 'now', task: 'Show the penthouse at 14 Mill Lane to the Taylor family', from: 'From James Owen. Today, 11:00', no: 'Reject', yes: 'Accept' },
     remind: { h2: 'Half an hour before, a reminder', p: 'With the address, the directions and the client’s number. There’s nothing to look up.', task: '14 Mill Lane, penthouse', from: 'The Taylor family, in 30 minutes', no: 'Call', yes: 'Directions' },
-    tell: { h2: '“How did the viewing go?”', p: 'Charlie says it on the way to the car. Taskato notes it and suggests the next step.', quote: '“They loved it. They want to come back on Saturday morning with their parents.”', done: 'Viewing done', next: 'What’s next', then: 'Second viewing, Saturday morning' },
+    tell: { h2: '“How did the viewing go?”', p: 'Charlie says it on the way to the car and Taskato notes it.', quote: '“They loved it. They want to come back on Saturday morning with their parents.”', done: 'Viewing done', next: 'What’s next', then: 'Second viewing, Saturday morning' },
     stuck: { h2: 'If something gets stuck, you know', p: 'Andrew hasn’t answered in half an hour. James gets a single notification and gives the task to someone else without calling anyone.', task: 'Order the title register for 120 High Street', wait: 'Andrew hasn’t accepted it yet', no: 'Remind him', yes: 'Reassign' },
     network: { h2: 'Martha sees the whole network at a glance', p: 'What’s been done and what’s running late, by office and by person. No reports to ask for.', title: 'Tasks done on time', offices: ['Bristol Harbour', 'Leeds City', 'London North', 'London Central'], note: 'Invented people and figures.' },
     phones: {
@@ -160,7 +160,7 @@ export const en: Dict = {
   },
 
   faq: {
-    h1: 'Ask us anything', lead: 'There are people asking on the rooftops already. Tap a question or write your own.', label: 'Your question', placeholder: 'How much is it?', ask: 'Ask',
+    h1: 'Ask away', lead: 'There are people asking on the rooftops already. Tap a question or write your own.', label: 'Your question', placeholder: 'How much is it?', ask: 'Ask',
     all: 'All the answers', missing: 'Is yours missing? <a contact>Write to us</a> and a person will answer.', none: 'We haven’t written that one down', noneText: '<a contact>Ask us</a> and a person will answer.',
     topics: { start: 'Getting started', price: 'Price', day: 'Day to day', data: 'Your data' },
     items: {

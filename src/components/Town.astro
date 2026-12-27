@@ -1,11 +1,12 @@
 ---
 // The live town behind a page, and the layer for what stands on its roofs (default slot).
+import { here } from '../i18n';
 import { img } from '../lib/site';
 interface Props { night?: boolean }
-const { night } = Astro.props;
+const { night } = Astro.props, { lang } = here(Astro.url);
 ---
 <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}</style></noscript>
-<div class="stage" data-stage style={`--poster:url(${img(night ? 'cielo-noche.webp' : 'cielo-manana.webp')})`} aria-hidden="true">
+<div class="stage" data-stage style={`--poster:url(${img(`cielo-${night ? 'noche' : 'manana'}-${lang}.webp`)})`} aria-hidden="true">
   <canvas></canvas>
   <div class="mist"></div>
 </div>

@@ -1,7 +1,7 @@
 // The home page: one working day in a town. Scrolling moves the camera and the clock;
 // what is dictated in the first screen travels through the buildings as sound.
 import { City, blend, mistAt, onRoute, type Shot } from '../lib/city/engine';
-import { at, type Place } from '../lib/city/town';
+import { at, CITY, type Place } from '../lib/city/town';
 import { clamp, smooth, type V3 } from '../lib/city/math';
 import { read, type Reading } from '../lib/dictation';
 import { fill, lang, say as texts } from './say';
@@ -50,6 +50,7 @@ function framed(s: Shot, i: number): Shot {
   const tall = innerHeight > innerWidth * 1.05;
   if (!tall) return { ...s, shift: first ? [0.1, 0] : [0.3, 0.02] };
   const k = [1.05, 1.85, 1.3, 1.3, 1.7, 1.3][i]; // two people at once need more distance
+  if (s === SHOTS[0] && CITY.aim) s = { ...s, look: [CITY.aim, s.look[1], s.look[2]] };
   return { ...s, eye: s.look.map((l, i) => l + (s.eye[i] - l) * k) as V3, fov: s.fov * 1.12, shift: [0, i === 1 || i === 4 ? -0.12 : i === 5 ? -0.16 : first ? 0.06 : 0.02] };
 }
 

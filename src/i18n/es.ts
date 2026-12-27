@@ -40,13 +40,13 @@ export const es = {
     h1: ['Lo dices.', 'Se hace.'],
     lead: 'Taskato convierte lo que dictas en tareas para cada agente de tu inmobiliaria y las sigue hasta que están hechas.',
     day: 'Mira un día',
-    pins: { office: 'Javier, en la oficina', goya: 'Goya 14', carlos: 'Carlos', wait: 'Sin aceptar', head: 'Marta, dirección' },
+    pins: { office: 'Javier, en la oficina', goya: 'Triana 14', carlos: 'Carlos', wait: 'Sin aceptar', head: 'Marta, dirección', initials: ['JO', 'CR', 'AM', 'MG'] },
     say: {
       label: 'Encarga algo a tu equipo', who: 'Para', when: 'Cuándo', place: 'Dónde', ask: '¿Para quién es?',
       examples: [
-        ['Una visita', 'Que Carlos enseñe mañana a las once el ático de Goya 14 a la familia Ortega'],
+        ['Una visita', 'Que Carlos enseñe mañana a las once el ático de Triana 14 a la familia Ortega'],
         ['Una llamada', 'Lupita, llama al señor Pérez hoy a las cinco para confirmar la oferta'],
-        ['Unas fotos', 'Que Lucía haga el viernes las fotos del local de Hortaleza'],
+        ['Unas fotos', 'Que Lucía haga el viernes las fotos del local de Vegueta'],
       ],
     },
     live: {
@@ -54,11 +54,11 @@ export const es = {
       done: '{who} ya tiene la tarea. Es una prueba: aquí no se envía nada.',
       mic: 'Mueve la ciudad con tu voz', micOn: 'Habla: la ciudad te oye. No se graba. Parar', micOff: 'El micrófono no está disponible en este navegador',
     },
-    accept: { h2: 'Carlos la acepta con un toque', p: 'Le llega al móvil o a Telegram, esté donde esté. Si no puede, lo dice y propone otra hora. Javier lo ve al momento.', now: 'ahora', task: 'Enseñar el ático de Goya 14 a la familia Ortega', from: 'Javier Ortega te la ha dado. Hoy, 11:00', no: 'Rechazar', yes: 'Aceptar' },
-    remind: { h2: 'Media hora antes, el aviso', p: 'Con la dirección, la ruta y el teléfono del cliente en la misma tarea. Carlos sale hacia Goya sin buscar nada.', task: 'Goya 14, ático', from: 'Familia Ortega, dentro de 30 minutos', no: 'Llamar', yes: 'Cómo llegar' },
+    accept: { h2: 'Carlos la acepta con un toque', p: 'Le llega al móvil o a Telegram, esté donde esté. Si no puede, lo dice y propone otra hora. Javier lo ve al momento.', now: 'ahora', task: 'Enseñar el ático de Triana 14 a la familia Ortega', from: 'Javier Ortega te la ha dado. Hoy, 11:00', no: 'Rechazar', yes: 'Aceptar' },
+    remind: { h2: 'Media hora antes, el aviso', p: 'Con la dirección, la ruta y el teléfono del cliente. Carlos no tiene que buscar nada.', task: 'Triana 14, ático', from: 'Familia Ortega, dentro de 30 minutos', no: 'Llamar', yes: 'Cómo llegar' },
     tell: { h2: '«¿Qué tal la visita?»', p: 'Carlos lo cuenta de vuelta al coche. Taskato apunta el resultado y propone el siguiente paso.', quote: '«Les ha encantado. Quieren volver el sábado por la mañana con sus padres.»', done: 'Visita hecha', next: 'Lo siguiente', then: 'Segunda visita, sábado por la mañana' },
-    stuck: { h2: 'Si algo se atasca, se sabe', p: 'Andrés no ha respondido en media hora. Javier recibe un solo aviso y se la da a otra persona sin llamar a nadie.', task: 'Pedir la nota simple de Alcalá 120', wait: 'Andrés no la ha aceptado todavía', no: 'Recordárselo', yes: 'Dársela a otro' },
-    network: { h2: 'Marta ve toda la red de un vistazo', p: 'Qué se ha hecho y qué se retrasa, por oficina y por persona. Sin pedir informes.', title: 'Tareas hechas a tiempo', offices: ['Barcelona Eixample', 'Valencia Ruzafa', 'Madrid Norte', 'Madrid Centro'], note: 'Personas y cifras de ejemplo.' },
+    stuck: { h2: 'Si algo se atasca, se sabe', p: 'Andrés no ha respondido en media hora. Javier recibe un solo aviso y se la da a otra persona sin llamar a nadie.', task: 'Pedir la nota simple de León y Castillo 120', wait: 'Andrés no la ha aceptado todavía', no: 'Recordárselo', yes: 'Dársela a otro' },
+    network: { h2: 'Marta ve toda la red de un vistazo', p: 'Qué se ha hecho y qué se retrasa, por oficina y por persona. Sin pedir informes.', title: 'Tareas hechas a tiempo', offices: ['Madrid Centro', 'Tenerife Santa Cruz', 'Las Palmas Vegueta', 'Las Palmas Triana'], note: 'Personas y cifras de ejemplo.' },
     phones: {
       h2: 'Una app que nadie tiene que aprender', label: 'Pantallas de la app',
       items: [
@@ -126,20 +126,20 @@ export const es = {
         { when: 'Se hace una visita', steps: [['Hoy', 'Preguntar qué les ha parecido', 'Carlos'], ['Mañana', 'Contárselo al propietario', 'Carlos'], ['En 4 días', 'Proponer una segunda visita', 'Guadalupe']] },
       ],
     },
-    today: ['Recoger las llaves de Alcalá 120', 'Enseñar el ático de Goya 14', 'Llamar al señor Pérez por la oferta', 'Llevar el contrato a la notaría'],
+    today: ['Recoger las llaves de León y Castillo 120', 'Enseñar el ático de Triana 14', 'Llamar al señor Pérez por la oferta', 'Llevar el contrato a la notaría'],
     left: { all: 'El día de Guadalupe: {n} tareas', some: 'Quedan {n}', one: 'Queda una', none: 'Ya está.' },
     hour: 'Hora del día',
     news: [
       ['Todavía es pronto', 'Hasta las ocho, nada.'],
       ['A Guadalupe', 'Hoy tienes 4 tareas. La primera, a las 9:30.'],
-      ['A Javier', 'Carlos ha aceptado: enseñar el ático de Goya 14.'],
-      ['A Carlos', 'En media hora, Goya 14. Aquí tienes la ruta.'],
+      ['A Javier', 'Carlos ha aceptado: enseñar el ático de Triana 14.'],
+      ['A Carlos', 'En media hora, Triana 14. Aquí tienes la ruta.'],
       ['A Carlos', '¿Qué tal ha ido la visita?'],
       ['A Javier', 'Andrés no ha aceptado todavía la nota simple. ¿Se la das a otra persona?'],
       ['A nadie', 'Los avisos de retraso esperan a mañana.'],
     ],
     chat: {
-      title: 'Así llega una tarea a Telegram. Contesta tú por Carlos.', task: 'Enseñar el ático de Goya 14', info: ['A la familia Ortega. Mañana a las 11:00.', 'Te la ha dado Javier.'],
+      title: 'Así llega una tarea a Telegram. Contesta tú por Carlos.', task: 'Enseñar el ático de Triana 14', info: ['A la familia Ortega. Mañana a las 11:00.', 'Te la ha dado Javier.'],
       keys: [['Aceptar', 'Hecho. Te aviso media hora antes, con la ruta.'], ['Rechazar', 'Vale. ¿Cuál es el motivo? Se lo digo a Javier para que busque a otra persona.'], ['Otro día', '¿Qué día te viene bien? Se lo propongo a Javier.']],
     },
     end: 'Mañana, el primer encargo',
@@ -203,7 +203,7 @@ export const es = {
 
   about: {
     h1: 'En una agencia, los encargos se dan hablando', lead: 'Taskato nace de ahí: que la herramienta se adapte a esa costumbre, y no al revés.',
-    heard: ['«¿Quién tiene las llaves de Goya?»', '«Lupita, llama tú al señor Pérez»', '«Que alguien haga las fotos mañana»', '«¿Se pidió la nota simple?»'],
+    heard: ['«¿Quién tiene las llaves de Triana?»', '«Lupita, llama tú al señor Pérez»', '«Que alguien haga las fotos mañana»', '«¿Se pidió la nota simple?»'],
     big: ['Una visita, unas llaves, una <strong>nota simple</strong>. En una inmobiliaria casi todo se pide <strong>de pasada</strong>, de camino a otra cosa. Y lo que se pide de pasada <strong>se olvida</strong>.', 'Por eso Taskato escucha, lo apunta, se lo da a quien toca y <strong>no lo suelta hasta que está hecho</strong>.'],
     whom: ['Para quién', 'Inmobiliarias de España, Italia y América Latina, con varias oficinas y personas que casi nunca están delante de un ordenador.'],
     we: ['Quiénes somos', 'DOKUZ AI FZCO, una sociedad registrada en la zona libre de IFZA, en Dubái (Emiratos Árabes Unidos). Hacemos software con inteligencia artificial.', 'Los datos de la sociedad están en el <a notice>aviso legal</a>.'],
@@ -237,8 +237,8 @@ export const es = {
       { id: 'avisos', short: 'Avisos', title: 'Avisos', text: ['Llegan al móvil si tienes la app y has aceptado las notificaciones. En <strong>Ajustes</strong> puedes conectar Telegram y elegir si los quieres también por correo.'] },
       { id: 'cuenta', short: 'Eliminar tu cuenta', title: 'Eliminar tu cuenta', text: ['En la app, abre <strong>Ajustes</strong> y pulsa <strong>Eliminar mi cuenta</strong>. Aquí tienes <a remove>qué se borra y qué se conserva</a>.'] },
     ],
-    spokenLabel: 'Ejemplo: que Lupita enseñe mañana a las once el ático de Goya 14',
-    spoken: '«Que <b>Lupita<small>quién</small></b> <b>enseñe<small>qué</small></b> <b>mañana a las once<small>cuándo</small></b> <b>el ático de Goya 14<small>dónde</small></b>»',
+    spokenLabel: 'Ejemplo: que Lupita enseñe mañana a las once el ático de Triana 14',
+    spoken: '«Que <b>Lupita<small>quién</small></b> <b>enseñe<small>qué</small></b> <b>mañana a las once<small>cuándo</small></b> <b>el ático de Triana 14<small>dónde</small></b>»',
     still: '¿Sigue sin funcionar?', write: 'Escríbenos a <a mail>gert@dokuz.ai</a>. Respondemos en días laborables.', app: 'Privacidad de la app',
   },
 

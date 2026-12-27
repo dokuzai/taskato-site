@@ -4,17 +4,18 @@ import type { Lang } from '../i18n/lang.ts';
 
 export type Reading = { task: string; who: string; client: string; place: string; when: string };
 type Hour = { h: number; m: number };
+/** The kind of property and where it is. «said» is the address with its ending, where the language gives it one. */
+type Spot = { kind: string; at: string; said?: string } | null;
 type Rules = {
   nick: Record<string, string>;
   days: string[];
   today: string; tomorrow: string;
   client: (t: string, isTeam: (word: string) => boolean) => string;
-  /** The kind of property and where it is. */
-  place: (t: string) => { kind: string; at: string } | null;
+  place: (t: string) => Spot;
   /** Days from now, when it isn't a weekday. */
   day: (f: string) => number | null;
   hour: (f: string, t: string) => Hour | null;
-  task: (f: string, r: Reading, p: { kind: string; at: string } | null) => string;
+  task: (f: string, r: Reading, p: Spot) => string;
   /** What to take off the front of a sentence kept as it is. */
   lead: RegExp;
 };
@@ -23,10 +24,12 @@ export const TEAMS: Record<Lang, readonly string[]> = {
   es: ['Carlos Ruiz', 'Guadalupe Martínez', 'Lucía Fernández', 'Andrés Molina'],
   en: ['Charlie Reed', 'Josephine Martin', 'Lucy Foster', 'Andrew Miller'],
   it: ['Carlo Ruggeri', 'Giuseppina Martini', 'Lucia Ferrari', 'Andrea Moretti'],
+  tr: ['Cem Aydın', 'Ayşegül Şahin', 'Leyla Arslan', 'Emre Yıldız'],
 };
 
-const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase();
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase().replace(/ı/g, 'i');
+/** In Turkish the capital of «i» is «İ». */
+const cap = (s: string, lang: Lang = 'en') => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);
 const word = (w: string) => new RegExp(`(^|[^a-z])${w}([^a-z]|$)`);
 const NAME = "\\p{Lu}[\\p{Ll}'’]+(?:\\p{Lu}\\p{Ll}+)?";
 /** «A las cinco», in an office, is the afternoon. */
@@ -36,6 +39,12 @@ const numbers = (names: string) => Object.fromEntries(names.split(' ').map((n, i
 const ES = numbers('una dos tres cuatro cinco seis siete ocho nueve diez once doce');
 const EN = numbers('one two three four five six seven eight nine ten eleven twelve');
 const IT = numbers('una due tre quattro cinque sei sette otto nove dieci undici dodici');
+const TR = { 'on bir': 11, 'on iki': 12, ...numbers('bir iki uc dort bes alti yedi sekiz dokuz on') };
+/** What is shown on a flat, and what is asked of it: «daireyi göster», «dairenin fotoğraflarını çek». */
+const TR_KIND: Record<string, [string, string]> = {
+  'çatı katı': ['çatı katını', 'çatı katının'], daire: ['daireyi', 'dairenin'], ev: ['evi', 'evin'], dükkân: ['dükkânı', 'dükkânın'], ofis: ['ofisi', 'ofisin'], villa: ['villayı', 'villanın'],
+  stüdyo: ['stüdyoyu', 'stüdyonun'], depo: ['depoyu', 'deponun'], konut: ['konutu', 'konutun'], arsa: ['arsayı', 'arsanın'], residence: ['residence’ı', 'residence’ın'],
+};
 const any = (o: Record<string, number>) => Object.keys(o).join('|');
 
 const RULES: Record<Lang, Rules> = {
@@ -144,6 +153,44 @@ const RULES: Record<Lang, Rules> = {
     },
     lead: /^((senti|ehi),?\s*)?((di'|di’|dì|chiedi)\s+a\s+NAME\s+(di\s+)?|NAME[,:]?\s*((deve|dovrebbe|puoi)\s+)?)?/i,
   },
+  tr: {
+    nick: { ayse: 'Ayşegül Şahin' },
+    days: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'], today: 'Bugün', tomorrow: 'Yarın',
+    // Names keep the ending they were said with, which already says what they are in the sentence: «Kemal Bey’i ara».
+    client(t, isTeam) {
+      const name = '\\p{Lu}\\p{Ll}+';
+      for (const m of t.matchAll(new RegExp(`(?<!\\p{L})(${name}(?:\\s+${name}){0,2})(?:['’](?:y?[ae]|y?[ıiuü]|yl[ae]|n[ae]|n[ıiuü])|\\s+ailesi(?:n[ei]|yle))(?!\\p{L})`, 'gu'))) {
+        const words = m[0].split(/\s+/);
+        while (words.length && isTeam(fold(words[0]).split("'")[0])) words.shift();
+        if (words.length && /^\p{Lu}/u.test(words[0])) return words.join(' ');
+      }
+      return '';
+    },
+    place(t) {
+      const kinds = Object.keys(TR_KIND).join('|').replace('dükkân', 'dükk[âa]n');
+      const p = t.match(new RegExp(`((?:\\p{Lu}[\\p{Ll}\\d]*|\\d+)(?:\\s+(?:\\p{Lu}[\\p{Ll}\\d]*|\\d+))*)(?:['’]n?[dt][ae]ki|\\s+(?:numaradaki|üzerindeki))\\s+(${kinds})`, 'u'));
+      return p && { kind: p[2].replace('dükkan', 'dükkân'), at: p[1], said: p[0].slice(0, -p[2].length).trim().replace("'", '’') };
+    },
+    day: (f) => (/\b(obur|ertesi) gun\b/.test(f) ? 2 : /\byarin\b/.test(f) ? 1 : /\b(bugun|bu (sabah|aksam|gece|ogleden sonra))\b/.test(f) ? 0 : null),
+    hour(f) {
+      if (/\bogle(n|nde|yin)\b/.test(f)) return { h: 12, m: 0 };
+      // A bare number is an address more often than an hour: it takes «saat», a part of the day, minutes or «buçuk».
+      const h = [...f.matchAll(new RegExp(`(?:\\b(sabah|ogleden sonra|aksam|gece) )?(\\bsaat )?\\b(\\d{1,2}|${any(TR)})(?:[:.](\\d{2}))?( bucuk)?(?:'?[dt][ae])?(?![a-z\\d])`, 'g'))].find((m) => m[1] || m[2] || m[4] || m[5]);
+      if (!h) return null;
+      const n = (TR as Record<string, number>)[h[3]] ?? Number(h[3]);
+      return { h: h[1] ? (h[1] !== 'sabah' && n < 12 ? n + 12 : n) : office(n), m: h[4] ? Number(h[4]) : h[5] ? 30 : 0 };
+    },
+    task(f, { client: c }, p) {
+      const [it, its] = p ? TR_KIND[p.kind] : ['', ''], who = c && `${c.replace("'", '’')} `, there = p ? `${p.said} ` : '';
+      if (/\b(goster|gezdir)|\byer gosterme/.test(f)) return `${p ? there + it : 'Portföyü'} ${who}göster`;
+      if (/\bara(sin|yin|r misin|yip)?\b|\btelefon et/.test(f)) return c ? `${who}ara` : 'Ara';
+      if (/\bfoto/.test(f)) return p ? `${there}${its} fotoğraflarını çek` : 'Fotoğrafları çek';
+      if (/\btapu kayd/.test(f)) return p ? `${there}${its} tapu kaydını iste` : 'Tapu kaydını iste';
+      if (/\bsozlesme/.test(f)) return `Sözleşmeyi ${who}gönder`;
+      return '';
+    },
+    lead: /^((hey|lutfen),?\s*)?(NAME('?y?[ae] (soyle|de),?)?[,:]?\s*)?/i,
+  },
 };
 
 export function read(text: string, lang: Lang, now = new Date()): Reading {
@@ -156,7 +203,7 @@ export function read(text: string, lang: Lang, now = new Date()): Reading {
   out.who = said?.[1] ?? '';
   out.client = r.client(t, (w) => names.some(([k]) => k === w));
   const p = r.place(t);
-  if (p) out.place = `${cap(p.at)}, ${p.kind}`;
+  if (p) out.place = `${cap(p.at, lang)}, ${p.kind}`;
 
   // When: a day, an hour, or both.
   let days = r.day(f);
@@ -165,12 +212,12 @@ export function read(text: string, lang: Lang, now = new Date()): Reading {
   if (days === null && timed) days = 0;
   if (days !== null) {
     const d = new Date(now); d.setDate(now.getDate() + days);
-    const day = days === 0 ? r.today : days === 1 ? r.tomorrow : cap(`${r.days[d.getDay()]} ${d.getDate()}`);
+    const day = days === 0 ? r.today : days === 1 ? r.tomorrow : lang === 'tr' ? `${d.getDate()} ${r.days[d.getDay()]}` : cap(`${r.days[d.getDay()]} ${d.getDate()}`);
     out.when = timed ? `${day}, ${h.h}:${String(h.m).padStart(2, '0')}` : day;
   }
 
   // What: the verb decides the title; without one we know, the sentence itself.
   const lead = new RegExp(r.lead.source.replaceAll('NAME', said ? said[2].normalize('NFC') : '(?!)'), 'i');
-  out.task = r.task(f, out, p) || cap(t.slice((fold(t).length === t.length ? f : t).match(lead)![0].length).split(/[.;]/)[0].slice(0, 70));
+  out.task = r.task(f, out, p) || cap(t.slice((fold(t).length === t.length ? f : t).match(lead)![0].length).split(/[.;]/)[0].slice(0, 70), lang);
   return out;
 }
