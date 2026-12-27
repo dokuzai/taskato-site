@@ -88,6 +88,12 @@ export function blend(a: Shot, b: Shot, t: number): Frame {
   };
 }
 
+/** Where a point falls in a shot that isn't drawn yet: from -1 to 1, across and up. */
+export function look(s: Shot, p: V3, aspect: number): [number, number] {
+  const [x, y] = project(mul(perspective(s.fov, aspect, 1, 420, s.shift?.[0], s.shift?.[1]), lookAt(s.eye, s.look)), p);
+  return [x, y];
+}
+
 export type Add = (shape: Shape, p: V3, s: V3, c: V3, kind: number) => void;
 type Sign = { p: V3; w: number; h: number; /** place in the picture, in pixels */ uv: [number, number, number, number]; /** how much it shines at night */ lit: number };
 /** What moves in a town that has a building with its rooms open. */

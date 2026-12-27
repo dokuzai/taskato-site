@@ -1,6 +1,6 @@
 // The home page: one working day in a town. Scrolling moves the camera and the clock;
 // what is dictated in the first screen travels through the buildings as sound.
-import { City, blend, mistAt, onRoute, type Shot } from '../lib/city/engine';
+import { City, blend, look, mistAt, onRoute, type Shot } from '../lib/city/engine';
 import { at, CITY, type Place } from '../lib/city/town';
 import { clamp, smooth, type V3 } from '../lib/city/math';
 import { read, type Reading } from '../lib/dictation';
@@ -47,11 +47,40 @@ function moment(): Moment {
 /** On a wide screen the text sits on the left and the subject moves right; on a phone, above and below. */
 function framed(s: Shot, i: number): Shot {
   const first = i === 0;
-  const tall = innerHeight > innerWidth * 1.05;
-  if (!tall) return { ...s, shift: first ? [0.1, 0] : [0.3, 0.02] };
+  if (!stacked() && !tall()) return { ...s, shift: first ? [0.1, 0] : [0.3, 0.02] };
   const k = [1.05, 1.85, 1.3, 1.3, 1.7, 1.3][i]; // two people at once need more distance
   if (s === SHOTS[0] && CITY.aim) s = { ...s, look: [CITY.aim, s.look[1], s.look[2]] };
-  return { ...s, eye: s.look.map((l, i) => l + (s.eye[i] - l) * k) as V3, fov: s.fov * 1.12, shift: [0, i === 1 || i === 4 ? -0.12 : i === 5 ? -0.16 : first ? 0.06 : 0.02] };
+  s = { ...s, eye: s.look.map((l, i) => l + (s.eye[i] - l) * k) as V3, fov: s.fov * 1.12, shift: [0, i === 1 || i === 4 ? -0.12 : i === 5 ? -0.16 : first ? 0.06 : 0.02] };
+  return first ? s : between(s, i);
+}
+
+const tall = () => innerHeight > innerWidth * 1.05;
+/** The words are above the town and the card below it, as in the styles. */
+const stacked = () => tall() || innerWidth <= 820;
+
+/** Who has a pin in each part of the day, the one it is about first, and the arc between them. */
+const over = (a: V3, b: V3, q: number): V3 => [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q + Math.sin(q * Math.PI) * 9, a[2] + (b[2] - a[2]) * q];
+const PINNED: V3[][] = [[], [at('serrano'), at('oficina')], [at('goya'), ...[0, 0.25, 0.5, 0.75, 1].map(onRoute)], [at('goya')], [at('hortaleza'), at('oficina')], [at('direccion')]];
+const ARCS: V3[][] = PINNED.map((p, i) => (i === 1 || i === 4 ? [0.25, 0.5, 0.75].map((q) => over(p[0], p[1], q)) : []));
+const PIN = 66; // a pin and the point it stands on, in pixels
+
+/** Moves the picture up or down, and away if there is no other way, until the pins are in the space the words and the card leave. */
+function between(s: Shot, i: number, alone = false): Shot {
+  const words = chapters[i].querySelector<HTMLElement>('.tell')!, card = chapters[i].querySelector<HTMLElement>('.card')!;
+  const top = words.offsetTop + words.offsetHeight + 8, room = card.offsetTop - 6 - top, h = canvas.clientHeight;
+  if (room < PIN) return s; // no space at all: the pins stay hidden
+  const seen = (p: V3) => look(s, p, canvas.clientWidth / h), y = (p: V3) => (0.5 - seen(p)[1] * 0.5) * h;
+  const side = 1 - 60 / canvas.clientWidth, who = alone ? PINNED[i].slice(0, 1) : PINNED[i], across = who.map((p) => seen(p)[0]); // and not cut by the edge of the screen
+  const feet = who.map(y), arc = alone ? [] : ARCS[i].map(y), still = h * (0.5 - s.shift![1] * 0.5);
+  for (let away = 1; ; away += 0.05) {
+    const put = (v: number) => still + (v - still) / away;
+    const high = Math.min(...feet.map((v) => put(v) - PIN), ...arc.map(put)), low = Math.max(...feet.map(put));
+    if (away < 1.6 && (low - high > room || (Math.max(...across) - Math.min(...across)) / away > side * 2)) continue;
+    if (!alone && low - high > room) return between(s, i, true);
+    const move = clamp(0, top - high, top + room - low);
+    const x = clamp(0, -side - Math.min(...across) / away, side - Math.max(...across) / away);
+    return { ...s, fov: 2 * Math.atan(Math.tan(s.fov / 2) * away), shift: [rtl ? -x : x, s.shift![1] - (2 * move) / h] };
+  }
 }
 
 /* ---------- sound ---------- */
@@ -69,11 +98,25 @@ let mistNow = '';
 const settle = steady(stage);
 let last = 0, eased = -1, clock = 0;
 
-function pin(name: string, p: V3 | null) {
-  const el = pins[name], xy = p && city!.toScreen(p);
+const words = [...document.querySelectorAll<HTMLElement>('.chapter .tell, .chapter .card')];
+let taken: DOMRect[] = []; // where the words are in this picture
+
+/** False when the pin would have to stand on the words: then it isn't shown. */
+function pin(name: string, p: V3 | null): boolean {
+  const el = pins[name];
+  let xy = p && city!.toScreen(p);
+  let flip = false;
+  if (xy) {
+    const { x, y } = xy, wide = 31 + el.querySelector('span')!.offsetWidth;
+    const after = x + wide + 8 - innerWidth, before = wide + 8 - x; // how much of the name would be cut on each side
+    flip = rtl ? before <= 0 || before < after : after > 0 && before < after;
+    const room = el.classList.contains('in') ? 0 : 6, left = x - (flip ? wide : 24) - room, right = x + (flip ? 24 : wide) + room; // once hidden it needs more room to come back
+    if (taken.some((b) => left < b.right && right > b.left && y - 62 - room < b.bottom && y + room > b.top)) xy = null;
+  }
   el.classList.toggle('in', !!xy);
-  el.classList.toggle('flip', !!xy && (rtl ? xy.x > 230 : xy.x > innerWidth - 230));
+  el.classList.toggle('flip', flip);
   if (xy) el.style.transform = `translate(${xy.x.toFixed(1)}px,${xy.y.toFixed(1)}px)`;
+  return !!xy;
 }
 
 function frame(now: number, first: boolean) {
@@ -118,22 +161,23 @@ function frame(now: number, first: boolean) {
 
   // Pins and the arc from the office to whoever gets the task.
   const p = eased, near = !m.end;
-  pin('oficina', near && ((p > 0.6 && p < 1.45) || (p > 3.6 && p < 4.5)) ? at('oficina') : null);
+  taken = near && p > 0.5 ? words.map((w) => w.getBoundingClientRect()).filter((b) => b.bottom > 0 && b.top < innerHeight) : [];
+  const office = pin('oficina', near && ((p > 0.6 && p < 1.45) || (p > 3.6 && p < 4.5)) ? at('oficina') : null);
   pin('goya', near && p > 1.55 && p < 3.5 ? at('goya') : null);
   pin('encargo', near && p < 0.5 && since > 0.9 ? at('encargo') : null);
   if (innerWidth > 820) pins.encargo.classList.toggle('flip', !rtl); // away from the card
-  pin('carlos', near && p > 0.6 && p < 3.3 && walk < 0.995 ? (walk > 0 ? onRoute(walk) : at('serrano')) : null);
-  pin('hortaleza', near && p > 3.6 && p < 4.5 ? at('hortaleza') : null);
+  const carlos = pin('carlos', near && p > 0.6 && p < 3.3 && walk < 0.995 ? (walk > 0 ? onRoute(walk) : at('serrano')) : null);
+  const waiting = pin('hortaleza', near && p > 3.6 && p < 4.5 ? at('hortaleza') : null);
   pin('direccion', near && p > 4.55 ? at('direccion') : null);
 
   let a: Place | null = null, to: Place = 'goya', k = 0;
-  if (near && p > 0.6 && p < 1.4) { a = 'oficina'; to = 'serrano'; k = smooth(0.6, 0.95, p); }
-  else if (near && p > 3.65 && p < 4.4) { a = 'hortaleza'; to = 'oficina'; k = smooth(3.65, 3.95, p); }
+  if (office && carlos && p < 1.4) { a = 'oficina'; to = 'serrano'; k = smooth(0.6, 0.95, p); }
+  else if (office && waiting && p > 3.65 && p < 4.4) { a = 'hortaleza'; to = 'oficina'; k = smooth(3.65, 3.95, p); }
   arc.classList.toggle('wait', a === 'hortaleza');
   if (a && k > 0) {
     const A = at(a), B = at(to), n = 28, pts: string[] = [];
     for (let j = 0; j <= n * k; j++) {
-      const q = j / n, xy = city.toScreen([A[0] + (B[0] - A[0]) * q, A[1] + (B[1] - A[1]) * q + Math.sin(q * Math.PI) * 9, A[2] + (B[2] - A[2]) * q]);
+      const q = j / n, xy = city.toScreen(over(A, B, q));
       if (xy) pts.push(`${xy.x.toFixed(1)} ${xy.y.toFixed(1)}`);
     }
     arc.setAttribute('d', pts.length > 1 ? 'M' + pts.join('L') : '');
