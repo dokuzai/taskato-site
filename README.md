@@ -35,7 +35,7 @@ Para añadir un idioma: `src/i18n/lang.ts`, un diccionario, sus rutas, sus texto
 
 La versión para otros negocios, que empieza por el alojamiento, vive en `/pro/`, `/en/pro/` y `/it/pro/` (los idiomas de la app). Todo lo suyo está en `src/pro/`; comparte motor 3D, formulario y textos legales con el resto.
 
-- `routes.ts` (direcciones), `text.ts` (todos los textos), `plan.ts` (las cuentas del día de cambio y el estado de las casas a cada hora), `Layout.astro`, `Home.astro`, `Contact.astro`, `Thanks.astro`, `home.ts`, `pro.css`.
+- `routes.ts` (direcciones), `text.ts` (todos los textos), `plan.ts` (las cuentas del cambio de huéspedes), `day.ts` (quién está dónde y cómo está cada apartamento a cada hora: solo números, con pruebas), `hotel.ts` (el edificio abierto por delante y lo que se mueve dentro), `look.ts`, `scene.ts`, `Layout.astro`, `Home.astro`, `Contact.astro`, `Thanks.astro`, `home.ts` (portada), `still.ts` (el edificio detrás de contacto y gracias), `pro.css`.
 - El pueblo de la bahía es inventado: `src/lib/city/bay.ts`, activado con `data-town="bay"` en `<html>`.
 - **No está abierto al público**: la página lo dice y separa «Ya funciona» de «En construcción» (`state` en `text.ts`). Al terminar algo, moverlo de una lista a la otra. No hay precio decidido.
 - El formulario envía `product=pro`: los correos dicen «Taskato Pro».

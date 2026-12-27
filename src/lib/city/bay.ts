@@ -1,7 +1,9 @@
 import { hex, KIND, shore, type City, type Kit } from './cities';
 import type { V3 } from './math';
+import { own } from './own';
+import { shell } from '../../pro/hotel';
 
-// The town of Taskato Pro: a village on a bay, invented, with its houses on terraces above the beach.
+// The town of Taskato Pro: a building open at the front (src/pro/hotel.ts) and behind it a village on a bay, invented, with its houses on terraces above the beach.
 // Unlike the cities it has no streets: the ground rises with the distance from the water.
 const CELL = 9, STEP = 2.5;
 const all = (...h: string[]) => h.map(hex);
@@ -9,15 +11,8 @@ const all = (...h: string[]) => h.map(hex);
 /** Height of the ground of a terrace, from its centre. */
 const ground = (x: number, z: number) => { const d = shore(9, x, z); return d < 10 ? 0 : 0.35 + Math.min(9, Math.floor((d - 10) / 7)) * STEP; };
 
-/** The houses of the story: column and row of their terrace, and floors. */
-export const HOUSES = [
-  { c: [0, -2], n: 3 }, { c: [3, -3], n: 2 }, { c: [-2, -4], n: 3 }, { c: [5, -5], n: 3 },
-  { c: [1, -5], n: 2 }, { c: [-1, -6], n: 2 }, { c: [3, -7], n: 3 }, { c: [4, -2], n: 2 },
-] as const;
 const FLOOR = 1.25;
 const centre = ([i, j]: readonly [number, number]): [number, number] => [i * CELL, j * CELL + 9];
-/** The middle of the roof of each house, where its pin stands. */
-export const roofOf = (i: number): [number, number] => { const [x, z] = centre(HOUSES[i].c); return [x - 0.6, z - 1.2]; };
 
 const WHITE = all('#FFFFFF', '#FFFFFF', '#FFFBF2', '#FFF4E0', '#FBE9CF', '#F9DDC4'), TILE = all('#E0A07C', '#D99570', '#E6AF8C');
 const FLAT = all('#FFFFFF', '#F6F1E6', '#FBF6EC'), OLIVE = all('#8FAE84', '#7FA67A', '#9DB98F'), PINK = all('#E77FB0', '#EE9CC0');
@@ -27,40 +22,34 @@ function build({ add, tree, rnd }: Kit) {
   const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
   const olive = (x: number, y: number, z: number, k = 1) => {
     add('box', [x, y, z], [0.2 * k, 0.9 * k, 0.2 * k], hex('#9C8468'), KIND.tree);
-    add('ball', [x, y + 1.35 * k, z], [0.95 * k, 0.75 * k, 0.95 * k], pick(OLIVE), KIND.tree);
+    add('puff', [x, y + 1.35 * k, z], [0.95 * k, 0.75 * k, 0.95 * k], pick(OLIVE), KIND.tree);
   };
-  const cypress = (x: number, y: number, z: number, k = 1) => add('ball', [x, y + 1.9 * k, z], [0.45 * k, 2.1 * k, 0.45 * k], hex('#4F8B66'), KIND.tree);
-  const flowers = (x: number, y: number, z: number) => { add('ball', [x, y + 0.45, z], [0.75, 0.55, 0.5], pick(PINK), KIND.tree); add('ball', [x + 0.7, y + 0.3, z + 0.1], [0.5, 0.4, 0.4], pick(PINK), KIND.tree); };
+  const cypress = (x: number, y: number, z: number, k = 1) => add('puff', [x, y + 1.9 * k, z], [0.45 * k, 2.1 * k, 0.45 * k], hex('#4F8B66'), KIND.tree);
+  const flowers = (x: number, y: number, z: number) => { add('puff', [x, y + 0.45, z], [0.75, 0.55, 0.5], pick(PINK), KIND.tree); add('puff', [x + 0.7, y + 0.3, z + 0.1], [0.5, 0.4, 0.4], pick(PINK), KIND.tree); };
 
-  const house = (x: number, y: number, z: number, n: number, told = false) => {
-    const w = told ? 5.6 : 4 + rnd() * 1.8, d = 4 + rnd() * 0.8, h = n * FLOOR, wall = told ? hex('#FFFFFF') : pick(WHITE);
+  const house = (x: number, y: number, z: number, n: number) => {
+    const w = 4 + rnd() * 1.8, d = 4 + rnd() * 0.8, h = n * FLOOR, wall = pick(WHITE);
     add('box', [x, y, z], [w, h, d], wall, KIND.wall);
-    if (told || rnd() < 0.6) {
+    if (rnd() < 0.45) {
       add('box', [x, y + h, z], [w + 0.14, 0.28, d + 0.14], pick(FLAT), KIND.roof);
-      if (!told) add('box', [x + w * 0.22, y + h + 0.28, z - d * 0.2], [1.3, 0.9, 1.3], wall, KIND.roof);
+      add('box', [x + w * 0.22, y + h + 0.28, z - d * 0.2], [1.3, 0.9, 1.3], wall, KIND.roof);
     } else add(w > d ? 'gableX' : 'gableZ', [x, y + h, z], [w + 0.4, 1.1, d + 0.4], pick(TILE), KIND.roof);
     // A lower wing with its terrace on top.
-    const s = told ? 1 : rnd() < 0.5 ? -1 : 1;
-    if (told || rnd() < 0.7) {
+    const s = rnd() < 0.5 ? -1 : 1;
+    if (rnd() < 0.7) {
       add('box', [x + s * (w / 2 + 0.85), y, z + 0.5], [1.7, FLOOR, d - 1], wall, KIND.wall);
       add('box', [x + s * (w / 2 + 0.85), y + FLOOR, z + 0.5], [1.8, 0.2, d - 0.9], pick(FLAT), KIND.roof);
     }
     if (rnd() < 0.65) flowers(x - s * w * 0.3, y, z + d / 2 + 0.45);
-    if (told) { // a pool in front, so the houses of the story are easy to find
-      add('box', [x + 0.2, y, z + d / 2 + 1.15], [3.6, 0.1, 1.5], hex('#FFFFFF'), KIND.stone);
-      add('box', [x + 0.2, y + 0.04, z + d / 2 + 1.15], [3.1, 0.1, 1.05], hex('#4CC4DC'), KIND.stone);
-    }
   };
 
-  const told = new Map(HOUSES.map((h) => [h.c.join(), h.n as number]));
+  shell({ add, tree, rnd });
   const church = '-3,-7';
   for (let j = 0; j >= -14; j--) for (let i = -11; i <= 13; i++) {
     const [x, z] = centre([i, j]), y = ground(x, z), key = `${i},${j}`;
-    if (!y) continue;
+    if (!y || (j === -1 && i >= -1 && i <= 3)) continue; // the building of the story and its terrace
     add('box', [x, 0, z], [CELL, y - 0.12, CELL], pick(STONE), KIND.stone);
-    add('box', [x, y - 0.12, z], [CELL, 0.12, CELL], told.has(key) ? hex('#EFE8D8') : pick(GRASS), KIND.stone);
-    const n = told.get(key);
-    if (n) { house(x - 0.6, y, z - 1.2, n, true); cypress(x - 3.9, y, z - 2, 0.9); olive(x + 3.6, y, z + 2.9, 0.8); continue; }
+    add('box', [x, y - 0.12, z], [CELL, 0.12, CELL], pick(GRASS), KIND.stone);
     if (key === church) {
       add('box', [x + 0.8, y, z], [4.4, 3.6, 6.4], hex('#FFF8EA'), KIND.stone); add('gableZ', [x + 0.8, y + 3.6, z], [4.9, 1.5, 6.8], TILE[0], KIND.stone);
       add('box', [x - 2.4, y, z + 1.8], [2, 7.2, 2], hex('#FFFFFF'), KIND.stone); add('box', [x - 2.4, y + 7.2, z + 1.8], [2, 2, 2], hex('#FFFFFF'), KIND.arches);
@@ -68,7 +57,7 @@ function build({ add, tree, rnd }: Kit) {
       cypress(x + 3.9, y, z + 3, 1.2); continue;
     }
     // Houses crowd above the beach and thin out up the hill, into olive groves.
-    if (rnd() < (j > -9 && i > -7 ? 0.74 : 0.16)) {
+    if (rnd() < (j > -9 && i > -7 ? 0.86 : 0.22)) {
       const n = rnd() < 0.3 ? 3 : 2;
       house(x + (rnd() - 0.5) * 1.6, y, z - 0.8 + (rnd() - 0.5), n);
       if (rnd() < 0.6) olive(x + 3.7, y, z + 2.6 + rnd(), 0.75 + rnd() * 0.3);
@@ -80,8 +69,8 @@ function build({ add, tree, rnd }: Kit) {
   const PAR = all('#FFFFFF', '#FFFFFF', '#F9CF62', '#5DB5D6');
   for (let x = -44; x < 100; x += 3.1) for (const [away, what] of [[8.8, 'palm'], [5.4, 'shade'], [3.4, 'shade']] as const) {
     let z = 30; while (shore(9, x, z) < away && z > -90) z -= 0.4;
-    if (what === 'palm') { if (rnd() < 0.5) tree(x, z, 1 + rnd() * 0.3, 'palm'); continue; }
-    if (rnd() < 0.25) continue;
+    if (what === 'palm') { if (rnd() < 0.5 && (x < -6 || x > 32)) tree(x, z, 1 + rnd() * 0.3, 'palm'); continue; }
+    if (rnd() < 0.25 || (z < 9.6 && x > -4 && x < 30)) continue;
     const px = x + rnd() * 0.7;
     add('box', [px, 0.05, z], [0.09, 1.1, 0.09], hex('#EFE6D6'), KIND.stone); add('cone', [px, 0.95, z], [1.7, 0.5, 1.7], pick(PAR), KIND.stone);
     add('box', [px + 1, 0.05, z + 0.3], [0.5, 0.16, 1.2], hex('#FFFFFF'), KIND.stone);
@@ -103,5 +92,6 @@ function build({ add, tree, rnd }: Kit) {
 
 export const BAY: City = {
   walls: WHITE, roofs: TILE, flats: FLAT, leaves: all('#5FAE6E', '#79BC72', '#4C9C66'), trees: ['palm'], flat: 1, chimneys: 0, height: () => 3, cars: [],
-  blind: hex('#5E93B8'), blindTint: 0.65, water: 9, haze: 0.5, told: hex('#FFFFFF'), clear: [], monuments: () => {}, build,
+  blind: hex('#5E93B8'), blindTint: 0.65, water: 9, haze: 0.5, told: hex('#FFFFFF'), clear: [], monuments: () => {}, build, rooms: true,
 };
+own.city = BAY;

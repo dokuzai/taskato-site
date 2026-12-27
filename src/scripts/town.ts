@@ -1,13 +1,15 @@
 // The town behind the inner pages. Each [data-view] section is a place and an hour; what covers the town hides the move.
 import { City, blend, mistAt, type Frame, type Shot } from '../lib/city/engine';
 import { at, onRoof, type Place } from '../lib/city/town';
-import { lerp, mix3, type V3 } from '../lib/city/math';
+import { clamp, lerp, mix3, type V3 } from '../lib/city/math';
 import { calm, header, run, steady } from './stage';
 
-export type View = { wide: Shot; tall?: Partial<Shot> };
+export type View = { wide: Shot; tall?: Partial<Shot>; /** where the camera has got to by the end of the section */ to?: { wide: Partial<Shot>; tall?: Partial<Shot> }; /** On a phone: from where to where the town is free of words, in pixels; what the camera looks at goes in the middle. */ gap?: () => [number, number] };
+/** What a page adds to each picture: `f` can still be changed, `far` is how much of the section has gone by. */
+export type Each = (city: City, f: Frame, name: string, far: number, dt: number) => void;
 const root = document.documentElement, rtl = root.dir === 'rtl';
 
-export function town(views: Record<string, View>) {
+export function town(views: Record<string, View>, each?: Each) {
   const stage = document.querySelector<HTMLElement>('[data-stage]')!, canvas = stage.querySelector('canvas')!;
   const sections = [...document.querySelectorAll<HTMLElement>('[data-view]')];
   const pins = [...document.querySelectorAll<HTMLElement>('[data-pin]')].map((el) => {
@@ -18,9 +20,13 @@ export function town(views: Record<string, View>) {
   try { city = new City(canvas); for (const p of pins) if (p.el.dataset.pin!.includes(',')) p.at = onRoof(p.at); } catch { root.classList.add('no-city'); header(); }
 
   const narrow = () => innerHeight > innerWidth * 1.05 || innerWidth <= 820;
-  const shotOf = (name: string): Frame => {
+  const shotOf = (name: string, far: number): Frame => {
     const v = views[name], s: Shot = narrow() ? { ...v.wide, shift: [0, 0], ...v.tall } : v.wide;
-    const f = { ...blend(s, s, 0), lit: s.lit };
+    const f = { ...blend(s, v.to ? { ...s, ...(narrow() ? v.to.tall ?? v.to.wide : v.to.wide) } : s, v.to ? far : 0), lit: s.lit }, room = narrow() ? v.gap?.() : null;
+    if (room) {
+      const h = canvas.clientHeight; f.shift = [0, 1 - (room[0] + room[1]) / h];
+      f.fov = 2 * Math.atan(Math.tan(f.fov / 2) * clamp((0.36 * h) / Math.max(1, room[1] - room[0]), 1, 1.3));
+    }
     // The pins spread to the right of what the camera looks at: with the text on that side they need more room.
     if (rtl && !narrow()) f.shift[0] = Math.max(-0.5, f.shift[0] - 0.14);
     return f;
@@ -39,7 +45,7 @@ export function town(views: Record<string, View>) {
     const dt = Math.min(100, time - last); last = time;
     if (!calm) clock += dt / 1000;
 
-    const name = seen.el.dataset.view!, want = shotOf(name);
+    const name = seen.el.dataset.view!, far = clamp(-seen.b.top / Math.max(1, seen.b.height - innerHeight)), want = shotOf(name, far);
     let gap = 0;
     if (!now || calm || !was) now = want;
     else {
@@ -55,11 +61,12 @@ export function town(views: Record<string, View>) {
     was = name;
     const f: Frame = { ...now, eye: [...now.eye] };
     if (!calm) { f.eye[0] += Math.sin(clock * 0.13) * 0.7; f.eye[1] += Math.sin(clock * 0.17) * 0.35; } // the camera breathes a little
+    each?.(city, f, name, far, dt);
     city.draw(f, clock);
 
     const m = mistAt(f.hour);
     if (m.color !== mist) root.style.setProperty('--mist', mist = m.color);
-    root.classList.toggle('night', m.dark);
+    if (root.classList.contains('night') !== m.dark) { root.classList.toggle('night', m.dark); header(); }
     // A bubble on a tall roof must not cover the words: on a phone they stand above the town, elsewhere beside it.
     const words = seen.el.querySelector('.lead')?.getBoundingClientRect(), above = narrow();
     for (const p of pins) {

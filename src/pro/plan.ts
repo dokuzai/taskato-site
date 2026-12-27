@@ -8,8 +8,3 @@ export function plan(out: number, two = false): Plan {
 export const clock = (h: number) => `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
 /** Where an hour falls along the drawn day, in percent. */
 export const along = (h: number) => ((h - OPEN) / (CLOSE - OPEN)) * 100;
-
-/** The eight houses hour by hour: g guests in, o leaving, c being cleaned, r ready. One letter per house, as in HOUSES (bay.ts). */
-export const DAY = ['ogogoggo', 'cgcgoggc', 'rgcgcggr', 'ggrgrggr', 'gggggggg'];
-/** Which houses each hour talks about. */
-export const TALK = [[0, 2, 4, 7], [4], [2], [0], []];

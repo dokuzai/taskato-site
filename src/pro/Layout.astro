@@ -63,8 +63,8 @@ const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, 
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={c.menu}><i></i><i></i></button>
     </header>
     <main id="main" tabindex="-1">
-      <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}</style></noscript>
-      <div class="stage" data-stage style={`--poster:url(${img('pro/bay.webp')})`} aria-hidden="true"><canvas></canvas><div class="mist"></div></div>
+      <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}.dial{display:none!important}</style></noscript>
+      <div class="stage" data-stage data-sign={p.yours.first} style={`--poster:url(${img('pro/bay.webp')})`} aria-hidden="true"><canvas></canvas><div class="mist"></div>{id === 'home' && <svg class="arcs"><path data-arc /></svg>}</div>
       <slot />
     </main>
     <footer class="foot">

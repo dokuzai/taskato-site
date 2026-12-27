@@ -13,10 +13,12 @@ export type ProText = {
     title: string; move: string; out: string; clean: string; prep: string; arrive: string;
     live: { early: string; exact: string; late: string; both: string; add: string; alone: string; one: string; two: string };
   };
-  states: { g: string; o: string; c: string; r: string }; house: string; houses: string[]; board: string; example: string;
+  /** The day under the visitor's finger. `crew`: whoever cleans, welcomes, runs the place, and cleans too. */
+  dial: { title: string; hour: string; play: string; pause: string; counts: Record<'g' | 'o' | 'c' | 'r', string>; tips: Record<'g' | 'o' | 'c' | 'r', string> };
+  crew: [string, string, string, string];
   hours: [Hour, Hour, Hour, Hour, Hour];
   all: string;
-  yours: { h2: string; lead: string; name: string; first: string; colour: string; colours: string[]; trade: string; today: string; who: string; confirm: string; later: string; trades: Trade[] };
+  yours: { h2: string; lead: string; name: string; first: string; sign: string; colour: string; colours: string[]; trade: string; today: string; who: string; confirm: string; later: string; trades: Trade[] };
   state: { h2: string; lead: string; done: [string, string[]]; doing: [string, string[]] };
   faq: { h2: string; items: [string, string][] };
   end: { h2: string; lead: string };
@@ -34,19 +36,24 @@ const es: ProText = {
   hero: { h1: ['Salen a las 11.', 'Entran a las 15.'], lead: 'En medio: limpiezas, llaves y bienvenidas. Taskato Pro le da cada trabajo a la persona adecuada y lo mueve todo a la vez cuando cambia la hora.', try: 'Pruébalo con nosotros', see: 'Mira un sábado', soon: 'En preparación. Buscamos los primeros alojamientos.' },
   plan: {
     title: '¿Los huéspedes salen más tarde?', move: 'Mueve la hora de salida', out: 'Salida', clean: 'Limpieza', prep: 'Llaves y bienvenida', arrive: 'Llegan',
-    live: { early: 'Lista a las {t}, {n} minutos antes de los huéspedes.', exact: 'Lista a las {t}, justo a tiempo.', late: 'Lista a las {t}: los huéspedes esperarían {n} minutos.', both: 'Ni entre dos: lista a las {t}. Mejor avisar a los huéspedes.', add: 'Que vaya también Marco', alone: 'Con Julia basta', one: 'Julia', two: 'Julia y Marco' },
+    live: { early: 'Listo a las {t}, {n} minutos antes de los huéspedes.', exact: 'Listo a las {t}, justo a tiempo.', late: 'Listo a las {t}: los huéspedes esperarían {n} minutos.', both: 'Ni entre dos: listo a las {t}. Mejor avisar a los huéspedes.', add: 'Que vaya también Marco', alone: 'Solo Julia', one: 'Julia', two: 'Julia y Marco' },
   },
-  states: { g: 'Ocupada', o: 'Salen hoy', c: 'Limpieza', r: 'Lista' }, house: 'Casa {name}', houses: ['Limón', 'Olivo', 'Higo', 'Mirto', 'Salvia', 'Tomillo', 'Laurel', 'Menta'], board: 'Las ocho casas a esta hora', example: 'Personas y casas de ejemplo.',
+  dial: {
+    title: 'Mueve el sábado', hour: 'Hora del día', play: 'Que pase el día', pause: 'Pausa',
+    counts: { g: 'con huéspedes', o: 'salen hoy', c: 'en limpieza', r: 'listos' },
+    tips: { g: 'Con huéspedes', o: 'Salen a las {t}', c: '{who} limpia. Listo a las {t}', r: 'Listo. Llegan a las {t}' },
+  },
+  crew: ['Julia', 'Marco', 'Elena', 'Sara'],
   hours: [
-    { time: '8:10', h2: 'Cada uno sabe lo suyo', p: 'Cuatro salidas y cuatro llegadas. Cada una tiene su limpieza, su hora y un nombre. Nadie pregunta «¿y yo qué hago?».', card: { title: 'La mañana de Julia', rows: [['Salida, Menta', '10:00'], ['Limpieza, Menta', '10:15'], ['Limpieza, Limón', '11:15']] } },
-    { time: '11:20', h2: 'Primero salen, luego se limpia', p: 'En Salvia los huéspedes siguen dentro. La limpieza está enlazada a la salida y no se puede cerrar antes de tiempo.', card: { title: 'Casa Salvia', rows: [['Salida', 'Con retraso', 'wait'], ['Limpieza, Marco', 'Espera a la salida', 'wait']] } },
-    { time: '12:40', h2: '«El grifo gotea»', p: 'Hoy Elena, que dirige, también limpia. Ve el grifo, lo dice en voz alta y sigue. La tarea ya tiene casa, persona y hora.', card: { title: 'Elena dicta', quote: '«En Higo gotea el grifo del baño, que pase Marco antes de las tres»', rows: [['Arreglar el grifo', 'Marco, 15:00', 'done']] } },
-    { time: '15:10', h2: 'Quien recibe ya lo sabe todo', p: 'La dirección, dónde están las llaves, cuántos llegan y a qué hora: está dentro de la tarea, no en un chat de hace tres días.', card: { title: 'Check-in, Casa Limón', rows: [['Huéspedes', '4, llegan a las 15:30'], ['Llaves', 'Cajetín junto a la puerta'], ['Recibe', 'Marco']] } },
-    { time: '22:00', h2: 'Ocho casas con luz', p: 'Elena mira el día en un minuto: qué se ha hecho, quién lo ha hecho y qué queda para mañana.', card: { title: 'Sábado', rows: [['Hechas', '16', 'done'], ['Para mañana', '1']], note: 'Personas y casas de ejemplo.' } },
+    { time: '8:10', h2: 'Cada uno sabe lo suyo', p: 'Cuatro salidas y cuatro llegadas. Mientras Marco sirve el desayuno, cada trabajo del día ya tiene una hora y un nombre.', card: { title: 'La mañana de Marco', rows: [['Desayuno', '8:00'], ['Recepción', '10:30'], ['Entrega de llaves, 102', '14:30']] } },
+    { time: '11:20', h2: 'Primero salen, luego se limpia', p: 'En el 204 han pedido salir más tarde. Mueve la salida: la limpieza y las llaves van detrás.', card: { title: 'Apartamento 204', rows: [] } },
+    { time: '12:40', h2: '«El grifo gotea»', p: 'Elena dirige, y hoy también limpia. Ve el grifo del 303, lo dice en voz alta y sigue con lo suyo. A Marco le llega abajo.', card: { title: 'Elena dicta', quote: '«En el 303 gotea el grifo del baño, que pase Marco antes de las tres»', rows: [['Arreglar el grifo, 303', 'Marco, 14:00', 'done']] } },
+    { time: '15:10', h2: 'Quien recibe ya lo sabe todo', p: 'Cuántos son, dónde están las llaves y si el apartamento está listo: está dentro de la tarea, no en un chat de hace tres días.', card: { title: 'Check-in, 204', rows: [['Huéspedes', '2, llegan a las 15:00'], ['Llaves', 'Panel de recepción'], ['Recibe', 'Marco']] } },
+    { time: '22:00', h2: 'Todas las luces encendidas', p: 'Elena sube a la terraza y mira el día en un minuto: qué se ha hecho, quién lo ha hecho y qué queda para mañana.', card: { title: 'Sábado', rows: [['Hechas', '16', 'done'], ['Para mañana', '1']], note: 'Personas y apartamentos de ejemplo.' } },
   ],
   all: 'En un alojamiento pequeño, quien hace el check-in también <strong>prepara el desayuno</strong>. Y quien dirige, si hace falta, <strong>coge la aspiradora</strong>. Taskato Pro no te obliga a elegir: quien dirige lo ve todo y <strong>tiene sus tareas, como los demás</strong>.',
   yours: {
-    h2: 'Con tu nombre, a tu manera', lead: 'Empezamos por el alojamiento. Los demás oficios vienen después, y cada uno trae los datos que necesita.', name: 'Cómo se llama tu negocio', first: 'Casas del Puerto', colour: 'Tu color', colours: ['Azul', 'Verde', 'Violeta', 'Ocre', 'Tinta'], trade: 'A qué te dedicas', today: 'Hoy', who: 'Para ti, 11:15', confirm: 'Hecha', later: 'Más tarde',
+    h2: 'Con tu nombre, a tu manera', lead: 'Empezamos por el alojamiento. Los demás oficios vienen después, y cada uno trae los datos que necesita.', name: 'Cómo se llama tu negocio', first: 'Casas del Puerto', sign: 'Escríbelo y mira la azotea.', colour: 'Tu color', colours: ['Azul', 'Verde', 'Violeta', 'Ocre', 'Tinta'], trade: 'A qué te dedicas', today: 'Hoy', who: 'Para ti, 11:15', confirm: 'Hecha', later: 'Más tarde',
     trades: [
       { name: 'Apartamentos turísticos', task: 'Limpiar y cambiar las sábanas', fields: [['Casa', 'Limón'], ['Huéspedes', '4'], ['Llaves', 'Cajetín junto a la puerta']] },
       { name: 'Hotel', task: 'Preparar la habitación', fields: [['Habitación', '204'], ['Huésped', 'Familia Ortega'], ['Departamento', 'Pisos']] },
@@ -87,19 +94,24 @@ const en: ProText = {
   hero: { h1: ['Out by 11.', 'In from 3.'], lead: 'In between: cleaning, keys and welcomes. Taskato Pro gives each job to the right person and moves everything together when the time changes.', try: 'Try it with us', see: 'Watch a Saturday', soon: 'In the making. We’re looking for the first places.' },
   plan: {
     title: 'Guests leaving late?', move: 'Move the check-out time', out: 'Check-out', clean: 'Cleaning', prep: 'Keys and welcome', arrive: 'Guests in',
-    live: { early: 'Ready at {t}, {n} minutes before the guests.', exact: 'Ready at {t}, just in time.', late: 'Ready at {t}: the guests would wait {n} minutes.', both: 'Even with two, ready at {t}. Better let the guests know.', add: 'Send Mark too', alone: 'Julia is enough', one: 'Julia', two: 'Julia and Mark' },
+    live: { early: 'Ready at {t}, {n} minutes before the guests.', exact: 'Ready at {t}, just in time.', late: 'Ready at {t}: the guests would wait {n} minutes.', both: 'Even with two, ready at {t}. Better let the guests know.', add: 'Send Mark too', alone: 'Just Julia', one: 'Julia', two: 'Julia and Mark' },
   },
-  states: { g: 'Guests in', o: 'Leaving', c: 'Cleaning', r: 'Ready' }, house: '{name} House', houses: ['Lemon', 'Olive', 'Fig', 'Myrtle', 'Sage', 'Thyme', 'Laurel', 'Mint'], board: 'The eight houses at this hour', example: 'People and houses are examples.',
+  dial: {
+    title: 'Drag the Saturday', hour: 'Time of day', play: 'Let the day run', pause: 'Pause',
+    counts: { g: 'with guests', o: 'leaving today', c: 'being cleaned', r: 'ready' },
+    tips: { g: 'Guests in', o: 'Leaving at {t}', c: '{who} is cleaning. Ready at {t}', r: 'Ready. Guests at {t}' },
+  },
+  crew: ['Julia', 'Mark', 'Ellen', 'Sara'],
   hours: [
-    { time: '8:10', h2: 'Everyone knows their part', p: 'Four check-outs, four arrivals. Each has its clean, its time and a name on it. Nobody has to ask “what am I doing today?”.', card: { title: 'Julia’s morning', rows: [['Check-out, Mint', '10:00'], ['Cleaning, Mint', '10:15'], ['Cleaning, Lemon', '11:15']] } },
-    { time: '11:20', h2: 'They leave first, then we clean', p: 'At Sage House the guests are still inside. The clean is linked to the check-out and can’t be closed before it.', card: { title: 'Sage House', rows: [['Check-out', 'Running late', 'wait'], ['Cleaning, Mark', 'Waiting for check-out', 'wait']] } },
-    { time: '12:40', h2: '“The tap is dripping”', p: 'Ellen runs the place, and today she’s cleaning too. She sees the tap, says so out loud and carries on. The job already has a house, a person and a time.', card: { title: 'Ellen dictates', quote: '“The bathroom tap at Fig is dripping, ask Mark to stop by before three”', rows: [['Fix the tap', 'Mark, 15:00', 'done']] } },
-    { time: '15:10', h2: 'Whoever welcomes them knows it all', p: 'The address, where the keys are, how many are coming and when: it’s inside the task, not in a chat from three days ago.', card: { title: 'Check-in, Lemon House', rows: [['Guests', '4, arriving at 15:30'], ['Keys', 'Key box by the door'], ['Welcomed by', 'Mark']] } },
-    { time: '22:00', h2: 'Eight houses, lights on', p: 'Ellen looks over the day in a minute: what got done, who did it and what’s left for tomorrow.', card: { title: 'Saturday', rows: [['Done', '16', 'done'], ['For tomorrow', '1']], note: 'People and houses are examples.' } },
+    { time: '8:10', h2: 'Everyone knows their part', p: 'Four check-outs and four check-ins. While Mark serves breakfast, every job of the day already has a time and a name.', card: { title: 'Mark’s morning', rows: [['Breakfast', '8:00'], ['Front desk', '10:30'], ['Hand over keys, 102', '14:30']] } },
+    { time: '11:20', h2: 'They leave first, then we clean', p: 'Flat 204 asked to leave later. Move the check-out: the cleaning and the keys follow.', card: { title: 'Flat 204', rows: [] } },
+    { time: '12:40', h2: '“The tap is dripping”', p: 'Ellen runs the place, and today she’s cleaning too. She sees the tap in 303, says so out loud and carries on. Mark gets it downstairs.', card: { title: 'Ellen dictates', quote: '“The bathroom tap in 303 is dripping, ask Mark to stop by before three”', rows: [['Fix the tap, 303', 'Mark, 14:00', 'done']] } },
+    { time: '15:10', h2: 'Whoever welcomes them knows it all', p: 'How many they are, where the keys are and whether the flat is ready: it’s inside the task, not in a chat from three days ago.', card: { title: 'Check-in, 204', rows: [['Guests', '2, arriving at 15:00'], ['Keys', 'Board at the desk'], ['Welcomed by', 'Mark']] } },
+    { time: '22:00', h2: 'Every light is on', p: 'Ellen goes up to the roof and looks over the day in a minute: what got done, who did it and what’s left for tomorrow.', card: { title: 'Saturday', rows: [['Done', '16', 'done'], ['For tomorrow', '1']], note: 'People and flats are examples.' } },
   ],
   all: 'In a small place, whoever does check-in also <strong>makes breakfast</strong>. And whoever runs it will, if needed, <strong>pick up the vacuum</strong>. Taskato Pro doesn’t make you choose: the manager sees everything and <strong>has tasks of their own, like everyone else</strong>.',
   yours: {
-    h2: 'Your name, your way', lead: 'We’re starting with hospitality. Other trades come next, each with the details it needs.', name: 'What’s your business called?', first: 'Harbour Homes', colour: 'Your colour', colours: ['Blue', 'Green', 'Violet', 'Ochre', 'Ink'], trade: 'What do you do?', today: 'Today', who: 'For you, 11:15', confirm: 'Done', later: 'Later',
+    h2: 'Your name, your way', lead: 'We’re starting with hospitality. Other trades come next, each with the details it needs.', name: 'What’s your business called?', first: 'Harbour Homes', sign: 'Type it and look at the roof.', colour: 'Your colour', colours: ['Blue', 'Green', 'Violet', 'Ochre', 'Ink'], trade: 'What do you do?', today: 'Today', who: 'For you, 11:15', confirm: 'Done', later: 'Later',
     trades: [
       { name: 'Holiday homes', task: 'Clean and change the sheets', fields: [['House', 'Lemon'], ['Guests', '4'], ['Keys', 'Key box by the door']] },
       { name: 'Hotel', task: 'Get the room ready', fields: [['Room', '204'], ['Guest', 'The Taylors'], ['Department', 'Housekeeping']] },
@@ -140,19 +152,24 @@ const it: ProText = {
   hero: { h1: ['Escono alle 11.', 'Entrano alle 15.'], lead: 'In mezzo ci sono pulizie, chiavi e accoglienza. Taskato Pro dà ogni lavoro alla persona giusta e sposta tutto insieme quando cambia l’orario.', try: 'Provalo con noi', see: 'Guarda un sabato', soon: 'In preparazione. Cerchiamo le prime strutture.' },
   plan: {
     title: 'Gli ospiti escono più tardi?', move: 'Sposta l’ora di uscita', out: 'Uscita', clean: 'Pulizia', prep: 'Chiavi e benvenuto', arrive: 'Arrivano',
-    live: { early: 'Pronta alle {t}, {n} minuti prima degli ospiti.', exact: 'Pronta alle {t}, giusto in tempo.', late: 'Pronta alle {t}: gli ospiti aspetterebbero {n} minuti.', both: 'Anche in due, pronta alle {t}. Meglio avvisare gli ospiti.', add: 'Manda anche Marco', alone: 'Basta Giulia', one: 'Giulia', two: 'Giulia e Marco' },
+    live: { early: 'Pronto alle {t}, {n} minuti prima degli ospiti.', exact: 'Pronto alle {t}, giusto in tempo.', late: 'Pronto alle {t}: gli ospiti aspetterebbero {n} minuti.', both: 'Anche in due, pronto alle {t}. Meglio avvisare gli ospiti.', add: 'Manda anche Marco', alone: 'Solo Giulia', one: 'Giulia', two: 'Giulia e Marco' },
   },
-  states: { g: 'Ospiti', o: 'In uscita', c: 'Pulizia', r: 'Pronta' }, house: 'Casa {name}', houses: ['Limone', 'Olivo', 'Fico', 'Mirto', 'Salvia', 'Timo', 'Alloro', 'Menta'], board: 'Le otto case a quest’ora', example: 'Persone e case di esempio.',
+  dial: {
+    title: 'Trascina il sabato', hour: 'Ora del giorno', play: 'Fai scorrere il giorno', pause: 'Pausa',
+    counts: { g: 'con ospiti', o: 'in uscita', c: 'in pulizia', r: 'pronti' },
+    tips: { g: 'Con ospiti', o: 'Escono alle {t}', c: '{who} pulisce. Pronto alle {t}', r: 'Pronto. Arrivano alle {t}' },
+  },
+  crew: ['Giulia', 'Marco', 'Elena', 'Sara'],
   hours: [
-    { time: '8:10', h2: 'Ognuno sa la sua parte', p: 'Quattro uscite e quattro arrivi. Ognuno ha la sua pulizia, un’ora e un nome. Nessuno chiede «e io cosa faccio?».', card: { title: 'La mattina di Giulia', rows: [['Uscita, Menta', '10:00'], ['Pulizia, Menta', '10:15'], ['Pulizia, Limone', '11:15']] } },
-    { time: '11:20', h2: 'Prima escono, poi si pulisce', p: 'A Casa Salvia gli ospiti sono ancora dentro. La pulizia è collegata all’uscita e non si può chiudere prima del tempo.', card: { title: 'Casa Salvia', rows: [['Uscita', 'In ritardo', 'wait'], ['Pulizia, Marco', 'Aspetta l’uscita', 'wait']] } },
-    { time: '12:40', h2: '«Il rubinetto perde»', p: 'Oggi Elena, che dirige, fa anche le pulizie. Vede il rubinetto, lo dice a voce e va avanti. L’attività ha già una casa, una persona e un’ora.', card: { title: 'Elena detta', quote: '«A Casa Fico perde il rubinetto del bagno, Marco passi prima delle tre»', rows: [['Riparare il rubinetto', 'Marco, 15:00', 'done']] } },
-    { time: '15:10', h2: 'Chi accoglie sa già tutto', p: 'L’indirizzo, dove sono le chiavi, quanti arrivano e a che ora: è dentro l’attività, non in una chat di tre giorni fa.', card: { title: 'Check-in, Casa Limone', rows: [['Ospiti', '4, arrivano alle 15:30'], ['Chiavi', 'Cassetta accanto alla porta'], ['Accoglie', 'Marco']] } },
-    { time: '22:00', h2: 'Otto case con la luce accesa', p: 'Elena guarda la giornata in un minuto: cosa è stato fatto, chi l’ha fatto e cosa resta per domani.', card: { title: 'Sabato', rows: [['Fatte', '16', 'done'], ['Per domani', '1']], note: 'Persone e case di esempio.' } },
+    { time: '8:10', h2: 'Ognuno sa la sua parte', p: 'Quattro uscite e quattro arrivi. Mentre Marco serve la colazione, ogni lavoro del giorno ha già un’ora e un nome.', card: { title: 'La mattina di Marco', rows: [['Colazione', '8:00'], ['Reception', '10:30'], ['Consegna chiavi, 102', '14:30']] } },
+    { time: '11:20', h2: 'Prima escono, poi si pulisce', p: 'Al 204 hanno chiesto di uscire più tardi. Sposta l’uscita: la pulizia e le chiavi vanno dietro.', card: { title: 'Appartamento 204', rows: [] } },
+    { time: '12:40', h2: '«Il rubinetto perde»', p: 'Elena dirige, e oggi fa anche le pulizie. Vede il rubinetto del 303, lo dice a voce e va avanti. A Marco arriva al piano terra.', card: { title: 'Elena detta', quote: '«Al 303 perde il rubinetto del bagno, Marco passi prima delle tre»', rows: [['Riparare il rubinetto, 303', 'Marco, 14:00', 'done']] } },
+    { time: '15:10', h2: 'Chi accoglie sa già tutto', p: 'Quanti sono, dove sono le chiavi e se l’appartamento è pronto: è dentro l’attività, non in una chat di tre giorni fa.', card: { title: 'Check-in, 204', rows: [['Ospiti', '2, arrivano alle 15:00'], ['Chiavi', 'Bacheca della reception'], ['Accoglie', 'Marco']] } },
+    { time: '22:00', h2: 'Tutte le luci accese', p: 'Elena sale in terrazza e guarda la giornata in un minuto: cosa è stato fatto, chi l’ha fatto e cosa resta per domani.', card: { title: 'Sabato', rows: [['Fatte', '16', 'done'], ['Per domani', '1']], note: 'Persone e appartamenti di esempio.' } },
   ],
   all: 'In una struttura piccola chi fa il check-in <strong>prepara anche la colazione</strong>. E chi dirige, se serve, <strong>prende in mano l’aspirapolvere</strong>. Taskato Pro non ti fa scegliere: chi dirige vede tutto e <strong>ha le sue attività, come gli altri</strong>.',
   yours: {
-    h2: 'Con il tuo nome, a modo tuo', lead: 'Cominciamo dall’ospitalità. Gli altri mestieri vengono dopo, ognuno con i dati che gli servono.', name: 'Come si chiama la tua attività?', first: 'Case del Porto', colour: 'Il tuo colore', colours: ['Blu', 'Verde', 'Viola', 'Ocra', 'Inchiostro'], trade: 'Di cosa ti occupi?', today: 'Oggi', who: 'Per te, 11:15', confirm: 'Fatta', later: 'Più tardi',
+    h2: 'Con il tuo nome, a modo tuo', lead: 'Cominciamo dall’ospitalità. Gli altri mestieri vengono dopo, ognuno con i dati che gli servono.', name: 'Come si chiama la tua attività?', first: 'Case del Porto', sign: 'Scrivilo e guarda il tetto.', colour: 'Il tuo colore', colours: ['Blu', 'Verde', 'Viola', 'Ocra', 'Inchiostro'], trade: 'Di cosa ti occupi?', today: 'Oggi', who: 'Per te, 11:15', confirm: 'Fatta', later: 'Più tardi',
     trades: [
       { name: 'Case vacanza', task: 'Pulire e cambiare le lenzuola', fields: [['Casa', 'Limone'], ['Ospiti', '4'], ['Chiavi', 'Cassetta accanto alla porta']] },
       { name: 'Hotel', task: 'Preparare la camera', fields: [['Camera', '204'], ['Ospite', 'Famiglia Conti'], ['Reparto', 'Piani']] },

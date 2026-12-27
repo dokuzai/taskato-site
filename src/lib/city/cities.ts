@@ -7,6 +7,8 @@ export const KIND = {
   plain: 0, wall: 1, roof: 2, tree: 3, carX: 4, carZ: 5, slab: 6,
   // Monuments: these stand still when the voice goes by.
   stone: 7, arches: 8, archesRound: 9, glass: 10, lamp: 11, gothic: 12,
+  // Painted boards that can be read at any hour.
+  sign: 13,
 } as const;
 
 export const hex = (h: string): V3 => [1, 3, 5].map((i) => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2)) as V3;
@@ -46,6 +48,8 @@ export type City = {
   monuments: (kit: Kit) => void;
   /** Builds everything instead of the streets and blocks of town.ts. */
   build?: (kit: Kit) => void;
+  /** It has a building whose rooms are lit from inside (src/pro/hotel.ts). */
+  rooms?: true;
 };
 
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
