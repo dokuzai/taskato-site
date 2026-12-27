@@ -2,16 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
 import Draft from './Draft.astro';
-import { u } from '../lib/site';
 interface Props { title: string; lead?: string }
 const { title, lead } = Astro.props;
 ---
 <Base>
-  <PageHead kicker="Legal · borrador" title={title} lead={lead} />
-  <section class="sec flowp"><div class="flow prose">
-    <div class="num"><span>Texto legal</span><span>Borrador</span></div>
+  <PageHead title={title} lead={lead} />
+  <section class="prose"><div class="wrap"><div class="inner">
     <Draft />
     <slot />
-    <p class="small muted">Otros documentos: <a href={u('/legal/aviso-legal/')}>Aviso legal</a> · <a href={u('/legal/privacidad/')}>Privacidad</a> · <a href={u('/legal/privacidad-app/')}>Privacidad de la app</a> · <a href={u('/legal/cookies/')}>Cookies</a> · <a href={u('/legal/terminos/')}>Términos</a></p>
-  </div></section>
+  </div></div></section>
 </Base>

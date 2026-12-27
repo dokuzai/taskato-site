@@ -1,56 +1,31 @@
 ---
-import { u, SITE, GA_ID } from '../lib/site';
+import Mark from './Mark.astro';
+import { GA_ID, LINKS, SITE, u } from '../lib/site';
 ---
-<footer class="site-footer">
-  <div class="wrap">
-    <span class="foot-word" aria-hidden="true">{SITE.name}</span>
-  </div>
-  <div class="wrap foot-grid">
-    <div>
-      <p class="lead" style="max-width:22ch">{SITE.tagline}</p>
-      <p class="muted small">Producto en desarrollo · {SITE.company}</p>
-      <p class="small"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-    </div>
-    <div>
-      <h4>Producto</h4>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="brand"><Mark /><span>{SITE.name}</span></p>
+    <nav aria-label="Pie de página">
       <ul>
-        <li><a href={u('/producto/')}>Funciones</a></li>
-        <li><a href={u('/como-funciona/')}>Cómo funciona</a></li>
-        <li><a href={u('/integraciones/')}>Integraciones</a></li>
+        <li><a href={u('/producto/')}>Producto</a></li>
         <li><a href={u('/precios/')}>Precios</a></li>
-        <li><a href={u('/seguridad/')}>Seguridad y privacidad</a></li>
+        <li><a href={u('/faq/')}>Preguntas</a></li>
+        <li><a href={u('/seguridad/')}>Seguridad</a></li>
       </ul>
-    </div>
-    <div>
-      <h4>Soluciones</h4>
       <ul>
-        <li><a href={u('/soluciones/redes-y-franquicias/')}>Redes y franquicias</a></li>
-        <li><a href={u('/soluciones/agencias/')}>Agencias</a></li>
-        <li><a href={u('/soluciones/agentes-independientes/')}>Agentes independientes</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Empresa</h4>
-      <ul>
+        <li><a href={u('/demo/')}>Habla con nosotros</a></li>
+        <li><a href={u('/ayuda/')}>Ayuda</a></li>
+        <li><a href={LINKS.android}>App para Android</a></li>
         <li><a href={u('/sobre-nosotros/')}>Sobre nosotros</a></li>
-        <li><a href={u('/faq/')}>Preguntas frecuentes</a></li>
-        <li><a href={u('/demo/')}>Demo / lista de espera</a></li>
-        <li><a href={u('/ayuda/')}>Ayuda de la app</a></li>
       </ul>
-    </div>
-    <div>
-      <h4>Legal <span class="tag">borrador</span></h4>
       <ul>
         <li><a href={u('/legal/aviso-legal/')}>Aviso legal</a></li>
-        <li><a href={u('/legal/privacidad/')}>Política de privacidad</a></li>
-        <li><a href={u('/legal/cookies/')}>Política de cookies</a></li>
-        <li><a href={u('/legal/terminos/')}>Términos y condiciones</a></li>
+        <li><a href={u('/legal/privacidad/')}>Privacidad</a></li>
+        <li><a href={u('/legal/cookies/')}>Cookies</a></li>
+        <li><a href={u('/legal/terminos/')}>Términos</a></li>
         {GA_ID && <li><button type="button" class="link-btn" data-cc-open>Configurar cookies</button></li>}
       </ul>
-    </div>
-  </div>
-  <div class="wrap foot-bottom">
-    <span>© {SITE.year} {SITE.company}</span>
-    <span>Simulador y nombres: datos de demostración</span>
+    </nav>
+    <p class="small">© {SITE.year} {SITE.company}. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
   </div>
 </footer>

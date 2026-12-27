@@ -3,60 +3,50 @@ export const BASE = import.meta.env.BASE_URL.replace(/\/$/, ''); // '' or '/task
 
 /** Internal URL helper: u('/precios/') -> '/taskato-site/precios/' */
 export const u = (p: string) => `${BASE}${p.startsWith('/') ? p : '/' + p}`;
-/** Image/media helper */
+/** Image helper */
 export const img = (n: string) => `${BASE}/img/${n}`;
-export const media = (n: string) => `${BASE}/media/${n}`;
+
+/** The product itself: sign in, ask for access, the Android app. */
+const APP = 'https://taskato-app.vercel.app';
+export const LINKS = { login: `${APP}/login`, access: `${APP}/alta`, android: `${APP}/taskato.apk`, mcp: `${APP}/api/mcp` };
 
 export const SITE = {
   name: 'Taskato',
-  tagline: 'Un audio. Todo el seguimiento.',
+  tagline: 'Lo dices. Se hace.',
   company: 'DOKUZ AI FZCO',
   email: 'gert@dokuz.ai',
   origin: import.meta.env.SITE ?? 'http://localhost:4321',
   year: new Date().getFullYear(), // build year; the site is rebuilt on every deploy
-  // Spain and Latin America are both main markets: one Spanish site, neutral wording, EUR and USD.
+  // Spain and Latin America are both main markets: one Spanish site, neutral wording.
   locales: ['es_ES', 'es_MX', 'es_CO', 'es_AR', 'es_CL', 'es_PE', 'es_419'],
 };
 
 /** GA4 Measurement ID (G-XXXXXXX). Empty = no analytics and no cookie banner. Set PUBLIC_GA_ID in Vercel. */
 export const GA_ID: string = import.meta.env.PUBLIC_GA_ID ?? '';
 
-// TODO: replace with the real bot link (https://t.me/<bot_username>) once the bot exists.
-// Leave empty: the UI then shows a disabled "próximamente" button instead of an invented URL.
-export const TELEGRAM_BOT_URL = '';
-
-export const mailto = (subject = 'Solicitud de demo / lista de espera — Taskato', body = '') =>
+export const mailto = (subject = 'Quiero saber más de Taskato', body = '') =>
   `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}${body ? '&body=' + encodeURIComponent(body) : ''}`;
 
-export const DEMO_BODY = `Hola,
+export const CONTACT_BODY = `Hola,
 
-Quiero solicitar una demo / apuntarme a la lista de espera de Taskato.
+Me gustaría ver Taskato con mi equipo.
 
 Nombre:
-Empresa / red:
-País:
-Nº aproximado de agentes y managers:
-Niveles de la jerarquía:
-CRM que usáis:
-Canal preferido (Telegram / WhatsApp):
+Agencia:
+Ciudad y país:
+Personas en el equipo:
 
 Gracias.`;
 
-export type PageInfo = { path: string; title: string; desc: string; nav?: boolean; legal?: boolean };
+export type PageInfo = { path: string; title: string; desc: string; legal?: boolean };
 
 export const PAGES: PageInfo[] = [
-  { path: '/', title: 'Taskato · Un audio. Todo el seguimiento.', desc: 'Bot de Telegram y Mini App para redes inmobiliarias: el manager manda un audio y el sistema crea la tarea, avisa al agente y al cliente, hace el seguimiento y escala si algo se retrasa.' },
-  { path: '/producto/', title: 'Producto y funciones', desc: 'Todas las funciones de Taskato: voz a tarea, asignación por nombre, recordatorios, seguimiento tras la visita, escalado por jerarquía y panel por nivel.' },
-  { path: '/como-funciona/', title: 'Cómo funciona', desc: 'El ciclo completo de una cita, paso a paso: del audio del gerente al seguimiento, los recordatorios y el escalado. Con un simulador para probarlo.' },
-  { path: '/soluciones/', title: 'Soluciones', desc: 'Taskato para redes y franquicias, agencias inmobiliarias y agentes independientes.' },
-  { path: '/soluciones/redes-y-franquicias/', title: 'Redes y franquicias inmobiliarias', desc: 'Delegación y seguimiento por voz en redes con varios niveles: directores, managers y agentes, con informes por nivel y escalado.' },
-  { path: '/soluciones/agencias/', title: 'Agencias inmobiliarias', desc: 'Para agencias con equipo: reparte tareas por audio, confirma citas con clientes y no pierdas ningún seguimiento.' },
-  { path: '/soluciones/agentes-independientes/', title: 'Agentes independientes', desc: 'Para agentes y pequeños equipos: dicta una nota de voz y obtén tarea, recordatorio y seguimiento sin formularios.' },
-  { path: '/integraciones/', title: 'Integraciones', desc: 'Canales y conexiones de Taskato: Telegram hoy en diseño, WhatsApp próximamente, Google y Outlook Calendar, importación CSV y CRMs inmobiliarios.' },
-  { path: '/precios/', title: 'Precios', desc: 'Precios de lanzamiento orientativos: Oficina, Agencia y Red, con complementos por puesto y WhatsApp.' },
-  { path: '/seguridad/', title: 'Seguridad y privacidad', desc: 'Principios de diseño de seguridad y privacidad de Taskato, explicados con cuidado y sin promesas que aún no podemos cumplir.' },
-  { path: '/faq/', title: 'Preguntas frecuentes', desc: 'Respuestas sobre Telegram, WhatsApp, integraciones con CRM, datos, precios y estado del producto.' },
-  { path: '/demo/', title: 'Solicitar demo / lista de espera', desc: 'Pide una demo o apúntate a la lista de espera de Taskato con un formulario breve. Para España y América Latina.' },
+  { path: '/', title: 'Taskato: lo dices y se hace. Tareas por voz para inmobiliarias', desc: 'El responsable dicta, cada agente recibe su tarea y Taskato la sigue hasta que está hecha. Para agencias y redes inmobiliarias. Gratis para siempre.' },
+  { path: '/producto/', title: 'Qué hace Taskato', desc: 'Tareas dictadas, citas con ruta, avisos, planes de acción, cartera y cumplimiento por oficina: todo lo que hace Taskato para una agencia inmobiliaria.' },
+  { path: '/precios/', title: 'Precios', desc: 'Taskato es gratis para siempre. Las funciones de inteligencia artificial cuestan 20 € al mes por persona.' },
+  { path: '/faq/', title: 'Preguntas frecuentes', desc: 'Cómo se empieza, qué es gratis, qué hace la inteligencia artificial, dónde funciona Taskato y qué pasa con los datos.' },
+  { path: '/seguridad/', title: 'Seguridad y privacidad', desc: 'Quién ve cada tarea, dónde se guardan los datos, cuánto dura una nota de voz y qué proveedores intervienen.' },
+  { path: '/demo/', title: 'Habla con nosotros', desc: 'Cuéntanos cómo trabaja tu agencia y te enseñamos Taskato con un equipo como el tuyo.' },
   { path: '/sobre-nosotros/', title: 'Sobre nosotros', desc: 'Taskato es un producto de DOKUZ AI FZCO.' },
   { path: '/legal/aviso-legal/', title: 'Aviso legal (borrador)', desc: 'Borrador de aviso legal. Requiere revisión jurídica.', legal: true },
   { path: '/legal/privacidad/', title: 'Política de privacidad (borrador)', desc: 'Borrador de política de privacidad. Requiere revisión jurídica.', legal: true },

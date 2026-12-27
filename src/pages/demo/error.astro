@@ -2,15 +2,10 @@
 // Shown only to visitors without JavaScript when the form could not be processed.
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { u, SITE, mailto, DEMO_BODY } from '../../lib/site';
+import { u, SITE, mailto, CONTACT_BODY } from '../../lib/site';
 ---
-<Base title="Solicitud no enviada" noindex>
-  <PageHead kicker="Solicitud no enviada" title="No hemos podido enviar tu solicitud" lead="Puede que falte un dato obligatorio (nombre, correo, país y la aceptación de la política de privacidad), que hayas enviado varias solicitudes seguidas o que haya un problema temporal." />
-  <section class="sec slim"><div class="wrap">
-    <div class="num"><span>01 · Qué puedes hacer</span><span>→</span></div>
-    <div class="btn-row">
-      <a class="btn btn-primary" href={u('/demo/')}>Volver al formulario</a>
-      <a class="btn btn-ghost" href={mailto(undefined, DEMO_BODY)}>Escribir a {SITE.email}</a>
-    </div>
-  </div></section>
+<Base title="Mensaje no enviado" description="No se ha podido enviar el mensaje." noindex>
+  <PageHead title="Tu mensaje no se ha enviado" lead="Puede faltar el nombre, el correo, el país o la casilla de privacidad. También ocurre al enviar varias veces seguidas.">
+    <p class="btn-row"><a class="btn" href={u('/demo/')}>Volver al formulario</a><a class="btn btn-quiet" href={mailto(undefined, CONTACT_BODY)}>Escribir a {SITE.email}</a></p>
+  </PageHead>
 </Base>
