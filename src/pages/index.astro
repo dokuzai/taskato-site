@@ -30,7 +30,8 @@ const app = {
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.filter((f) => f.home).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Base jsonld={[app, faqLd]} city>
-  <div class="stage" data-stage style={`--poster:url(${img('cielo-manana.webp')})`} aria-hidden="true">
+  <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}</style></noscript>
+  <div class="stage open" data-stage style={`--poster:url(${img('cielo-manana.webp')})`} aria-hidden="true">
     <canvas data-city></canvas>
     <div class="mist"></div>
     <svg class="arcs"><path data-arc /></svg>

@@ -78,7 +78,9 @@ strong{font-weight:600}
 }
 
 /* ---------- the town, behind everything ---------- */
-.stage{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;background:#CFE7FD var(--poster) center/cover}
+.stage{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;background:linear-gradient(#B4D5F8,#D6EAFB 45%,#CFE0F2)}
+/* The still picture is another view of the town, so it never shows before the live one: only instead of it. */
+.no-city .stage{background:#CFE7FD var(--poster) center/cover}
 .stage.off{visibility:hidden}
 /* The invisible turn keeps Chromium's software compositor from redrawing the wrong strip when a section covers part of the canvas. */
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}

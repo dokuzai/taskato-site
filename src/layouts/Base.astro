@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/familjen-grotesk/index.css';
 import '../styles/global.css';
+import font from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -30,6 +31,7 @@ const ld = [
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F5F9FF" />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={img('favicon.png')} />
     <link rel="apple-touch-icon" href={img('apple-touch-icon.png')} />
