@@ -2,7 +2,7 @@
 import { City, blend, mistAt, type Frame, type Shot } from '../lib/city/engine';
 import { at, onRoof, type Place } from '../lib/city/town';
 import { clamp, lerp, mix3, type V3 } from '../lib/city/math';
-import { calm, header, run, steady } from './stage';
+import { calm, header, lift, run, steady } from './stage';
 
 export type View = { wide: Shot; tall?: Partial<Shot>; /** where the camera has got to by the end of the section */ to?: { wide: Partial<Shot>; tall?: Partial<Shot> }; /** On a phone: from where to where the town is free of words, in pixels; what the camera looks at goes in the middle. */ gap?: () => [number, number] };
 /** What a page adds to each picture: `f` can still be changed, `far` is how much of the section has gone by. */
@@ -32,7 +32,7 @@ export function town(views: Record<string, View>, each?: Each) {
     return f;
   };
   let now: Frame | null = null, was = '', last = 0, clock = 0, mist = '';
-  const settle = steady(stage);
+  const settle = steady(stage), rise = lift(stage, document.querySelector<HTMLElement>('.roofs'));
 
   function frame(time: number, first: boolean) {
     header();
@@ -41,6 +41,7 @@ export function town(views: Record<string, View>, each?: Each) {
       .sort((a, b) => Math.abs((a.b.top + a.b.bottom) / 2 - mid) - Math.abs((b.b.top + b.b.bottom) / 2 - mid))[0];
     stage.classList.toggle('off', !seen);
     if (!seen || !city) { was = ''; return; }
+    rise();
     if (first) last = time;
     const dt = Math.min(100, time - last); last = time;
     if (!calm) clock += dt / 1000;

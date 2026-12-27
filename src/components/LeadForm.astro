@@ -37,23 +37,32 @@ const texts = { ...f.live, errors: ERRORS[lang], thanks: thanks ?? to('thanks') 
       <span>{f.team}</span>
       <select name="teamSize"><option value="">—</option>{Object.entries(TEAM_SIZES).map(([v, c]) => <option value={v}>{c[lang]}</option>)}</select>
     </label>
-    {!pro && <label class="f">
-      <span>{f.levels}</span>
-      <select name="levels"><option value="">—</option>{Object.entries(LEVELS).map(([v, c]) => <option value={v}>{c[lang]}</option>)}</select>
-    </label>}
-    <label class="f">
+    {pro && <label class="f">
       <span>{f.crm}</span>
       <input name="crm" maxlength="100" placeholder={f.crmHint} />
-    </label>
-    {!pro && <label class="f">
-      <span>{f.channel}</span>
-      <select name="channel"><option value="">—</option>{Object.entries(CHANNELS).map(([v, c]) => <option value={v}>{c[lang]}</option>)}</select>
     </label>}
   </div>
   <label class="f">
     <span>{f.message}</span>
     <textarea name="message" rows="4" maxlength="2000"></textarea>
   </label>
+  {!pro && <details class="f-more">
+    <summary>{f.more}</summary>
+    <div class="f-grid">
+      <label class="f">
+        <span>{f.levels}</span>
+        <select name="levels"><option value="">—</option>{Object.entries(LEVELS).map(([v, c]) => <option value={v}>{c[lang]}</option>)}</select>
+      </label>
+      <label class="f">
+        <span>{f.crm}</span>
+        <input name="crm" maxlength="100" placeholder={f.crmHint} />
+      </label>
+      <label class="f">
+        <span>{f.channel}</span>
+        <select name="channel"><option value="">—</option>{Object.entries(CHANNELS).map(([v, c]) => <option value={v}>{c[lang]}</option>)}</select>
+      </label>
+    </div>
+  </details>}
 
   <!-- Anti-spam: hidden honeypot + render time. People never see or fill these. -->
   <div class="hp" aria-hidden="true"><label>No rellenar <input name="website" tabindex="-1" autocomplete="off" /></label></div>

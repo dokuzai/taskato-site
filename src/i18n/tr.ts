@@ -50,7 +50,7 @@ export const tr: Dict = {
       ],
     },
     live: {
-      say: 'Görevi oluştur', check: 'Onayla ve gönder', sent: 'Başka bir iş ver', noWho: 'Kişi seçilmedi', noWhen: 'Tarih yok', noPlace: 'Adres yok',
+      say: 'Görevi oluştur', check: 'Onayla ve gönder', sent: 'Başka bir iş ver', noWho: 'Kişi seçilmedi', noWhen: 'Tarih yok', noPlace: 'Adres yok', knows: '{who} bunu biliyor',
       done: 'Görev artık {who} üzerinde. Bu bir deneme: gerçekte hiçbir şey gönderilmez.',
       mic: 'Şehri sesinizle oynatın', micOn: 'Konuşun, şehir sizi duyuyor. Kayıt yapılmıyor. Durdur', micOff: 'Mikrofon bu tarayıcıda kullanılamıyor',
     },
@@ -61,6 +61,7 @@ export const tr: Dict = {
     network: { h2: 'Zeynep bütün ağı bir bakışta görür', p: 'Ne bitti, ne gecikiyor: ofis ofis, kişi kişi. Kimseden rapor istemeden.', title: 'Zamanında biten görevler', offices: ['İzmir Alsancak', 'Ankara Çankaya', 'İstanbul Beşiktaş', 'İstanbul Kadıköy'], note: 'Kişiler ve rakamlar örnektir.' },
     phones: {
       h2: 'Kimsenin öğrenmesi gerekmeyen bir uygulama', label: 'Uygulamadan ekranlar',
+      now: 'Android telefonda hemen, hesap açmadan deneyin: <a android>uygulamayı indirin</a> ve <strong>“Try the demo”</strong> düğmesine dokunun.',
       items: [
         ['Ofis yöneticisi', 'görevi söyler, ekibin gidişatını görür.', 'Uygulamanın dikte ekranı, İngilizce: “Listening…” ve sesin dalgası.'],
         ['Her danışman', 'uygulamayı açar, gününü sırayla görür.', 'Bir danışmanın ekranı, İngilizce: geciken, bugünkü ve yaklaşan görevler.'],
@@ -214,7 +215,7 @@ export const tr: Dict = {
     live: { answer: 'Size yanıt ver', answerTo: 'Yanıt bekleyen: {name}', from: ', {company}', team: '{n} kişi', crm: 'kullandıkları CRM: {crm}', soon: 'Bir iki iş günü içinde', quote: '“{text}”' },
   },
   form: {
-    name: 'Ad soyad', email: 'E-posta', company: 'Emlak ofisi', country: 'Ülke', choose: 'Seçin…', team: 'Ekipteki kişi sayısı', levels: 'Yönetim kademesi', crm: 'Kullandığınız CRM', crmHint: 'örn. HubSpot, Salesforce…', channel: 'Tercih ettiğiniz kanal', message: 'Bilmemiz gereken başka bir şey var mı?',
+    name: 'Ad soyad', email: 'E-posta', company: 'Emlak ofisi', country: 'Ülke', choose: 'Seçin…', team: 'Ekipteki kişi sayısı', levels: 'Yönetim kademesi', crm: 'Kullandığınız CRM', crmHint: 'örn. HubSpot, Salesforce…', channel: 'Tercih ettiğiniz kanal', more: 'Daha fazla ayrıntı ekleyin (isteğe bağlı)', message: 'Bilmemiz gereken başka bir şey var mı?',
     waitlist: 'Taskato’dan e-postayla haber almak istiyorum. Zorunlu değil, istediğim zaman çıkabilirim.',
     privacy: '<a privacy>Gizlilik politikasını</a> okudum; DOKUZ AI FZCO’nun bu isteği yanıtlamak için verilerimi işlemesini kabul ediyorum.',
     send: 'Mesajı gönder', mail: 'E-posta mı tercih edersiniz? <a mail>gert@dokuz.ai adresine yazın</a>.',

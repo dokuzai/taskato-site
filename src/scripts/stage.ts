@@ -42,6 +42,20 @@ export function steady(stage: HTMLElement) {
   };
 }
 
+/**
+ * As the footer comes up, the town goes up with it, a little slower: over the footer there are roofs, not empty sky.
+ * Slower, so that a frame that arrives late on a phone can't be told apart.
+ */
+export function lift(...layers: (HTMLElement | null)[]) {
+  const foot = document.querySelector<HTMLElement>('.foot');
+  let was = 0;
+  return () => {
+    const up = Math.round(Math.max(0, innerHeight - (foot?.getBoundingClientRect().top ?? innerHeight)) * 0.7);
+    if (up !== was) for (const l of layers) if (l) l.style.translate = up ? `0 ${-up}px` : '';
+    was = up;
+  };
+}
+
 /** Draws while the page is in view. With reduced motion, only when the page moves or `taskato:draw` is sent. */
 export function run(canvas: HTMLCanvasElement, frame: (now: number, first: boolean) => void, lost: () => void) {
   let running = 0, first = true;

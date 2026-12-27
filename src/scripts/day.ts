@@ -5,11 +5,11 @@ import { at, CITY, type Place } from '../lib/city/town';
 import { clamp, smooth, type V3 } from '../lib/city/math';
 import { read, type Reading } from '../lib/dictation';
 import { fill, lang, say as texts } from './say';
-import { calm, header, run, steady } from './stage';
+import { calm, header, lift, run, steady } from './stage';
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector(s) as T;
 
-const t = texts<Record<'say' | 'check' | 'sent' | 'noWho' | 'noWhen' | 'noPlace' | 'done' | 'mic' | 'micOn' | 'micOff', string>>();
+const t = texts<Record<'say' | 'check' | 'sent' | 'noWho' | 'noWhen' | 'noPlace' | 'done' | 'knows' | 'mic' | 'micOn' | 'micOff', string>>();
 
 const SHOTS: Shot[] = [
   { eye: [-10, 20, 52], look: [4, 14.5, -16], fov: 0.68, hour: 9 },
@@ -95,7 +95,7 @@ const trail = new Float32Array(bars.length);
 
 let sent = 0; // when the order left the office, for the arc and the pin
 let mistNow = '';
-const settle = steady(stage);
+const settle = steady(stage), rise = lift(stage);
 let last = 0, eased = -1, clock = 0;
 
 const words = [...document.querySelectorAll<HTMLElement>('.chapter .tell, .chapter .card')];
@@ -124,6 +124,7 @@ function frame(now: number, first: boolean) {
   const m = moment();
   stage.classList.toggle('off', !m.seen);
   if (!m.seen || !city) return;
+  rise();
   const dt = Math.min(100, now - last); last = now;
   if (!calm) clock += dt / 1000;
 
@@ -249,6 +250,9 @@ function send() {
   const who = order.who.split(' ')[0];
   to('sent');
   $('[data-landed]').textContent = order.place || order.task;
+  // The next morning, on the last screen, it is still there.
+  const kept: Record<string, string> = { task: order.task, place: order.place, who: fill(t.knows, { who }) };
+  end.querySelectorAll<HTMLElement>('[data-kept]').forEach((el) => { el.textContent = kept[el.dataset.kept!]; });
   sent = calm ? 1 : performance.now();
   go.disabled = true;
   if (innerWidth <= 820) form.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });

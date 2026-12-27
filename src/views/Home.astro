@@ -7,11 +7,12 @@ import Say from '../components/Say.astro';
 import { here } from '../i18n';
 import { fill, region } from '../i18n/lang';
 import { AI_PRICE } from '../lib/price';
-import { TEAMS } from '../lib/dictation';
+import { read, TEAMS } from '../lib/dictation';
 import { faq } from '../lib/faq';
 import { LINKS, SITE, img } from '../lib/site';
 
-const { t, to, lang } = here(Astro.url), h = t.home, TEAM = TEAMS[lang];
+const { t, to, lang, rich } = here(Astro.url), h = t.home, TEAM = TEAMS[lang];
+const first = read(h.say.examples[0][1], lang); // what the last screen shows until the visitor sends a task of their own
 const DONE = [88, 64, 57, 49];
 const PHONES = ['dictar', 'agente', 'direccion'];
 // The app is in Spanish, English and Italian: the Turkish and Arabic pages show its English screens.
@@ -94,6 +95,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: faq(t).filter((f) => f.home).map
     <section class="phones" data-top="on-light">
       <div class="wrap">
         <h2>{h.phones.h2}</h2>
+        <p class="lead" set:html={rich(h.phones.now)} />
         <div class="row" tabindex="0" role="group" aria-label={h.phones.label}>
           {h.phones.items.map(([who, what, alt], i) => (
             <figure class={`ph ph-${PHONES[i]}`}>
@@ -138,6 +140,12 @@ const faqLd = { '@type': 'FAQPage', mainEntity: faq(t).filter((f) => f.home).map
     <div class="wrap">
       <h2>{h.dawn}</h2>
       <p class="btn-row"><a class="btn" href={LINKS.access}>{t.chrome.accessFree}</a><a class="btn btn-quiet" href={to('contact')}>{t.chrome.talk}</a></p>
+      <div class="card">
+        <p class="from"><Mark /> {SITE.name} <span>8:00</span></p>
+        <p class="task" data-kept="task">{first.task}</p>
+        <p class="dim" data-kept="place">{first.place}</p>
+        <p class="done" data-kept="who">{fill(h.live.knows, { who: first.who.split(' ')[0] })}</p>
+      </div>
     </div>
   </section>
   <Say texts={h.live} />

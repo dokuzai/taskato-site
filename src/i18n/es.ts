@@ -50,7 +50,7 @@ export const es = {
       ],
     },
     live: {
-      say: 'Crear la tarea', check: 'Confirmar y enviar', sent: 'Encargar otra cosa', noWho: 'Falta elegir', noWhen: 'Sin fecha', noPlace: 'Sin dirección',
+      say: 'Crear la tarea', check: 'Confirmar y enviar', sent: 'Encargar otra cosa', noWho: 'Falta elegir', noWhen: 'Sin fecha', noPlace: 'Sin dirección', knows: '{who} ya lo sabe',
       done: '{who} ya tiene la tarea. Es una prueba: aquí no se envía nada.',
       mic: 'Mueve la ciudad con tu voz', micOn: 'Habla: la ciudad te oye. No se graba. Parar', micOff: 'El micrófono no está disponible en este navegador',
     },
@@ -61,6 +61,7 @@ export const es = {
     network: { h2: 'Marta ve toda la red de un vistazo', p: 'Qué se ha hecho y qué se retrasa, por oficina y por persona. Sin pedir informes.', title: 'Tareas hechas a tiempo', offices: ['Madrid Centro', 'Tenerife Santa Cruz', 'Las Palmas Vegueta', 'Las Palmas Triana'], note: 'Personas y cifras de ejemplo.' },
     phones: {
       h2: 'Una app que nadie tiene que aprender', label: 'Pantallas de la app',
+      now: 'Pruébala ahora en un móvil Android, sin cuenta: <a android>descárgala</a> y pulsa <strong>«Probar la demo»</strong>.',
       items: [
         ['Quien dirige una oficina', 'dicta y ve cómo va su equipo.', 'Pantalla de dictado de la app: «Te escucho…» y la onda de la voz.'],
         ['Cada agente', 'abre la app y ve su día en orden.', 'Pantalla de una agente: tareas atrasadas, de hoy y próximas.'],
@@ -215,7 +216,7 @@ export const es = {
     live: { answer: 'Contestarte', answerTo: 'Contestar a {name}', from: ', de {company}', team: '{n} personas', crm: 'usan {crm}', soon: 'En uno o dos días laborables', quote: '«{text}»' },
   },
   form: {
-    name: 'Nombre y apellidos', email: 'Correo electrónico', company: 'Agencia', country: 'País', choose: 'Elige…', team: 'Personas en el equipo', levels: 'Niveles en el organigrama', crm: 'CRM que usáis', crmHint: 'p. ej. Inmovilla, EasyBroker, Wasi…', channel: 'Canal preferido', message: '¿Algo más que debamos saber?',
+    name: 'Nombre y apellidos', email: 'Correo electrónico', company: 'Agencia', country: 'País', choose: 'Elige…', team: 'Personas en el equipo', levels: 'Niveles en el organigrama', crm: 'CRM que usáis', crmHint: 'p. ej. Inmovilla, EasyBroker, Wasi…', channel: 'Canal preferido', more: 'Añadir más detalles (opcional)', message: '¿Algo más que debamos saber?',
     waitlist: 'Quiero recibir novedades de Taskato por correo. Es opcional y puedo darme de baja cuando quiera.',
     privacy: 'He leído la <a privacy>política de privacidad</a> y acepto que DOKUZ AI FZCO trate mis datos para responder a esta solicitud.',
     send: 'Enviar mensaje', mail: '¿Prefieres el correo? <a mail>Escríbenos a gert@dokuz.ai</a>.',
