@@ -63,6 +63,7 @@ addEventListener('scroll', header, { passive: true });
 /* ---------- sound ---------- */
 
 let level: () => number = () => 0;
+let sway = 0; // how much of the sound the buildings feel
 let heardAt = 0;
 const bars = [...document.querySelectorAll<HTMLElement>('[data-wave] i')];
 const trail = new Float32Array(bars.length);
@@ -71,6 +72,7 @@ const trail = new Float32Array(bars.length);
 
 let sent = 0; // when the order left the office, for the arc and the pin
 let mistNow = '';
+const warm: number[] = []; // the first frames, drawn before anyone sees them
 let last = 0, slow = 0, eased = -1, clock = 0;
 
 function pin(name: string, p: V3 | null) {
@@ -90,7 +92,7 @@ function frame(now: number) {
   // Sound moves one step every 40 ms, whatever the frame rate.
   for (heardAt = Math.max(heardAt, now - 200); heardAt < now; heardAt += 40) {
     const v = level();
-    city.hear(calm ? 0 : v);
+    city.hear(calm ? 0 : v * sway);
     trail.copyWithin(1, 0); trail[0] = v;
   }
   city.phase = clamp(1 - (heardAt - now) / 40);
@@ -151,9 +153,19 @@ function frame(now: number) {
   chapters.forEach((c, j) => c.classList.toggle('on', j <= Math.round(p) && near));
 
   // Give up sharpness before smoothness.
-  // Once only, and never so far that the windows shimmer. Phones saving battery draw 30 times a second: that is not slow.
+  // Never so far that the windows shimmer, and only while the camera travels, when the change can't be seen.
+  // Phones saving battery draw 30 times a second: that is not slow.
   if (dt > 42 && dt < 100) slow++; else if (slow > 0) slow -= 0.5;
-  if (slow > 30 && city.scale > 1.25) { city.scale = 1.25; slow = 0; }
+  if (slow > 30 && city.scale > 1.25 && Math.abs(want - eased) > 0.02) { city.scale = 1.25; slow = 0; }
+
+  // The town appears once it is running evenly, already at the sharpness it will keep.
+  if (!stage.classList.contains('ready')) {
+    warm.push(dt);
+    if (calm || warm.length > 9) {
+      if (!calm && warm.slice(3).sort((a, b) => a - b)[3] > 42) city.scale = Math.min(city.scale, 1.25);
+      requestAnimationFrame(() => stage.classList.add('ready'));
+    }
+  }
 }
 
 let running = 0;
@@ -166,7 +178,6 @@ if (city) {
     const once = () => { due ||= requestAnimationFrame((n) => { due = 0; frame(n); }); };
     addEventListener('scroll', once, { passive: true }); addEventListener('resize', once); document.addEventListener('taskato:draw', once); once();
   } else { start(); document.addEventListener('visibilitychange', start); }
-  requestAnimationFrame(() => stage.classList.add('ready'));
   canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(running); city = null; root.classList.add('no-city'); });
 } else {
   addEventListener('scroll', () => chapters.forEach((c) => c.classList.toggle('on', c.getBoundingClientRect().top < innerHeight * 0.6)), { passive: true });
@@ -199,20 +210,21 @@ function understand() {
 }
 
 /** The sentence is heard word by word, and the town hears it too. */
-function say(sentence: string, done = understand) {
+function say(sentence: string, opening = false) {
   stop(); to('say');
-  if (calm) { text.value = sentence; done(); document.dispatchEvent(new Event('taskato:draw')); return; }
+  if (calm) { text.value = sentence; understand(); document.dispatchEvent(new Event('taskato:draw')); return; }
   form.classList.add('talking');
+  if (!mic) sway = opening ? 0 : 0.5;
   const words = sentence.split(' '), pace = Math.min(210, 3600 / words.length), begin = performance.now(), total = words.length * pace;
-  text.value = '';
+  if (!opening) text.value = '';
   if (!mic) level = () => {
     const t = performance.now() - begin;
     if (t > total) return 0;
     const inWord = (t % pace) / pace;
     return clamp(Math.sin(inWord * Math.PI) * (0.55 + 0.45 * Math.sin(t * 0.0113 + Math.sin(t * 0.0041) * 3)) + 0.08);
   };
-  words.forEach((w, i) => later(i * pace + 120, () => { text.value += (i ? ' ' : '') + w; }));
-  later(total + 420, done);
+  if (!opening) words.forEach((w, i) => later(i * pace + 120, () => { text.value += (i ? ' ' : '') + w; }));
+  later(total + 420, understand);
 }
 
 function send() {
@@ -254,13 +266,13 @@ micBtn.addEventListener('click', async () => {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const ac = new AudioContext(), meter = ac.createAnalyser(), data = new Float32Array(meter.fftSize = 512);
     ac.createMediaStreamSource(stream).connect(meter);
-    stop();
+    stop(); sway = 1;
     level = () => { meter.getFloatTimeDomainData(data); let s = 0; for (const v of data) s += v * v; return clamp(Math.sqrt(s / data.length) * 7); };
     mic = { stop() { stream.getTracks().forEach((t) => t.stop()); void ac.close(); mic = null; level = () => 0; micBtn.setAttribute('aria-pressed', 'false'); micBtn.textContent = 'Mueve la ciudad con tu voz'; } };
     micBtn.setAttribute('aria-pressed', 'true'); micBtn.textContent = 'Habla: la ciudad te oye. No se graba. Parar';
   } catch { micBtn.textContent = 'El micrófono no está disponible en este navegador'; micBtn.disabled = true; }
 });
 
-// The page opens with the example being dictated, once, unless the visitor got there first.
+// The page opens with the example already said: it is understood once, while the town and the sentence stay still.
 form.dataset.full = text.value;
-if (scrollY < 80 && !calm) { const first = text.value; later(900, () => { if (document.activeElement !== text) say(first); }); }
+if (scrollY < 80 && !calm) later(900, () => { if (document.activeElement !== text && step === 'say') say(text.value, true); });
