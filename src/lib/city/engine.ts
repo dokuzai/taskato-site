@@ -84,6 +84,9 @@ export class City {
   /** Pixels drawn per CSS pixel; lowered when the machine struggles. */
   scale = Math.min(window.devicePixelRatio || 1, 2);
   voice = new Float32Array(32);
+  /** How far the sound is between one step and the next (0 to 1), so that it glides instead of jumping. */
+  phase = 0;
+  private cast = '';
   from: V3 = at('oficina');
 
   constructor(public canvas: HTMLCanvasElement) {
@@ -146,8 +149,8 @@ export class City {
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
   }
 
-  /** Push one instant of sound (0 to 1); it starts at `from` and spreads. */
-  hear(level: number) { this.voice.copyWithin(1, 0); this.voice[0] = level; }
+  /** Push one instant of sound (0 to 1); it starts at `from` and spreads. Buildings follow the phrase, not each syllable: any faster reads as flicker. */
+  hear(level: number) { const was = this.voice[0]; this.voice.copyWithin(1, 0); this.voice[0] = was + (level - was) * 0.08; }
   get quiet() { return this.voice.every((v) => v < 0.004); }
 
   /** Where a point of the town is on screen, in CSS pixels; null when behind the camera. */
@@ -168,13 +171,18 @@ export class City {
     const sunEye: V3 = [centre[0] + L.dir[0] * 120, L.dir[1] * 120, centre[2] + L.dir[2] * 120];
     const sunVP = mul(ortho(62, 10, 260), lookAt(sunEye, centre));
 
-    const common = (u: Record<string, WebGLUniformLocation>) => { gl.uniform1fv(u.uVoice, this.voice); gl.uniform2f(u.uFrom, this.from[0], this.from[2]); gl.uniform1f(u.uTime, time); gl.uniformMatrix4fv(u.uSunVP, false, sunVP); };
+    const common = (u: Record<string, WebGLUniformLocation>) => { gl.uniform1fv(u.uVoice, this.voice); gl.uniform1f(u.uPhase, this.phase); gl.uniform2f(u.uFrom, this.from[0], this.from[2]); gl.uniform1f(u.uTime, time); gl.uniformMatrix4fv(u.uSunVP, false, sunVP); };
     const all = () => { for (const p of this.parts) { gl.bindVertexArray(p.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, p.verts, p.count); } };
 
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow.fb);
-    gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT);
-    gl.useProgram(this.prog.shadow.p); common(this.prog.shadow.u); all();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    // The shadows are drawn again only when the sun or a building has moved.
+    const cast = this.quiet ? sunVP.join() : '';
+    if (!cast || cast !== this.cast) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow.fb);
+      gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(this.prog.shadow.p); common(this.prog.shadow.u); all();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    this.cast = cast;
     gl.viewport(0, 0, w, h); gl.clear(gl.DEPTH_BUFFER_BIT);
 
     const sky = (u: Record<string, WebGLUniformLocation>) => { gl.uniform3fv(u.uZenith, L.zen); gl.uniform3fv(u.uHorizon, L.hor); gl.uniform3fv(u.uSunCol, L.sun); gl.uniform3fv(u.uSun, L.dir); gl.uniform1f(u.uNight, L.night); };

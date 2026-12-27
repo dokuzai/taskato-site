@@ -1,9 +1,9 @@
 // The voice travels through the town: uVoice holds the last instants of sound, newest first,
 // and every building is as tall as the sound that is passing under it.
 const WAVE = `
-uniform float uVoice[32]; uniform vec2 uFrom; uniform float uTime;
+uniform float uVoice[32]; uniform float uPhase; uniform vec2 uFrom; uniform float uTime;
 float voiceAt(vec2 p){
-  float d=length(p-uFrom)*.42; float i=clamp(d,0.,30.); int k=int(i);
+  float d=length(p-uFrom)*.42; float i=clamp(d+1.-uPhase,0.,30.); int k=int(i);
   return mix(uVoice[k],uVoice[k+1],fract(i))*exp(-d*.035);
 }`;
 
@@ -18,7 +18,7 @@ vec3 place(out float grow){
     if(iKind.x<4.5) c.x=mod(c.x+uTime*v+91.,182.)-91.; else c.z=mod(c.z+uTime*v+130.,182.)-130.;
   }
   float w=voiceAt(c.xz);
-  if(iKind.x>.5&&iKind.x<2.5) grow=1.+w*1.15; 
+  if(iKind.x>.5&&iKind.x<2.5) grow=1.+w*.8; 
   vec3 p=c+aPos*iSize;
   p.y*=grow;
   if(iKind.x>2.5&&iKind.x<5.5) p.y+=w*1.4;
@@ -29,7 +29,8 @@ export const SHADOW_VS = `#version 300 es
 precision highp float;
 uniform mat4 uSunVP;
 ${PLACE}
-void main(){ float g; gl_Position=uSunVP*vec4(place(g),1.); }`;
+// Cars cast none, so a town that stands still keeps its shadows from one frame to the next.
+void main(){ float g; gl_Position=iKind.x>3.5&&iKind.x<5.5?vec4(2.,2.,2.,1.):uSunVP*vec4(place(g),1.); }`;
 export const SHADOW_FS = `#version 300 es
 precision mediump float; void main(){}`;
 
@@ -79,7 +80,7 @@ void main(){
     float wide=side?vSize.z:vSize.x; float u=side?vLocal.z:vLocal.x;
     float nU=max(1.,floor(wide/.95)), nV=max(1.,floor(vSize.y/1.2));
     vec2 g=vec2(u/wide*nU,vLocal.y/vSize.y*nV); vec2 cell=floor(g), f=fract(g);
-    vec2 w=fwidth(g)*.9; float far=smoothstep(.25,.9,max(w.x,w.y));
+    vec2 w=fwidth(g)*.9; float far=smoothstep(.15,.6,max(w.x,w.y));
     bool shop=cell.y<.5;
     vec2 lo=shop?vec2(.12,.0):vec2(.28,.2), hi=shop?vec2(.88,.7):vec2(.72,.82);
     vec2 a=smoothstep(lo-w,lo+w,f)*(1.-smoothstep(hi-w,hi+w,f));
