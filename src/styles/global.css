@@ -215,7 +215,7 @@ strong{font-weight:600}
 /* ---------- after the day ---------- */
 .solid{position:relative;background:var(--air);--fg:var(--ink);color:var(--ink)}
 .phones{padding-top:clamp(80px,12vw,170px);background:linear-gradient(var(--air),var(--haze));overflow:hidden}
-.phones .lead{margin:1em 0 0}
+.phones .lead{margin:1em 0 0;text-wrap:balance}
 .phones h2{max-width:11em;font-size:clamp(2.4rem,6.2vw,5.6rem)}
 /* Three phones of three heights, standing on the edge of the section like buildings on a street. */
 .phones .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,72px);align-items:end;margin-top:clamp(20px,3vw,40px)}
