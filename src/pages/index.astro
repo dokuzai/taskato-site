@@ -1,114 +1,190 @@
 ---
 import Base from '../layouts/Base.astro';
-import Pricing from '../components/Pricing.astro';
+import Building from '../components/Building.astro';
 import Faq from '../components/Faq.astro';
-import Cta from '../components/Cta.astro';
-import Simulator from '../components/Simulator.astro';
-import { FEATURES } from '../lib/content';
-import { u, TELEGRAM_BOT_URL } from '../lib/site';
-// The strip under the name: what Taskato does, in the words a manager would use.
-const strip = ['Voz a tarea', 'Asignación por nombre', 'Recordatorios', 'Seguimiento post-visita', 'Escalado por jerarquía', 'Panel por nivel', 'Telegram', 'WhatsApp', 'iPhone y Android', 'Calendario', 'España y LatAm'];
+import Mark from '../components/Mark.astro';
+import { FAQ } from '../lib/faq';
+import { AI_PRICE } from '../lib/content';
+import { TEAM } from '../lib/dictation';
+import { LINKS, SITE, img, u } from '../lib/site';
+
+const examples = [
+  ['Una visita', 'Que Carlos enseñe mañana a las once el ático de Goya 14 a la familia Ortega'],
+  ['Una llamada', 'Lupita, llama al señor Pérez hoy a las cinco para confirmar la oferta'],
+  ['Unas fotos', 'Que Lucía haga el viernes las fotos del local de Hortaleza'],
+];
+const offices: [string, number][] = [['Barcelona Eixample', 88], ['Valencia Ruzafa', 64], ['Madrid Norte', 57], ['Madrid Centro', 49]];
+const phones = [
+  { name: 'dictar', who: 'Quien dirige una oficina', what: 'dicta y ve cómo va su equipo.', alt: 'Pantalla de dictado de la app: «Te escucho…» y la onda de la voz.' },
+  { name: 'agente', who: 'Cada agente', what: 'abre la app y ve su día en orden.', alt: 'Pantalla de una agente: tareas atrasadas, de hoy y próximas.' },
+  { name: 'direccion', who: 'La dirección', what: 'sabe qué oficinas necesitan ayuda.', alt: 'Pantalla de dirección: cumplimiento de toda la red y de cada oficina.' },
+];
+const app = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: SITE.name, applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web, iOS, Android', inLanguage: ['es', 'en', 'it'],
+  offers: [
+    { '@type': 'Offer', name: 'Taskato', price: '0', priceCurrency: 'EUR' },
+    { '@type': 'Offer', name: 'Taskato con IA', price: String(AI_PRICE), priceCurrency: 'EUR', description: 'Al mes, por persona' },
+  ],
+};
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.filter((f) => f.home).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base>
-  <section class="cover" aria-labelledby="cover-title">
-    <div class="marquee" aria-hidden="true">
-      <div class="mq">
-        {[0, 1].map(() => <span>{strip.map((s) => <i>{s}</i>)}</span>)}
+<Base jsonld={[app, faqLd]} city>
+  <div class="stage" data-stage style={`--poster:url(${img('cielo-manana.webp')})`} aria-hidden="true">
+    <canvas data-city></canvas>
+    <div class="mist"></div>
+    <svg class="arcs"><path data-arc /></svg>
+    <div class="pin person" data-pin="oficina"><b>JO</b><span>Javier, en la oficina</span></div>
+    <div class="pin" data-pin="goya"><Mark /><span>Goya 14</span></div>
+    <div class="pin" data-pin="encargo"><Mark /><span data-landed></span></div>
+    <div class="pin person carlos" data-pin="carlos"><b>CR</b><span>Carlos</span></div>
+    <div class="pin person wait" data-pin="hortaleza"><b>AM</b><span>Sin aceptar</span></div>
+    <div class="pin person" data-pin="direccion"><b>MG</b><span>Marta, dirección</span></div>
+  </div>
+
+  <div data-story>
+    <section class="hero" data-shot>
+      <div class="hero-text">
+        <h1>Lo dices.<br />Se hace.</h1>
+        <p class="lead">Taskato convierte lo que dictas en tareas para cada agente de tu inmobiliaria y las sigue hasta que están hechas.</p>
+        <p class="btn-row"><a class="btn" href={LINKS.access}>Pide acceso gratis</a><a class="btn btn-quiet" href="#dia">Mira un día</a></p>
       </div>
-    </div>
-    <div class="wrap cover-mid">
-      <h1 id="cover-title"><span class="ln">Un audio</span><span class="ln"><span class="sl">/</span> Todo el</span><span class="ln">seguimiento</span></h1>
-    </div>
-    <div class="wrap cover-foot">
-      <div>
-        <span class="badge">Producto en desarrollo · lista de espera</span>
-        <p class="lead">El manager graba una nota de voz. Taskato crea la tarea, avisa al agente y al cliente, pregunta cómo fue la visita y escala si algo se retrasa. Para redes inmobiliarias con varios niveles.</p>
-      </div>
-      <div>
-        <div class="btn-row" style="margin-top:0">
-          <a class="btn btn-primary" href="#prueba">Pruébalo aquí →</a>
-          <a class="btn btn-ghost" href={u('/demo/#formulario')}>Pedir demo</a>
+
+      <form class="say" data-say data-team={TEAM.join('|')}>
+        <label for="frase">Encarga algo a tu equipo</label>
+        <textarea id="frase" rows="3" maxlength="200" data-text>{examples[0][1]}</textarea>
+        <div class="wave" data-wave aria-hidden="true">{Array.from({ length: 44 }, () => <i></i>)}</div>
+        <div class="heard" data-heard hidden>
+          <p class="task" data-f="task"></p>
+          <dl>
+            <div><dt>Para</dt><dd data-f="who"></dd></div>
+            <div><dt>Cuándo</dt><dd data-f="when"></dd></div>
+            <div><dt>Dónde</dt><dd data-f="place"></dd></div>
+          </dl>
+          <p class="ask" data-ask hidden>¿Para quién es? {TEAM.map((n) => <button type="button" data-who={n}>{n.split(' ')[0]}</button>)}</p>
         </div>
-        {/* TODO: when the bot exists, set TELEGRAM_BOT_URL in src/lib/site.ts and this line becomes a link. */}
-        <p class="small muted" style="margin:1.2em 0 0">
-          {TELEGRAM_BOT_URL ? <a href={TELEGRAM_BOT_URL}>Abrir el bot en Telegram</a> : <span>Bot de Telegram: próximamente.</span>}
+        <p class="sent" role="status" data-sent></p>
+        <button class="btn" type="submit" data-go>Crear la tarea</button>
+        <p class="more">
+          {examples.map(([n, t]) => <button type="button" data-ex={t}>{n}</button>)}
         </p>
-        <p class="swipe" style="margin:1.6em 0 0">Desliza <i aria-hidden="true">→</i></p>
+      </form>
+      <button class="voice" type="button" data-mic aria-pressed="false">Mueve la ciudad con tu voz</button>
+    </section>
+
+    <section class="chapter" data-shot id="dia">
+      <div class="scene">
+        <div class="tell"><h2><time datetime="09:06">9:06</time>Carlos la acepta con un toque</h2>
+          <p>Le llega al móvil o a Telegram, esté donde esté. Si no puede, lo dice y propone otra hora. Javier lo ve al momento.</p></div>
+        <div class="card note">
+          <p class="from"><Mark /> Taskato <span>ahora</span></p>
+          <p class="task">Enseñar el ático de Goya 14 a la familia Ortega</p>
+          <p class="dim">Javier Ortega te la ha dado. Hoy, 11:00</p>
+          <p class="pair"><span>Rechazar</span><span class="yes">Aceptar</span></p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec slim">
-    <div class="wrap">
-      <div class="num"><span>01 · El problema</span><span>→</span></div>
-      <h2>Las tareas se pierden entre audios, llamadas y hojas de cálculo</h2>
-      <p class="lead">En una red inmobiliaria los encargos viajan por chat y de palabra: «llama a Roberto», «sube las fotos», «confírmame cómo fue la visita».</p>
-      <p class="lead muted">Quien delega no sabe si se hizo hasta que es tarde. Taskato convierte esas frases en tareas con responsable, fecha y seguimiento.</p>
-    </div>
-  </section>
-
-  <section class="sec simp" id="prueba">
-    <div class="wrap">
-      <div class="num"><span>02 · Pruébalo</span><span>Dicta o escribe una instrucción</span></div>
-      <Simulator />
-    </div>
-  </section>
-
-  <section class="sec autow">
-    <div class="wrap">
-      <div class="num"><span>03 · Cómo funciona</span><span>4 pasos</span></div>
-      <h2>Del audio a la cita cerrada</h2>
-      <ol class="steps rail">
-        <li><h3>El manager habla</h3><p>Graba un audio: «Carlos, agenda una visita con Roberto Sanz para el piso de Calle Mayor el jueves a las 17:00, y confírmame después cómo fue».</p></li>
-        <li><h3>Taskato entiende y pide confirmación</h3><p>Extrae tarea, agente, cliente, inmueble y hora, y muestra lo entendido para confirmar, editar o cancelar.</p></li>
-        <li><h3>Cada uno recibe lo suyo</h3><p>El agente recibe la tarea y la ve en su calendario. El cliente recibe la confirmación y los recordatorios por su canal.</p></li>
-        <li><h3>Seguimiento y escalado</h3><p>Tras la visita Taskato pregunta cómo fue. Si nadie responde, el aviso sube al manager y a dirección.</p></li>
-      </ol>
-      <p><a class="more" href={u('/como-funciona/')}>El ciclo completo →</a></p>
-    </div>
-  </section>
-
-  <section class="sec autow">
-    <div class="wrap">
-      <div class="num"><span>04 · Funciones</span><span>{String(FEATURES.length).padStart(2, '0')}</span></div>
-      <h2>Lo que hace Taskato</h2>
-      <div class="rail">
-        {FEATURES.map((f, i) => (
-          <a class="card" href={u(`/producto/#${f.id}`)}><p class="mono small" style="margin:0 0 1.2em">{String(i + 1).padStart(2, '0')}</p><h3>{f.title}</h3><p class="muted">{f.short}</p></a>
-        ))}
+    <section class="chapter" data-shot>
+      <div class="scene">
+        <div class="tell"><h2><time datetime="10:30">10:30</time>Media hora antes, el aviso</h2>
+          <p>Con la dirección, la ruta y el teléfono del cliente en la misma tarea. Carlos sale hacia Goya sin buscar nada.</p></div>
+        <div class="card note">
+          <p class="task">Goya 14, ático</p>
+          <p class="dim">Familia Ortega, dentro de 30 minutos</p>
+          <p class="pair"><span>Llamar</span><span class="yes">Cómo llegar</span></p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="num"><span>05 · Para quién</span><span>3 soluciones</span></div>
-      <h2>Redes, agencias, agentes</h2>
-      <div class="rows">
-        <a href={u('/soluciones/redes-y-franquicias/')}><h3>Redes y franquicias</h3><p>Directores, managers y agentes en varios niveles, con informes y escalado por nivel.</p></a>
-        <a href={u('/soluciones/agencias/')}><h3>Agencias</h3><p>Reparte tareas por audio y asegura que cada visita tiene confirmación y seguimiento.</p></a>
-        <a href={u('/soluciones/agentes-independientes/')}><h3>Agentes independientes</h3><p>Dicta una nota y obtén tarea, recordatorio y seguimiento, sin formularios.</p></a>
+    <section class="chapter" data-shot>
+      <div class="scene">
+        <div class="tell"><h2><time datetime="12:05">12:05</time>«¿Qué tal la visita?»</h2>
+          <p>Carlos lo cuenta de vuelta al coche. Taskato apunta el resultado y propone el siguiente paso.</p></div>
+        <div class="card note">
+          <p class="quote">«Les ha encantado. Quieren volver el sábado por la mañana con sus padres.»</p>
+          <p class="done">Visita hecha</p>
+          <p class="next"><span class="dim">Lo siguiente</span>Segunda visita, sábado por la mañana</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec wide">
+    <section class="chapter" data-shot>
+      <div class="scene">
+        <div class="tell"><h2><time datetime="19:10">19:10</time>Si algo se atasca, se sabe</h2>
+          <p>Andrés no ha respondido en media hora. Javier recibe un solo aviso y se la da a otra persona sin llamar a nadie.</p></div>
+        <div class="card note">
+          <p class="task">Pedir la nota simple de Alcalá 120</p>
+          <p class="wait-line">Andrés no la ha aceptado todavía</p>
+          <p class="pair"><span>Recordárselo</span><span class="yes">Dársela a otro</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" data-shot>
+      <div class="scene">
+        <div class="tell"><h2><time datetime="21:30">21:30</time>Marta ve toda la red de un vistazo</h2>
+          <p>Qué se ha hecho y qué se retrasa, por oficina y por persona. Sin pedir informes.</p></div>
+        <div class="card note">
+          <p class="dim">Tareas hechas a tiempo</p>
+          <ul class="bars">{offices.map(([n, v]) => <li><span>{n}</span><b>{v} %</b><i style={`--v:${v}%`}></i></li>)}</ul>
+          <p class="tiny">Personas y cifras de ejemplo.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="solid">
+    <section class="phones" data-top="on-light">
+      <div class="wrap">
+        <h2>Una app que nadie tiene que aprender</h2>
+        <div class="row" tabindex="0" role="group" aria-label="Pantallas de la app">
+          {phones.map((p) => (
+            <figure class={`ph ph-${p.name}`}>
+              <figcaption><strong>{p.who}</strong> {p.what}</figcaption>
+              <div class="frame"><img src={img(`app/${p.name}.webp`)} alt={p.alt} width="720" height="1565" loading="lazy" decoding="async" /></div>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="where" data-top="on-ink">
+      <div class="wrap">
+        <p class="big">En el <strong>iPhone</strong>, en <strong>Android</strong> y en la <strong>web</strong>. Con avisos por <strong>Telegram</strong> y por <strong>correo</strong>, y las visitas en <strong>tu calendario</strong>. También te entiende <strong>Claude</strong>, si prefieres pedírselo a tu asistente.</p>
+        <p><a href={u('/producto/')}>Todo lo que hace Taskato</a></p>
+      </div>
+    </section>
+
+    <section class="price" id="precio" data-top="on-night">
+      <div class="wrap">
+        <div class="price-text">
+          <h2>Gratis para siempre. La IA, solo para quien la use.</h2>
+          <dl class="prices">
+            <div><dt>Taskato</dt><dd><strong>0 €</strong><span>Para siempre. Tareas, citas, avisos, apps y cumplimiento por oficina.</span></dd></div>
+            <div><dt>Con inteligencia artificial</dt><dd><strong>{AI_PRICE} €</strong><span>Al mes por persona. Dictar tareas, cerrarlas hablando y un bot que te entiende.</span></dd></div>
+          </dl>
+          <p class="btn-row"><a class="btn btn-light" href={LINKS.access}>Pide acceso gratis</a><a class="btn btn-quiet" href={u('/precios/')}>Qué incluye cada cosa</a></p>
+        </div>
+        <Building />
+      </div>
+    </section>
+
+    <section class="questions" data-top="on-light">
+      <div class="wrap">
+        <h2>Antes de empezar</h2>
+        <div><Faq home /><p><a href={u('/faq/')}>Todas las preguntas</a></p></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="dawn" data-end data-top="away">
     <div class="wrap">
-      <div class="num"><span>06 · Precios</span><span>Orientativos</span></div>
-      <h2>Precios de lanzamiento</h2>
-      <Pricing compact />
-      <p><a class="more" href={u('/precios/')}>Detalle, complementos y comparativa →</a></p>
+      <h2>Mañana, a las ocho, todos saben qué hacer.</h2>
+      <p class="btn-row"><a class="btn" href={LINKS.access}>Pide acceso gratis</a><a class="btn btn-quiet" href={u('/demo/')}>Habla con nosotros</a></p>
     </div>
   </section>
-
-  <section class="sec flowp">
-    <div class="flow">
-      <div class="num"><span>07 · Preguntas</span><span>FAQ</span></div>
-      <h2 style="border:0;padding:0;margin-top:0;font-size:clamp(1.6rem,3vw,2.6rem)">Preguntas frecuentes</h2>
-      <Faq limit={6} />
-      <p><a class="more" href={u('/faq/')}>Todas las preguntas →</a></p>
-    </div>
-  </section>
-
-  <Cta />
 </Base>
+<script>
+  import '../scripts/day';
+</script>

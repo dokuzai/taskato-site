@@ -1,0 +1,40 @@
+---
+/* The price, as a building: each window is one person; a lit window uses the AI. */
+import { AI_PRICE } from '../lib/content';
+const PEOPLE = 20, START = 3, ORDER = [7, 13, 10, 2, 16, 5, 19, 8, 0, 14, 11, 4, 17, 1, 9, 15, 6, 18, 3, 12];
+---
+<div class="building" data-building data-price={AI_PRICE} data-order={ORDER.join()}>
+  <div class="facade" aria-hidden="true">
+    <div class="attic"></div>
+    <div class="windows">{ORDER.map((_, i) => <button type="button" tabindex="-1" class:list={['win', ORDER.indexOf(i) < START && 'on']}><i></i></button>)}</div>
+    <div class="street"><span class="shop"></span><span class="door"></span><span class="shop"></span></div>
+  </div>
+  <div class="bill">
+    <label for="ia">Personas que usan la IA en un equipo de {PEOPLE}</label>
+    <input id="ia" type="range" min="0" max={PEOPLE} value={START} />
+    <p class="sum" aria-live="polite"><strong><span data-sum>{START * AI_PRICE}</span> €</strong> al mes</p>
+    <p data-text>{START} personas con IA. Las otras {PEOPLE - START}, gratis.</p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-building]').forEach((el) => {
+    const wins = [...el.querySelectorAll<HTMLElement>('.win')], input = el.querySelector('input')!;
+    const order = el.dataset.order!.split(',').map(Number), price = Number(el.dataset.price);
+    const lit = new Set(order.slice(0, Number(input.value)));
+    const show = () => {
+      wins.forEach((w, i) => w.classList.toggle('on', lit.has(i)));
+      const n = lit.size, rest = wins.length - n;
+      input.value = String(n);
+      input.setAttribute('aria-valuetext', `${n} con IA, ${n * price} euros al mes`);
+      el.querySelector('[data-sum]')!.textContent = String(n * price);
+      el.querySelector('[data-text]')!.textContent = n === 0 ? 'Nadie usa la IA. Todo el equipo, gratis.' : rest === 0 ? 'Todo el equipo con IA.' : `${n} ${n === 1 ? 'persona' : 'personas'} con IA. ${rest === 1 ? 'La otra' : `Las otras ${rest}`}, gratis.`;
+    };
+    wins.forEach((w, i) => w.addEventListener('click', () => { if (!lit.delete(i)) lit.add(i); show(); }));
+    input.addEventListener('input', () => {
+      const n = Number(input.value);
+      for (const i of order) if (lit.size < n) lit.add(i);
+      for (const i of [...order].reverse()) if (lit.size > n) lit.delete(i);
+      show();
+    });
+  });
+</script>

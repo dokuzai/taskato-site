@@ -1,7 +1,7 @@
 ---
-// Demo / waitlist form. Works without JavaScript (normal POST + redirect); with JS it submits in place.
+// Contact form. Works without JavaScript (normal POST + redirect); with JS it submits in place.
 import { COUNTRIES, TEAM_SIZES, LEVELS, CHANNELS } from '../lib/lead';
-import { u, SITE, mailto, DEMO_BODY } from '../lib/site';
+import { u, SITE, mailto, CONTACT_BODY } from '../lib/site';
 ---
 <form id="formulario" class="lead-form" method="post" action={u('/api/lead/')} novalidate>
   <div class="f-grid">
@@ -16,7 +16,7 @@ import { u, SITE, mailto, DEMO_BODY } from '../lib/site';
       <small class="f-err" data-for="email"></small>
     </label>
     <label class="f">
-      <span>Empresa / red</span>
+      <span>Agencia</span>
       <input name="company" autocomplete="organization" maxlength="150" />
     </label>
     <label class="f">
@@ -28,11 +28,11 @@ import { u, SITE, mailto, DEMO_BODY } from '../lib/site';
       <small class="f-err" data-for="country"></small>
     </label>
     <label class="f">
-      <span>Agentes y managers (aprox.)</span>
+      <span>Personas en el equipo</span>
       <select name="teamSize"><option value="">—</option>{TEAM_SIZES.map((c) => <option>{c}</option>)}</select>
     </label>
     <label class="f">
-      <span>Niveles de jerarquía</span>
+      <span>Niveles en el organigrama</span>
       <select name="levels"><option value="">—</option>{LEVELS.map((c) => <option>{c}</option>)}</select>
     </label>
     <label class="f">
@@ -55,7 +55,7 @@ import { u, SITE, mailto, DEMO_BODY } from '../lib/site';
 
   <label class="f-check">
     <input type="checkbox" name="waitlist" />
-    <span>Quiero apuntarme a la <strong>lista de espera</strong> y recibir un aviso por correo cuando haya una versión de prueba. (Opcional; puedes darte de baja cuando quieras.)</span>
+    <span>Quiero recibir novedades de Taskato por correo. Es opcional y puedo darme de baja cuando quiera.</span>
   </label>
   <label class="f-check">
     <input type="checkbox" name="privacy" required />
@@ -64,10 +64,10 @@ import { u, SITE, mailto, DEMO_BODY } from '../lib/site';
   <small class="f-err" data-for="privacy"></small>
 
   <div class="btn-row">
-    <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+    <button class="btn btn-primary" type="submit">Enviar mensaje</button>
   </div>
   <p class="f-status" role="status" aria-live="polite"></p>
-  <p class="small muted">¿Prefieres el correo? <a href={mailto(undefined, DEMO_BODY)}>Escríbenos a {SITE.email}</a>.</p>
+  <p class="small muted">¿Prefieres el correo? <a href={mailto(undefined, CONTACT_BODY)}>Escríbenos a {SITE.email}</a>.</p>
 </form>
 
 <script is:inline>
@@ -76,12 +76,10 @@ import { u, SITE, mailto, DEMO_BODY } from '../lib/site';
     if (!f || !window.fetch) return;
     var el = f.elements;
     el.ts.value = String(Date.now());
-    var plan = new URLSearchParams(location.search).get('plan');
-    if (plan && /^[\w áéíóúñ-]{1,30}$/i.test(plan) && !el.message.value) el.message.value = 'Me interesa el plan ' + plan + '.';
     var status = f.querySelector('.f-status'), btn = f.querySelector('button[type=submit]');
     var MSG = {
-      rate: 'Has enviado varias solicitudes seguidas. Espera unos minutos o escríbenos por correo.',
-      send: 'No hemos podido enviar tu solicitud ahora mismo. Inténtalo de nuevo en unos minutos o escríbenos por correo.',
+      rate: 'Has enviado varios mensajes seguidos. Espera unos minutos o escríbenos por correo.',
+      send: 'No hemos podido enviar tu mensaje ahora mismo. Inténtalo de nuevo en unos minutos o escríbenos por correo.',
       invalid: 'Revisa los campos marcados.',
       net: 'Sin conexión. Comprueba tu red e inténtalo de nuevo.'
     };

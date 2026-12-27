@@ -1,8 +1,18 @@
-# Taskato — sitio web
+# Taskato, sitio web
 
-Sitio web de marketing (multipágina, en español, para **España y América Latina**) de **Taskato**: bot de Telegram + Mini App para redes inmobiliarias con jerarquía. Un producto de DOKUZ AI FZCO. **El producto está en desarrollo**: las capturas y el vídeo son maquetas con datos de demostración.
+Sitio web público (en español, para **España y América Latina**) de **Taskato**, la app de tareas para inmobiliarias. Un producto de DOKUZ AI FZCO. La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
 
-Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las páginas son estáticas salvo una función serverless (`/api/lead/`) que envía el formulario con [Resend](https://resend.com). CSS plano, casi sin JS.
+Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las páginas son estáticas salvo una función serverless (`/api/lead/`) que envía el formulario con [Resend](https://resend.com). CSS plano y una sola tipografía (Familjen Grotesk). La ciudad de la portada es WebGL 2 propio, sin librerías.
+
+## La portada
+
+Un día de trabajo en una ciudad en miniatura. Al bajar, la cámara y la hora avanzan (9:06, 10:30, 12:05, 19:10, 21:30 y el amanecer).
+
+- `src/lib/city/`: `town.ts` coloca los edificios (siempre los mismos), `shaders.ts` los pinta, `engine.ts` pone la cámara y la luz de cada hora (`HOURS`).
+- `src/scripts/day.ts`: une el desplazamiento con la cámara (`SHOTS`), los marcadores y la prueba de dictado.
+- `src/lib/dictation.ts`: entiende la frase de la prueba con reglas sencillas, en el navegador. No llama a ninguna IA ni envía nada.
+- «Mueve la ciudad con tu voz» usa solo el volumen del micrófono: no graba ni envía audio.
+- Sin WebGL 2 se ve una imagen fija (`cielo-manana.webp`); con «reducir movimiento» la ciudad solo se redibuja al desplazarse.
 
 ## Desarrollo
 
@@ -10,7 +20,7 @@ Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las pág
 npm install
 cp .env.example .env   # rellena lo que necesites (sin RESEND_* el formulario responde «no se pudo enviar»)
 npm run dev            # http://localhost:4321/
-npm test               # pruebas de la validación del formulario y de los correos
+npm test               # formulario, correos y prueba de dictado
 npm run build          # genera .vercel/output (estático + función)
 python3 -m http.server 4330 -d .vercel/output/static &   # y luego:
 python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recursos
@@ -26,7 +36,7 @@ python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recu
    | `RESEND_API_KEY` | sí (secreta) | API key de Resend con permiso de envío |
    | `RESEND_FROM` | sí | remitente de un dominio **verificado en Resend**, p. ej. `Taskato <hola@dokuz.ai>` |
    | `LEAD_NOTIFY_TO` | no | dónde llegan las solicitudes (por defecto `gert@dokuz.ai`) |
-   | `RESEND_SEGMENT_ID` | no | segmento de Resend para la lista de espera |
+   | `RESEND_SEGMENT_ID` | no | segmento de Resend para las novedades |
    | `PUBLIC_GA_ID` | no | ID de medición de GA4 (`G-…`). Vacío = sin analítica, sin cookies, sin banner |
    | `SITE_ORIGIN` | no | con dominio propio, p. ej. `https://taskato.com` (por defecto, la URL de producción de Vercel) |
 
@@ -34,14 +44,14 @@ python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recu
 
 **Resend**: verifica el dominio de `RESEND_FROM` (registros DNS SPF/DKIM) antes de nada; sin dominio verificado Resend solo deja enviar a la dirección de la propia cuenta.
 
-## Formulario de demo / lista de espera
+## Formulario de contacto
 
 `src/components/LeadForm.astro` → `POST /api/lead/` (`src/pages/api/lead.ts`, lógica en `src/lib/lead.ts`):
 
 1. Valida los datos (también sin JavaScript: envío normal + redirección a `/demo/gracias/` o `/demo/error/`).
 2. Envía un aviso al equipo (`reply_to` = la persona, para contestar directamente).
 3. Envía una confirmación automática a la persona.
-4. **Solo si marca la casilla de lista de espera** (consentimiento expreso, desmarcada por defecto), la añade como contacto en Resend (y al segmento, si está configurado).
+4. **Solo si marca la casilla de novedades** (consentimiento expreso, desmarcada por defecto), la añade como contacto en Resend (y al segmento, si está configurado).
 
 Antispam: campo trampa oculto, tiempo mínimo de rellenado (3 s), límite de 5 envíos/10 min por IP y por instancia, y la protección CSRF de Astro. Para un límite estricto, añade una regla de rate limit en Vercel Firewall.
 
@@ -53,26 +63,27 @@ En GA4: marca `generate_lead` como evento clave y ajusta la retención de datos 
 
 ## Estructura
 
-- `src/pages/` — páginas (inicio, producto, cómo funciona, soluciones/*, integraciones, precios, seguridad, faq, demo/*, sobre-nosotros, legal/*, 404, sitemap.xml, robots.txt) y `api/lead.ts`
-- `src/layouts/Base.astro` — cabecera, SEO/Open Graph (locales de España y LatAm), datos estructurados JSON-LD, banner de cookies, pie
-- `src/lib/site.ts` — datos del sitio, correo, **`TELEGRAM_BOT_URL`**, `GA_ID`, lista de páginas (alimenta `sitemap.xml`)
-- `src/lib/content.ts`, `src/lib/faq.ts` — funciones, planes y FAQ · `src/lib/lead.ts` — formulario
-- `public/img`, `public/media` — capturas (WebP), vídeo (MP4), imagen OG, favicon
-- `.github/workflows/ci.yml` — auditoría de dependencias, pruebas, build y comprobación de enlaces
+- `src/pages/`: páginas y `api/lead.ts`. Las direcciones antiguas (`/como-funciona/`, `/integraciones/`, `/soluciones/*`) redirigen desde `astro.config.mjs`
+- `src/layouts/Base.astro`: cabecera, SEO y Open Graph, datos estructurados, banner de cookies y pie
+- `src/lib/site.ts`: datos del sitio, enlaces a la app (`LINKS`), `GA_ID`, lista de páginas (alimenta `sitemap.xml`)
+- `src/lib/content.ts`: precio de la IA (`AI_PRICE`), planes y funciones. `src/lib/faq.ts`: preguntas
+- `public/img`: capturas de la app, cielos, imagen para compartir e iconos
+- `.github/workflows/ci.yml`: auditoría de dependencias, pruebas, build y enlaces
 
-Los precios se muestran en EUR por defecto y en USD a quien visita desde una zona horaria de América.
+Precios: Taskato es gratis para siempre; las funciones de IA cuestan 20 € al mes por persona. Todavía no se pueden contratar en línea: el sitio invita a escribir.
 
 ## TODO
 
 - [ ] **Vercel**: crear el proyecto, configurar variables y retirar GitHub Pages (Settings → Pages → desactivar; borrar la rama `gh-pages`).
-- [ ] **Resend**: verificar el dominio del remitente, crear la API key y (opcional) el segmento de lista de espera.
+- [ ] **Resend**: verificar el dominio del remitente, crear la API key y (opcional) el segmento de novedades.
 - [ ] **GA4**: crear la propiedad, poner `PUBLIC_GA_ID`, aceptar las condiciones de tratamiento de datos y fijar la retención.
-- [ ] **Bot de Telegram**: poner el enlace real en `TELEGRAM_BOT_URL` (`src/lib/site.ts`). Mientras esté vacío se indica que aún no está disponible; no se inventa ninguna URL.
-- [ ] **Nombre definitivo** del producto y dominio propio (añadirlo en Vercel y poner `SITE_ORIGIN`).
+- [ ] **Contratar la IA**: cuando la app tenga cobro, cambiar «Escríbenos para activarla» en `src/pages/precios.astro` y la respuesta de `src/lib/faq.ts`.
+- [ ] **WhatsApp**: hoy se anuncia como «en preparación»; actualizar cuando funcione.
+- [ ] **Dominio propio** (añadirlo en Vercel y poner `SITE_ORIGIN`).
 - [ ] **Textos legales**: aviso legal, privacidad, cookies y términos son **BORRADORES** con campos `[PENDIENTE: …]`; requieren revisión jurídica (incluido representante en la UE, art. 27 RGPD, y normativa de cada país de LatAm) antes de publicar el servicio.
-- [ ] Revisar precios, planes y estado de integraciones antes de cualquier lanzamiento.
+- [ ] **Privacidad de la app** (`legal/privacidad-app`): revisar lo que dice de contactos, calendario, fotos y avisos, que la app usa ahora.
 - [ ] Añadir testimonios, logos o cifras **solo cuando sean reales** (ahora no hay ninguno).
 
 ## Contenido sensible
 
-Sin testimonios, logos de clientes ni estadísticas inventadas. Los nombres de CRM se citan solo como compatibilidad prevista, sin acuerdos. Las afirmaciones de RGPD/UE se formulan como objetivos de diseño.
+Sin testimonios, logos de clientes ni estadísticas inventadas. Las personas y cifras de la portada son de ejemplo y así se indica. Las afirmaciones de RGPD/UE se formulan como objetivos de diseño.

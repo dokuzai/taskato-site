@@ -1,4 +1,4 @@
-// Demo / waitlist form: field definitions, validation and the emails sent through Resend.
+// Contact form: field definitions, validation and the emails sent through Resend.
 // Pure functions (no I/O) so they can be tested without network access.
 
 export const COUNTRIES = [
@@ -62,15 +62,15 @@ export const esc = (s: string) =>
 const ROWS: [keyof Lead, string][] = [
   ['name', 'Nombre'], ['email', 'Correo'], ['company', 'Empresa / red'], ['country', 'País'],
   ['teamSize', 'Tamaño del equipo'], ['levels', 'Niveles de jerarquía'], ['crm', 'CRM'],
-  ['channel', 'Canal preferido'], ['waitlist', 'Lista de espera'], ['message', 'Mensaje'],
+  ['channel', 'Canal preferido'], ['waitlist', 'Novedades por correo'], ['message', 'Mensaje'],
 ];
 const val = (l: Lead, k: keyof Lead) => (k === 'waitlist' ? (l.waitlist ? 'Sí (consentimiento dado)' : 'No') : String(l[k] || '—'));
 
 /** Internal notification to the team. */
 export function notifyEmail(l: Lead, product: string) {
-  const subject = `Nueva solicitud: ${l.name}${l.company ? ` (${l.company})` : ''} · ${l.country}`.slice(0, 180);
+  const subject = `Nuevo mensaje: ${l.name}${l.company ? ` (${l.company})` : ''} · ${l.country}`.slice(0, 180);
   const text = ROWS.map(([k, t]) => `${t}: ${val(l, k)}`).join('\n');
-  const html = `<h2 style="font-family:sans-serif">Nueva solicitud de demo / lista de espera — ${esc(product)}</h2>
+  const html = `<h2 style="font-family:sans-serif">Nuevo mensaje desde la web de ${esc(product)}</h2>
 <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${ROWS.map(
     ([k, t]) => `<tr><td style="padding:4px 12px 4px 0;color:#5b6878;vertical-align:top">${t}</td><td style="padding:4px 0;white-space:pre-wrap">${esc(val(l, k))}</td></tr>`,
   ).join('')}</table>
@@ -81,14 +81,14 @@ export function notifyEmail(l: Lead, product: string) {
 /** Automatic confirmation to the person who wrote (transactional: answers their own request). */
 export function confirmEmail(l: Lead, product: string, contact: string) {
   const first = l.name.split(' ')[0];
-  const subject = `Hemos recibido tu solicitud — ${product}`;
+  const subject = `Hemos recibido tu mensaje a ${product}`;
   const lines = [
     `Hola, ${first}:`,
     '',
-    `Gracias por tu interés en ${product}. Hemos recibido tu solicitud y te responderemos personalmente, normalmente en uno o dos días laborables.`,
+    `Gracias por tu interés en ${product}. Hemos recibido tu mensaje y te responderemos personalmente, normalmente en uno o dos días laborables.`,
     l.waitlist
-      ? 'También te hemos apuntado a la lista de espera: te avisaremos por correo cuando haya una versión de prueba. Puedes darte de baja en cualquier momento respondiendo a este correo.'
-      : 'No te hemos apuntado a la lista de espera. Si quieres que te avisemos cuando haya una versión de prueba, respóndenos a este correo.',
+      ? 'También te enviaremos novedades por correo, como nos has pedido. Puedes darte de baja en cualquier momento respondiendo a este correo.'
+      : 'No te enviaremos novedades: solo la respuesta a tu mensaje.',
     '',
     `Si necesitas añadir algo, responde a este mensaje o escribe a ${contact}.`,
     '',

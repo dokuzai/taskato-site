@@ -1,16 +1,10 @@
 ---
-import { u, mailto, DEMO_BODY } from '../lib/site';
-interface Props { title?: string; text?: string }
-const { title = '¿Quieres verlo con tu red?', text = 'Cuéntanos cómo trabajáis y te enseñamos una demostración con vuestra estructura de niveles. Estamos construyendo el producto y abriendo una lista de espera.' } = Astro.props;
+import { LINKS, u } from '../lib/site';
 ---
-<section class="cta-band">
+<section class="end">
   <div class="wrap">
-    <div class="num"><span>Siguiente paso</span><span>Demo</span></div>
-    <h2>{title}</h2>
-    <p class="lead">{text}</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href={u('/demo/#formulario')}>Solicitar demo</a>
-      <a class="btn btn-ghost-light" href={mailto(undefined, DEMO_BODY)}>Escribir por correo</a>
-    </div>
+    <h2>Pruébalo con tu equipo</h2>
+    <p class="lead">Pides acceso, te damos de alta y empiezas a repartir tareas. Gratis para siempre.</p>
+    <p class="btn-row"><a class="btn" href={LINKS.access}>Pide acceso gratis</a><a class="btn btn-quiet" href={u('/demo/')}>Habla con nosotros</a></p>
   </div>
 </section>

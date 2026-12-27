@@ -65,8 +65,8 @@ test('emails escape HTML from user input', () => {
 test('confirmation reflects the waitlist choice', () => {
   const yes = parseLead(valid, NOW), no = parseLead({ ...valid, waitlist: undefined }, NOW);
   assert.ok(yes.ok && no.ok);
-  assert.match(confirmEmail(yes.lead, 'P', 'c').text, /También te hemos apuntado/);
-  assert.match(confirmEmail(no.lead, 'P', 'c').text, /No te hemos apuntado/);
+  assert.match(confirmEmail(yes.lead, 'P', 'c').text, /También te enviaremos novedades/);
+  assert.match(confirmEmail(no.lead, 'P', 'c').text, /No te enviaremos novedades/);
 });
 
 test('esc covers the five HTML characters', () => {

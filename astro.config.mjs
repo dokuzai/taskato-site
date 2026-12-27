@@ -12,5 +12,14 @@ export default defineConfig({
   base: process.env.SITE_BASE ?? '/',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Pages of the previous site, so old links still arrive somewhere useful.
+  redirects: {
+    '/como-funciona/': '/',
+    '/integraciones/': '/producto/',
+    '/soluciones/': '/producto/',
+    '/soluciones/agencias/': '/producto/',
+    '/soluciones/redes-y-franquicias/': '/producto/',
+    '/soluciones/agentes-independientes/': '/producto/',
+  },
   adapter: vercel(),
 });

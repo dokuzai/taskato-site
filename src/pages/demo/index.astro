@@ -2,38 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import LeadForm from '../../components/LeadForm.astro';
-import { TELEGRAM_BOT_URL } from '../../lib/site';
+import { LINKS } from '../../lib/site';
 ---
 <Base>
-  <PageHead kicker="Demo / Contacto" title="Solicita una demo o apúntate a la lista de espera" lead="Cuéntanos cómo trabaja tu equipo y te respondemos personalmente. Para España y toda América Latina." />
-  <section class="sec" id="formulario-panel">
-    <div class="wrap">
-        <div>
-          <div class="num"><span>01 · Tu solicitud</span><span>Respuesta personal</span></div>
-          <h2 style="font-size:1.4rem">Tu solicitud</h2>
-          <LeadForm />
-        </div>
-      </div>
-  </section>
-  <section class="sec slim">
-    <div class="wrap">
-        <div class="num"><span>02 · Después</span><span>2 pasos</span></div>
-        <div class="stack">
-          <div class="card">
-            <h2 style="font-size:1.2rem">En Telegram</h2>
-            {TELEGRAM_BOT_URL
-              ? <p><a class="btn btn-primary" href={TELEGRAM_BOT_URL}>Abrir en Telegram</a></p>
-              : <p class="muted">El bot de Telegram aún no está disponible. Cuando exista, el enlace aparecerá aquí.</p>}
-          </div>
-          <div class="card">
-            <h2 style="font-size:1.2rem">Qué pasa después</h2>
-            <ol class="mini-steps">
-              <li><strong>Recibes una confirmación</strong> por correo al momento.</li>
-              <li><strong>Te respondemos</strong> y te proponemos una demostración con una estructura parecida a la tuya.</li>
-              <li><strong>Si encaja, piloto</strong> con una o dos oficinas en cuanto haya una versión disponible.</li>
-            </ol>
-          </div>
-        </div>
-    </div>
-  </section>
+  <PageHead title="Habla con nosotros" lead="Cuéntanos cómo trabaja tu agencia y te enseñamos Taskato con un equipo como el tuyo." />
+  <div class="wrap contact">
+    <LeadForm />
+    <aside>
+      <h2 style="font-size:1.75rem">¿Ya lo tienes claro?</h2>
+      <p style="margin-top:.8em">Pide acceso directamente. Revisamos la solicitud y te llega un correo para entrar e invitar a tu equipo.</p>
+      <p><a class="btn btn-quiet" href={LINKS.access}>Pide acceso gratis</a></p>
+    </aside>
+  </div>
 </Base>

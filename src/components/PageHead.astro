@@ -1,10 +1,10 @@
 ---
-interface Props { kicker?: string; title: string; lead?: string }
-const { kicker, title, lead } = Astro.props;
+import { img } from '../lib/site';
+interface Props { title: string; lead?: string; sky?: 'manana' | 'tarde' | 'noche' }
+const { title, lead, sky } = Astro.props;
 ---
-<section class="page-head">
+<section class:list={['page-head', sky && `sky sky-${sky}`]} style={sky && `--sky:url(${img(`cielo-${sky}.webp`)})`}>
   <div class="wrap">
-    {kicker && <p class="kicker">{kicker}</p>}
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     <slot />
