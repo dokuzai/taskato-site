@@ -197,6 +197,13 @@ strong{font-weight:600}
   .tell time{font-size:1em}
   .tell p{margin-top:.7em}
 }
+/* on a short phone the words and the card leave room for the people between them */
+@media (max-width:820px) and (max-height:700px){
+  .scene{padding-top:74px;padding-bottom:max(14px,env(safe-area-inset-bottom));gap:12px}
+  .tell h2{font-size:clamp(1.8rem,7.8vw,2.2rem)}
+  .tell p{margin-top:.45em;line-height:1.35}
+  .scene .card{padding:13px 16px;border-radius:20px}
+}
 @media (max-width:460px){.hero .btn{padding-inline:1.1em;font-size:1.05rem}}
 
 /* ---------- after the day ---------- */
