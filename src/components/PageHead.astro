@@ -1,9 +1,10 @@
 ---
+// The head of the pages that are only read: a still view of the town.
 import { img } from '../lib/site';
-interface Props { title: string; lead?: string; sky?: 'manana' | 'tarde' | 'noche' }
-const { title, lead, sky } = Astro.props;
+interface Props { title: string; lead?: string }
+const { title, lead } = Astro.props;
 ---
-<section class:list={['page-head', sky && `sky sky-${sky}`]} style={sky && `--sky:url(${img(`cielo-${sky}.webp`)})`}>
+<section class="page-head sky" style={`--sky:url(${img('cielo-manana.webp')})`}>
   <div class="wrap">
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}

@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { PAGES, SITE, u, img } from '../lib/site';
 
-interface Props { title?: string; description?: string; noindex?: boolean; image?: string; jsonld?: Record<string, unknown>[]; city?: boolean; }
+interface Props { title?: string; description?: string; noindex?: boolean; image?: string; jsonld?: Record<string, unknown>[]; city?: boolean | 'night'; }
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
 const info = PAGES.find((p) => p.path === path);
 const { title = info?.title ?? SITE.name, description = info?.desc ?? '', noindex = false, image = 'og-image.jpg', jsonld = [], city = false } = Astro.props;
@@ -23,7 +23,7 @@ const ld = [
 ];
 ---
 <!doctype html>
-<html lang="es" class={city ? 'has-city' : undefined}>
+<html lang="es" class={city ? (city === 'night' ? 'has-city night' : 'has-city') : undefined} style={city === 'night' ? '--mist:#26367C' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

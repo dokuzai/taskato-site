@@ -1,8 +1,8 @@
 ---
-import { FAQ } from '../lib/faq';
-interface Props { home?: boolean; match?: RegExp }
-const { home, match } = Astro.props;
-const items = FAQ.filter((f) => (home ? f.home : true) && (match ? match.test(f.q) : true));
+import { FAQ, type TOPICS } from '../lib/faq';
+interface Props { home?: boolean; match?: RegExp; topic?: (typeof TOPICS)[number] }
+const { home, match, topic } = Astro.props;
+const items = FAQ.filter((f) => (home ? f.home : true) && (match ? match.test(f.q) : true) && (topic ? f.t === topic : true));
 ---
 <div class="faqs">
   {items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}

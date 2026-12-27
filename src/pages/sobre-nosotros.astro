@@ -1,16 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import Town from '../components/Town.astro';
 import Cta from '../components/Cta.astro';
 import { u, SITE } from '../lib/site';
+const HEARD: [string, string, boolean?][] = [
+  ['encargo', '«¿Quién tiene las llaves de Goya?»'],
+  ['13,10,-26', '«Lupita, llama tú al señor Pérez»'],
+  ['13,7,0', '«Que alguien haga las fotos mañana»', true],
+  ['39,10,-26', '«¿Se pidió la nota simple?»', true],
+];
 ---
-<Base>
-  <PageHead title="En una agencia, los encargos se dan hablando" lead="Taskato nace de ahí: que la herramienta se adapte a esa costumbre, y no al revés." />
-  <section class="prose"><div class="wrap"><div class="inner">
-    <p>Taskato es un producto de <strong>{SITE.company}</strong>, una sociedad registrada en la zona libre de IFZA, en Dubái (Emiratos Árabes Unidos). Hacemos software con inteligencia artificial.</p>
-    <p>Lo hemos pensado para inmobiliarias de España y América Latina: visitas, llamadas, llaves, notas simples y contratos, con varias oficinas y personas que casi nunca están delante de un ordenador.</p>
-    <p>Damos acceso a las agencias una a una y contestamos nosotros. Escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-    <p class="muted">Los datos de la sociedad están en el <a href={u('/legal/aviso-legal/')}>aviso legal</a>.</p>
-  </div></div></section>
-  <Cta />
+<Base city>
+  <Town>{HEARD.map(([at, t, wide]) => <div class:list={['pin', 'bubble', wide && 'wide-only']} data-pin={at} data-in="hero" aria-hidden="true"><span>{t}</span></div>)}</Town>
+  <section class="view first" data-view="hero">
+    <div class="wrap">
+      <h1>En una agencia, los encargos se dan hablando</h1>
+      <p class="lead">Taskato nace de ahí: que la herramienta se adapte a esa costumbre, y no al revés.</p>
+    </div>
+  </section>
+  <section class="solid act ink" data-top="on-ink">
+    <div class="wrap">
+      <p class="big">Una visita, unas llaves, una <strong>nota simple</strong>. En una inmobiliaria casi todo se pide <strong>de pasada</strong>, de camino a otra cosa. Y lo que se pide de pasada <strong>se olvida</strong>.</p>
+      <p class="big">Por eso Taskato escucha, lo apunta, se lo da a quien toca y <strong>no lo suelta hasta que está hecho</strong>.</p>
+    </div>
+  </section>
+  <section class="solid act" data-top="on-light">
+    <div class="wrap halves">
+      <div><h2>Para quién</h2><p class="lead">Inmobiliarias de España y América Latina, con varias oficinas y personas que casi nunca están delante de un ordenador.</p></div>
+      <div><h2>Quiénes somos</h2><p class="lead">{SITE.company}, una sociedad registrada en la zona libre de IFZA, en Dubái (Emiratos Árabes Unidos). Hacemos software con inteligencia artificial.</p><p>Los datos de la sociedad están en el <a href={u('/legal/aviso-legal/')}>aviso legal</a>.</p></div>
+    </div>
+  </section>
+  <Cta title="Te contestamos nosotros" lead="Damos acceso a las agencias una a una. Pídelo o cuéntanos cómo trabajáis." />
 </Base>
+<script>
+  import { DAWN, town } from '../scripts/town';
+  town({
+    hero: { wide: { eye: [-22, 19, 44], look: [8, 11, -18], fov: 0.66, hour: 18.6, shift: [0.26, -0.06] }, tall: { eye: [2.3, 22.8, 15.9], look: [6.4, 6, -31], fov: 0.8, shift: [0, -0.45] } },
+    dawn: DAWN,
+  });
+</script>

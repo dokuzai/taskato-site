@@ -10,6 +10,7 @@ Un día de trabajo en una ciudad en miniatura. Al bajar, la cámara y la hora av
 
 - `src/lib/city/`: `town.ts` coloca los edificios (siempre los mismos), `shaders.ts` los pinta, `engine.ts` pone la cámara y la luz de cada hora (`HOURS`).
 - `src/scripts/day.ts`: une el desplazamiento con la cámara (`SHOTS`), los marcadores y la prueba de dictado.
+- `src/scripts/town.ts`: la ciudad en las demás páginas. Cada sección `data-view` es un lugar y una hora; `src/scripts/stage.ts` tiene lo que comparten todas.
 - `src/lib/dictation.ts`: entiende la frase de la prueba con reglas sencillas, en el navegador. No llama a ninguna IA ni envía nada.
 - «Mueve la ciudad con tu voz» usa solo el volumen del micrófono: no graba ni envía audio.
 - Sin WebGL 2 se ve una imagen fija (`cielo-manana.webp`); con «reducir movimiento» la ciudad solo se redibuja al desplazarse.

@@ -1,10 +1,13 @@
 ---
+// The end of a page: the town, the next morning.
 import { LINKS, u } from '../lib/site';
+interface Props { title?: string; lead?: string }
+const { title = 'Pruébalo con tu equipo', lead = 'Pides acceso, te damos de alta y empiezas a repartir tareas. Gratis para siempre.' } = Astro.props;
 ---
-<section class="end">
+<section class="view close" data-view="dawn">
   <div class="wrap">
-    <h2>Pruébalo con tu equipo</h2>
-    <p class="lead">Pides acceso, te damos de alta y empiezas a repartir tareas. Gratis para siempre.</p>
+    <h2>{title}</h2>
+    <p class="lead">{lead}</p>
     <p class="btn-row"><a class="btn" href={LINKS.access}>Pide acceso gratis</a><a class="btn btn-quiet" href={u('/demo/')}>Habla con nosotros</a></p>
   </div>
 </section>

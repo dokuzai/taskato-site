@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
+import Full from '../../components/Full.astro';
 import { u } from '../../lib/site';
 ---
-<Base title="Mensaje recibido" description="Hemos recibido tu mensaje." noindex>
-  <PageHead sky="manana" title="Lo tenemos" lead="Te hemos enviado una confirmación por correo. Te respondemos en uno o dos días laborables.">
-    <p class="btn-row"><a class="btn" href={u('/')}>Volver al inicio</a></p>
-  </PageHead>
+<Base title="Mensaje recibido" description="Hemos recibido tu mensaje." noindex city>
+  <Full title="Lo tenemos" lead="Te hemos enviado una confirmación por correo. Te respondemos en uno o dos días laborables." pin="Tu mensaje">
+    <a class="btn" href={u('/')}>Volver al inicio</a>
+  </Full>
 </Base>
