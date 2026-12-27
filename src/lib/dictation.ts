@@ -29,13 +29,15 @@ export const TEAMS: Record<Lang, readonly string[]> = {
   tr: ['Cem Aydın', 'Ayşegül Şahin', 'Leyla Arslan', 'Emre Yıldız'],
   ar: ['عمر حداد', 'فاطمة الزرعوني', 'ليلى حسن', 'سامي نصار'],
   ru: ['Кирилл Рябов', 'Екатерина Соколова', 'Алина Фомина', 'Андрей Мельников'],
+  el: ['Νίκος Ρήγας', 'Κατερίνα Σταύρου', 'Ελένη Φωτίου', 'Ανδρέας Μελάς'],
+  sq: ['Gent Hoxha', 'Valbona Shehu', 'Elira Dushku', 'Dritan Leka'],
 };
 
 /** Without accents, nor the vowels and hamzas that Arabic may write or leave out; its own figures become 0-9. */
-const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f\u0640\u064b-\u0655]/g, '').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/’/g, "'").toLowerCase().replace(/ı/g, 'i');
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f\u0640\u064b-\u0655]/g, '').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[ςΣ]/g, 'σ').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/’/g, "'").toLowerCase().replace(/ı/g, 'i');
 /** In Turkish the capital of «i» is «İ». */
 const cap = (s: string, lang: Lang = 'en') => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);
-const word = (w: string) => new RegExp(`(^|[^a-zа-я\\u0621-\\u064a])[ولف]?${w}([^a-zа-я\\u0621-\\u064a]|$)`);
+const word = (w: string) => new RegExp(`(^|[^a-zα-ωа-я\\u0621-\\u064a])[ولف]?${w}([^a-zα-ωа-я\\u0621-\\u064a]|$)`);
 const NAME = "\\p{Lu}[\\p{Ll}'’]+(?:\\p{Lu}\\p{Ll}+)?";
 /** «A las cinco», in an office, is the afternoon. */
 const office = (h: number) => (h >= 1 && h <= 7 ? h + 12 : h);
@@ -63,6 +65,18 @@ const RU_NEXT = numbers('первого второго третьего четв
 const RU_KIND: [string, string, string][] = [
   ['пентхаус', 'пентхаус', 'пентхаус'], ['квартир', 'квартира', 'квартиру'], ['студи', 'студия', 'студию'], ['вилл', 'вилла', 'виллу'], ['офис', 'офис', 'офис'], ['магазин', 'магазин', 'магазин'],
   ['помещени', 'помещение', 'помещение'], ['апартамент', 'апартаменты', 'апартаменты'], ['таунхаус', 'таунхаус', 'таунхаус'], ['склад', 'склад', 'склад'], ['участ', 'участок', 'участок'], ['дом', 'дом', 'дом'],
+];
+const EL = { ...numbers('μια δυο τρεισ τεσσερισ πεντε εξι επτα οκτω εννεα δεκα εντεκα δωδεκα'), εφτα: 7, οχτω: 8, εννια: 9 };
+/** A kind of property as it is said and as what is shown: «το διαμέρισμα», «υπόδειξη του διαμερίσματος». */
+const EL_KIND: Record<string, string> = {
+  ρετιρέ: 'του ρετιρέ', διαμέρισμα: 'του διαμερίσματος', σπίτι: 'του σπιτιού', κατάστημα: 'του καταστήματος', μαγαζί: 'του μαγαζιού', γραφείο: 'του γραφείου', στούντιο: 'του στούντιο', οικόπεδο: 'του οικοπέδου',
+  μονοκατοικία: 'της μονοκατοικίας', βίλα: 'της βίλας', γκαρσονιέρα: 'της γκαρσονιέρας', μεζονέτα: 'της μεζονέτας', αποθήκη: 'της αποθήκης',
+};
+const SQ = numbers('nje dy tre kater pese gjashte shtate tete nente dhjete njembedhjete dymbedhjete');
+/** A kind of property by its start: as it is, and as something shown or photographed. */
+const SQ_KIND: [string, string, string][] = [
+  ['atik', 'atik', 'atikun'], ['apartament', 'apartament', 'apartamentin'], ['shtëpi', 'shtëpi', 'shtëpinë'], ['dyqan', 'dyqan', 'dyqanin'], ['zyr', 'zyrë', 'zyrën'], ['vil', 'vilë', 'vilën'], ['studio', 'studio', 'studion'],
+  ['garsonier', 'garsonierë', 'garsonierën'], ['magazin', 'magazinë', 'magazinën'], ['lokal', 'lokal', 'lokalin'], ['truall', 'truall', 'truallin'], ['penthouse', 'penthouse', 'penthouse-in'],
 ];
 const any = (o: Record<string, number>) => Object.keys(o).join('|');
 
@@ -288,6 +302,80 @@ const RULES: Record<Lang, Rules> = {
       return '';
     },
     lead: /^((эи|слушаи|пожалуиста),?\s*)?(((попроси|скажи|пусть)\s+)?NAME,?\s*(чтобы\s+)?)?/i,
+  },
+  el: {
+    nick: {
+      νικο: 'Νίκος Ρήγας', κατερινασ: 'Κατερίνα Σταύρου', 'καιτησ?': 'Κατερίνα Σταύρου', ελενησ: 'Ελένη Φωτίου', ανδρεα: 'Ανδρέας Μελάς', 'αντρεασ?': 'Ανδρέας Μελάς',
+    },
+    days: ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'], today: 'Σήμερα', tomorrow: 'Αύριο',
+    // The client keeps its article, «τον κύριο Λεβέντη»: with a «σ» in front it is also «to him».
+    client(t, isTeam) {
+      const m = t.match(new RegExp(`(?<!\\p{L})σ?(το[νυ]|τη[νς]?)\\s+((?:οικογένεια|κυρία|κύριο|κ\\.|πελάτη|πελάτισσα)\\s+${NAME}(?:\\s+${NAME})?)`, 'u'));
+      if (m) return `${m[1]} ${m[2]}`;
+      const place = this.place(t), rest = place ? t.replace(place.said!, ' ') : t;
+      for (const c of rest.matchAll(new RegExp(`(?<!\\p{L})σ?(τον|την?)\\s+(${NAME}(?:\\s+${NAME})?)(?!\\s+\\d)`, 'gu')))
+        if (!isTeam(fold(c[2].split(' ')[0])) && !this.days.includes(c[2].split(' ')[0])) return `${c[1]} ${c[2]}`;
+      return '';
+    },
+    place(t) {
+      const p = t.match(new RegExp(`(?<!\\p{L})(${Object.keys(EL_KIND).join('|')})\\s+((?:στ(?:ην?|ον?)|της|του)\\s+(?:οδό\\s+)?(${NAME}(?:\\s+${NAME})?(?:\\s+\\d+)?))`, 'u'));
+      return p && { kind: p[1], at: p[3], said: p[2] };
+    },
+    day: (f) => (/μεθαυριο/.test(f) ? 2 : word('αυριο').test(f) ? 1 : word('(?:σημερα|αποψε)').test(f) ? 0 : null),
+    hour(f) {
+      const h = f.match(new RegExp(`(?<![α-ω])(?:στισ|στη|κατα τισ) (\\d{1,2}|${any(EL)})(?![α-ω\\d])(?:[:.](\\d{2}))?(?: (και μιση|και τεταρτο|παρα τεταρτο))?(?: (?:το )?(πρωι|μεσημερι|απογευμα|βραδυ|π\\.?μ|μ\\.?μ))?`));
+      if (!h) return /(?<![α-ω])το μεσημερι/.test(f) ? { h: 12, m: 0 } : null;
+      const n = (EL as Record<string, number>)[h[1]] ?? Number(h[1]), hour = h[4] ? (!/^(πρωι|π)/.test(h[4]) && n < 11 ? n + 12 : n) : office(n), less = h[3]?.startsWith('παρα');
+      return { h: less ? hour - 1 : hour, m: h[2] ? Number(h[2]) : less ? 45 : h[3] ? (/μιση/.test(h[3]) ? 30 : 15) : 0 };
+    },
+    task(f, { client: c }, p) {
+      const it = p ? `${EL_KIND[p.kind]} ${p.said}` : '', to = c && ` σ${c}`;
+      if (/δειξ|δειχν|επισκεψ/.test(f)) return `Υπόδειξη ${it || 'του ακινήτου'}${to}`;
+      if (/τηλεφων|(?<![α-ω])(?:παρ[ει]|καλεσ[ει]) τ(?:ον|ην?) /.test(f)) return `Τηλέφωνο${to}`;
+      if (/φωτογραφ/.test(f)) return it ? `Φωτογράφιση ${it}` : 'Φωτογράφιση';
+      if (/κτηματολογικ/.test(f)) return `Κτηματολογικό φύλλο${p ? ` για ${p.at}` : ''}`;
+      if (/συμβολαι[οα](?![α-ω])/.test(f)) return `Αποστολή συμβολαίου${to}`;
+      return '';
+    },
+    lead: /^((πεσ|ζητα)\s+(στ(ον?|ην?)|τ(ου|ησ))\s+NAME\s+να\s+|NAME[,:]?\s*)?/i,
+  },
+  sq: {
+    nick: {
+      'gent(?:i|it|in)': 'Gent Hoxha', 'valbon(?:es|en)': 'Valbona Shehu', 'bon(?:a|es|en)': 'Valbona Shehu', 'elir(?:es|en)': 'Elira Dushku', 'dritan(?:i|it|in)': 'Dritan Leka',
+    },
+    days: ['e diel', 'e hënë', 'e martë', 'e mërkurë', 'e enjte', 'e premte', 'e shtunë'], today: 'Sot', tomorrow: 'Nesër',
+    spoken: ['diel(?:en)?', 'henen?', 'marten?', 'merkuren?', 'enjten?', 'premten?', 'shtunen?'],
+    // Names keep the ending they were said with: «telefonoji zotit Marku», «familjes Prifti».
+    client(t, isTeam) {
+      const m = t.match(new RegExp(`(?<!\\p{L})(?:familjes|zotit|zonjës|zotin|zonjën|familjen|klientit|klientes|z\\.|znj\\.)\\s+${NAME}(?:\\s+${NAME})?`, 'u'));
+      if (m) return m[0];
+      const c = t.match(new RegExp(`(?:[Tt]elefonoj[ië]|[Tt]elefono|[Tt]regoj[ië]|[Dd]ërgoj[ië])\\s+(${NAME}(?:\\s+${NAME})?)`, 'u'));
+      return c && !isTeam(fold(c[1].split(' ')[0])) ? c[1] : '';
+    },
+    place(t) {
+      const p = t.match(new RegExp(`(?<!\\p{L})(${SQ_KIND.map((k) => k[0]).join('|')})[\\p{Ll}-]*\\s+((në|tek?)\\s+(${NAME}(?:\\s+(?:(?:e|i|të|së)\\s+)?${NAME})*(?:\\s+\\d+)?))`, 'u'));
+      // «Në Rrugën e Ullinjve» is where; on the card the street has its plain name, «Rruga e Ullinjve».
+      return p && { kind: SQ_KIND.find((k) => k[0] === p[1])![1], at: p[4].replace(/^Rrugën /, 'Rruga ').replace(/^(Shesh|Bulevard)in e /, '$1i i ').replace(/^(Shesh|Bulevard)in /, '$1i '), said: p[2] };
+    },
+    day: (f) => (/\bpasneser\b/.test(f) ? 2 : /\bneser\b/.test(f) ? 1 : /\b(sot|sonte)\b/.test(f) ? 0 : null),
+    hour(f) {
+      if (/\bne mesdite\b/.test(f)) return { h: 12, m: 0 };
+      // «Në një apartament» isn't one o'clock: a number in words needs «orën» before it.
+      const h = f.match(new RegExp(`\\b(?:(?:ne )?ore?[ns]? (?:e )?(\\d{1,2}|${any(SQ)})|ne (\\d{1,2}))(?![a-z\\d])(?:[:.](\\d{2}))?(?: (e gjysme|e (?:nje )?cerek|pa (?:nje )?cerek))?(?: (?:te|ne|e) (mengjes|paradit|pasdit|mbremj|dark)[a-z]*)?`));
+      if (!h) return null;
+      const said = h[1] ?? h[2], n = SQ[said] ?? Number(said), hour = h[5] ? (!/mengjes|paradit/.test(h[5]) && n < 12 ? n + 12 : n) : office(n), less = h[4]?.startsWith('pa ');
+      return { h: less ? hour - 1 : hour, m: h[3] ? Number(h[3]) : less ? 45 : h[4] ? (/gjysme/.test(h[4]) ? 30 : 15) : 0 };
+    },
+    task(f, { client: c }, p) {
+      const it = p ? `${SQ_KIND.find((k) => k[1] === p.kind)![2]} ${p.said}` : '';
+      if (/\b(trego|vizit)/.test(f)) return `${c ? `Tregoji ${c}` : 'Trego'} ${it || 'pronën'}`;
+      if (/\b(telefono|merr ne telefon|thirr)/.test(f)) return c ? `Telefonoji ${c}` : 'Telefono';
+      if (/\bfoto/.test(f)) return it ? `Fotografo ${it}` : 'Bëj fotot';
+      if (/\bcertifikat/.test(f)) return `Kërko certifikatën e pronësisë${p ? ` për ${p.at}` : ''}`;
+      if (/\bkontrat/.test(f)) return c ? `Dërgoji ${c} kontratën` : 'Dërgo kontratën';
+      return '';
+    },
+    lead: /^((thuaji|kerkoji)\s+NAME\s+(qe\s+)?te\s+|NAME[,:]?\s*)?/i,
   },
 };
 

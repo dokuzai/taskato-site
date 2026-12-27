@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal draft={false} title="Fshini llogarinë Taskato" lead={`Taskato është një aplikacion i ${SITE.company}. Mund të na kërkoni ta fshijmë llogarinë tuaj në çdo kohë.`}>
+  <h2>Si ta kërkoni</h2>
+  <ol>
+    <li><strong>Në aplikacion</strong> (iPhone ose Android): <strong>Settings → Delete my account</strong> dhe konfirmoni.</li>
+    <li><strong>Në web</strong>: hyni, shkoni te <strong>Settings → Your account</strong>, shënoni kutinë dhe shtypni “Request deletion”.</li>
+    <li><strong>Me email</strong>: shkruani te <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Fshini llogarinë time Taskato')}`}>{SITE.email}</a> nga email-i me të cilin hyni në Taskato.</li>
+  </ol>
+  <p>E fshijmë <strong>më së shumti brenda 30 ditësh</strong> dhe jua konfirmojmë me email.</p>
+  <h2>Çfarë fshihet</h2>
+  <ul>
+    <li>Profili juaj: email-i, emri dhe pjesëmarrja në agjenci.</li>
+    <li>Mesazhet zanore që ruhen ende (audioja dhe teksti).</li>
+    <li>Lidhja me Telegram.</li>
+  </ul>
+  <h2>Çfarë mbetet</h2>
+  <p>Detyrat që ju dha agjencia ose që krijuat vetë mbeten në historikun e saj, <strong>pa emrin tuaj</strong>, sepse janë dokumente pune të kompanisë. Nëse doni të fshihen edhe ato, kërkojani agjencisë ose na shkruani dhe do t’ia përcjellim.</p>
+  <p class="small muted">Më shumë te <a href={to('app')}>privatësia e aplikacionit</a>.</p>
+</Legal>
