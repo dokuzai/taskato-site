@@ -2,13 +2,13 @@
 // Arriving from outside with a browser in another of our languages: one line offers this page in it.
 // Nobody is moved without asking, so search engines and shared links always get the page they asked for. Nothing is stored.
 import { DICT, here } from '../i18n';
-import { LANGS } from '../i18n/lang';
+import { dirOf, LANGS } from '../i18n/lang';
 import { ROUTES } from '../i18n/routes';
 import { u } from '../lib/site';
 const { id, lang } = here(Astro.url);
 ---
 {LANGS.filter((l) => l !== lang).map((l) => (
-  <aside class="offer" lang={l} data-offer={l} aria-label={DICT[l].chrome.language} hidden>
+  <aside class="offer" lang={l} dir={dirOf(l)} data-offer={l} aria-label={DICT[l].chrome.language} hidden>
     <a href={u(ROUTES[id][l])} hreflang={l}>{DICT[l].chrome.offer}</a>
     <button type="button" aria-label={DICT[l].chrome.close}></button>
   </aside>

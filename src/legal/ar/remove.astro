@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal draft={false} title="احذف حسابك في Taskato" lead={`Taskato تطبيق من ${SITE.company}. يمكنك طلب حذف حسابك متى شئت.`}>
+  <h2>كيف تطلب ذلك</h2>
+  <ol>
+    <li><strong>في التطبيق</strong> (iPhone أو Android): افتح <strong>Settings</strong> ثم <strong>Delete my account</strong> وأكّد.</li>
+    <li><strong>على الويب</strong>: سجّل الدخول، وافتح <strong>Settings</strong> ثم <strong>Your account</strong>، وضع علامة في المربع واضغط <strong>“Request deletion”</strong>.</li>
+    <li><strong>بالبريد</strong>: اكتب من العنوان الذي تدخل به إلى Taskato إلى <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('احذفوا حسابي في Taskato')}`}>{SITE.email}</a>.</li>
+  </ol>
+  <p>نحذفه <strong>خلال 30 يومًا كحدّ أقصى</strong> ونخبرك بالبريد.</p>
+  <h2>ما الذي يُحذف</h2>
+  <ul>
+    <li>ملفك الشخصي: البريد والاسم والانتماء إلى الوكالة.</li>
+    <li>تسجيلاتك الصوتية التي ما زالت محفوظة (الصوت والنص).</li>
+    <li>الربط مع Telegram.</li>
+  </ul>
+  <h2>ما الذي يبقى</h2>
+  <p>المهام التي كلّفتك بها وكالتك أو أنشأتها أنت تبقى في سجلّها <strong>دون اسمك</strong>، لأنها سجلات عمل تخصّ الشركة. وإن أردت حذفها أيضًا، فاطلب ذلك من وكالتك أو راسلنا لننقل طلبك إليها.</p>
+  <p class="small muted">مزيد من المعلومات في <a href={to('app')}>سياسة خصوصية التطبيق</a>.</p>
+</Legal>

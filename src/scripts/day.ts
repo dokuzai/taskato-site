@@ -24,7 +24,7 @@ const DAWN: Shot = { eye: [30, 21, 58], look: [2, 17, -20], fov: 0.66, hour: 31.
 const stage = $('[data-stage]'), canvas = $<HTMLCanvasElement>('[data-city]');
 const chapters = [...document.querySelectorAll<HTMLElement>('[data-shot]')];
 const story = $('[data-story]'), end = $('[data-end]');
-const root = document.documentElement;
+const root = document.documentElement, rtl = root.dir === 'rtl';
 const pins = Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-pin]')].map((p) => [p.dataset.pin!, p]));
 const arc = $<SVGPathElement>('[data-arc]');
 
@@ -72,7 +72,7 @@ let last = 0, eased = -1, clock = 0;
 function pin(name: string, p: V3 | null) {
   const el = pins[name], xy = p && city!.toScreen(p);
   el.classList.toggle('in', !!xy);
-  el.classList.toggle('flip', !!xy && xy.x > innerWidth - 230);
+  el.classList.toggle('flip', !!xy && (rtl ? xy.x > 230 : xy.x > innerWidth - 230));
   if (xy) el.style.transform = `translate(${xy.x.toFixed(1)}px,${xy.y.toFixed(1)}px)`;
 }
 
@@ -121,7 +121,7 @@ function frame(now: number, first: boolean) {
   pin('oficina', near && ((p > 0.6 && p < 1.45) || (p > 3.6 && p < 4.5)) ? at('oficina') : null);
   pin('goya', near && p > 1.55 && p < 3.5 ? at('goya') : null);
   pin('encargo', near && p < 0.5 && since > 0.9 ? at('encargo') : null);
-  if (innerWidth > 820) pins.encargo.classList.add('flip'); // the card is on its right
+  if (innerWidth > 820) pins.encargo.classList.toggle('flip', !rtl); // away from the card
   pin('carlos', near && p > 0.6 && p < 3.3 && walk < 0.995 ? (walk > 0 ? onRoute(walk) : at('serrano')) : null);
   pin('hortaleza', near && p > 3.6 && p < 4.5 ? at('hortaleza') : null);
   pin('direccion', near && p > 4.55 ? at('direccion') : null);
@@ -140,7 +140,7 @@ function frame(now: number, first: boolean) {
   } else if (near && since > 0 && p < 0.5) {
     // The visitor's task flies out of the card and into the town.
     const c = form.getBoundingClientRect(), side = innerWidth > 820, B = city.toScreen(at('encargo'))!;
-    const A = side ? { x: c.left, y: c.top + 40 } : { x: c.left + c.width / 2, y: c.top }, up = side ? 110 : 150, pts: string[] = [];
+    const A = side ? { x: rtl ? c.right : c.left, y: c.top + 40 } : { x: c.left + c.width / 2, y: c.top }, up = side ? 110 : 150, pts: string[] = [];
     for (let q = 0; q <= smooth(0, 1, since) + 0.001; q += 0.04) pts.push(`${(A.x + (B.x - A.x) * q).toFixed(1)} ${(A.y + (B.y - A.y) * q - Math.sin(q * Math.PI) * up).toFixed(1)}`);
     arc.setAttribute('d', 'M' + pts.join('L'));
   } else arc.setAttribute('d', '');

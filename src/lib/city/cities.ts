@@ -33,6 +33,8 @@ export type City = {
   water: 0 | 1 | 2 | 3;
   /** Thickness of the haze: 1 hides what is 150 units away. */
   haze: number;
+  /** Share of the low flat houses with a wind tower on the roof. */
+  wind?: number;
   /** The buildings the story names: their walls, and the pitched roof they have in some cities. */
   told: V3; crown?: V3;
   /** Their heights, where they differ from PLACES. */
@@ -302,4 +304,103 @@ const istanbul: City = {
   },
 };
 
-export const CITIES: Record<Lang, City> = { es: palmas, it: roma, en: london, tr: istanbul };
+/* ---------- Dubai: the tallest tower, the sail in the sea and the houses with wind towers ---------- */
+
+const dubai: City = {
+  walls: all('#F3E3C6', '#EAD3AE', '#FBF4E6', '#E3C79E', '#FFFFFF', '#F0DABB', '#DDBE94', '#F7EBD6', '#E9CDB4'),
+  roofs: all('#D9B588', '#CFA97C'), flats: all('#EFE2CA', '#E3D0AF', '#EADAC0', '#F3EBDC'), leaves: all('#5E9F62', '#74B06C', '#4F9062'),
+  trees: ['palm', 'palm', 'palm', 'round'], flat: 1, chimneys: 0, wind: 0.13,
+  height: (rnd, i, j) => 2.3 + rnd() * 2.7 + (j < -3 && i < -1 && rnd() < 0.5 ? 5 + rnd() * 6 : 0),
+  cars: [['#FFFFFF', 1.5, 0.55], ['#F1DDB6', 1.5, 0.58], ['#FFFFFF', 1.6, 0.72], ['#2B3040', 1.6, 0.72], ['#F1DDB6', 1.5, 0.58], ['#C9484A', 2.8, 1]].map(([c, l, h]) => [hex(c as string), l as number, h as number]),
+  blind: hex('#A98458'), blindTint: 0.35, water: 1, haze: 0.62, told: hex('#FFFFFF'), aim: 2,
+  clear: [[1, -50, 6.5], [-13, -39, 6], [-39, -49, 7], [13, -26, 5], [-17, -57, 5]],
+  monuments({ add, tree, rnd }) {
+    const steel = hex('#C3D6E6'), glass = hex('#A5C6DE'), white = hex('#FFFFFF'), stone = hex('#F4EBDB'), gold = hex('#DDB565'), sand = hex('#E9CF9F'), paving = hex('#F2E8D6');
+    // Burj Khalifa: three wings around a core, each step ending one wing higher than the one before.
+    const bx = 1, bz = -50;
+    add('cylinder', [bx, 0, bz], [13, 0.2, 13], paving, KIND.slab);
+    add('cylinder', [bx, 0.2, bz], [3.1, 40, 3.1], steel, KIND.glass);
+    for (let k = 0; k < 12; k++) {
+      const a = (k % 3) * (Math.PI * 2 / 3) + 0.5, out = 4.3 - Math.floor(k / 3) * 1.02, h = 7 + k * 2.65;
+      add('cylinder', [bx + Math.sin(a) * out, 0.2, bz + Math.cos(a) * out], [2.5 - k * 0.05, h, 2.5 - k * 0.05], k % 2 ? glass : steel, KIND.glass);
+      add('cylinder', [bx + Math.sin(a) * out, 0.2 + h, bz + Math.cos(a) * out], [2.3 - k * 0.05, 0.22, 2.3 - k * 0.05], white, KIND.stone);
+    }
+    add('cylinder', [bx, 40, bz], [2, 3.4, 2], steel, KIND.glass); add('cylinder', [bx, 43.4, bz], [1.1, 2.6, 1.1], steel, KIND.stone); add('cone', [bx, 46, bz], [0.7, 7, 0.7], white, KIND.stone);
+    // Its neighbours: the twin towers with slanted tops, and the avenue.
+    for (const [x, z, h] of [[-15.4, -58.4, 23], [-19.6, -55.8, 19]]) { add('box', [x, 0, z], [3, h, 3], steel, KIND.glass); add('pyramid', [x, h, z], [3, 5.5, 3], glass, KIND.glass); }
+
+    // The Frame: two towers and the bridge between them.
+    const fx = -39, fz = -49;
+    add('box', [fx, 0, fz], [15, 0.2, 12], hex('#C4DFB6'), KIND.slab);
+    for (const s of [-1, 1]) { add('box', [fx + s * 4.6, 0.2, fz], [2, 21, 1.7], gold, KIND.gothic); add('box', [fx + s * 5.75, 0.2, fz], [0.3, 21, 1.9], hex('#F0D28E'), KIND.stone); }
+    add('box', [fx, 0.2, fz], [11.8, 2.2, 1.7], gold, KIND.stone); add('box', [fx, 19, fz], [11.8, 2.6, 1.7], gold, KIND.arches); add('box', [fx, 21.4, fz], [12.2, 0.4, 2.1], hex('#F0D28E'), KIND.stone);
+    for (const x of [-6, -3, 3, 6]) tree(fx + x, fz + 4.6, 1, 'palm');
+
+    // A white mosque with its dome and two minarets.
+    const mx = -13, mz = -41;
+    add('box', [mx, 0, mz + 2], [12, 0.2, 13], paving, KIND.slab);
+    add('box', [mx, 0.2, mz], [8, 4.4, 7], stone, KIND.arches); add('box', [mx, 4.6, mz], [8.4, 0.35, 7.4], white, KIND.stone);
+    add('cylinder', [mx, 4.9, mz], [4.6, 1.5, 4.6], stone, KIND.archesRound); add('ball', [mx, 6.7, mz], [2.3, 2.7, 2.3], white, KIND.stone); add('box', [mx, 9.3, mz], [0.14, 1.3, 0.14], gold, KIND.stone);
+    for (const s of [-1, 1]) {
+      const x = mx + s * 4.6, z = mz + 3.6;
+      add('box', [x, 0.2, z], [1.5, 6, 1.5], stone, KIND.stone); add('box', [x, 6.2, z], [2, 0.4, 2], white, KIND.stone); add('cylinder', [x, 6.6, z], [1.1, 4.6, 1.1], stone, KIND.stone);
+      add('cylinder', [x, 11.2, z], [1.7, 0.35, 1.7], white, KIND.stone); add('cylinder', [x, 11.5, z], [0.8, 1.6, 0.8], stone, KIND.archesRound); add('ball', [x, 13.4, z], [0.6, 0.8, 0.6], white, KIND.stone); add('box', [x, 14, z], [0.1, 0.9, 0.1], gold, KIND.stone);
+      for (const q of [-1.5, 1.5, 6]) tree(mx + s * 5.4, mz + q, 0.9, 'palm');
+    }
+
+    // The Museum of the Future: a silver ring on a green hill.
+    const ux = 13, uz = -26;
+    add('ball', [ux, 0, uz], [4.7, 2, 4.4], hex('#8CC088'), KIND.stone);
+    for (let k = 0; k < 60; k++) { const a = (k / 60) * Math.PI * 2, thick = 1.25 - Math.sin(a) * 0.3; add('ball', [ux + Math.cos(a) * 4.3 - Math.sin(a) * 0.5, 6.3 + Math.sin(a) * 3.6, uz], [thick, thick, thick * 1.5], hex('#D5DEE8'), KIND.stone); }
+    add('box', [ux, 10.7, uz], [0.5, 0.35, 0.5], white, KIND.stone);
+    for (const [x, z] of [[-4.6, 3.6], [4.6, 3.6], [-4.6, -3.6], [4.6, -3.6]]) tree(ux + x, uz + z, 0.9, 'palm');
+
+    // Burj Al Arab: a sail on its own island, white cloth in front and the mast behind.
+    const sx = 45, sz = -53, H = 25, n = 36;
+    add('cylinder', [sx, -0.4, sz], [15, 1, 11], sand, KIND.stone); add('cylinder', [sx, 0.6, sz], [12.5, 0.3, 8.6], paving, KIND.stone);
+    for (let k = 0; k < n; k++) {
+      const t = k / n, w = 9.2 * Math.pow(1 - Math.pow(t, 1.7), 0.75) + 0.5;
+      add('box', [sx + 4.4 - w / 2, 0.9 + t * H, sz], [w, H / n + 0.02, 4.4 - t * 2.4], k % 4 === 3 ? hex('#8FBDDC') : white, KIND.stone);
+      if (k % 2 === 0) add('box', [sx + 4.4 - w - 0.1, 0.9 + t * H, sz], [0.5, H / n * 2.3, 4.8 - t * 2.4], hex('#DCE7F0'), KIND.stone);
+    }
+    add('box', [sx + 4.7, 0.9, sz], [0.8, H + 4, 1.2], white, KIND.stone); add('cone', [sx + 4.7, H + 4.9, sz], [0.6, 4, 0.6], white, KIND.stone);
+    add('cylinder', [sx + 1.2, H * 0.86, sz + 2.4], [3.4, 0.3, 3.4], hex('#DCE7F0'), KIND.stone);
+    add('box', [sx + 1, 0.4, -36], [1.6, 0.4, 24], paving, KIND.stone);
+    for (const x of [-5, -3, 6]) tree(sx + x, sz + 3.4, 0.9, 'palm');
+
+    // The beach: palms and white parasols, and three camels out for a walk.
+    for (let x = -88; x < 84; x += 3.4) {
+      let z = -75; while (shore(1, x, z) < 8.6 && z < 20) z += 0.5;
+      if (z < 20 && Math.abs(x - 46) > 2) tree(x, z, 1.05 + rnd() * 0.3, 'palm');
+      if (z < 20 && rnd() < 0.7) {
+        const px = x + rnd() * 2, pz = z - 4.4 - rnd() * 3.2, d = shore(1, px, pz);
+        if (d > 1.6 && d < 7) { add('box', [px, 0.05, pz], [0.09, 1.1, 0.09], white, KIND.stone); add('cone', [px, 0.95, pz], [1.7, 0.5, 1.7], rnd() < 0.7 ? white : hex('#7CC3D6'), KIND.stone); }
+      }
+    }
+    for (let k = 0; k < 3; k++) {
+      const x = 24 + k * 2.8; let z = -70; while (shore(1, x, z) < 3.4) z += 0.25;
+      const coat = hex('#B98A55');
+      add('ball', [x, 1.25, z], [0.72, 0.4, 0.34], coat, KIND.stone); add('ball', [x - 0.05, 1.6, z], [0.3, 0.36, 0.24], coat, KIND.stone);
+      add('box', [x + 0.78, 1.2, z], [0.18, 1.05, 0.18], coat, KIND.stone); add('box', [x + 0.95, 2.15, z], [0.5, 0.22, 0.22], coat, KIND.stone);
+      for (const [a, b] of [[-0.45, -0.18], [-0.45, 0.18], [0.45, -0.18], [0.45, 0.18]]) add('box', [x + a, 0, z + b], [0.12, 1.1, 0.12], coat, KIND.stone);
+    }
+    // Dhows, with one slanted sail.
+    for (const [x, z, k] of [[20, -74, 1.2], [31, -66, 1], [64, -40, 1.1], [4, -84, 1.3], [66, -66, 1.3], [-24, -82, 1.3], [40, -92, 1.6], [-50, -88, 1.4]]) {
+      const wood = hex('#8A5A34');
+      add('box', [x, 0.02, z], [3 * k, 0.6 * k, 1 * k], wood, KIND.stone); add('box', [x - 1.5 * k, 0.4 * k, z], [0.7 * k, 0.75 * k, 1 * k], wood, KIND.stone); add('box', [x + 1.6 * k, 0.5 * k, z], [0.5 * k, 0.6 * k, 0.5 * k], wood, KIND.stone);
+      add('box', [x, 0.5 * k, z], [0.12 * k, 4 * k, 0.12 * k], wood, KIND.stone); add('pyramid', [x + 0.35 * k, 0.95 * k, z], [2.6 * k, 3.6 * k, 0.12 * k], hex('#FFF6E4'), KIND.stone);
+    }
+    // The Marina and the Palm across the water: slim towers on a strip of sand.
+    for (const [x, z, w, d] of [[-52, -136, 58, 12], [22, -142, 62, 12], [84, -118, 34, 14]]) add('ball', [x, 0, z], [w, 0.9, d], sand, KIND.stone);
+    const TOWER = all('#A9C7DE', '#BCD3E4', '#93B8D3', '#D9CDB8', '#C6D9E6');
+    for (let k = 0; k < 44; k++) {
+      const x = -98 + k * 4.6 + rnd() * 2, z = (x > 66 ? -118 : -138) + rnd() * 10 - 5, h = 9 + rnd() * rnd() * 34, w = 2.6 + rnd() * 1.8;
+      add('box', [x, 0.4, z], [w, h, w], TOWER[Math.floor(rnd() * 5)], KIND.glass);
+      if (rnd() < 0.45) add('pyramid', [x, 0.4 + h, z], [w, 2 + rnd() * 5, w], TOWER[Math.floor(rnd() * 5)], KIND.glass); else if (rnd() < 0.5) add('box', [x, h, z], [0.3, 4, 0.3], white, KIND.stone);
+    }
+    // One of them turns as it rises.
+    for (let k = 0; k < 13; k++) add('cylinder', [-30 + Math.sin(k * 0.5) * 0.5, 0.4 + k * 3, -128 + Math.cos(k * 0.5) * 0.5], [4.4, 3.05, 4.4], k % 2 ? steel : glass, KIND.glass);
+  },
+};
+
+export const CITIES: Record<Lang, City> = { es: palmas, it: roma, en: london, tr: istanbul, ar: dubai };

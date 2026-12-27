@@ -25,12 +25,14 @@ export const TEAMS: Record<Lang, readonly string[]> = {
   en: ['Charlie Reed', 'Josephine Martin', 'Lucy Foster', 'Andrew Miller'],
   it: ['Carlo Ruggeri', 'Giuseppina Martini', 'Lucia Ferrari', 'Andrea Moretti'],
   tr: ['Cem Aydın', 'Ayşegül Şahin', 'Leyla Arslan', 'Emre Yıldız'],
+  ar: ['عمر حداد', 'فاطمة الزرعوني', 'ليلى حسن', 'سامي نصار'],
 };
 
-const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'").toLowerCase().replace(/ı/g, 'i');
+/** Without accents, nor the vowels and hamzas that Arabic may write or leave out; its own figures become 0-9. */
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f\u0640\u064b-\u0655]/g, '').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/’/g, "'").toLowerCase().replace(/ı/g, 'i');
 /** In Turkish the capital of «i» is «İ». */
 const cap = (s: string, lang: Lang = 'en') => s.charAt(0).toLocaleUpperCase(lang) + s.slice(1);
-const word = (w: string) => new RegExp(`(^|[^a-z])${w}([^a-z]|$)`);
+const word = (w: string) => new RegExp(`(^|[^a-z\\u0621-\\u064a])[ولف]?${w}([^a-z\\u0621-\\u064a]|$)`);
 const NAME = "\\p{Lu}[\\p{Ll}'’]+(?:\\p{Lu}\\p{Ll}+)?";
 /** «A las cinco», in an office, is the afternoon. */
 const office = (h: number) => (h >= 1 && h <= 7 ? h + 12 : h);
@@ -45,6 +47,12 @@ const TR_KIND: Record<string, [string, string]> = {
   'çatı katı': ['çatı katını', 'çatı katının'], daire: ['daireyi', 'dairenin'], ev: ['evi', 'evin'], dükkân: ['dükkânı', 'dükkânın'], ofis: ['ofisi', 'ofisin'], villa: ['villayı', 'villanın'],
   stüdyo: ['stüdyoyu', 'stüdyonun'], depo: ['depoyu', 'deponun'], konut: ['konutu', 'konutun'], arsa: ['arsayı', 'arsanın'], residence: ['residence’ı', 'residence’ın'],
 };
+const AR = {
+  'حاديه عشره?': 11, 'ثانيه عشره?': 12, واحده: 1, ثانيه: 2, ثالثه: 3, رابعه: 4, خامسه: 5, سادسه: 6, سابعه: 7, ثامنه: 8, تاسعه: 9, عاشره: 10, 'احدي? عشره?': 11, 'اثن\\S+ عشره?': 12,
+  ثنتين: 2, اثنين: 2, ثلاثه: 3, اربعه: 4, خمسه: 5, سته: 6, سبعه: 7, ثمانيه: 8, تسعه: 9, عشره: 10,
+};
+const AR_KIND = 'بنتهاوس|شقة|فيلا|محل|مكتب|استوديو|ستوديو|مستودع|بيت|منزل|أرض|تاون هاوس|دوبلكس';
+const AR_DAY = 'غد[اً]*|اليوم|بعد|يوم|الساعة|الليلة|مساء|صباح|الأحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت';
 const any = (o: Record<string, number>) => Object.keys(o).join('|');
 
 const RULES: Record<Lang, Rules> = {
@@ -191,6 +199,43 @@ const RULES: Record<Lang, Rules> = {
     },
     lead: /^((hey|lutfen),?\s*)?(NAME('?y?[ae] (soyle|de),?)?[,:]?\s*)?/i,
   },
+  ar: {
+    nick: { فطوم: 'فاطمة الزرعوني', فطومه: 'فاطمة الزرعوني' },
+    days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], today: 'اليوم', tomorrow: 'غدًا',
+    // Arabic has no capitals: a client is whoever follows a title, or whoever is phoned.
+    client(t, isTeam) {
+      const more = `(\\p{L}+(?:\\s+(?!(?:${AR_DAY})(?!\\p{L}))ال\\p{L}+)?)`;
+      const m = t.match(new RegExp(`(?<!\\p{L})(?:[وبل]?ال|لل)(سيدة|سيد|أستاذة|أستاذ|دكتورة|دكتور)\\s+${more}`, 'u'));
+      if (m) return `ال${m[1]} ${m[2]}`;
+      const f = t.match(new RegExp(`(?<!\\p{L})[وبل]?(عائلة|آل)\\s+${more}`, 'u'));
+      if (f) return `${f[1]} ${f[2]}`;
+      const c = t.match(new RegExp(`(?:تصلي?|اتصال)\\s+ب(?!ال|عد)${more}`, 'u'));
+      return c && !isTeam(fold(c[1])) ? c[1] : '';
+    },
+    place(t) {
+      const p = t.match(new RegExp(`(?<!\\p{L})(?:[وبل]?ال|لل)?(${AR_KIND})\\s+(?:في\\s+|ب(?=\\p{L}))([^،,.؛]+?)(?=\\s+(?:على|مع|إلى|الى|لل\\p{L}+|لعائلة|قبل|${AR_DAY})(?!\\p{L})|[،,.؛]|$)`, 'u'));
+      return p && { kind: p[1], at: p[2].trim() };
+    },
+    day: (f) => (/بعد (غد|بكر[هة])/.test(f) ? 2 : word('(?:غدا|بكره|باكر)').test(f) ? 1 : word('(?:اليوم|الليله|هذا المساء)').test(f) ? 0 : null),
+    hour(f) {
+      if (/(عند|وقت) الظهر/.test(f)) return { h: 12, m: 0 };
+      const h = f.match(new RegExp(`(?:الساعه (?:ال)?(\\d{1,2}|${any(AR)})|(?<!\\d)(\\d{1,2})(?=:\\d\\d))(?::(\\d{2}))?(?: (و ?(?:ال)?نصف|و ?(?:ال)?ربع|الا (?:ال)?ربعا?))?(?: (?:في )?(صباحا|الصباح|مساء|المساء|عصرا|ظهرا|بعد الظهر|ليلا))?(?![\\u0621-\\u064a\\d])`));
+      if (!h) return null;
+      const said = h[1] ?? h[2], n = Number(said) || Object.entries(AR).find(([k]) => new RegExp(`^(?:${k})$`).test(said))![1];
+      const hour = h[5] ? (!/صباح/.test(h[5]) && n < 12 ? n + 12 : n) : office(n), less = /^الا/.test(h[4] ?? '');
+      return { h: less ? hour - 1 : hour, m: h[3] ? Number(h[3]) : /نصف/.test(h[4] ?? '') ? 30 : less ? 45 : h[4] ? 15 : 0 };
+    },
+    task(f, { client: c }, p) {
+      const at = p ? `ال${p.kind} في ${p.at}` : '';
+      if (/تصل|اتصال|كلمي? /.test(f)) return `الاتصال${c && ` ب${c}`}`;
+      if (/صور|يصور|تصوير/.test(f)) return at ? `تصوير ${at}` : 'التقاط الصور';
+      if (/سند (ال)?ملكيه/.test(f)) return `طلب سند الملكية${p ? `، ${p.at}` : ''}`;
+      if (word('(?:[يتا]عرضي?|عرض|معاينه|[يت]?عاين|زياره)').test(f)) return `عرض ${at || 'العقار'}${c && ` على ${c}`}`;
+      if (/(^| )(ال)?عقد( |$)/.test(f)) return `إرسال العقد${c && ` إلى ${c}`}`;
+      return '';
+    },
+    lead: /^(يا\s+)?(NAME[،,:]?\s*)?/i,
+  },
 };
 
 export function read(text: string, lang: Lang, now = new Date()): Reading {
@@ -203,7 +248,8 @@ export function read(text: string, lang: Lang, now = new Date()): Reading {
   out.who = said?.[1] ?? '';
   out.client = r.client(t, (w) => names.some(([k]) => k === w));
   const p = r.place(t);
-  if (p) out.place = `${cap(p.at, lang)}, ${p.kind}`;
+  const comma = lang === 'ar' ? '،' : ',';
+  if (p) out.place = `${cap(p.at, lang)}${comma} ${p.kind}`;
 
   // When: a day, an hour, or both.
   let days = r.day(f);
@@ -213,7 +259,7 @@ export function read(text: string, lang: Lang, now = new Date()): Reading {
   if (days !== null) {
     const d = new Date(now); d.setDate(now.getDate() + days);
     const day = days === 0 ? r.today : days === 1 ? r.tomorrow : lang === 'tr' ? `${d.getDate()} ${r.days[d.getDay()]}` : cap(`${r.days[d.getDay()]} ${d.getDate()}`);
-    out.when = timed ? `${day}, ${h.h}:${String(h.m).padStart(2, '0')}` : day;
+    out.when = timed ? `${day}${comma} ${h.h}:${String(h.m).padStart(2, '0')}` : day;
   }
 
   // What: the verb decides the title; without one we know, the sentence itself.
