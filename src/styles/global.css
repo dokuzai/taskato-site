@@ -196,7 +196,9 @@ strong{font-weight:600}
   .say{grid-column:1;grid-row:auto;margin-top:clamp(150px,30svh,300px);width:100%;max-width:560px}
   .voice{margin-top:14px}
   .scene{justify-content:space-between;padding-top:84px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
-  .tell{max-width:34em;min-width:0}
+  .tell{max-width:34em;min-width:0;position:relative}
+  /* while the words come up over the roofs, they bring their own sky */
+  [data-story] .tell::before{content:"";position:absolute;z-index:-1;inset:-44px calc(var(--pad)*-1) -22px;background:linear-gradient(transparent,var(--mist) 44px calc(100% - 26px),transparent);opacity:.86}
   .tell h2{font-size:clamp(2.1rem,9vw,3.6rem)}
   .tell time{font-size:1em}
   .tell p{margin-top:.7em}
@@ -213,6 +215,7 @@ strong{font-weight:600}
 /* ---------- after the day ---------- */
 .solid{position:relative;background:var(--air);--fg:var(--ink);color:var(--ink)}
 .phones{padding-top:clamp(80px,12vw,170px);background:linear-gradient(var(--air),var(--haze));overflow:hidden}
+.phones .lead{margin:1em 0 0}
 .phones h2{max-width:11em;font-size:clamp(2.4rem,6.2vw,5.6rem)}
 /* Three phones of three heights, standing on the edge of the section like buildings on a street. */
 .phones .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,72px);align-items:end;margin-top:clamp(20px,3vw,40px)}
@@ -280,6 +283,10 @@ strong{font-weight:600}
 .faqs+p{margin-top:28px}
 
 .dawn{min-height:100svh;padding-top:clamp(100px,15vh,170px)}
+.dawn .wrap{display:grid;align-content:space-between;gap:32px;min-height:calc(100svh - clamp(100px,15vh,170px));padding-bottom:clamp(24px,6vh,60px)}
+.dawn .card{align-self:end;justify-self:end}
+.dawn .card p:empty{display:none}
+.dawn .btn-row{margin:0;align-self:start}
 .dawn h2{font-size:clamp(2.9rem,8vw,8rem);line-height:.92;letter-spacing:-.05em;max-width:9.6em}
 
 /* ---------- the town behind the inner pages ---------- */
@@ -550,6 +557,12 @@ code{font-size:.95em;background:var(--haze);border-radius:6px;padding:.1em .35em
 [aria-invalid=true]{border-color:var(--amber)!important;box-shadow:0 0 0 1px var(--amber)}
 .f-err{display:block;color:var(--amber);font-size:1rem;font-weight:500;margin-top:4px}
 .f-err:empty,.f-status:empty{display:none}
+.f-more{margin:0 0 18px}
+.f-more summary{min-height:44px;display:flex;align-items:center;color:var(--blue);cursor:pointer;list-style:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.f-more summary::-webkit-details-marker{display:none}
+.f-more[open] summary{margin-bottom:6px}
+.lead-form:has(.f-more)>.f-grid>:last-child{grid-column:1/-1}
+.lead-form .btn-row{margin:24px 0 0}
 .f-check{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;cursor:pointer;font-size:1.05rem}
 .f-check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
 .f-status{margin-top:1em;font-weight:500}
@@ -573,7 +586,7 @@ code{font-size:.95em;background:var(--haze);border-radius:6px;padding:.1em .35em
 .foot li a,.foot .link-btn{display:block;padding:.3em 0;color:inherit;text-decoration:none}
 .foot li a:hover,.foot .link-btn:hover{text-decoration:underline}
 .foot .small{grid-column:1/-1;margin:0;color:var(--soft)}
-@media (max-width:760px){.foot-in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot .langs{display:flex;flex-wrap:wrap;gap:0 22px;width:100%}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

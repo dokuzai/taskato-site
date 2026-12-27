@@ -49,7 +49,7 @@ export const it: Dict = {
       ],
     },
     live: {
-      say: 'Crea l’attività', check: 'Conferma e invia', sent: 'Affida un’altra cosa', noWho: 'Da scegliere', noWhen: 'Senza data', noPlace: 'Senza indirizzo',
+      say: 'Crea l’attività', check: 'Conferma e invia', sent: 'Affida un’altra cosa', noWho: 'Da scegliere', noWhen: 'Senza data', noPlace: 'Senza indirizzo', knows: '{who} lo sa già',
       done: '{who} ha già l’attività. È una prova: da qui non parte nulla.',
       mic: 'Muovi la città con la tua voce', micOn: 'Parla: la città ti sente. Non si registra nulla. Ferma', micOff: 'Il microfono non è disponibile in questo browser',
     },
@@ -60,6 +60,7 @@ export const it: Dict = {
     network: { h2: 'Marta vede tutta la rete in un colpo d’occhio', p: 'Cosa è stato fatto e cosa è in ritardo, per ufficio e per persona. Senza chiedere report.', title: 'Attività fatte in tempo', offices: ['Milano Brera', 'Napoli Chiaia', 'Roma Prati', 'Roma Trastevere'], note: 'Persone e numeri di esempio.' },
     phones: {
       h2: 'Un’app che nessuno deve imparare', label: 'Schermate dell’app',
+      now: 'Provala adesso su un telefono Android, senza account: <a android>scaricala</a> e tocca <strong>«Prova la demo»</strong>.',
       items: [
         ['Chi dirige un ufficio', 'detta e vede come va il suo team.', 'Schermata di dettatura dell’app: «Ti ascolto…» e l’onda della voce.'],
         ['Ogni agente', 'apre l’app e vede la giornata in ordine.', 'Schermata di un’agente: attività in ritardo, di oggi e prossime.'],
@@ -213,7 +214,7 @@ export const it: Dict = {
     live: { answer: 'Risponderti', answerTo: 'Rispondere a {name}', from: ', di {company}', team: '{n} persone', crm: 'usano {crm}', soon: 'Entro uno o due giorni lavorativi', quote: '«{text}»' },
   },
   form: {
-    name: 'Nome e cognome', email: 'Email', company: 'Agenzia', country: 'Paese', choose: 'Scegli…', team: 'Persone nel team', levels: 'Livelli nell’organigramma', crm: 'CRM che usate', crmHint: 'es. Getrix, Miogest, HubSpot…', channel: 'Canale preferito', message: 'C’è altro che dovremmo sapere?',
+    name: 'Nome e cognome', email: 'Email', company: 'Agenzia', country: 'Paese', choose: 'Scegli…', team: 'Persone nel team', levels: 'Livelli nell’organigramma', crm: 'CRM che usate', crmHint: 'es. Getrix, Miogest, HubSpot…', channel: 'Canale preferito', more: 'Aggiungi altri dettagli (facoltativo)', message: 'C’è altro che dovremmo sapere?',
     waitlist: 'Voglio ricevere novità su Taskato per email. È facoltativo e posso cancellarmi quando voglio.',
     privacy: 'Ho letto l’<a privacy>informativa sulla privacy</a> e accetto che DOKUZ AI FZCO tratti i miei dati per rispondere a questa richiesta.',
     send: 'Invia il messaggio', mail: 'Preferisci l’email? <a mail>Scrivi a gert@dokuz.ai</a>.',
