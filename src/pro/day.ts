@@ -58,7 +58,7 @@ export function people(c: Choice): Person[] {
     ...(c.two ? [[10.4, own.clean[0] - TRIP, DESK, 'stand'], [own.clean[0], own.clean[1], inRoom(STORY), 'clean']] : [[10.4, 13.6, DESK, 'stand']]) as [number, number, Spot, Act][],
     [fix, fix + 0.45, inRoom(303, 2.75, 1.5), 'fix'], [fix + 0.45 + TRIP, 19.4, DESK, 'stand'], [19.9, 99, null, 'gone'],
   ], 0.7);
-  staff('elena', 2, [[0, 9.9, DESK, 'stand'], [10.75, 13.35, inRoom(303), 'clean'], [13.8, 14.3, spot(0, 2, 0.8, 2.6), 'stand'], [14.8, 20.2, spot(0, 4, 2.9, 2.5), 'stand'], [20.7, 99, ROOF, 'stand']]);
+  staff('elena', 2, [[0, 9.9, DESK, 'stand'], [10.75, 13.35, inRoom(303), 'clean'], [13.8, 14.3, spot(0, 2, 0.8, 2.6), 'stand'], [14.8, 15.6, spot(0, 4, 2.9, 2.5), 'stand'], [16.1, 20.2, TABLES[1], 'sit'], [20.7, 99, ROOF, 'stand']]);
   staff('sara', 3, [[0, 9.3, LAUNDRY, 'serve'], [9.75, 11.4, inRoom(102), 'clean'], [11.75, 13.85, inRoom(101), 'clean'], [14.75, 99, null, 'gone']]);
 
   let look = 0;

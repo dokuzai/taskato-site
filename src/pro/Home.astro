@@ -1,5 +1,6 @@
 ---
 import Layout from './Layout.astro';
+import '@fontsource/over-the-rainbow/latin-400.css';
 import Say from '../components/Say.astro';
 import { fill } from '../i18n/lang';
 import { proHere } from './here';
@@ -8,6 +9,8 @@ import { ROOMS, stateOf, turns } from './day';
 import { along, ARRIVE, CLOSE, clock, OPEN, plan } from './plan';
 
 const { p, to } = proHere(Astro.url), L = p.plan, D = p.dial, first = plan(12);
+/** Tasks from a photo: until the app does it for real, the page says so. */
+const PHOTO = false;
 const AT = 10.33, state = ROOMS.map((r) => stateOf(r.n, AT, turns({ out: 12, two: false })));
 const COLOURS = ['#0062DB', '#0A7350', '#7A48B8', '#8F4B00', '#0F1B3D'];
 const faqLd = { '@type': 'FAQPage', mainEntity: p.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
@@ -56,6 +59,12 @@ const cut = (s: string) => { const i = s.indexOf(' '); return [s.slice(0, i), s.
               <p class="verdict late" role="status" data-verdict>{fill(L.live.late, { t: clock(first.prep[1]), n: -first.slack })}</p>
               <button class="btn btn-sm" type="button" data-two aria-pressed="false">{L.live.add}</button>
             </form>
+          ) : h.page ? (
+            <div class="card page" data-page data-below>
+              <p class="head"><b>{h.page.title}</b>{!PHOTO && <span class="tag">{p.state.doing[0]}</span>}</p>
+              <ol>{h.page.lines.map(([hand, task, detail, tone], n) => <li style={`--n:${n}`}><span class="hand" aria-hidden="true">{hand}</span><span class="typed"><b>{task}</b> <em class={tone}>{detail}</em></span></li>)}</ol>
+              <button class="btn btn-sm" type="button" data-shoot data-say-again={h.page.again} data-say-shoot={h.page.shoot}>{h.page.shoot}</button>
+            </div>
           ) : (
             <div class="card" data-below>
               <p class="dim">{h.card.title}</p>
@@ -101,7 +110,7 @@ const cut = (s: string) => { const i = s.indexOf(' '); return [s.slice(0, i), s.
       <div class="wrap">
         <header><h2>{p.state.h2}</h2><p class="lead">{p.state.lead}</p></header>
         <div class="lists">
-          {([['works', p.state.done], ['making', p.state.doing]] as const).map(([k, [name, items]]) => <div class={k}><h3>{name}</h3><ul>{items.map((x) => <li>{x}</li>)}</ul></div>)}
+          {([['works', p.state.done], ['trying', p.state.trying], ['making', p.state.doing]] as const).map(([k, [name, items]]) => <div class={k}><h3>{name}</h3><ul>{items.map((x) => <li>{x}</li>)}</ul></div>)}
         </div>
       </div>
     </section>

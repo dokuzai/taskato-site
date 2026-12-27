@@ -118,6 +118,10 @@ export class Life implements Live {
     for (const s of [-4, 4]) add('box', [MID - 2.6 + s, TOP - 0.02, F - 0.3], [0.12, 0.7, 0.12], STEEL, S);
     for (const [x, z, y] of [[MID - 0.5, 6.4, Y], [X + 2.2, BACK + 1.6, TOP], [X + 5.6, BACK + 1.2, TOP]]) { add('box', [x, y, z], [0.07, 1.8, 0.07], WOOD, S); add('cone', [x, y + 1.55, z], [2.1, 0.5, 2.1], this.own, S); add('cone', [x, y + 1.9, z], [0.7, 0.18, 0.7], WHITE, S); }
 
+    if (this.hour > 16 && this.hour < 20.3) { // the notebook, open on the breakfast table, and the phone over it
+      const [nx, ny, nz] = NOTEBOOK; for (const s of [-1, 1]) add('box', [nx + s * 0.125, ny, nz], [0.24, 0.02, 0.32], WHITE, S); add('box', [nx, ny - 0.008, nz], [0.52, 0.015, 0.35], INK, S);
+      for (let q = 0; q < 4; q++) add('box', [nx + 0.125, ny + 0.02, nz - 0.1 + q * 0.065], [0.17, 0.004, 0.014], c('#5C7FD6'), S);
+    }
     let cabin: number | null = null;
     const seen = this.crew.map((who) => ({ who, n: whereIs(who, this.hour) })).filter(({ n }) => n.seen && n.size > 0.02);
     for (const { who, n } of seen) {
@@ -152,7 +156,7 @@ export class Life implements Live {
     // A rug, a table by the light and a plant.
     put('box', [1.35, 0, 2.3], [1.9, 0.02, 1.2], [c('#EFD9C2'), c('#BFD5E6'), c('#D6E3C6')][i % 3], S);
     put('soft', [0.45, 0, 2.6], [0.62, 0.36, 0.64], c('#7FA8C9'), S); put('soft', [0.2, 0.1, 2.6], [0.2, 0.75, 0.64], c('#7FA8C9'), S);
-    put('cylinder', [3, 0, 2.75], [0.3, 0.32, 0.3], POT, S); put('ball', [3, 0.66, 2.75], [0.3, 0.42, 0.3], LEAF, S);
+    if (n !== 303) { put('cylinder', [3, 0, 2.75], [0.3, 0.32, 0.3], POT, S); put('ball', [3, 0.66, 2.75], [0.3, 0.42, 0.3], LEAF, S); } // in 303 it would hide the tap
     // The bathroom.
     put('soft', [2.98, 0, 0.42], [0.2, 0.62, 0.2], WHITE, S); put('soft', [2.98, 0.6, 0.45], [0.56, 0.16, 0.42], WHITE, S); put('box', [2.98, 0.76, 0.28], [0.05, 0.2, 0.05], STEEL, S); put('box', [2.98, 0.92, 0.36], [0.05, 0.04, 0.18], STEEL, S);
     put('box', [2.98, 1.12, 0.07], [0.5, 0.62, 0.03], c('#E8F4FA'), S); put('box', [3.36, 0.7, 1.1], [0.05, 0.5, 0.34], done >= 0.6 || done < 0 ? WHITE : throwC, S);
@@ -198,7 +202,7 @@ export class Life implements Live {
   private around(who: Person, act: Now['act'], k: number): { u: number; w: number; low?: boolean; walk?: number } {
     if (act === 'clean') { // from the bed to the bathroom, around its wall, to the floor
       if (who.dx) return { u: -0.55, w: 0.75 }; // the one who comes to help folds, out of the other's way
-      const stops = [[0.35, -0.75], [-0.5, -0.7], [0.3, 0.2], [1.38, 0.2], [1.38, -0.5], [1.38, 0.2], [0, 0.3], [-0.35, 0.2]], q = k * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(q)), f = Math.min(1, Math.max(0, (q - i - 0.7) / 0.3));
+      const stops = [[0.35, -0.75], [-0.5, -0.7], [0, 0.3], [-0.35, 0.2], [0.3, 0.2], [1.38, 0.2], [1.38, -0.8], [1.38, 0.2], [0, 0.3]], q = k * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(q)), f = Math.min(1, Math.max(0, (q - i - 0.7) / 0.3));
       return { u: stops[i][0] + (stops[i + 1][0] - stops[i][0]) * f, w: stops[i][1] + (stops[i + 1][1] - stops[i][1]) * f, walk: f > 0 && f < 1 ? 1 : 0 };
     }
     if (act === 'sit') return { u: who.dx ? SEAT : -SEAT, w: 0, low: true };
@@ -250,6 +254,8 @@ export class Life implements Live {
   /** The corners of a room, for finding it on the screen. */
   static corners(i: number): V3[] { const { f, b } = ROOMS[i], x = X + b * B, y = Y + f * FH; return [[x, y, F], [x + B, y, F], [x + B, y + FH, F], [x, y + FH, F]]; }
 }
+/** Where Elena writes, at the breakfast table where nobody is left. */
+export const NOTEBOOK: V3 = (([x, y, z]) => [x - 0.24, y + 0.63, z + 0.16] as V3)(point(TABLES[1]));
 const r303 = ROOMS.find((r) => r.n === 303)!;
 /** The tap that drips. */
 export const TAP: V3 = [X + r303.b * B + 2.98, Y + r303.f * FH + 0.93, BACK + 0.46];

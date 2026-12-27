@@ -8,7 +8,7 @@ import { fill, say } from '../scripts/say';
 import { calm } from '../scripts/stage';
 import { town, type View } from '../scripts/town';
 import { roomOf, ROOMS, STORY, type State } from './day';
-import type { Trade } from './hotel';
+import { NOTEBOOK, type Trade } from './hotel';
 import { along, clock, LAST_OUT, plan } from './plan';
 
 type Words = { plan: Record<'early' | 'exact' | 'late' | 'both' | 'add' | 'alone' | 'one' | 'two', string>; tips: Record<State, string>; crew: string[] };
@@ -21,9 +21,10 @@ const VIEWS: Record<string, View> = {
   hero: { wide: { eye: [2, 10.5, 40], look: [12.6, 6, 1], fov: 0.49, hour: 10.3, shift: [0.38, 0.1] }, tall: { eye: [8, 11, 42], look: [11.7, 7.8, 1], fov: 0.74 } },
   h0: { wide: { eye: [5, 4.6, 16], look: [8.6, 2.6, 1.5], fov: 0.46, hour: 8.6, shift: [0.32, 0] }, tall: { eye: [6, 4.8, 19], look: [7.8, 1.9, 1.5], fov: 0.56 }, to: { wide: { eye: [6, 6, 22], look: [10, 4.4, 1.5] }, tall: { eye: [7, 6, 24], look: [9, 2.6, 1.5] } } },
   h1: { wide: { eye: [16.4, 8.4, 14.5], look: [19.2, 6.3, 1.6], fov: 0.46, hour: 11.4, shift: [0.36, 0] }, tall: { eye: [17.4, 8, 19], look: [19.6, 6.4, 1.6], fov: 0.6 } },
-  h2: { wide: { eye: [14, 10.4, 11], look: [16.4, 8.6, 1.6], fov: 0.46, hour: 12.7, shift: [0.3, 0] }, tall: { eye: [15.2, 10, 14], look: [16.8, 8.6, 1.6], fov: 0.56 }, to: { wide: { eye: [9, 8.6, 24], look: [15.4, 5.6, 1.6] }, tall: { eye: [13.5, 8, 28], look: [16.2, 5.3, 1.6], fov: 0.7 } } },
+  h2: { wide: { eye: [17.6, 10, 11.4], look: [16.7, 8.6, 1.4], fov: 0.46, hour: 12.6, shift: [0.32, 0] }, tall: { eye: [17.6, 9.8, 14], look: [16.6, 8.6, 1.6], fov: 0.56 }, to: { wide: { eye: [12, 8.6, 25], look: [15.6, 5.6, 1.6] }, tall: { eye: [15, 8, 28], look: [16.2, 5.3, 1.6], fov: 0.7 } } },
   h3: { wide: { eye: [18.4, 3.9, 13], look: [16, 2, 2], fov: 0.46, hour: 15.2, shift: [0.32, 0] }, tall: { eye: [17.6, 4, 14.5], look: [16.2, 1.7, 2], fov: 0.54 } },
-  h4: { wide: { eye: [6, 8, 34], look: [13, 6.4, 1], fov: 0.5, hour: 21.9, shift: [0.34, 0] }, tall: { eye: [9, 9, 40], look: [13, 7, 1], fov: 0.68 }, to: { wide: { eye: [9, 14.4, 32], look: [12.4, 8.6, 0], shift: [0.4, 0] }, tall: { eye: [13, 15, 30], look: [13, 9, 0] } } },
+  h4: { wide: { eye: [5.4, 4, 9.4], look: [6.5, 1.5, 2.8], fov: 0.46, hour: 18.5, shift: [0.32, 0] }, tall: { eye: [6, 4, 11], look: [6.4, 1.5, 2.8], fov: 0.5 }, to: { wide: { eye: [5, 7, 25], look: [10, 4.6, 1.5] }, tall: { eye: [8, 7, 30], look: [9.6, 4.4, 1.5], fov: 0.66 } } },
+  h5: { wide: { eye: [6, 8, 34], look: [13, 6.4, 1], fov: 0.5, hour: 21.9, shift: [0.34, 0] }, tall: { eye: [9, 9, 40], look: [13, 7, 1], fov: 0.68 }, to: { wide: { eye: [9, 14.4, 37], look: [11.6, 8.6, 0], shift: [0.44, 0] }, tall: { eye: [11, 15, 36], look: [10.9, 9.4, 0] } } },
   yours: { wide: { eye: [6, 13.4, 27], look: [10.7, 8, 1], fov: 0.6, hour: 17.6, shift: [0.44, 0.04] }, tall: { eye: [8, 12.6, 36], look: [10.3, 7.4, 1], fov: 0.68 } },
   dawn: { wide: { eye: [26, 9, 46], look: [12, 9, -10], fov: 0.6, hour: 31.7, shift: [0.16, -0.3] }, tall: { eye: [17, 9, 40], look: [10.9, 6.6, 0], fov: 0.74 } },
 };
@@ -36,7 +37,7 @@ for (const k in VIEWS) VIEWS[k].gap = () => gaps[k] ??= (() => {
   return [s.querySelector('[data-words]')!.getBoundingClientRect().bottom - top + 14, (below ? below.getBoundingClientRect().top - top : innerHeight) - 8] as [number, number];
 })();
 /** The hours that go by while a chapter is on the screen. */
-const SPAN: Record<string, [number, number]> = { h0: [8.1, 9.3], h1: [11.33, 11.6], h2: [12.66, 13], h3: [14.92, 15.24], h4: [20.9, 22], yours: [17.6, 17.6], dawn: [22, 22] };
+const SPAN: Record<string, [number, number]> = { h0: [8.1, 9.3], h1: [11.33, 11.6], h2: [12.53, 12.71], h3: [14.92, 15.24], h4: [18.3, 18.7], h5: [20.9, 22], yours: [17.6, 17.6], dawn: [22, 22] };
 
 /* ---------- the day in the visitor's hand ---------- */
 
@@ -84,7 +85,7 @@ $('[data-plan]').addEventListener('submit', (e) => e.preventDefault());
 
 const crew = $$('.crew'), tip = $('[data-tip]'), tipText = tip.querySelector('span')!, arc = document.querySelector<SVGPathElement>('[data-arc]')!;
 const IDS = ['giulia', 'marco', 'elena', 'sara'];
-const WITH: Record<string, number[]> = { hero: [0, 1, 2, 3], h0: [1], h1: [0, 1], h2: [1, 2], h3: [1], h4: [2] };
+const WITH: Record<string, number[]> = { hero: [0, 1, 2, 3], h0: [1], h1: [0, 1], h2: [1, 2], h3: [1], h4: [2], h5: [2] };
 let room = -1, near: City | null = null, scene = '', mouse: [number, number] | null = null;
 let floor = 70; // on a phone the words are above the building: no pin goes over them
 function place(el: HTMLElement, xy: { x: number; y: number } | null) {
@@ -102,7 +103,7 @@ function roomAt(x: number, y: number) {
   });
 }
 const free = (e: Event) => !(e.target as Element).closest('a,button,input,label,.card,.dial,.top,.solid,.sheet,.foot');
-addEventListener('click', (e) => { if (scene !== 'hero' && scene !== 'h4') return; const i = free(e) ? roomAt(e.clientX, e.clientY) : -1; room = i === room ? -1 : i; draw(); });
+addEventListener('click', (e) => { if (scene !== 'hero' && scene !== 'h5') return; const i = free(e) ? roomAt(e.clientX, e.clientY) : -1; room = i === room ? -1 : i; draw(); });
 addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') mouse = free(e) ? [e.clientX, e.clientY] : null; }, { passive: true });
 function describe(i: number) {
   const s = life.state(i), t = life.list.find((x) => x.n === ROOMS[i].n), who = { 101: 3, 102: 3, 204: 0, 303: 2 }[ROOMS[i].n] ?? 0;
@@ -126,7 +127,7 @@ const { draw } = town(VIEWS, (city, f, name, far, dt) => {
   life.hour = now; life.drip = name === 'h2' || (now > 12.4 && now < 14.3);
   if (name === 'hero') { f.hour = clamp(now, 8, 22); tell(); }
 
-  if (mouse && (name === 'hero' || name === 'h4')) { const i = roomAt(...mouse); root.style.cursor = i < 0 ? '' : 'pointer'; if (i >= 0) room = i; else if (!('ontouchstart' in window)) room = -1; } else root.style.cursor = '';
+  if (mouse && (name === 'hero' || name === 'h5')) { const i = roomAt(...mouse); root.style.cursor = i < 0 ? '' : 'pointer'; if (i >= 0) room = i; else if (!('ontouchstart' in window)) room = -1; } else root.style.cursor = '';
   // Until the visitor points at another room, 204 tells its own story. On a phone it is out of the picture: 102 does.
   const r = room < 0 && name === 'hero' ? roomOf(innerWidth <= 820 ? 102 : STORY) : room;
   tip.hidden = r < 0;
@@ -140,18 +141,34 @@ const { draw } = town(VIEWS, (city, f, name, far, dt) => {
     el.classList.toggle('small', name === 'hero'); el.classList.toggle('mute', name === 'h1' && both);
     place(el, on ? city.toScreen([n.p[0] + (n.act === 'clean' && i === 1 ? 0.7 : 0), n.p[1] + 1.55, n.p[2]]) : null);
   });
-  // What Elena says travels down to Marco.
-  const E = life.where('elena'), M = life.where('marco'), k = name === 'h2' ? clamp((far - 0.45) / 0.3) : 0;
+  // What Elena says travels down to Marco; what she photographs goes to the rooms it is about.
+  const E = life.where('elena'), M = life.where('marco'), narrow = innerWidth <= 820;
   let d = '';
-  if (k > 0) {
-    const A: V3 = [E.p[0], E.p[1] + 1.5, E.p[2]], B: V3 = [M.p[0], M.p[1] + 1.7, M.p[2]], pts: string[] = [];
-    for (let j = 0; j <= 26 * k; j++) { const q = j / 26, xy = city.toScreen([A[0] + (B[0] - A[0]) * q - Math.sin(q * Math.PI) * (innerWidth <= 820 ? 1.3 : 3.2), A[1] + (B[1] - A[1]) * q, A[2] + (B[2] - A[2]) * q + Math.sin(q * Math.PI) * 2.5]); if (xy) pts.push(`${xy.x.toFixed(1)} ${xy.y.toFixed(1)}`); }
-    if (pts.length > 1) d = `M${pts.join('L')}`;
+  const send = (A: V3, B: V3, k: number, bow: number) => {
+    const pts: string[] = [];
+    for (let j = 0; j <= 26 * k; j++) { const q = j / 26, xy = city.toScreen([A[0] + (B[0] - A[0]) * q - Math.sin(q * Math.PI) * bow, A[1] + (B[1] - A[1]) * q, A[2] + (B[2] - A[2]) * q + Math.sin(q * Math.PI) * 2.5]); if (xy) pts.push(`${xy.x.toFixed(1)} ${xy.y.toFixed(1)}`); }
+    if (pts.length > 1) d += `M${pts.join('L')}`;
+  };
+  if (name === 'h2') send([E.p[0], E.p[1] + 1.5, E.p[2]], [M.p[0], M.p[1] + 1.7, M.p[2]], clamp((far - 0.45) / 0.3), narrow ? 1.3 : 3.2);
+  if (name === 'h4') {
+    if (byHand === null) shoot(far > 0.3);
+    const k = page.classList.contains('shot') ? clamp((far - 0.5) / 0.3) : 0;
+    for (const n of [102, 201]) { const [a, , c] = Life.corners(roomOf(n)); send(NOTEBOOK, [(a[0] + c[0]) / 2, a[1] + 0.2, a[2]], k, 0.4); }
   }
   arc.setAttribute('d', d);
 });
 function dxFor() { const m = /translate\(([-\d.]+)px/.exec(tip.style.transform), x = m ? +m[1] : 0, w = tipText.offsetWidth; return Math.max(12 - x, Math.min(-w / 2, innerWidth - 12 - w - x)).toFixed(1); }
 replan();
+
+/* ---------- the page of the notebook ---------- */
+
+const page = $('[data-page]'), shutter = $<HTMLButtonElement>('[data-shoot]');
+let byHand: boolean | null = null; // scrolling takes the photo, until the visitor does it
+function shoot(on: boolean) {
+  if (page.classList.contains('shot') === on) return;
+  page.classList.toggle('shot', on); write(shutter, on ? shutter.dataset.sayAgain! : shutter.dataset.sayShoot!);
+}
+shutter.addEventListener('click', () => { byHand = !page.classList.contains('shot'); shoot(byHand); draw(); });
 
 /* ---------- the visitor's own business ---------- */
 
