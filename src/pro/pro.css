@@ -150,24 +150,15 @@
 :where(.pro) .jobs .from span{margin:0;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
 :where(.pro) .jobs dt{font-weight:400;color:var(--soft)}:where(.pro) .jobs dd{font-weight:500}
 
-/* two real screens: the words beside them, the phones on the edge */
-:where(.pro) .inside>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,90px)}
+/* three real screens: the words above them, the phones on the edge */
 .pro .inside h2{font-size:clamp(2.4rem,4.6vw,4.4rem)}
-:where(.pro) .inside .about .lead{margin-top:1em;max-width:19em}
-.pro .inside .row{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:clamp(20px,3vw,48px)}
-.pro .inside .ph{--h:1.02}.pro .inside .ph+.ph{--h:1.2}
+:where(.pro) .inside .about .lead{margin-top:1em;max-width:32em}
+.pro .inside .row{grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,4vw,56px) 0 0;gap:clamp(20px,3vw,48px)}
+.pro .inside .ph{--h:1}.pro .inside .ph:nth-child(2){--h:1.14}.pro .inside .ph:nth-child(3){--h:1.32}
 .pro .inside img{width:100%;height:auto}
 @media (max-width:860px){
-  :where(.pro) .inside>.wrap{grid-template-columns:minmax(0,1fr)}
   .pro .inside .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76%,360px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding:var(--pad);scrollbar-width:none}
-  .pro .inside .frame{height:min(118vw,560px)}.pro .inside .ph+.ph .frame{height:min(128vw,600px)}
-}
-
-@media (min-width:861px){
-  /* three phones need the whole width: the words go above them */
-  :where(.pro) .inside.three>.wrap{grid-template-columns:minmax(0,1fr)}
-  .pro .inside.three .row{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pro .inside.three .ph{--h:.9}.pro .inside.three .ph:nth-child(2){--h:1.12}.pro .inside.three .ph:nth-child(3){--h:1}
+  .pro .inside .ph .frame{height:min(128vw,600px)}
 }
 
 /* the price, counted in windows */
