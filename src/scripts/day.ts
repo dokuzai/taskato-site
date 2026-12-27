@@ -70,6 +70,7 @@ const trail = new Float32Array(bars.length);
 /* ---------- drawing ---------- */
 
 let sent = 0; // when the order left the office, for the arc and the pin
+let mistNow = '';
 let last = 0, slow = 0, eased = -1, clock = 0;
 
 function pin(name: string, p: V3 | null) {
@@ -92,6 +93,7 @@ function frame(now: number) {
     city.hear(calm ? 0 : v);
     trail.copyWithin(1, 0); trail[0] = v;
   }
+  city.phase = clamp(1 - (heardAt - now) / 40);
   const mid = (bars.length - 1) / 2;
   bars.forEach((b, i) => { b.style.transform = `scaleY(${(0.06 + trail[Math.round(Math.abs(i - mid))] * 0.94).toFixed(3)})`; });
 
@@ -112,7 +114,7 @@ function frame(now: number) {
 
   city.draw(f, clock);
   const mist = mistAt(f.hour);
-  root.style.setProperty('--mist', mist.color);
+  if (mist.color !== mistNow) root.style.setProperty('--mist', mistNow = mist.color);
   stage.classList.toggle('open', eased < 0.4 || eased >= 100);
   root.classList.toggle('night', mist.dark && !m.end);
   header();
@@ -149,8 +151,9 @@ function frame(now: number) {
   chapters.forEach((c, j) => c.classList.toggle('on', j <= Math.round(p) && near));
 
   // Give up sharpness before smoothness.
-  if (dt > 30 && dt < 100) slow++; else if (slow > 0) slow -= 0.5;
-  if (slow > 25 && city.scale > 0.75) { city.scale = Math.max(0.75, city.scale * 0.8); slow = 0; }
+  // Once only, and never so far that the windows shimmer. Phones saving battery draw 30 times a second: that is not slow.
+  if (dt > 42 && dt < 100) slow++; else if (slow > 0) slow -= 0.5;
+  if (slow > 30 && city.scale > 1.25) { city.scale = 1.25; slow = 0; }
 }
 
 let running = 0;
