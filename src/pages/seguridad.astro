@@ -1,35 +1,92 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import Town from '../components/Town.astro';
 import Cta from '../components/Cta.astro';
 import { SITE, u } from '../lib/site';
-const points = [
-  ['Cada persona ve lo que le toca', 'Un agente ve sus tareas y las citas que comparte. Un responsable, las de sus oficinas. La regla la aplica la propia base de datos, no solo la pantalla.'],
-  ['Los datos se guardan en Europa', 'La base de datos, el inicio de sesión y los archivos están en Fráncfort.'],
-  ['El audio se borra a los 30 días', 'Se elimina solo. La transcripción se queda con la tarea.'],
-  ['Nada sale sin que lo confirmes', 'Quien dicta revisa la tarea antes de que le llegue a nadie.'],
-  ['Todo queda anotado', 'Quién creó, cambió, aceptó o cerró cada tarea, con su hora.'],
-  ['Sin contraseñas', 'Se entra con un código que llega al correo de trabajo, y solo si la agencia te ha invitado.'],
+// Nine example tasks in the town, and the lowest role that sees each.
+const TASKS: [string, string, 1 | 2 | 3][] = [
+  ['goya', 'Enseñar el ático', 1], ['13,7,-13', 'Recoger las llaves', 1],
+  ['encargo', 'Fotos del local', 2], ['oficina', 'Llamar a un propietario', 2], ['26,8,-39', 'Preparar el contrato', 2],
+  ['serrano', 'Nota simple', 3], ['hortaleza', 'Publicar un anuncio', 3], ['direccion', 'Firma en notaría', 3], ['-13,9,-52', 'Primera visita', 3],
+];
+const ROLES = [
+  ['Agente', 'Carlos ve sus tareas y las citas que comparte. Las de los demás, no.'],
+  ['Responsable', 'Javier ve lo de su oficina. Lo que pasa en otra, no.'],
+  ['Dirección', 'Marta ve todas las oficinas de la red.'],
+];
+const WAY = [
+  ['Tu voz', 'Sale de tu móvil hacia un servicio de transcripción, en Estados Unidos.'],
+  ['Solo el texto', 'Lo lee un modelo de lenguaje, Claude de Anthropic o Gemini de Google, según elija tu agencia. También en Estados Unidos. El audio nunca le llega.'],
+  ['Tu visto bueno', 'Revisas la tarea. Hasta que confirmas, nadie recibe nada.'],
+  ['Fráncfort', 'La base de datos, el inicio de sesión y los archivos están en Europa.'],
 ];
 ---
-<Base>
-  <PageHead title="Tus datos, claros" lead="Los nombres, teléfonos y direcciones de tus clientes son delicados. Esto es lo que hacemos con ellos hoy, y lo que nos falta." />
-  <section class="section" style="padding-top:0">
-    <div class="wrap moments" style="padding-block:0">
-      <div class="moment"><header><h2>Lo que hacemos</h2></header>
-        <dl>{points.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
-      <div class="moment"><header><h2>La inteligencia artificial</h2></header>
-        <dl>
-          <div><dt>Qué recibe cada proveedor</dt><dd>Un servicio de transcripción recibe el audio. El modelo de lenguaje, Claude de Anthropic o Gemini de Google según elija tu agencia, recibe solo el texto. Estos proveedores están en Estados Unidos.</dd></div>
-          <div><dt>Solo si se usa</dt><dd>Si nadie dicta ni habla con el bot, no interviene ningún modelo.</dd></div>
-        </dl></div>
-      <div class="moment"><header><h2>Lo que nos falta</h2></header>
-        <dl>
-          <div><dt>Certificaciones</dt><dd>Hoy no tenemos ISO 27001 ni SOC 2.</dd></div>
-          <div><dt>Textos legales definitivos</dt><dd>Son borradores pendientes de revisión jurídica. {SITE.company} es una sociedad de los Emiratos Árabes Unidos, y eso también se está revisando.</dd></div>
-        </dl></div>
-      <p>La lista de proveedores y los plazos están en la <a href={u('/legal/privacidad-app/')}>privacidad de la app</a>. Si tu agencia necesita algo más, <a href={u('/demo/')}>pregúntanos</a>.</p>
+<Base city>
+  <Town>
+    {TASKS.map(([at, t, n]) => <div class="pin task-pin" data-pin={at} data-in="hero" data-level={n} hidden={n > 1}><i></i><span>{t}</span></div>)}
+  </Town>
+  <section class="view first" data-view="hero">
+    <div class="wrap">
+      <div><h1>Cada uno ve lo suyo</h1>
+      <p class="lead">Los nombres, teléfonos y direcciones de tus clientes son delicados. La base de datos solo entrega a cada persona lo que le toca.</p></div>
+      <fieldset class="roles" data-roles>
+        <legend>Mira la ciudad como</legend>
+        <div>{ROLES.map(([r, d], i) => <label><input data-text={d} type="radio" name="rol" value={i + 1} checked={i === 0} /><span>{r}</span></label>)}</div>
+        <p aria-live="polite" data-role-text>{ROLES[0][1]}</p>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="solid act fading" data-top="on-light">
+    <div class="wrap">
+      <header><h2>El audio se borra a los 30 días</h2><p class="lead">Solo, sin que lo pida nadie. La transcripción se queda con la tarea.</p></header>
+      <figure aria-label="La nota de voz se desvanece en 30 días; el texto permanece.">
+        <div class="fade" aria-hidden="true">{Array.from({ length: 72 }, (_, i) => <i style={`--h:${(18 + 82 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37 + 1))).toFixed(0)}%;--o:${Math.max(0.05, 1 - i / 70).toFixed(2)}`}></i>)}</div>
+        <div class="days" aria-hidden="true"><span>Hoy</span><span>Día 15</span><span>Día 30</span></div>
+        <p class="kept">«Que Carlos enseñe mañana a las once el ático de Goya 14 a la familia Ortega»</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="solid act ink" data-top="on-ink">
+    <div class="wrap">
+      <header><h2>El camino de una nota de voz</h2><p class="lead">Si nadie dicta ni habla con el bot, no interviene ningún modelo.</p></header>
+      <ol class="path">{WAY.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="solid act" data-top="on-light">
+    <div class="wrap halves">
+      <div>
+        <h2>También</h2>
+        <h3>Todo queda anotado</h3><p>Quién creó, cambió, aceptó o cerró cada tarea, con su hora.</p>
+        <h3>Sin contraseñas</h3><p>Se entra con un código que llega al correo de trabajo, y solo si la agencia te ha invitado.</p>
+      </div>
+      <div>
+        <h2>Lo que nos falta</h2>
+        <h3>Certificaciones</h3><p>Hoy no tenemos ISO 27001 ni SOC 2.</p>
+        <h3>Textos legales definitivos</h3><p>Son borradores pendientes de revisión jurídica. {SITE.company} es una sociedad de los Emiratos Árabes Unidos, y eso también se está revisando.</p>
+      </div>
+      <p class="muted">La lista de proveedores y los plazos están en la <a href={u('/legal/privacidad-app/')}>privacidad de la app</a>. Si tu agencia necesita algo más, <a href={u('/demo/')}>pregúntanos</a>.</p>
     </div>
   </section>
   <Cta />
 </Base>
+<script>
+  import { DAWN, town, type View } from '../scripts/town';
+  const SEEN: View[] = [
+    { wide: { eye: [0, 26, 22], look: [17, 5, -13], fov: 0.6, hour: 13, shift: [0.26, 0] }, tall: { eye: [12, 38, 34], look: [19, 4, -14], fov: 0.62, shift: [0, -0.3] } },
+    { wide: { eye: [-12, 40, 36], look: [8, 3, -16], fov: 0.62, hour: 13.4, shift: [0.4, -0.04] }, tall: { eye: [-43.7, 17.7, 7.3], look: [0, 2, -11.2], fov: 0.85, shift: [0, -0.45] } },
+    { wide: { eye: [-24, 62, 62], look: [0, 2, -18], fov: 0.72, hour: 14, shift: [0.42, -0.02] }, tall: { eye: [-99.2, 32.5, 83.6], look: [-28.5, 0, 8], fov: 0.85, shift: [0, -0.45] } },
+  ];
+  const scene = town({ hero: SEEN[0], dawn: DAWN });
+  const box = document.querySelector<HTMLElement>('[data-roles]')!, text = box.querySelector('[data-role-text]')!;
+  const pins = [...document.querySelectorAll<HTMLElement>('[data-level]')];
+  const show = () => {
+    const role = box.querySelector<HTMLInputElement>(':checked')!, n = Number(role.value);
+    text.textContent = role.dataset.text!;
+    pins.forEach((p) => { p.hidden = Number(p.dataset.level) > n; });
+    scene.views.hero = SEEN[n - 1]; scene.draw();
+  };
+  box.addEventListener('change', show); show();
+</script>

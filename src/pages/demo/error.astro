@@ -1,11 +1,11 @@
 ---
 // Shown only to visitors without JavaScript when the form could not be processed.
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
+import Full from '../../components/Full.astro';
 import { u, SITE, mailto, CONTACT_BODY } from '../../lib/site';
 ---
-<Base title="Mensaje no enviado" description="No se ha podido enviar el mensaje." noindex>
-  <PageHead title="Tu mensaje no se ha enviado" lead="Puede faltar el nombre, el correo, el país o la casilla de privacidad. También ocurre al enviar varias veces seguidas.">
-    <p class="btn-row"><a class="btn" href={u('/demo/')}>Volver al formulario</a><a class="btn btn-quiet" href={mailto(undefined, CONTACT_BODY)}>Escribir a {SITE.email}</a></p>
-  </PageHead>
+<Base title="Mensaje no enviado" description="No se ha podido enviar el mensaje." noindex city>
+  <Full title="Tu mensaje no se ha enviado" lead="Puede faltar el nombre, el correo, el país o la casilla de privacidad. También ocurre al enviar varias veces seguidas.">
+    <a class="btn" href={u('/demo/')}>Volver al formulario</a><a class="btn btn-quiet" href={mailto(undefined, CONTACT_BODY)}>Escribir a {SITE.email}</a>
+  </Full>
 </Base>

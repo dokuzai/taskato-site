@@ -38,7 +38,8 @@ const css = (c: V3) => `rgb(${c.map((x) => Math.round(Math.pow(x, 1 / 2.2) * 255
 /** The colour of the haze at an hour, for the text that lies on it, and whether it is dark. */
 export function mistAt(hour: number): { color: string; dark: boolean } {
   const L = lightAt(hour);
-  return { color: css(L.hor), dark: L.night > 0.45 };
+  // Dark means that white reads better on it than the ink does.
+  return { color: css(L.hor), dark: L.hor[0] * 0.2126 + L.hor[1] * 0.7152 + L.hor[2] * 0.0722 < 0.2 };
 }
 
 /** The route with its corners rounded, as points with the distance walked so far. */
@@ -62,8 +63,8 @@ export function onRoute(t: number): V3 {
   return [lerp(a[0], b[0], k), 0.9, lerp(a[1], b[1], k)];
 }
 
-export type Shot = { eye: V3; look: V3; fov: number; hour: number; route?: number; glow?: number; glowAt?: Place; shift?: [number, number] };
-export type Frame = Required<Omit<Shot, 'glowAt'>> & { glowPos: V3 };
+export type Shot = { eye: V3; look: V3; fov: number; hour: number; route?: number; glow?: number; glowAt?: Place; shift?: [number, number]; /** share of lit windows, instead of what the hour says */ lit?: number };
+export type Frame = Required<Omit<Shot, 'glowAt' | 'lit'>> & { glowPos: V3; lit?: number };
 
 export function blend(a: Shot, b: Shot, t: number): Frame {
   const ga = at(a.glowAt ?? b.glowAt ?? 'goya'), gb = at(b.glowAt ?? a.glowAt ?? 'goya');
@@ -197,7 +198,7 @@ export class City {
 
     const T = this.prog.town;
     gl.useProgram(T.p); common(T.u); sky(T.u);
-    gl.uniformMatrix4fv(T.u.uVP, false, this.vp); gl.uniform3fv(T.u.uEye, f.eye); gl.uniform3fv(T.u.uAmbient, L.amb); gl.uniform1f(T.u.uLit, L.lit);
+    gl.uniformMatrix4fv(T.u.uVP, false, this.vp); gl.uniform3fv(T.u.uEye, f.eye); gl.uniform3fv(T.u.uAmbient, L.amb); gl.uniform1f(T.u.uLit, f.lit ?? L.lit);
     gl.uniform4f(T.u.uGlow, f.glowPos[0], f.glowPos[2], 7, f.glow); gl.uniform3f(T.u.uGlowCol, 0.1, 0.45, 1);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.shadow.tex); gl.uniform1i(T.u.uShadow, 0);
     all();

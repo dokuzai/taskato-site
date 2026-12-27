@@ -1,15 +1,17 @@
-export const FAQ: { q: string; a: string; home?: boolean }[] = [
-  { q: '¿De verdad es gratis para siempre?', a: 'Sí. Tareas, citas, avisos, apps, cartera y cumplimiento por oficina son gratis, sin fecha de fin. Solo se paga la inteligencia artificial, y solo por quien la usa.', home: true },
-  { q: '¿Qué incluye la parte de inteligencia artificial?', a: 'Dictar tareas, cerrarlas contando cómo ha ido y hablar con el bot con tus palabras. Cuesta 20 € al mes por persona. Sin ella, las tareas se escriben en un formulario corto y todo lo demás funciona igual.', home: true },
-  { q: '¿Cómo activo la inteligencia artificial?', a: 'Escríbenos y lo vemos contigo. Todavía no se puede contratar en línea.' },
-  { q: '¿Cómo empiezo?', a: 'Pide acceso con el nombre de tu agencia y tu correo. Revisamos la solicitud y te llega un correo para entrar como responsable. Desde ahí invitas a tu equipo.', home: true },
-  { q: '¿Y si entiende mal lo que digo?', a: 'Antes de enviar ves la tarea con la persona, la fecha y el lugar, y corriges lo que haga falta. Si falta algo, lo pregunta. Nadie recibe nada hasta que confirmas.', home: true },
-  { q: '¿Mis agentes tienen que instalar algo?', a: 'No es obligatorio. Pueden usar la app, la web o recibir y cerrar sus tareas desde Telegram.', home: true },
-  { q: '¿Funciona en iPhone y en Android?', a: 'Sí, y también en la web. La app de Android se descarga desde esta página. La de iPhone está en fase de pruebas: te invitamos al darte acceso.' },
-  { q: '¿Y WhatsApp?', a: 'Estamos preparándolo. Hoy los avisos llegan al móvil, a Telegram y al correo.' },
-  { q: '¿Sustituye a mi CRM?', a: 'No. Taskato reparte y sigue el trabajo del equipo. Puedes traer tareas de otros programas con un archivo CSV o por API.', home: true },
-  { q: '¿Quién ve mis tareas?', a: 'Tú, quien te las ha dado y los responsables que están por encima en el organigrama. Un responsable ve sus oficinas; un agente, solo lo suyo y las citas que comparte.' },
-  { q: '¿Qué pasa con las notas de voz?', a: 'El audio se borra solo a los 30 días. Se transcribe, y el texto pasa a un modelo de lenguaje que prepara la tarea; el audio nunca llega a ese modelo.' },
-  { q: '¿En qué idiomas está?', a: 'La app está en español, inglés e italiano, y cada persona elige el suyo.' },
-  { q: '¿Quién está detrás?', a: 'DOKUZ AI FZCO. Escríbenos a gert@dokuz.ai y te contesta una persona.' },
+/** `k`: other words people use for the same question. `t`: where it goes on the questions page. */
+export const TOPICS = ['Empezar', 'Precio', 'El día a día', 'Tus datos'] as const;
+export const FAQ: { q: string; a: string; t: (typeof TOPICS)[number]; k?: string; home?: boolean }[] = [
+  { t: 'Precio', k: 'precio cuesta coste pagar gratuito tarifa', q: '¿De verdad es gratis para siempre?', a: 'Sí. Tareas, citas, avisos, apps, cartera y cumplimiento por oficina son gratis, sin fecha de fin. Solo se paga la inteligencia artificial, y solo por quien la usa.', home: true },
+  { t: 'Precio', k: 'ia dictar precio 20 euros', q: '¿Qué incluye la parte de inteligencia artificial?', a: 'Dictar tareas, cerrarlas contando cómo ha ido y hablar con el bot con tus palabras. Cuesta 20 € al mes por persona. Sin ella, las tareas se escriben en un formulario corto y todo lo demás funciona igual.', home: true },
+  { t: 'Precio', k: 'ia contratar comprar pagar', q: '¿Cómo activo la inteligencia artificial?', a: 'Escríbenos y lo vemos contigo. Todavía no se puede contratar en línea.' },
+  { t: 'Empezar', k: 'registro alta acceso crear cuenta entrar probar demo', q: '¿Cómo empiezo?', a: 'Pide acceso con el nombre de tu agencia y tu correo. Revisamos la solicitud y te llega un correo para entrar como responsable. Desde ahí invitas a tu equipo.', home: true },
+  { t: 'El día a día', k: 'error equivoca corregir dictado fallo', q: '¿Y si entiende mal lo que digo?', a: 'Antes de enviar ves la tarea con la persona, la fecha y el lugar, y corriges lo que haga falta. Si falta algo, lo pregunta. Nadie recibe nada hasta que confirmas.', home: true },
+  { t: 'Empezar', k: 'descargar aplicacion instalacion telegram', q: '¿Mis agentes tienen que instalar algo?', a: 'No es obligatorio. Pueden usar la app, la web o recibir y cerrar sus tareas desde Telegram.', home: true },
+  { t: 'Empezar', k: 'ios apple movil telefono descargar tablet ipad ordenador', q: '¿Funciona en iPhone y en Android?', a: 'Sí, y también en la web. La app de Android se descarga desde esta página. La de iPhone está en fase de pruebas: te invitamos al darte acceso.' },
+  { t: 'El día a día', k: 'wasap whatsapp mensajes', q: '¿Y WhatsApp?', a: 'Estamos preparándolo. Hoy los avisos llegan al móvil, a Telegram y al correo.' },
+  { t: 'El día a día', k: 'inmovilla easybroker wasi importar excel integrar programa', q: '¿Sustituye a mi CRM?', a: 'No. Taskato reparte y sigue el trabajo del equipo. Puedes traer tareas de otros programas con un archivo CSV o por API.', home: true },
+  { t: 'Tus datos', k: 'privacidad permisos jefe ver seguridad', q: '¿Quién ve mis tareas?', a: 'Tú, quien te las ha dado y los responsables que están por encima en el organigrama. Un responsable ve sus oficinas; un agente, solo lo suyo y las citas que comparte.' },
+  { t: 'Tus datos', k: 'audio grabacion voz privacidad borrar guardar', q: '¿Qué pasa con las notas de voz?', a: 'El audio se borra solo a los 30 días. Se transcribe, y el texto pasa a un modelo de lenguaje que prepara la tarea; el audio nunca llega a ese modelo.' },
+  { t: 'El día a día', k: 'idioma ingles italiano catalan lengua', q: '¿En qué idiomas está?', a: 'La app está en español, inglés e italiano, y cada persona elige el suyo.' },
+  { t: 'Tus datos', k: 'empresa contacto soporte dokuz telefono hablar', q: '¿Quién está detrás?', a: 'DOKUZ AI FZCO. Escríbenos a gert@dokuz.ai y te contesta una persona.' },
 ];

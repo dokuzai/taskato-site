@@ -1,42 +1,72 @@
 ---
 import Base from '../layouts/Base.astro';
-import Building from '../components/Building.astro';
+import Town from '../components/Town.astro';
 import Faq from '../components/Faq.astro';
-import PageHead from '../components/PageHead.astro';
 import Cta from '../components/Cta.astro';
 import { AI_PRICE, PLANS } from '../lib/content';
 import { LINKS, mailto } from '../lib/site';
+const MAX = 40;
+// The same three things, without and with the AI.
+const PAIRS = [
+  ['Dar una tarea', 'Rellenas un formulario corto.', 'Lo dices. La tarea se escribe sola.'],
+  ['Cerrarla', 'La marcas como hecha.', 'Cuentas cómo ha ido y queda el resultado, con lo siguiente que hay que hacer.'],
+  ['En Telegram', 'Respondes con los botones.', 'Escribes o hablas, como a una persona.'],
+];
 ---
-<Base>
-  <PageHead sky="noche" title="Gratis para siempre" lead="Taskato no cuesta nada. Si alguien quiere usar la inteligencia artificial, se paga solo por esa persona." />
-  <div class="wrap two">
-    <section class="plan">
-      <h2>Taskato</h2>
-      <p class="cost">0 €</p>
-      <p>Para siempre, para todo el equipo.</p>
-      <ul class="ticks">{PLANS.free.map((x) => <li>{x}</li>)}</ul>
-      <a class="btn" href={LINKS.access}>Pide acceso gratis</a>
-    </section>
-    <section class="plan">
-      <h2>Taskato con IA</h2>
-      <p class="cost">{AI_PRICE} €</p>
-      <p>Al mes por cada persona que la use. Impuestos aparte, según el país. Incluye todo lo gratuito y además:</p>
-      <ul class="ticks">{PLANS.ai.map((x) => <li>{x}</li>)}</ul>
-      <a class="btn btn-quiet" href={mailto('Quiero la IA de Taskato')}>Escríbenos para activarla</a>
-      <p class="small muted" style="margin-top:1em">Todavía no se puede contratar en línea.</p>
-    </section>
-  </div>
-  <section class="price">
+<Base city="night">
+  <Town night />
+  <section class="view first bill-view" data-view="hero">
     <div class="wrap">
-      <div class="price-text">
-        <h2>Enciende una ventana por persona</h2>
-        <p class="lead" style="margin:1em 0 0">Quien dicta muchas tareas al día la nota enseguida. Quien solo las recibe no la necesita. Tú decides para quién.</p>
+      <div><h1>Gratis para siempre</h1>
+      <p class="lead">Taskato no cuesta nada. Si alguien quiere usar la inteligencia artificial, se paga solo por esa persona.</p></div>
+      <div class="meter" data-meter data-price={AI_PRICE}>
+        <p class="sum" aria-live="polite"><strong><span data-sum>0</span> €</strong> al mes</p>
+        <p data-text>Nadie usa la IA. Todo el equipo, gratis.</p>
+        <label for="ia">¿Cuántas personas usarán la IA? Enciende la ciudad.</label>
+        <input id="ia" type="range" min="0" max={MAX} value="0" aria-valuetext="Nadie, 0 euros al mes" />
       </div>
-      <Building />
     </div>
   </section>
-  <section class="questions">
+
+  <section class="solid act free" data-top="on-light">
+    <div class="wrap">
+      <header><h2>Todo esto cuesta 0 €</h2><p class="lead">Para todo el equipo, sin fecha de fin y sin tarjeta.</p></header>
+      <ul class="zero">{PLANS.free.map((x) => <li>{x}</li>)}</ul>
+      <a class="btn" href={LINKS.access}>Pide acceso gratis</a>
+    </div>
+  </section>
+
+  <section class="solid act lamp" data-top="on-own">
+    <div class="wrap">
+      <header><h2>Con IA, {AI_PRICE} € al mes por persona</h2><p class="lead">Quien da muchas tareas al día la nota enseguida. Quien solo las recibe no la necesita. Tú decides para quién.</p></header>
+      <div class="pairs">
+        {PAIRS.map(([t, a, b]) => <section><h3>{t}</h3><p class="without"><span>Gratis</span>{a}</p><p class="with"><span>Con IA</span>{b}</p></section>)}
+      </div>
+      <p class="btn-row"><a class="btn" href={mailto('Quiero la IA de Taskato')}>Escríbenos para activarla</a></p>
+      <p class="small">Todavía no se puede contratar en línea. Impuestos aparte, según el país.</p>
+    </div>
+  </section>
+
+  <section class="solid questions" data-top="on-light">
     <div class="wrap"><h2>Sobre el precio</h2><Faq match={/gratis|artificial/} /></div>
   </section>
-  <Cta />
+  <Cta title="Empieza por lo gratis" />
 </Base>
+<script>
+  import { DAWN, town } from '../scripts/town';
+  const dark = -0.03;
+  const scene = town({
+    hero: { wide: { eye: [-24, 25, 47], look: [6, 9, -22], fov: 0.68, hour: 21.6, lit: dark, shift: [0.3, 0] }, tall: { fov: 0.78, shift: [0, -0.04] } },
+    dawn: DAWN,
+  });
+  const el = document.querySelector<HTMLElement>('[data-meter]')!, input = el.querySelector('input')!, price = Number(el.dataset.price);
+  const show = () => {
+    const n = Number(input.value);
+    el.querySelector('[data-sum]')!.textContent = String(n * price);
+    el.querySelector('[data-text]')!.textContent = n === 0 ? 'Nadie usa la IA. Todo el equipo, gratis.' : `${n === 1 ? 'Una persona' : `${n} personas`} con IA. El resto del equipo, gratis.`;
+    input.setAttribute('aria-valuetext', `${n} ${n === 1 ? 'persona' : 'personas'}, ${n * price} euros al mes`);
+    scene.views.hero.wide.lit = dark + 0.95 * Math.pow(n / Number(input.max), 0.8);
+    scene.draw();
+  };
+  input.addEventListener('input', show); show();
+</script>

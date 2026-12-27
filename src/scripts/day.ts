@@ -4,8 +4,8 @@ import { City, blend, mistAt, onRoute, type Shot } from '../lib/city/engine';
 import { at, type Place } from '../lib/city/town';
 import { clamp, smooth, type V3 } from '../lib/city/math';
 import { read, type Reading } from '../lib/dictation';
+import { calm, header, run, steady } from './stage';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector(s) as T;
 
 const SHOTS: Shot[] = [
@@ -50,16 +50,6 @@ function framed(s: Shot, i: number): Shot {
   return { ...s, eye: s.look.map((l, i) => l + (s.eye[i] - l) * k) as V3, fov: s.fov * 1.12, shift: [0, i === 1 || i === 4 ? -0.12 : i === 5 ? -0.16 : first ? 0.06 : 0.02] };
 }
 
-/* ---------- the header, over whatever is under it ---------- */
-
-const top = $('.top'), under = [...document.querySelectorAll<HTMLElement>('[data-top]')];
-function header() {
-  const s = under.find((el) => { const b = el.getBoundingClientRect(); return b.top <= 36 && b.bottom > 36; });
-  const name = s?.dataset.top ?? (root.classList.contains('night') ? 'on-sky-night' : '');
-  for (const c of ['on-light', 'on-ink', 'on-night', 'on-sky-night', 'away']) top.classList.toggle(c, c === name);
-}
-addEventListener('scroll', header, { passive: true });
-
 /* ---------- sound ---------- */
 
 let level: () => number = () => 0;
@@ -72,8 +62,8 @@ const trail = new Float32Array(bars.length);
 
 let sent = 0; // when the order left the office, for the arc and the pin
 let mistNow = '';
-const warm: number[] = []; // the first frames, drawn before anyone sees them
-let last = 0, slow = 0, eased = -1, clock = 0;
+const settle = steady(stage);
+let last = 0, eased = -1, clock = 0;
 
 function pin(name: string, p: V3 | null) {
   const el = pins[name], xy = p && city!.toScreen(p);
@@ -82,7 +72,8 @@ function pin(name: string, p: V3 | null) {
   if (xy) el.style.transform = `translate(${xy.x.toFixed(1)}px,${xy.y.toFixed(1)}px)`;
 }
 
-function frame(now: number) {
+function frame(now: number, first: boolean) {
+  if (first) last = now;
   const m = moment();
   stage.classList.toggle('off', !m.seen);
   if (!m.seen || !city) return;
@@ -152,33 +143,11 @@ function frame(now: number) {
 
   chapters.forEach((c, j) => c.classList.toggle('on', j <= Math.round(p) && near));
 
-  // Give up sharpness before smoothness.
-  // Never so far that the windows shimmer, and only while the camera travels, when the change can't be seen.
-  // Phones saving battery draw 30 times a second: that is not slow.
-  if (dt > 42 && dt < 100) slow++; else if (slow > 0) slow -= 0.5;
-  if (slow > 30 && city.scale > 1.25 && Math.abs(want - eased) > 0.02) { city.scale = 1.25; slow = 0; }
-
-  // The town appears once it is running evenly, already at the sharpness it will keep.
-  if (!stage.classList.contains('ready')) {
-    warm.push(dt);
-    if (calm || warm.length > 9) {
-      if (!calm && warm.slice(3).sort((a, b) => a - b)[3] > 42) city.scale = Math.min(city.scale, 1.25);
-      requestAnimationFrame(() => stage.classList.add('ready'));
-    }
-  }
+  settle(city, dt, Math.abs(want - eased) > 0.02);
 }
 
-let running = 0;
-function loop(now: number) { frame(now); running = requestAnimationFrame(loop); }
-function start() { cancelAnimationFrame(running); if (!document.hidden) { last = performance.now(); running = requestAnimationFrame(loop); } }
 if (city) {
-  if (calm) {
-    // No motion of its own: the town is drawn again only when the page moves.
-    let due = 0;
-    const once = () => { due ||= requestAnimationFrame((n) => { due = 0; frame(n); }); };
-    addEventListener('scroll', once, { passive: true }); addEventListener('resize', once); document.addEventListener('taskato:draw', once); once();
-  } else { start(); document.addEventListener('visibilitychange', start); }
-  canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(running); city = null; root.classList.add('no-city'); });
+  run(canvas, frame, () => { city = null; });
 } else {
   addEventListener('scroll', () => chapters.forEach((c) => c.classList.toggle('on', c.getBoundingClientRect().top < innerHeight * 0.6)), { passive: true });
 }

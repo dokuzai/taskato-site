@@ -1,0 +1,80 @@
+// The town behind the inner pages. Each [data-view] section is a place and an hour; what covers the town hides the move.
+import { City, blend, mistAt, type Frame, type Shot } from '../lib/city/engine';
+import { at, type Place } from '../lib/city/town';
+import { lerp, mix3, type V3 } from '../lib/city/math';
+import { calm, header, run, steady } from './stage';
+
+export type View = { wide: Shot; tall?: Partial<Shot> };
+const root = document.documentElement;
+
+export function town(views: Record<string, View>) {
+  const stage = document.querySelector<HTMLElement>('[data-stage]')!, canvas = stage.querySelector('canvas')!;
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-view]')];
+  const pins = [...document.querySelectorAll<HTMLElement>('[data-pin]')].map((el) => {
+    const p = el.dataset.pin!;
+    return { el, at: (p.includes(',') ? p.split(',').map(Number) : at(p as Place)) as V3, views: el.dataset.in?.split(' '), label: el.classList.contains('bubble') ? el.querySelector('span') : null };
+  });
+  let city: City | null = null;
+  try { city = new City(canvas); } catch { root.classList.add('no-city'); header(); }
+
+  const shotOf = (name: string): Frame => {
+    const v = views[name], tall = innerHeight > innerWidth * 1.05 || innerWidth <= 820;
+    const s: Shot = tall ? { ...v.wide, shift: [0, 0], ...v.tall } : v.wide;
+    return { ...blend(s, s, 0), lit: s.lit };
+  };
+  let now: Frame | null = null, was = '', last = 0, clock = 0, mist = '';
+  const settle = steady(stage);
+
+  function frame(time: number, first: boolean) {
+    header();
+    const mid = innerHeight / 2;
+    const seen = sections.map((el) => ({ el, b: el.getBoundingClientRect() })).filter(({ b }) => b.bottom > 0 && b.top < innerHeight)
+      .sort((a, b) => Math.abs((a.b.top + a.b.bottom) / 2 - mid) - Math.abs((b.b.top + b.b.bottom) / 2 - mid))[0];
+    stage.classList.toggle('off', !seen);
+    if (!seen || !city) { was = ''; return; }
+    if (first) last = time;
+    const dt = Math.min(100, time - last); last = time;
+    if (!calm) clock += dt / 1000;
+
+    const name = seen.el.dataset.view!, want = shotOf(name);
+    let gap = 0;
+    if (!now || calm || !was) now = want;
+    else {
+      const k = 1 - Math.exp(-dt / 420), a = now;
+      gap = Math.hypot(...want.eye.map((v, i) => v - a.eye[i])) + Math.abs(want.hour - a.hour);
+      now = {
+        eye: mix3(a.eye, want.eye, k), look: mix3(a.look, want.look, k), fov: lerp(a.fov, want.fov, k), hour: lerp(a.hour, want.hour, k),
+        route: lerp(a.route, want.route, k), glow: lerp(a.glow, want.glow, k), glowPos: mix3(a.glowPos, want.glowPos, k),
+        shift: [lerp(a.shift[0], want.shift[0], k), lerp(a.shift[1], want.shift[1], k)],
+        lit: want.lit === undefined ? undefined : lerp(a.lit ?? want.lit, want.lit, k),
+      };
+    }
+    was = name;
+    const f: Frame = { ...now, eye: [...now.eye] };
+    if (!calm) { f.eye[0] += Math.sin(clock * 0.13) * 0.7; f.eye[1] += Math.sin(clock * 0.17) * 0.35; } // the camera breathes a little
+    city.draw(f, clock);
+
+    const m = mistAt(f.hour);
+    if (m.color !== mist) root.style.setProperty('--mist', mist = m.color);
+    root.classList.toggle('night', m.dark);
+    for (const p of pins) {
+      const on = !p.el.hidden && (!p.views || p.views.includes(name)), xy = on ? city.toScreen(p.at) : null;
+      p.el.classList.toggle('in', !!xy);
+      if (xy && p.label) { // a speech bubble slides over its tail to stay on the screen
+        const w = p.label.offsetWidth, dx = Math.max(12 - xy.x, Math.min(-26, innerWidth - 12 - w - xy.x));
+        p.el.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+      } else p.el.classList.toggle('flip', !!xy && xy.x > innerWidth - 230);
+      if (xy) p.el.style.transform = `translate(${xy.x.toFixed(1)}px,${xy.y.toFixed(1)}px)`;
+    }
+    settle(city, dt, gap > 0.5);
+  }
+  if (city) run(canvas, frame, () => { city = null; });
+  return {
+    views,
+    /** Ask for a new picture; only needed when nothing moves by itself. */
+    draw: () => document.dispatchEvent(new Event('taskato:draw')),
+  };
+}
+
+/** Every page ends the next morning. */
+export const DAWN: View = { wide: { eye: [30, 21, 58], look: [2, 17, -20], fov: 0.66, hour: 31.7, shift: [0.1, 0] }, tall: { fov: 0.74, shift: [0, 0.06] } };

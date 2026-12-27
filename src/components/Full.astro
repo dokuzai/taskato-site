@@ -1,0 +1,21 @@
+---
+// A page that is one message over the town: not found, sent, not sent.
+import Mark from './Mark.astro';
+import Town from './Town.astro';
+interface Props { title: string; lead: string; pin?: string; night?: boolean }
+const { title, lead, pin, night } = Astro.props;
+---
+<Town night={night}>{pin && <div class="pin" data-pin="encargo" aria-hidden="true"><Mark /><span>{pin}</span></div>}</Town>
+<section class="view first" data-view={night ? 'night' : 'day'}>
+  <div class="wrap">
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+    <p class="btn-row"><slot /></p>
+  </div>
+</section>
+<script>
+  import { town } from '../scripts/town';
+  const wide = { eye: [-10, 24, 44] as [number, number, number], look: [4, 10, -16] as [number, number, number], fov: 0.64, shift: [0.16, 0] as [number, number] };
+  const tall = { eye: [-6, 34, 56] as [number, number, number], shift: [0, -0.1] as [number, number] };
+  town({ day: { wide: { ...wide, hour: 9.4 }, tall }, night: { wide: { ...wide, hour: 22, lit: 0.12, glow: 0.7, glowAt: 'encargo' }, tall } });
+</script>
