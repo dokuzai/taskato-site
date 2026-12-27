@@ -80,6 +80,18 @@ uniform vec3 uEye; uniform mat4 uSunVP; uniform sampler2DShadow uShadow; uniform
 uniform vec4 uBlind; uniform float uHaze; uniform float uTime;
 ${SKY}
 ${LAND}
+#ifdef ROOMS
+uniform float uCell[20]; uniform vec3 uHouse; uniform vec3 uCellSize;
+// The inside of the building: corners a little darker, and the lamp of the room.
+vec2 inside(vec3 p){
+  vec3 q=(p-uHouse)/uCellSize; if(q.x<0.||q.y<0.||q.x>=5.||q.y>=4.||q.z<-.02||q.z>1.) return vec2(1.,0.);
+  vec2 f=fract(q.xy); int i=int(q.y)*5+int(q.x);
+  float side=min(f.x,1.-f.x)*uCellSize.x, top=(1.-f.y)*uCellSize.y;
+  float ao=.999*mix(.80,1.,smoothstep(0.,.55,side))*mix(.80,1.,smoothstep(.05,.8,top))*mix(.80,1.,smoothstep(-.02,.55,q.z));
+  vec3 d=vec3(f.x*uCellSize.x-1.5,f.y*uCellSize.y-1.66,q.z*uCellSize.z-1.9);
+  return vec2(ao,uCell[i]*(.30+1.15/(1.+dot(d,d)*.75)));
+}
+#endif
 out vec4 o;
 float hash(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yzx+33.33); return fract((p.x+p.y)*p.z); }
 float soft(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i.xyx),hash((i+vec2(1,0)).xyx),f.x),mix(hash((i+vec2(0,1)).xyx),hash((i+vec2(1,1)).xyx),f.x),f.y); }
@@ -119,7 +131,7 @@ void main(){
     float line=1.-smoothstep(.0,.05+w.y,f.y); col*=1.-line*.07*(1.-far);
   }
   bool round=vKind.x>8.5&&vKind.x<9.5;
-  if((vKind.x>7.5&&vKind.x<9.5||vKind.x>11.5)&&abs(n.y)<.1){
+  if((vKind.x>7.5&&vKind.x<9.5||vKind.x>11.5&&vKind.x<12.5)&&abs(n.y)<.1){
     // Stone with openings: rows of arches, or tall narrow windows.
     bool tall=vKind.x>11.5, side=abs(n.x)>.5; float wide,u;
     if(round){ vec2 q=vLocal.xz/vSize.xz-.5; wide=1.57*(vSize.x+vSize.z); u=(atan(q.x,q.y)/6.28318+.5)*wide; }
@@ -142,6 +154,7 @@ void main(){
     glow+=vec3(1.,.82,.52)*step(hash(vec3(floor(g),3.)),uLit*.45)*uNight*.4*(1.-line);
   }
   if(vKind.x>10.5&&vKind.x<11.5) glow+=vCol*(.10+uNight*1.1);
+  if(vKind.x>12.5) glow+=vCol*(.18+uNight*.62);
   float wet=0.;
   if(vKind.x<.5&&n.y>.5){
     float d=land(vPos.xz), edge=fwidth(d)+.02;
@@ -167,7 +180,11 @@ void main(){
   float up=n.y*.5+.5;
   float base=vKind.x>5.5||vKind.x<.5?1.:mix(.72,1.,smoothstep(0.,2.6,vPos.y));
   vec3 bounce=uHorizon*.20*(1.-up);
-  vec3 lit=col*(uSunCol*sun+uAmbient*(.55+.45*up)*base+bounce)+glow;
+  vec3 warm=vec3(0.);
+#ifdef ROOMS
+  vec2 room=inside(vPos+n*.02); base=vPos.y>uHouse.y?room.x:base; warm=vec3(1.,.72,.42)*room.y*(.25+uNight*.95)+step(uHouse.z-.02,vPos.z)*step(room.x,.9999)*vec3(.30,.26,.21)*(1.-uNight);
+#endif
+  vec3 lit=col*(uSunCol*sun+uAmbient*(.55+.45*up)*base+bounce+warm)+glow;
   if(vKind.x>3.5&&vKind.x<5.5){ lit+=vec3(1.,.85,.6)*uNight*.5; }
   if(vPos.y<.32&&n.y>.5){
     // Street lamps: a warm pool every half block along both kerbs.
@@ -208,6 +225,14 @@ void main(){
   float disc=smoothstep(.99955,.9997,dot(d,uSun)); c=mix(c,vec3(1.,.97,.9)*1.15,disc*uNight);
   o=vec4(show(c),1.);
 }`;
+
+/** Words that stand in the town: the picture of a text on a flat board. */
+export const SIGN_VS = `#version 300 es
+precision highp float; layout(location=0) in vec3 a; layout(location=1) in vec3 b; uniform mat4 uVP; out vec3 vT;
+void main(){ vT=b; gl_Position=uVP*vec4(a,1.); }`;
+export const SIGN_FS = `#version 300 es
+precision highp float; in vec3 vT; uniform sampler2D uText; uniform float uNight; out vec4 o;
+void main(){ o=texture(uText,vT.xy); o.rgb*=mix(1.,mix(.35,1.,vT.z),uNight); }`;
 
 export const WAY_VS = `#version 300 es
 precision highp float; layout(location=0) in vec3 a; uniform mat4 uVP; out float vS; out vec3 vP;

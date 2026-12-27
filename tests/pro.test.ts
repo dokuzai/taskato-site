@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ARRIVE, clock, DAY, LAST_OUT, plan, TALK } from '../src/pro/plan.ts';
+import { readFileSync } from 'node:fs';
+import { ARRIVE, clock, LAST_OUT, plan } from '../src/pro/plan.ts';
+import { people, ROOMS, stateOf, STORY, turns, whereIs, type Choice } from '../src/pro/day.ts';
 import { PRO_FOUND, PRO_LANGS, PRO_PAGES, PRO_ROUTES, proPageAt, proPath } from '../src/pro/routes.ts';
 import { PRO_TEXT } from '../src/pro/text.ts';
 import { pageAt, ROUTES } from '../src/i18n/routes.ts';
@@ -41,13 +43,43 @@ test('a late check-out moves the whole chain', () => {
   assert.ok(plan(12.5, true).slack > 0);
   assert.ok(plan(LAST_OUT, true).prep[1] > ARRIVE);
 });
-test('every hour gives a state to each of the eight houses', () => {
-  assert.equal(DAY.length, TALK.length);
-  for (const d of DAY) assert.match(d, /^[gocr]{8}$/);
+const CHOICES: Choice[] = [10, 11, 12, 13, LAST_OUT].flatMap((out) => [{ out, two: false }, { out, two: true }]);
+test('each flat goes from leaving to cleaning to ready to guests, and by night all have guests', () => {
+  for (const c of CHOICES) {
+    const list = turns(c);
+    for (const r of ROOMS) {
+      let seen = '';
+      for (let h = 8; h <= 22; h += 0.05) { const s = stateOf(r.n, h, list); if (!seen.endsWith(s)) seen += s; }
+      assert.equal(seen, list.some((t) => t.n === r.n) ? 'ocrg' : 'g', `${r.n}`);
+    }
+  }
+});
+test('nobody is in two places, and guests never walk in on a cleaning', () => {
+  for (const c of CHOICES) {
+    for (const p of people(c)) for (let i = 1; i < p.stops.length; i++) assert.ok(p.stops[i].a >= p.stops[i - 1].b, `${p.id} ${c.out} ${c.two}`);
+    for (const t of turns(c)) assert.ok(t.in > t.ready && t.clean[0] > t.out);
+  }
+});
+test('the lift carries one floor at a time on the Saturday as it is told', () => {
+  for (const two of [false, true]) {
+    const all = people({ out: 12, two });
+    for (let h = 8; h < 22; h += 0.02) {
+      const riding = all.map((p) => whereIs(p, h)).filter((n) => n.ride && n.seen).map((n) => n.p[1]);
+      assert.ok(Math.max(...riding) - Math.min(...riding) < 0.2 || !riding.length, `${clock(h)}`);
+    }
+  }
+});
+test('204 is cleaned by the person the plan says, at the hour it says', () => {
+  const c = { out: 12, two: false }, t = turns(c).find((x) => x.n === STORY)!, giulia = people(c).find((p) => p.id === 'giulia')!;
+  assert.equal(whereIs(giulia, t.clean[0] + 0.1).act, 'clean');
 });
 test('a message from Taskato Pro is told apart', () => {
   const form = { name: 'Ana García', email: 'ana@example.com', country: 'ES', privacy: 'on', ts: '1799999990000' };
   const pro = parseLead({ ...form, product: 'pro' }, 1_800_000_000_000), plain = parseLead(form, 1_800_000_000_000);
   assert.ok(pro.ok && pro.lead.pro && plain.ok && !plain.lead.pro);
   assert.match(notifyEmail(pro.lead, 'Taskato Pro').html, /web de Taskato Pro/);
+});
+test('its styles stay on its own pages', () => {
+  const css = readFileSync(new URL('../src/pro/pro.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+  for (const [, sel] of css.matchAll(/([^{};]+)\{/g)) if (!sel.trim().startsWith('@')) for (const one of sel.split(/,(?![^([]*[)\]])/)) assert.match(one, /\.pro\b(?!-)/, sel.trim());
 });

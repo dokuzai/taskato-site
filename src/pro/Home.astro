@@ -3,95 +3,100 @@ import Layout from './Layout.astro';
 import Say from '../components/Say.astro';
 import { fill } from '../i18n/lang';
 import { proHere } from './here';
-import { along, ARRIVE, CLOSE, clock, DAY, OPEN, plan } from './plan';
+import { STAFF } from './look';
+import { ROOMS, stateOf, turns } from './day';
+import { along, ARRIVE, CLOSE, clock, OPEN, plan } from './plan';
 
-const { p, to } = proHere(Astro.url), L = p.plan, start = plan(11);
+const { p, to } = proHere(Astro.url), L = p.plan, D = p.dial, first = plan(12);
+const AT = 10.33, state = ROOMS.map((r) => stateOf(r.n, AT, turns({ out: 12, two: false })));
 const COLOURS = ['#0062DB', '#0A7350', '#7A48B8', '#8F4B00', '#0F1B3D'];
 const faqLd = { '@type': 'FAQPage', mainEntity: p.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const span = ([a, b]: [number, number]) => `--a:${along(a)}%;--b:${along(b)}%`;
+const cut = (s: string) => { const i = s.indexOf(' '); return [s.slice(0, i), s.slice(i + 1).replaceAll(' ', '\u00a0')]; };
 ---
 <Layout jsonld={[faqLd]}>
   <div class="roofs" aria-hidden="true">
-    {p.houses.map((name, i) => <div class="pin house" data-house={i} data-state={DAY[0][i]}><i></i><span>{fill(p.house, { name })}</span></div>)}
+    {p.crew.map((name, i) => <div class="pin person crew" data-crew={i} style={`--who:${STAFF[i]}`}><b>{name[0]}</b><span>{name}</span></div>)}
+    <div class="pin tip" data-tip hidden><span></span></div>
   </div>
 
-  <section class="view first pro-hero" data-view="hero">
+  <section class="view pro-hero" data-view="hero">
     <div class="wrap">
-      <h1>{p.hero.h1[0]}<br />{p.hero.h1[1]}</h1>
-      <div class="under">
-        <div>
-          <p class="lead">{p.hero.lead}</p>
-          <p class="btn-row"><a class="btn" href={to('contact')}>{p.hero.try}</a><a class="btn btn-quiet" href="#sabado">{p.hero.see}</a></p>
-          <p class="soon">{p.hero.soon}</p>
-        </div>
-        <form class="plan" data-plan>
-          <h2>{L.title}</h2>
-          <label for="salida">{L.move}</label>
-          <div class="lanes" style={`--guests:${along(ARRIVE)}%`}>
-            <p class="lane"><span>{L.out}<small data-t="out">11:00</small></span><i class="bed"><input id="salida" type="range" min={OPEN} max={CLOSE} step="0.25" value="11" aria-valuetext="11:00" data-out /></i></p>
-            <p class="lane"><span>{L.clean}<small data-t="clean">{clock(start.clean[0])}</small></span><i class="bed"><b class="bar" data-bar="clean" style={span(start.clean)}><em data-who>{L.live.one}</em></b></i></p>
-            <p class="lane"><span>{L.prep}<small data-t="prep">{clock(start.prep[0])}</small></span><i class="bed"><b class="bar prep" data-bar="prep" style={span(start.prep)}></b></i></p>
-            <p class="guests"><span>{clock(ARRIVE)} {L.arrive}</span></p>
-          </div>
-          <p class="verdict" role="status" data-verdict>{fill(L.live.early, { t: clock(start.prep[1]), n: start.slack })}</p>
-          <button class="btn btn-sm" type="button" data-two aria-pressed="false">{L.live.add}</button>
-        </form>
+      <div class="words" data-words>
+        <h1>{p.hero.h1.map(cut).map(([a, b]) => <span>{a} <span>{b}</span></span>)}</h1>
+        <p class="lead">{p.hero.lead}</p>
+        <p class="btn-row"><a class="btn" href={to('contact')}>{p.hero.try}</a><a class="btn btn-quiet" href="#sabado">{p.hero.see}</a></p>
+        <p class="soon">{p.hero.soon}</p>
+      </div>
+      <div class="dial" data-dial data-below>
+        <button class="play" type="button" data-play aria-label={D.play} data-say-pause={D.pause} data-say-play={D.play}><i></i></button>
+        <p class="time" data-clock>10:20</p>
+        <label for="hora">{D.title}</label>
+        <input id="hora" type="range" min="8" max="22.5" step="any" value={AT} aria-label={D.hour} data-hour />
+        <ul class="counts">{(['o', 'c', 'r', 'g'] as const).map((s) => <li data-state={s}><b data-count={s}>{state.filter((x) => x === s).length}</b> {D.counts[s]}</li>)}</ul>
       </div>
     </div>
   </section>
 
-  <div class="saturday" id="sabado">
+  <div id="sabado">
     {p.hours.map((h, i) => (
-      <section class="view hour" data-view={`h${i}`}>
-        <div class="wrap"><div class="tell"><h2><time datetime={h.time.padStart(5, '0')}>{h.time}</time>{h.h2}</h2><p>{h.p}</p></div></div>
+      <section class:list={['view', 'chapter', `ch${i}`]} data-view={`h${i}`}>
+        <div class="scene">
+          <div class="tell" data-words><h2><time datetime={h.time.padStart(5, '0')}>{h.time}</time>{h.h2}</h2><p>{h.p}</p></div>
+          {i === 1 ? (
+            <form class="card plan" data-plan data-below>
+              <p class="dim">{h.card.title}</p>
+              <label for="salida">{L.move}</label>
+              <div class="lanes" style={`--guests:${along(ARRIVE)}%`}>
+                <p class="lane"><span>{L.out} <small data-t="out">12:00</small></span><i class="bed"><input id="salida" type="range" min={OPEN} max={CLOSE} step="0.25" value="12" aria-valuetext="12:00" data-out /></i></p>
+                <p class="lane"><span>{L.clean} <small data-t="clean">{clock(first.clean[0])}</small></span><i class="bed"><b class="bar" data-bar="clean" style={span(first.clean)}><em data-who>{L.live.one}</em></b></i></p>
+                <p class="lane"><span>{L.prep} <small data-t="prep">{clock(first.prep[0])}</small></span><i class="bed"><b class="bar prep" data-bar="prep" style={span(first.prep)}></b></i></p>
+                <p class="guests"><span>{clock(ARRIVE)} {L.arrive}</span></p>
+              </div>
+              <p class="verdict late" role="status" data-verdict>{fill(L.live.late, { t: clock(first.prep[1]), n: -first.slack })}</p>
+              <button class="btn btn-sm" type="button" data-two aria-pressed="false">{L.live.add}</button>
+            </form>
+          ) : (
+            <div class="card" data-below>
+              <p class="dim">{h.card.title}</p>
+              {h.card.quote && <p class="quote" aria-label={h.card.quote}>{h.card.quote.split(' ').map((w, n) => <span aria-hidden="true" style={`--n:${n}`}>{w} </span>)}</p>}
+              <dl>{h.card.rows.map(([what, detail, tone]) => <div><dt>{what}</dt><dd class={tone}>{detail}</dd></div>)}</dl>
+              {h.card.note && <p class="tiny">{h.card.note}</p>}
+            </div>
+          )}
+        </div>
       </section>
     ))}
-    <div class="board" data-board>
-      <ul aria-label={p.board}>
-        {p.houses.map((name, i) => <li data-house={i} data-state={DAY[0][i]}><b>{name}</b><span>{p.states[DAY[0][i] as keyof typeof p.states]}</span></li>)}
-      </ul>
-      <div class="cards">
-        {p.hours.map(({ card }, i) => (
-          <div class:list={['slip', { on: i === 0 }]} data-slip={i}>
-            <p class="who">{card.title}</p>
-            {card.quote && <p class="said">{card.quote}</p>}
-            <dl>{card.rows.map(([what, detail, tone]) => <div><dt>{what}</dt><dd class={tone}>{detail}</dd></div>)}</dl>
-            {card.note && <p class="tiny">{card.note}</p>}
+  </div>
+
+  <div class="solid"><section class="where" data-top="on-ink"><div class="wrap"><p class="big" set:html={p.all} /></div></section></div>
+
+  <section class="view yours" id="hace" data-view="yours">
+    <div class="wrap">
+      <div class="sheet make">
+        <div data-words>
+        <h2>{p.yours.h2}</h2>
+        <p class="lead">{p.yours.lead}</p>
+        <label class="f named"><span>{p.yours.name}</span><input maxlength="24" value={p.yours.first} data-name autocomplete="off" enterkeyhint="done" aria-describedby="letrero" /><small id="letrero">{p.yours.sign}</small></label>
+        </div>
+        <div class="knobs" data-below>
+        <fieldset><legend>{p.yours.colour}</legend><div class="dyes">{COLOURS.map((c, i) => <label style={`--c:${c}`}><input type="radio" name="colour" value={c} checked={i === 0} aria-label={p.yours.colours[i]} /><i></i></label>)}</div></fieldset>
+        <fieldset><legend>{p.yours.trade}</legend><div class="choices">{p.yours.trades.map((t, i) => <button type="button" aria-pressed={String(i === 0)} data-trade={i}>{t.name}</button>)}</div></fieldset>
+        </div>
+      </div>
+      <div class="jobs" data-phone aria-live="polite">
+        {p.yours.trades.map((t, i) => (
+          <div class="card job" data-job={i} hidden={i > 0}>
+            <p class="from"><b data-initial>{p.yours.first[0]}</b><span data-shown>{p.yours.first}</span></p>
+            <p class="task">{t.task}</p>
+            <dl>{t.fields.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </div>
         ))}
       </div>
     </div>
-  </div>
+  </section>
 
   <div class="solid">
-    <section class="where" data-top="on-ink"><div class="wrap"><p class="big" set:html={p.all} /></div></section>
-
-    <section class="act yours" id="hace" data-top="on-light">
-      <div class="wrap">
-        <div>
-          <h2>{p.yours.h2}</h2>
-          <p class="lead">{p.yours.lead}</p>
-          <label class="f named"><span>{p.yours.name}</span><input maxlength="28" value={p.yours.first} data-name autocomplete="off" /></label>
-          <fieldset><legend>{p.yours.colour}</legend><div class="dyes">{COLOURS.map((c, i) => <label style={`--c:${c}`}><input type="radio" name="colour" value={c} checked={i === 0} aria-label={p.yours.colours[i]} /><i></i></label>)}</div></fieldset>
-          <fieldset><legend>{p.yours.trade}</legend><div class="choices">{p.yours.trades.map((t, i) => <button type="button" aria-pressed={String(i === 0)} data-trade={i}>{t.name}</button>)}</div></fieldset>
-        </div>
-        <div class="phone" data-phone aria-live="polite">
-          <p class="bar-top"><b data-initial>{p.yours.first[0]}</b><span data-shown>{p.yours.first}</span></p>
-          <div class="screen">
-            <p class="day">{p.yours.today}</p>
-            {p.yours.trades.map((t, i) => (
-              <div class="job" data-job={i} hidden={i > 0}>
-                <p class="task">{t.task}</p><p class="dim">{p.yours.who}</p>
-                <dl>{t.fields.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-                <p class="pair"><span>{p.yours.later}</span><span class="yes">{p.yours.confirm}</span></p>
-              </div>
-            ))}
-            <i class="ghost"></i><i class="ghost"></i>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="act status" data-top="on-own">
       <div class="wrap">
         <header><h2>{p.state.h2}</h2><p class="lead">{p.state.lead}</p></header>
@@ -107,8 +112,12 @@ const span = ([a, b]: [number, number]) => `--a:${along(a)}%;--b:${along(b)}%`;
   </div>
 
   <section class="view close" data-view="dawn">
-    <div class="wrap"><h2>{p.end.h2}</h2><p class="lead">{p.end.lead}</p><p class="btn-row"><a class="btn" href={to('contact')}>{p.hero.try}</a></p></div>
+    <div class="wrap"><h2>{p.end.h2}</h2><p class="lead">{p.end.lead}</p><p class="btn-row" data-words><a class="btn" href={to('contact')}>{p.hero.try}</a></p></div>
   </section>
-  <Say texts={{ plan: L.live, states: p.states }} />
-  <script>import './home';</script>
+  <Say texts={{ plan: L.live, tips: D.tips, crew: p.crew }} />
+  <script>
+    // The town has to be chosen before the code that draws it runs.
+    import '../lib/city/bay';
+    void import('./home');
+  </script>
 </Layout>

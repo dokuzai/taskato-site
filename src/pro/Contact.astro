@@ -12,7 +12,7 @@ const { p, to } = proHere(Astro.url), c = p.contact;
     </div>
   </section>
   <script>
-    import { town } from '../scripts/town';
-    town({ hero: { wide: { eye: [-30, 18, 60], look: [0, 12, -30], fov: 0.72, hour: 9.8 }, tall: { eye: [-14, 22, 84], look: [2, 18, -30], fov: 0.78 } } });
+    import '../lib/city/bay';
+    void import('./still').then(({ still }) => still({ hero: { wide: { eye: [6, 13, 58], look: [12.8, 6, 0], fov: 0.5, hour: 9.8, shift: [-0.52, -0.42] }, tall: { eye: [8, 12, 46], look: [12.8, 6, 0], fov: 0.64, shift: [0, -0.1] } } }));
   </script>
 </Layout>

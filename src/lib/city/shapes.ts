@@ -1,7 +1,7 @@
 import type { V3 } from './math';
 
 /** Unit sized and standing on y = 0, except the ball (radius 1) and the wheel (standing on its rim). */
-export type Shape = 'box' | 'gableX' | 'gableZ' | 'ball' | 'cylinder' | 'cone' | 'pyramid' | 'ring' | 'arc' | 'wheel' | 'palm';
+export type Shape = 'box' | 'gableX' | 'gableZ' | 'ball' | 'cylinder' | 'cone' | 'pyramid' | 'ring' | 'arc' | 'wheel' | 'palm' | 'soft' | 'puff';
 
 type Vert = [p: V3, n: V3];
 
@@ -36,8 +36,10 @@ export function shapes(): Record<Shape, Float32Array> {
   const X: V3 = [1, 0, 0], Y: V3 = [0, 1, 0], Z: V3 = [0, 0, 1], nX: V3 = [-1, 0, 0], nY: V3 = [0, -1, 0], nZ: V3 = [0, 0, -1];
   faces.push([X, Y, Z], [Y, nX, Z], [nX, nY, Z], [nY, X, Z], [Y, X, nZ], [nX, Y, nZ], [nY, nX, nZ], [X, nY, nZ]);
   const mid = (a: V3, b: V3): V3 => { const m: V3 = [a[0] + b[0], a[1] + b[1], a[2] + b[2]], l = Math.hypot(...m); return [m[0] / l, m[1] / l, m[2] / l]; };
-  for (let k = 0; k < 2; k++) faces = faces.flatMap(([a, b, c]) => { const d = mid(a, b), e = mid(b, c), f = mid(c, a); return [[a, d, f], [d, b, e], [f, e, c], [d, e, f]] as [V3, V3, V3][]; });
-  const ball = faces.flatMap((f) => f.flatMap((v) => [...v, ...v]));
+  const split = () => faces.flatMap(([a, b, c]) => { const d = mid(a, b), e = mid(b, c), f = mid(c, a); return [[a, d, f], [d, b, e], [f, e, c], [d, e, f]] as [V3, V3, V3][]; });
+  const smooth = () => faces.flatMap((f) => f.flatMap((v) => [...v, ...v]));
+  faces = split(); const puff = smooth(); // the same ball with fewer sides, for what is small or far
+  faces = split(); const ball = smooth();
 
   // Round things, with the light running smoothly around them.
   const round = (a: Vert, b: Vert, c: Vert, d: Vert) => [a, b, c, a, c, d].flatMap(([p, n]) => [...p, ...n]);
@@ -83,5 +85,12 @@ export function shapes(): Record<Shape, Float32Array> {
     const half = [[c, l1, m1], [c, m1, r1], [m1, l1, tip], [m1, tip, r1]] as [V3, V3, V3][];
     return half.flatMap(([p, q, r]) => [...tri(p, q, r), ...tri(p, r, q, [0, 1, 0])]);
   });
-  return Object.fromEntries(Object.entries({ box, gableX, gableZ, ball, cylinder, cone, pyramid, ring, arc, wheel, palm }).map(([k, v]) => [k, new Float32Array(v)])) as Record<Shape, Float32Array>;
+  // A box with its edges rounded, for whatever is soft: beds, cushions, clothes.
+  const soft: number[] = [], R = 0.3, cut = [-1, -1 + R, 1 - R, 1], N = cut.length - 1;
+  const bent = (p: V3): Vert => { const q = p.map((v) => Math.max(R - 1, Math.min(1 - R, v))), d = p.map((v, i) => v - q[i]), l = Math.hypot(...d), n = d.map((v) => v / l) as V3; return [[(q[0] + n[0] * R) / 2, (q[1] + n[1] * R + 1) / 2, (q[2] + n[2] * R) / 2], n]; };
+  for (let axis = 0; axis < 3; axis++) for (const s of [-1, 1]) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const on = (a: number, b: number) => { const p: V3 = [0, 0, 0]; p[axis] = s; p[(axis + 1) % 3] = s > 0 ? a : b; p[(axis + 2) % 3] = s > 0 ? b : a; return bent(p); };
+    soft.push(...round(on(cut[i], cut[j]), on(cut[i + 1], cut[j]), on(cut[i + 1], cut[j + 1]), on(cut[i], cut[j + 1])));
+  }
+  return Object.fromEntries(Object.entries({ box, gableX, gableZ, ball, cylinder, cone, pyramid, ring, arc, wheel, palm, soft, puff }).map(([k, v]) => [k, new Float32Array(v)])) as Record<Shape, Float32Array>;
 }

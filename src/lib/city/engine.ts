@@ -1,7 +1,7 @@
 import { shapes, type Shape } from './shapes';
 import { at, buildTown, CITY, ROUTE, type Place } from './town';
 import { clamp, cross, lerp, lookAt, mix3, mul, norm, ortho, perspective, project, smooth, sub, type V3 } from './math';
-import { SHADOW_FS, SHADOW_VS, SKY_FS, SKY_VS, TOWN_FS, TOWN_VS, WAY_FS, WAY_VS } from './shaders';
+import { SHADOW_FS, SHADOW_VS, SIGN_FS, SIGN_VS, SKY_FS, SKY_VS, TOWN_FS, TOWN_VS, WAY_FS, WAY_VS } from './shaders';
 
 const lin = (h: string): V3 => [1, 3, 5].map((i) => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2)) as V3;
 
@@ -78,10 +78,26 @@ export function blend(a: Shot, b: Shot, t: number): Frame {
   };
 }
 
+export type Add = (shape: Shape, p: V3, s: V3, c: V3, kind: number) => void;
+type Sign = { p: V3; w: number; h: number; /** place in the picture, in pixels */ uv: [number, number, number, number]; /** how much it shines at night */ lit: number };
+/** What moves in a town that has a building with its rooms open. */
+export type Live = {
+  /** Called before each picture: adds everything that is there at that moment. */
+  draw: (add: Add, time: number) => void;
+  /** The light of each room, and the box they are in: x, y, z of its corner; width, height and depth of a room. */
+  cells: Float32Array; house: [number, number, number, number, number, number];
+  signs: Sign[]; labels: (g: CanvasRenderingContext2D) => void;
+};
+const PICTURE = [1024, 320];
+
 export class City {
   private gl: WebGL2RenderingContext;
-  private prog: Record<'town' | 'shadow' | 'sky' | 'way', { p: WebGLProgram; u: Record<string, WebGLUniformLocation> }>;
+  private prog: Record<'town' | 'shadow' | 'sky' | 'way' | 'sign', { p: WebGLProgram; u: Record<string, WebGLUniformLocation> }>;
   private parts: { vao: WebGLVertexArrayObject; verts: number; count: number }[] = [];
+  private moving = new Map<Shape, { vao: WebGLVertexArrayObject; buf: WebGLBuffer; verts: number; data: Float32Array; n: number }>();
+  private signs?: { vao: WebGLVertexArrayObject; tex: WebGLTexture; count: number; g: CanvasRenderingContext2D };
+  private live?: Live;
+  private odd = false;
   private way: { vao: WebGLVertexArrayObject; count: number };
   private shadow: { fb: WebGLFramebuffer; tex: WebGLTexture };
   private vp = new Float32Array(16);
@@ -101,7 +117,7 @@ export class City {
       const p = gl.createProgram()!;
       for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as const) {
         const s = gl.createShader(type)!;
-        gl.shaderSource(s, src); gl.compileShader(s);
+        gl.shaderSource(s, CITY.rooms ? src.replace('\n', '\n#define ROOMS\n') : src); gl.compileShader(s);
         if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) ?? 'shader');
         gl.attachShader(p, s);
       }
@@ -111,7 +127,7 @@ export class City {
       for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i)!.name; u[n.replace('[0]', '')] = gl.getUniformLocation(p, n)!; }
       return { p, u };
     };
-    this.prog = { town: make(TOWN_VS, TOWN_FS), shadow: make(SHADOW_VS, SHADOW_FS), sky: make(SKY_VS, SKY_FS), way: make(WAY_VS, WAY_FS) };
+    this.prog = { town: make(TOWN_VS, TOWN_FS), shadow: make(SHADOW_VS, SHADOW_FS), sky: make(SKY_VS, SKY_FS), way: make(WAY_VS, WAY_FS), sign: make(SIGN_VS, SIGN_FS) };
 
     const town = buildTown(), geo = shapes();
     const fill = (data: Float32Array) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); };
@@ -153,6 +169,49 @@ export class City {
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
   }
 
+  /** Gives the town something that moves. */
+  enliven(live: Live) {
+    const { gl } = this, geo = shapes();
+    this.live = live;
+    for (const k of Object.keys(geo) as Shape[]) {
+      const vao = gl.createVertexArray()!, buf = gl.createBuffer()!, size = k === 'box' || k === 'soft' ? 900 : 300;
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, geo[k], gl.STATIC_DRAW);
+      for (const [i, off] of [[0, 0], [1, 3]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, off * 4); }
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, size * 44, gl.DYNAMIC_DRAW);
+      for (const [i, n, off] of [[2, 3, 0], [3, 3, 3], [4, 3, 6], [5, 2, 9]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 44, off * 4); gl.vertexAttribDivisor(i, 1); }
+      this.moving.set(k, { vao, buf, verts: geo[k].length / 6, data: new Float32Array(size * 11), n: 0 });
+    }
+    const quads = live.signs.flatMap(({ p: [x, y, z], w, h, uv: [a, b, c, d], lit }) => {
+      const [u0, v0, u1, v1] = [a / PICTURE[0], b / PICTURE[1], (a + c) / PICTURE[0], (b + d) / PICTURE[1]];
+      const at = (i: number, j: number) => [x + (i - 0.5) * w, y + j * h, z, i ? u1 : u0, j ? v0 : v1, lit];
+      return [at(0, 0), at(1, 0), at(1, 1), at(0, 0), at(1, 1), at(0, 1)].flat();
+    });
+    const vao = gl.createVertexArray()!, tex = gl.createTexture()!, picture = document.createElement('canvas');
+    [picture.width, picture.height] = PICTURE;
+    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(quads), gl.STATIC_DRAW);
+    for (const i of [0, 1]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); }
+    this.signs = { vao, tex, count: quads.length / 6, g: picture.getContext('2d')! };
+    this.relabel();
+  }
+  /** Paints the words again, after they change. */
+  relabel() {
+    const { gl, signs } = this;
+    if (!signs || !this.live) return;
+    signs.g.clearRect(0, 0, ...PICTURE as [number, number]); this.live.labels(signs.g);
+    gl.bindTexture(gl.TEXTURE_2D, signs.tex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, signs.g.canvas); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+  }
+  private add: Add = (shape, p, s, c, kind) => {
+    const m = this.moving.get(shape)!, at = m.n * 11;
+    if (at + 11 > m.data.length) return;
+    const d = m.data; d[at] = p[0]; d[at + 1] = p[1]; d[at + 2] = p[2]; d[at + 3] = s[0]; d[at + 4] = s[1]; d[at + 5] = s[2]; d[at + 6] = c[0]; d[at + 7] = c[1]; d[at + 8] = c[2]; d[at + 9] = kind; d[at + 10] = 0;
+    m.n++;
+  };
+
   /** Push one instant of sound (0 to 1); it starts at `from` and spreads. Buildings follow the phrase, not each syllable: any faster reads as flicker. */
   hear(level: number) { const was = this.voice[0]; this.voice.copyWithin(1, 0); this.voice[0] = was + (level - was) * 0.08; }
   get quiet() { return this.voice.every((v) => v < 0.004); }
@@ -171,16 +230,23 @@ export class City {
     const view = lookAt(f.eye, f.look);
     this.vp = mul(perspective(f.fov, aspect, 1, 420, f.shift[0], f.shift[1]), view);
 
-    const centre: V3 = [f.look[0], 0, f.look[2] - 8];
+    if (this.live) {
+      for (const m of this.moving.values()) m.n = 0;
+      this.live.draw(this.add, time);
+      for (const m of this.moving.values()) if (m.n) { gl.bindBuffer(gl.ARRAY_BUFFER, m.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, m.data, 0, m.n * 11); }
+    }
+    const H = this.live?.house;
+    const centre: V3 = H ? [H[0] + H[3] * 2.5, 3, H[2]] : [f.look[0], 0, f.look[2] - 8];
     const sunEye: V3 = [centre[0] + L.dir[0] * 120, L.dir[1] * 120, centre[2] + L.dir[2] * 120];
-    const sunVP = mul(ortho(62, 10, 260), lookAt(sunEye, centre));
+    const sunVP = mul(ortho(H ? 26 : 62, 10, 260), lookAt(sunEye, centre));
 
     const common = (u: Record<string, WebGLUniformLocation>) => { gl.uniform1fv(u.uVoice, this.voice); gl.uniform1f(u.uPhase, this.phase); gl.uniform2f(u.uFrom, this.from[0], this.from[2]); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uWater, CITY.water); gl.uniformMatrix4fv(u.uSunVP, false, sunVP); };
-    const all = () => { for (const p of this.parts) { gl.bindVertexArray(p.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, p.verts, p.count); } };
+    const all = () => { for (const p of this.parts) { gl.bindVertexArray(p.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, p.verts, p.count); } for (const m of this.moving.values()) if (m.n) { gl.bindVertexArray(m.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, m.verts, m.n); } };
 
     // The shadows are drawn again only when the sun or a building has moved.
     const cast = this.quiet ? sunVP.join() : '';
-    if (!cast || cast !== this.cast) {
+    this.odd = !this.odd; // what moves casts its shadow every other picture
+    if (!cast || cast !== this.cast || (H && this.odd)) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.shadow.fb);
       gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.useProgram(this.prog.shadow.p); common(this.prog.shadow.u); all();
@@ -205,7 +271,15 @@ export class City {
     gl.uniform4f(T.u.uGlow, f.glowPos[0], f.glowPos[2], 7, f.glow); gl.uniform3f(T.u.uGlowCol, 0.1, 0.45, 1);
     gl.uniform4f(T.u.uBlind, ...CITY.blind, CITY.blindTint); gl.uniform1f(T.u.uHaze, CITY.haze);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.shadow.tex); gl.uniform1i(T.u.uShadow, 0);
+    if (this.live && H) { gl.uniform1fv(T.u.uCell, this.live.cells); gl.uniform3f(T.u.uHouse, H[0], H[1], H[2]); gl.uniform3f(T.u.uCellSize, H[3], H[4], H[5]); }
     all();
+    if (this.signs) {
+      const G = this.prog.sign;
+      gl.useProgram(G.p); gl.uniformMatrix4fv(G.u.uVP, false, this.vp); gl.uniform1f(G.u.uNight, L.night); gl.bindTexture(gl.TEXTURE_2D, this.signs.tex); gl.uniform1i(G.u.uText, 0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.bindVertexArray(this.signs.vao); gl.drawArrays(gl.TRIANGLES, 0, this.signs.count);
+      gl.disable(gl.BLEND); gl.depthMask(true);
+    }
 
     if (f.route > 0.001) {
       const W = this.prog.way;

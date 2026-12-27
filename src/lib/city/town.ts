@@ -1,5 +1,5 @@
 import { CITIES, KIND, hex, shore, type City, type Tree } from './cities';
-import { BAY } from './bay';
+import { own } from './own';
 import type { V3 } from './math';
 import type { Shape } from './shapes';
 
@@ -13,7 +13,7 @@ type Item = { p: V3; s: V3; c: V3; kind: number; seed: number };
 export type Town = Record<Shape, Float32Array>;
 
 /** The city of this page. */
-export const CITY: City = document.documentElement.dataset.town === 'bay' ? BAY : CITIES[document.documentElement.lang as keyof typeof CITIES] ?? CITIES.es;
+export const CITY: City = own.city ?? CITIES[document.documentElement.lang as keyof typeof CITIES] ?? CITIES.es;
 
 function random(seed: number) {
   let a = seed >>> 0;
@@ -41,7 +41,7 @@ export const ROUTE: [number, number][] = [
 export function buildTown(): Town {
   const rnd = random(1914);
   const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
-  const out: Record<Shape, Item[]> = { box: [], gableX: [], gableZ: [], ball: [], cylinder: [], cone: [], pyramid: [], ring: [], arc: [], wheel: [], palm: [] };
+  const out: Record<Shape, Item[]> = { box: [], gableX: [], gableZ: [], ball: [], cylinder: [], cone: [], pyramid: [], ring: [], arc: [], wheel: [], palm: [], soft: [], puff: [] };
   const add = (shape: Shape, p: V3, s: V3, c: V3, kind: number) => out[shape].push({ p, s, c, kind, seed: rnd() });
 
   const tree = (x: number, z: number, k = 1, style: Tree = pick(CITY.trees)) => {
