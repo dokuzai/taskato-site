@@ -49,7 +49,7 @@ export const sq: Dict = {
       ],
     },
     live: {
-      say: 'Krijo detyrën', check: 'Konfirmo dhe dërgo', sent: 'Jep një detyrë tjetër', noWho: 'Ende pa zgjedhur', noWhen: 'Pa datë', noPlace: 'Pa adresë',
+      say: 'Krijo detyrën', check: 'Konfirmo dhe dërgo', sent: 'Jep një detyrë tjetër', noWho: 'Ende pa zgjedhur', noWhen: 'Pa datë', noPlace: 'Pa adresë', knows: '{who} e di tashmë',
       done: 'Detyra u caktua: {who}. Kjo është provë, asgjë nuk dërgohet vërtet.',
       mic: 'Lëvizeni qytetin me zërin tuaj', micOn: 'Flisni: qyteti ju dëgjon. Asgjë nuk regjistrohet. Ndalo', micOff: 'Mikrofoni nuk është i disponueshëm në këtë shfletues',
     },
@@ -60,6 +60,7 @@ export const sq: Dict = {
     network: { h2: 'Mirela e sheh gjithë rrjetin me një vështrim', p: 'Çfarë është kryer dhe çfarë po vonohet, sipas zyrës dhe sipas personit. Pa kërkuar raporte.', title: 'Detyra të kryera në kohë', offices: ['Shkodër', 'Korçë', 'Durrës', 'Vlorë'], note: 'Personat dhe shifrat janë të trilluara.' },
     phones: {
       h2: 'Një aplikacion që s’ka nevojë të mësohet', label: 'Ekranet e aplikacionit',
+      now: 'Provojeni tani në një telefon Android, pa llogari: <a android>shkarkojeni</a> dhe prekni <strong>“Try the demo”</strong>.',
       items: [
         ['Kush drejton një zyrë', 'dikton dhe sheh si po ecën ekipi.', 'Ekrani i diktimit në aplikacion: «Listening…» dhe vala e zërit.'],
         ['Çdo agjent', 'hap aplikacionin dhe e sheh ditën me radhë.', 'Ekrani i një agjenti: detyrat e vonuara, të sotmet dhe të ardhshmet.'],
@@ -213,7 +214,7 @@ export const sq: Dict = {
     live: { answer: 'T’ju përgjigjemi', answerTo: 'Përgjigje për: {name}', from: ', {company}', team: '{n} persona', crm: 'CRM: {crm}', soon: 'Brenda një ose dy ditëve pune', quote: '«{text}»' },
   },
   form: {
-    name: 'Emri dhe mbiemri', email: 'Email', company: 'Agjencia', country: 'Shteti', choose: 'Zgjidhni…', team: 'Persona në ekip', levels: 'Nivele drejtimi', crm: 'CRM-ja që përdorni', crmHint: 'p.sh. HubSpot, Salesforce…', channel: 'Kanali i preferuar', message: 'Çfarë tjetër duhet të dimë?',
+    name: 'Emri dhe mbiemri', email: 'Email', company: 'Agjencia', country: 'Shteti', choose: 'Zgjidhni…', team: 'Persona në ekip', levels: 'Nivele drejtimi', crm: 'CRM-ja që përdorni', crmHint: 'p.sh. HubSpot, Salesforce…', channel: 'Kanali i preferuar', more: 'Shtoni më shumë hollësi (jo e detyrueshme)', message: 'Çfarë tjetër duhet të dimë?',
     waitlist: 'Dua të marr lajme për Taskato me email. Nuk është e detyrueshme dhe mund të çregjistrohem kur të dua.',
     privacy: 'E lexova <a privacy>politikën e privatësisë</a> dhe pranoj që DOKUZ AI FZCO t’i përpunojë të dhënat e mia për t’iu përgjigjur kësaj kërkese.',
     send: 'Dërgo mesazhin', mail: 'Preferoni email-in? <a mail>Shkruani te gert@dokuz.ai</a>.',

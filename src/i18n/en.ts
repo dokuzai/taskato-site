@@ -49,7 +49,7 @@ export const en: Dict = {
       ],
     },
     live: {
-      say: 'Create the task', check: 'Confirm and send', sent: 'Give another task', noWho: 'Still to choose', noWhen: 'No date', noPlace: 'No address',
+      say: 'Create the task', check: 'Confirm and send', sent: 'Give another task', noWho: 'Still to choose', noWhen: 'No date', noPlace: 'No address', knows: '{who} already knows',
       done: '{who} has the task. This is a trial: nothing is actually sent.',
       mic: 'Move the town with your voice', micOn: 'Speak: the town can hear you. Nothing is recorded. Stop', micOff: 'The microphone isn’t available in this browser',
     },
@@ -60,6 +60,7 @@ export const en: Dict = {
     network: { h2: 'Martha sees the whole network at a glance', p: 'What’s been done and what’s running late, by office and by person. No reports to ask for.', title: 'Tasks done on time', offices: ['Bristol Harbour', 'Leeds City', 'London North', 'London Central'], note: 'Invented people and figures.' },
     phones: {
       h2: 'An app nobody has to learn', label: 'Screens of the app',
+      now: 'Try it now on an Android phone, no account needed: <a android>download it</a> and tap <strong>“Try the demo”</strong>.',
       items: [
         ['Whoever runs an office', 'dictates and sees how the team is doing.', 'The app’s dictation screen: “Listening…” and the wave of the voice.'],
         ['Each agent', 'opens the app and sees the day in order.', 'An agent’s screen: overdue tasks, today’s and upcoming ones.'],
@@ -213,7 +214,7 @@ export const en: Dict = {
     live: { answer: 'Reply to you', answerTo: 'Reply to {name}', from: ', from {company}', team: '{n} people', crm: 'they use {crm}', soon: 'In one or two working days', quote: '“{text}”' },
   },
   form: {
-    name: 'Full name', email: 'Email', company: 'Agency', country: 'Country', choose: 'Choose…', team: 'People on the team', levels: 'Levels in the organisation', crm: 'CRM you use', crmHint: 'e.g. HubSpot, Reapit, Salesforce…', channel: 'Preferred channel', message: 'Anything else we should know?',
+    name: 'Full name', email: 'Email', company: 'Agency', country: 'Country', choose: 'Choose…', team: 'People on the team', levels: 'Levels in the organisation', crm: 'CRM you use', crmHint: 'e.g. HubSpot, Reapit, Salesforce…', channel: 'Preferred channel', more: 'Add more details (optional)', message: 'Anything else we should know?',
     waitlist: 'I’d like to receive news about Taskato by email. It’s optional and I can unsubscribe whenever I want.',
     privacy: 'I have read the <a privacy>privacy policy</a> and I agree to DOKUZ AI FZCO processing my data to answer this request.',
     send: 'Send message', mail: 'Prefer email? <a mail>Write to gert@dokuz.ai</a>.',
