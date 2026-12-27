@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal draft={false} title="Διαγραφή λογαριασμού Taskato" lead={`Το Taskato είναι εφαρμογή της ${SITE.company}. Μπορείτε να ζητήσετε τη διαγραφή του λογαριασμού σας όποτε θέλετε.`}>
+  <h2>Πώς τη ζητάτε</h2>
+  <ol>
+    <li><strong>Στην εφαρμογή</strong> (iPhone ή Android): <strong>Settings → Delete my account</strong> και επιβεβαιώστε.</li>
+    <li><strong>Στο web</strong>: συνδεθείτε, πηγαίνετε στο <strong>Settings → Your account</strong>, επιλέξτε το πλαίσιο και πατήστε “Request deletion”.</li>
+    <li><strong>Με email</strong>: γράψτε στο <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Διαγραφή του λογαριασμού μου στο Taskato')}`}>{SITE.email}</a> από το email με το οποίο συνδέεστε στο Taskato.</li>
+  </ol>
+  <p>Τον διαγράφουμε <strong>το πολύ σε 30 ημέρες</strong> και σας το επιβεβαιώνουμε με email.</p>
+  <h2>Τι σβήνεται</h2>
+  <ul>
+    <li>Το προφίλ σας: email, όνομα και η συμμετοχή σας στο γραφείο.</li>
+    <li>Όσα φωνητικά σας μηνύματα υπάρχουν ακόμη (ήχος και κείμενο).</li>
+    <li>Η σύνδεση με το Telegram.</li>
+  </ul>
+  <h2>Τι μένει</h2>
+  <p>Οι εργασίες που σας έδωσε το γραφείο ή που δημιουργήσατε μένουν στο ιστορικό του, <strong>χωρίς το όνομά σας</strong>, γιατί είναι αρχεία εργασίας της εταιρείας. Αν θέλετε να σβηστούν και αυτές, ζητήστε το από το γραφείο σας ή γράψτε μας και θα το διαβιβάσουμε.</p>
+  <p class="small muted">Περισσότερες πληροφορίες στο <a href={to('app')}>απόρρητο της εφαρμογής</a>.</p>
+</Legal>

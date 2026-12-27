@@ -7,9 +7,11 @@ import { en } from '../src/i18n/en.ts';
 import { it } from '../src/i18n/it.ts';
 import { tr } from '../src/i18n/tr.ts';
 import { ru } from '../src/i18n/ru.ts';
+import { el } from '../src/i18n/el.ts';
+import { sq } from '../src/i18n/sq.ts';
 
 const monday = new Date(2027, 0, 4, 9, 0);
-const is = (lang: 'es' | 'en' | 'it' | 'tr' | 'ar' | 'ru', text: string, want: Partial<ReturnType<typeof read>>) => {
+const is = (lang: 'es' | 'en' | 'it' | 'tr' | 'ar' | 'ru' | 'el' | 'sq', text: string, want: Partial<ReturnType<typeof read>>) => {
   const r = read(text, lang, monday);
   assert.deepEqual(Object.fromEntries(Object.keys(want).map((k) => [k, r[k as keyof typeof r]])), want, text);
 };
@@ -50,6 +52,32 @@ test('other ways to say it in Arabic', () => {
   is('ar', 'ليلى تتصل بالسيد راشد اليوم الساعة الخامسة', { who: 'ليلى حسن', task: 'الاتصال بالسيد راشد', when: 'اليوم، 17:00' });
   is('ar', 'سامي، خذ المفاتيح إلى كاتب العدل', { who: 'سامي نصار', task: 'خذ المفاتيح إلى كاتب العدل', when: '' });
   is('ar', 'على أحدكم تصوير المحل', { who: '', when: '', place: '', task: 'التقاط الصور' });
+});
+test('the examples in Greek', () => {
+  const [visit, call, photos] = el.home.say.examples.map((e) => e[1]);
+  is('el', visit, { who: 'Νίκος Ρήγας', task: 'Υπόδειξη του ρετιρέ στην Ερμού 14 στην οικογένεια Παππά', place: 'Ερμού 14, ρετιρέ', when: 'Αύριο, 11:00' });
+  is('el', call, { who: 'Κατερίνα Σταύρου', task: 'Τηλέφωνο στον κύριο Λεβέντη', when: 'Σήμερα, 17:00', place: '' });
+  is('el', photos, { who: 'Ελένη Φωτίου', task: 'Φωτογράφιση του καταστήματος στη Σταδίου', place: 'Σταδίου, κατάστημα', when: 'Παρασκευή 8' });
+});
+test('everyday sentences in Greek', () => {
+  is('el', 'Πες στον Ανδρέα να δείξει το διαμέρισμα στην οδό Πατησίων 5 στη Μαρία μεθαύριο στις δέκα παρά τέταρτο το πρωί', { who: 'Ανδρέας Μελάς', task: 'Υπόδειξη του διαμερίσματος στην οδό Πατησίων 5 στη Μαρία', when: 'Τετάρτη 6, 9:45' });
+  is('el', 'Κατερίνα, κάλεσε τον Γιώργο την Τετάρτη στις 16:15', { who: 'Κατερίνα Σταύρου', task: 'Τηλέφωνο στον Γιώργο', when: 'Τετάρτη 6, 16:15' });
+  is('el', 'Νίκο, δείξε το σπίτι στη Γλυφάδα στην κυρία Αλεξίου σήμερα στις επτά και μισή το βράδυ', { place: 'Γλυφάδα, σπίτι', task: 'Υπόδειξη του σπιτιού στη Γλυφάδα στην κυρία Αλεξίου', when: 'Σήμερα, 19:30' });
+  is('el', 'Ανδρέα, ζήτα το κτηματολογικό φύλλο αύριο', { task: 'Κτηματολογικό φύλλο', when: 'Αύριο' });
+  is('el', 'Ελένη, πήγαινε τα κλειδιά στον συμβολαιογράφο', { who: 'Ελένη Φωτίου', task: 'Πήγαινε τα κλειδιά στον συμβολαιογράφο', when: '', client: '' });
+});
+test('the examples in Albanian', () => {
+  const [visit, call, photos] = sq.home.say.examples.map((e) => e[1]);
+  is('sq', visit, { who: 'Gent Hoxha', task: 'Tregoji familjes Prifti atikun në Rrugën e Ullinjve 14', place: 'Rruga e Ullinjve 14, atik', when: 'Nesër, 11:00' });
+  is('sq', call, { who: 'Valbona Shehu', task: 'Telefonoji zotit Marku', when: 'Sot, 17:00', place: '' });
+  is('sq', photos, { who: 'Elira Dushku', task: 'Fotografo dyqanin te Sheshi i Flamurit', place: 'Sheshi i Flamurit, dyqan', when: 'E premte 8' });
+});
+test('everyday sentences in Albanian', () => {
+  is('sq', 'Thuaji Dritanit të tregojë apartamentin në Rrugën e Durrësit 5 pasnesër në orën dhjetë pa një çerek të mëngjesit', { who: 'Dritan Leka', task: 'Trego apartamentin në Rrugën e Durrësit 5', place: 'Rruga e Durrësit 5, apartament', when: 'E mërkurë 6, 9:45' });
+  is('sq', 'Valbona, telefonoji Arbenit të mërkurën në 16:15', { who: 'Valbona Shehu', task: 'Telefonoji Arbenit', when: 'E mërkurë 6, 16:15' });
+  is('sq', 'Genti, vizitë në një shtëpi në Vlorë sot në orën shtatë e gjysmë të mbrëmjes', { place: 'Vlorë, shtëpi', when: 'Sot, 19:30' });
+  is('sq', 'Dritan, kërko certifikatën e pronësisë nesër', { who: 'Dritan Leka', task: 'Kërko certifikatën e pronësisë', when: 'Nesër' });
+  is('sq', 'Elira, çoji çelësat te noteri', { who: 'Elira Dushku', task: 'Çoji çelësat te noteri', when: '', client: '' });
 });
 test('the examples in Russian', () => {
   const [visit, call, photos] = ru.home.say.examples.map((e) => e[1]);
