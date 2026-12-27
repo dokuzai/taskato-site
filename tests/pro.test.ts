@@ -6,6 +6,7 @@ import { people, ROOMS, SEAT, stateOf, STORY, TABLES, turns, whereIs, type Choic
 import { PRO_FOUND, PRO_LANGS, PRO_PAGES, PRO_ROUTES, proPageAt, proPath } from '../src/pro/routes.ts';
 import { PRO_TEXT } from '../src/pro/text.ts';
 import { pageAt, ROUTES } from '../src/i18n/routes.ts';
+import { existsSync } from 'node:fs';
 import { notifyEmail, parseLead } from '../src/lib/lead.ts';
 
 const texts = (o: unknown, at = ''): [string, string][] => (typeof o === 'string' ? [[at, o]] : Object.entries(o as object).flatMap(([k, v]) => texts(v, `${at}.${k}`)));
@@ -90,4 +91,14 @@ test('no page lets the browser darken it: the town would stay light under dark w
 test('at breakfast nobody sits inside somebody else', () => {
   const seats = TABLES.flatMap((t) => [-1, 1].map((s) => ({ b: t.b, x: t.b * 3.5 + t.u + s * SEAT, w: t.w })));
   seats.forEach((a, i) => seats.slice(i + 1).forEach((b) => assert.ok(Math.abs(a.x - b.x) > 0.62 || Math.abs(a.w - b.w) > 0.5, `${a.x} ${b.x}`)));
+});
+test('the page of the notebook ends in tasks, with one thing left for Elena to choose', () => {
+  for (const l of PRO_LANGS) {
+    const { lines } = PRO_TEXT[l].hours.find((h) => h.page)!.page!;
+    assert.equal(lines.filter((x) => x[3] === 'ask').length, 1);
+    assert.ok(PRO_TEXT[l].hours.at(-1)!.card.rows.some((r) => r[1] === String(lines.length)), 'the evening counts the tasks of the page');
+  }
+});
+test('each language has its own screens of the app', () => {
+  for (const l of PRO_LANGS) PRO_TEXT[l].screens.items.forEach((_, i) => assert.ok(existsSync(new URL(`../public/img/pro/app-${l}-${i + 1}.webp`, import.meta.url))));
 });

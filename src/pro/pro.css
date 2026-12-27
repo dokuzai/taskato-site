@@ -150,6 +150,19 @@
 :where(.pro) .jobs .from span{margin:0;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
 :where(.pro) .jobs dt{font-weight:400;color:var(--soft)}:where(.pro) .jobs dd{font-weight:500}
 
+/* two real screens: the words beside them, the phones on the edge */
+:where(.pro) .inside>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,90px)}
+.pro .inside h2{font-size:clamp(2.4rem,4.6vw,4.4rem)}
+:where(.pro) .inside .about .lead{margin-top:1em;max-width:19em}
+.pro .inside .row{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:clamp(20px,3vw,48px)}
+.pro .inside .ph{--h:1.02}.pro .inside .ph+.ph{--h:1.2}
+.pro .inside img{width:100%;height:auto}
+@media (max-width:860px){
+  :where(.pro) .inside>.wrap{grid-template-columns:minmax(0,1fr)}
+  .pro .inside .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76%,360px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding:var(--pad);scrollbar-width:none}
+  .pro .inside .frame{height:min(118vw,560px)}.pro .inside .ph+.ph .frame{height:min(128vw,600px)}
+}
+
 /* where it stands */
 :where(.pro) .status{background:var(--haze)}
 :where(.pro) .lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,72px)}
@@ -203,7 +216,7 @@
   :where(.pro) .lane{height:35px}:where(.pro) .lane>span{font-size:1rem}:where(.pro) .lane small{display:inline;font-size:.95rem;margin-inline-start:.2em}:where(.pro) .lanes{--names:9.6em;margin:22px 0 6px}
   :where(.pro) .plan>label{font-size:1rem;color:var(--soft);font-weight:400}.pro .chapter .card{padding:12px 16px}:where(.pro) .card .verdict{padding:.35em .7em;min-height:0;line-height:1.25;font-size:1rem}
   .pro .chapter .scene{padding-top:66px;padding-bottom:12px}.pro .chapter .tell h2{font-size:1.75rem}.pro .chapter .tell p{font-size:1rem}
-  :where(.pro) .pro-hero>.wrap{gap:250px;padding-top:70px}:where(.pro) .make{gap:200px}
+  :where(.pro) .pro-hero>.wrap{gap:clamp(170px,30svh,250px);padding-top:70px}:where(.pro) .make{gap:200px}
 }
 @media (min-width:821px){.pro .chapter .tell p{max-width:21em}}
 @media (max-width:820px){.pro .stage{background-position:72% center!important}}

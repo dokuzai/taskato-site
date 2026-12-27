@@ -23,18 +23,20 @@ const VIEWS: Record<string, View> = {
   h1: { wide: { eye: [16.4, 8.4, 14.5], look: [19.2, 6.3, 1.6], fov: 0.46, hour: 11.4, shift: [0.36, 0] }, tall: { eye: [17.4, 8, 19], look: [19.6, 6.4, 1.6], fov: 0.6 } },
   h2: { wide: { eye: [17.6, 10, 11.4], look: [16.7, 8.6, 1.4], fov: 0.46, hour: 12.6, shift: [0.32, 0] }, tall: { eye: [17.6, 9.8, 14], look: [16.6, 8.6, 1.6], fov: 0.56 }, to: { wide: { eye: [12, 8.6, 25], look: [15.6, 5.6, 1.6] }, tall: { eye: [15, 8, 28], look: [16.2, 5.3, 1.6], fov: 0.7 } } },
   h3: { wide: { eye: [18.4, 3.9, 13], look: [16, 2, 2], fov: 0.46, hour: 15.2, shift: [0.32, 0] }, tall: { eye: [17.6, 4, 14.5], look: [16.2, 1.7, 2], fov: 0.54 } },
-  h4: { wide: { eye: [5.4, 4, 9.4], look: [6.5, 1.5, 2.8], fov: 0.46, hour: 18.5, shift: [0.32, 0] }, tall: { eye: [6, 4, 11], look: [6.4, 1.5, 2.8], fov: 0.5 }, to: { wide: { eye: [5, 7, 25], look: [10, 4.6, 1.5] }, tall: { eye: [8, 7, 30], look: [9.6, 4.4, 1.5], fov: 0.66 } } },
-  h5: { wide: { eye: [6, 8, 34], look: [13, 6.4, 1], fov: 0.5, hour: 21.9, shift: [0.34, 0] }, tall: { eye: [9, 9, 40], look: [13, 7, 1], fov: 0.68 }, to: { wide: { eye: [9, 14.4, 37], look: [11.6, 8.6, 0], shift: [0.44, 0] }, tall: { eye: [11, 15, 36], look: [10.9, 9.4, 0] } } },
+  h4: { wide: { eye: [4.4, 4, 10], look: [5.4, 1.6, 2.8], fov: 0.46, hour: 18.5, shift: [0.32, 0] }, tall: { eye: [6, 4, 11], look: [6.4, 1.5, 2.8], fov: 0.5 }, to: { wide: { eye: [5, 7, 25], look: [10, 4.6, 1.5] }, tall: { eye: [8, 7, 30], look: [9.6, 4.4, 1.5], fov: 0.66 } } },
+  h5: { wide: { eye: [6, 8, 34], look: [13, 6.4, 1], fov: 0.5, hour: 21.9, shift: [0.34, 0] }, tall: { eye: [9, 9, 40], look: [13, 7, 1], fov: 0.68 }, to: { wide: { eye: [9, 14.4, 37], look: [11.6, 8.6, 0], shift: [0.44, 0] }, tall: { eye: [11, 15, 39], look: [10.7, 9.4, 0] } } },
   yours: { wide: { eye: [6, 13.4, 27], look: [10.7, 8, 1], fov: 0.6, hour: 17.6, shift: [0.44, 0.04] }, tall: { eye: [8, 12.6, 36], look: [10.3, 7.4, 1], fov: 0.68 } },
   dawn: { wide: { eye: [26, 9, 46], look: [12, 9, -10], fov: 0.6, hour: 31.7, shift: [0.16, -0.3] }, tall: { eye: [17, 9, 40], look: [10.9, 6.6, 0], fov: 0.74 } },
 };
 /** On a phone the building stands between the words and the card, wherever they end. */
+/** At the end the name on the roof is what matters: it stands clear of the haze. */
+const air = (k: string) => (k === 'yours' || k === 'dawn' ? 64 : 14);
 const gaps: Record<string, [number, number]> = {};
 const forget = () => { for (const k in gaps) delete gaps[k]; };
 addEventListener('resize', forget); void document.fonts.ready.then(forget);
 for (const k in VIEWS) VIEWS[k].gap = () => gaps[k] ??= (() => {
   const s = $(`[data-view=${k}]`), top = (s.querySelector('.scene') ?? s).getBoundingClientRect().top, below = s.querySelector('[data-below]');
-  return [s.querySelector('[data-words]')!.getBoundingClientRect().bottom - top + 14, (below ? below.getBoundingClientRect().top - top : innerHeight) - 8] as [number, number];
+  return [s.querySelector('[data-words]')!.getBoundingClientRect().bottom - top + air(k), (below ? below.getBoundingClientRect().top - top : innerHeight) - 8] as [number, number];
 })();
 /** The hours that go by while a chapter is on the screen. */
 const SPAN: Record<string, [number, number]> = { h0: [8.1, 9.3], h1: [11.33, 11.6], h2: [12.53, 12.71], h3: [14.92, 15.24], h4: [18.3, 18.7], h5: [20.9, 22], yours: [17.6, 17.6], dawn: [22, 22] };
@@ -135,7 +137,7 @@ const { draw } = town(VIEWS, (city, f, name, far, dt) => {
 
   // Who is where.
   floor = Math.max(70, $(`[data-view=${name}] [data-words]`).getBoundingClientRect().bottom + 50);
-  { const to = VIEWS[name].gap!()[0] + 46; edge = calm || edge < 0 ? to : edge + (to - edge) * (1 - Math.exp(-dt / 260)); haze.style.transform = upright.matches ? `translateY(${edge.toFixed(1)}px)` : ''; }
+  { const to = VIEWS[name].gap!()[0] - air(name) + 60; edge = calm || edge < 0 ? to : edge + (to - edge) * (1 - Math.exp(-dt / 260)); haze.style.transform = upright.matches ? `translateY(${edge.toFixed(1)}px)` : ''; }
   crew.forEach((el, i) => {
     const n = life.where(IDS[i]), on = (WITH[name] ?? []).includes(i) && n.seen && n.size > 0.6 && !(name === 'h1' && i === 1 && !both) && !(name === 'hero' && r >= 0 && inside(n.p, r));
     el.classList.toggle('small', name === 'hero'); el.classList.toggle('mute', name === 'h1' && both);

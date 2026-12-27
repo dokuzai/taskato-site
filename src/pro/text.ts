@@ -20,6 +20,8 @@ export type ProText = {
   crew: [string, string, string, string];
   hours: [Hour, Hour, Hour, Hour, Hour, Hour];
   all: string;
+  /** Two real screens of the app: who holds the phone, what they see, and what the picture shows. */
+  screens: { h2: string; lead: string; items: [who: string, what: string, alt: string][] };
   yours: { h2: string; lead: string; name: string; first: string; sign: string; colour: string; colours: string[]; trade: string; today: string; who: string; confirm: string; later: string; trades: Trade[] };
   state: { h2: string; lead: string; done: [string, string[]]; trying: [string, string[]]; doing: [string, string[]] };
   faq: { h2: string; items: [string, string][] };
@@ -56,6 +58,10 @@ const es: ProText = {
     { time: '22:00', h2: 'Todas las luces encendidas', p: 'Elena sube a la terraza y mira el día en un minuto: qué se ha hecho, quién lo ha hecho y qué queda para mañana.', card: { title: 'Sábado', rows: [['Hechas', '16', 'done'], ['Para mañana', '4']], note: 'Personas y apartamentos de ejemplo.' } },
   ],
   all: 'En un alojamiento pequeño, quien hace el check-in también <strong>prepara el desayuno</strong>. Y quien dirige, si hace falta, <strong>coge la aspiradora</strong>. Taskato Pro no te obliga a elegir: quien dirige lo ve todo y <strong>tiene sus tareas, como los demás</strong>.',
+  screens: { h2: 'Así es por dentro', lead: 'Pantallas de la versión en pruebas, con datos de ejemplo. Es una web: se abre en el móvil, sin instalar nada.', items: [
+    ['Elena', 've el sábado entero: quién sale, quién entra y quién se encarga.', 'Pantalla de apartamentos: el sábado, con las salidas, las limpiezas y las llegadas de cada apartamento y quién hace cada una.'],
+    ['Marco', 'encuentra las llaves del 204 dentro de la tarea, y sabe qué viene después.', 'Pantalla de tareas: el check-out del apartamento 204, con dónde están las llaves y la limpieza que espera a que termine.'],
+  ] },
   yours: {
     h2: 'Con tu nombre, a tu manera', lead: 'Empezamos por el alojamiento. Los demás oficios vienen después, y cada uno trae los datos que necesita.', name: 'Cómo se llama tu negocio', first: 'Casas del Puerto', sign: 'Escríbelo y mira la azotea.', colour: 'Tu color', colours: ['Azul', 'Verde', 'Violeta', 'Ocre', 'Tinta'], trade: 'A qué te dedicas', today: 'Hoy', who: 'Para ti, 11:15', confirm: 'Hecha', later: 'Más tarde',
     trades: [
@@ -118,6 +124,10 @@ const en: ProText = {
     { time: '22:00', h2: 'Every light is on', p: 'Ellen goes up to the roof and looks over the day in a minute: what got done, who did it and what’s left for tomorrow.', card: { title: 'Saturday', rows: [['Done', '16', 'done'], ['For tomorrow', '4']], note: 'People and flats are examples.' } },
   ],
   all: 'In a small place, whoever does check-in also <strong>makes breakfast</strong>. And whoever runs it will, if needed, <strong>pick up the vacuum</strong>. Taskato Pro doesn’t make you choose: the manager sees everything and <strong>has tasks of their own, like everyone else</strong>.',
+  screens: { h2: 'This is the inside', lead: 'Screens from the version being tested, with sample data. It’s a website: it opens on the phone, with nothing to install.', items: [
+    ['Ellen', 'sees the whole Saturday: who leaves, who arrives and who takes care of it.', 'Apartments screen: Saturday, with the check-outs, cleaning and arrivals of each flat and who does each one.'],
+    ['Mark', 'finds the keys to 204 inside the task, and knows what comes next.', 'Tasks screen: the check-out of flat 204, with where the keys are and the cleaning that waits for it.'],
+  ] },
   yours: {
     h2: 'Your name, your way', lead: 'We’re starting with hospitality. Other trades come next, each with the details it needs.', name: 'What’s your business called?', first: 'Harbour Homes', sign: 'Type it and look at the roof.', colour: 'Your colour', colours: ['Blue', 'Green', 'Violet', 'Ochre', 'Ink'], trade: 'What do you do?', today: 'Today', who: 'For you, 11:15', confirm: 'Done', later: 'Later',
     trades: [
@@ -180,6 +190,10 @@ const it: ProText = {
     { time: '22:00', h2: 'Tutte le luci accese', p: 'Elena sale in terrazza e guarda la giornata in un minuto: cosa è stato fatto, chi l’ha fatto e cosa resta per domani.', card: { title: 'Sabato', rows: [['Fatte', '16', 'done'], ['Per domani', '4']], note: 'Persone e appartamenti di esempio.' } },
   ],
   all: 'In una struttura piccola chi fa il check-in <strong>prepara anche la colazione</strong>. E chi dirige, se serve, <strong>prende in mano l’aspirapolvere</strong>. Taskato Pro non ti fa scegliere: chi dirige vede tutto e <strong>ha le sue attività, come gli altri</strong>.',
+  screens: { h2: 'Dentro è così', lead: 'Schermate della versione in prova, con dati di esempio. È un sito: si apre dal telefono, senza installare nulla.', items: [
+    ['Elena', 'vede il sabato intero: chi esce, chi entra e chi se ne occupa.', 'Schermata degli appartamenti: il sabato, con le uscite, le pulizie e gli arrivi di ogni appartamento e chi se ne occupa.'],
+    ['Marco', 'trova le chiavi del 204 dentro l’attività, e sa cosa viene dopo.', 'Schermata delle attività: il check-out dell’appartamento 204, con il posto delle chiavi e la pulizia che aspetta.'],
+  ] },
   yours: {
     h2: 'Con il tuo nome, a modo tuo', lead: 'Cominciamo dall’ospitalità. Gli altri mestieri vengono dopo, ognuno con i dati che gli servono.', name: 'Come si chiama la tua attività?', first: 'Case del Porto', sign: 'Scrivilo e guarda il tetto.', colour: 'Il tuo colore', colours: ['Blu', 'Verde', 'Viola', 'Ocra', 'Inchiostro'], trade: 'Di cosa ti occupi?', today: 'Oggi', who: 'Per te, 11:15', confirm: 'Fatta', later: 'Più tardi',
     trades: [

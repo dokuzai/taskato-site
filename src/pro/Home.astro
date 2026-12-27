@@ -3,12 +3,13 @@ import Layout from './Layout.astro';
 import '@fontsource/over-the-rainbow/latin-400.css';
 import Say from '../components/Say.astro';
 import { fill } from '../i18n/lang';
+import { img } from '../lib/site';
 import { proHere } from './here';
 import { STAFF } from './look';
 import { ROOMS, stateOf, turns } from './day';
 import { along, ARRIVE, CLOSE, clock, OPEN, plan } from './plan';
 
-const { p, to } = proHere(Astro.url), L = p.plan, D = p.dial, first = plan(12);
+const { p, to, lang } = proHere(Astro.url), L = p.plan, D = p.dial, first = plan(12);
 /** Tasks from a photo: until the app does it for real, the page says so. */
 const PHOTO = false;
 const AT = 10.33, state = ROOMS.map((r) => stateOf(r.n, AT, turns({ out: 12, two: false })));
@@ -78,9 +79,23 @@ const cut = (s: string) => { const i = s.indexOf(' '); return [s.slice(0, i), s.
     ))}
   </div>
 
-  <div class="solid"><section class="where" data-top="on-ink"><div class="wrap"><p class="big" set:html={p.all} /></div></section></div>
+  <div class="solid"><section class="where" data-top="on-ink"><div class="wrap"><p class="big" set:html={p.all} /></div></section>
+    <section class="phones inside" id="hace" data-top="on-light">
+      <div class="wrap">
+        <div class="about"><h2>{p.screens.h2}</h2><p class="lead">{p.screens.lead}</p></div>
+        <div class="row" tabindex="0" role="group" aria-label={p.screens.h2}>
+          {p.screens.items.map(([who, what, alt], i) => (
+            <figure class="ph">
+              <figcaption><strong>{who}</strong> {what}</figcaption>
+              <div class="frame"><img src={img(`pro/app-${lang}-${i + 1}.webp`)} alt={alt} width="780" height="1696" loading="lazy" decoding="async" /></div>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
 
-  <section class="view yours" id="hace" data-view="yours">
+  <section class="view yours" data-view="yours">
     <div class="wrap">
       <div class="sheet make">
         <div data-words>
