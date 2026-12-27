@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { ARRIVE, clock, LAST_OUT, plan } from '../src/pro/plan.ts';
 import { people, ROOMS, SEAT, stateOf, STORY, TABLES, turns, whereIs, type Choice } from '../src/pro/day.ts';
 import { PRO_FOUND, PRO_LANGS, PRO_PAGES, PRO_ROUTES, proPageAt, proPath } from '../src/pro/routes.ts';
+import { planFor } from '../src/pro/price.ts';
+import { PHOTO, PRICES } from '../src/pro/ready.ts';
 import { PRO_TEXT } from '../src/pro/text.ts';
 import { pageAt, ROUTES } from '../src/i18n/routes.ts';
 import { existsSync } from 'node:fs';
@@ -101,4 +103,12 @@ test('the page of the notebook ends in tasks, with one thing left for Elena to c
 });
 test('each language has its own screens of the app', () => {
   for (const l of PRO_LANGS) PRO_TEXT[l].screens.items.forEach((_, i) => assert.ok(existsSync(new URL(`../public/img/pro/app-${l}-${i + 1}.webp`, import.meta.url))));
+});
+test('what is not approved or not tried stays off the page', () => {
+  assert.equal(PRICES, false);
+  assert.equal(PHOTO, false);
+});
+test('the plan follows the flats', () => {
+  assert.deepEqual([1, 2, 15, 16, 40].map((n) => planFor(n)?.euros), [0, 49, 49, 99, 99]);
+  assert.equal(planFor(41), null);
 });

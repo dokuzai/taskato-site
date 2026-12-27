@@ -20,10 +20,11 @@ export type ProText = {
   crew: [string, string, string, string];
   hours: [Hour, Hour, Hour, Hour, Hour, Hour];
   all: string;
-  /** Two real screens of the app: who holds the phone, what they see, and what the picture shows. */
+  /** Real screens of the app (the second waits for PHOTO): who holds the phone, what they see, and what the picture shows. */
   screens: { h2: string; lead: string; items: [who: string, what: string, alt: string][] };
   yours: { h2: string; lead: string; name: string; first: string; sign: string; colour: string; colours: string[]; trade: string; today: string; who: string; confirm: string; later: string; trades: Trade[] };
-  state: { h2: string; lead: string; done: [string, string[]]; trying: [string, string[]]; doing: [string, string[]] };
+  state: { h2: string; lead: string; done: [string, string[]]; trying: [string, string[]]; doing: [string, string[]]; photo: string };
+  price: { h2: string; lead: string; label: string; month: string; free: string; paid: string; big: string; bigNote: string; notes: string };
   faq: { h2: string; items: [string, string][] };
   end: { h2: string; lead: string };
   contact: { h1: string; lead: string; form: { company: string; team: string; crm: string; crmHint: string; message: string; waitlist: string } };
@@ -54,12 +55,13 @@ const es: ProText = {
     { time: '12:40', h2: '«El grifo gotea»', p: 'Elena dirige, y hoy también limpia. Ve el grifo del 303, lo dice en voz alta y sigue con lo suyo. A Marco le llega abajo.', card: { title: 'Elena dicta', quote: '«En el 303 gotea el grifo del baño, que pase Marco antes de las tres»', rows: [['Arreglar el grifo, 303', 'Marco, 14:00', 'done']] } },
     { time: '15:10', h2: 'Quien recibe ya lo sabe todo', p: 'Cuántos son, dónde están las llaves y si el apartamento está listo: está dentro de la tarea, no en un chat de hace tres días.', card: { title: 'Check-in, 204', rows: [['Huéspedes', '2, llegan a las 15:00'], ['Llaves', 'Panel de recepción'], ['Recibe', 'Marco']] } },
     { time: '18:40', h2: 'Una página, cuatro tareas', p: 'A Elena le gusta apuntar en el cuaderno. Le hace una foto a la página, y cada línea se convierte en una tarea que revisa antes de enviarla.', card: { title: 'Para el domingo', rows: [] },
-      page: { title: 'Para el domingo', shoot: 'Haz la foto', again: 'Volver al cuaderno', lines: [['102 bombilla del baño, Marco', 'Cambiar la bombilla, 102', 'Marco'], ['201 cuna, a las 16', 'Llevar la cuna, 201', '16:00'], ['recoger sábanas, Sara', 'Recoger las sábanas', 'Sara'], ['comprar café', 'Comprar café', '¿Quién?', 'ask']] } },
+      page: { title: 'Para el domingo', shoot: 'Haz la foto', again: 'Volver al cuaderno', lines: [['102 bombilla del baño, Marco', 'Cambiar la bombilla, 102', 'Marco'], ['201 cuna a las 16, Julia', 'Llevar la cuna, 201', 'Julia, 16:00'], ['recoger sábanas, Sara', 'Recoger las sábanas', 'Sara'], ['comprar café', 'Comprar café', '¿Quién?', 'ask']] } },
     { time: '22:00', h2: 'Todas las luces encendidas', p: 'Elena sube a la terraza y mira el día en un minuto: qué se ha hecho, quién lo ha hecho y qué queda para mañana.', card: { title: 'Sábado', rows: [['Hechas', '16', 'done'], ['Para mañana', '4']], note: 'Personas y apartamentos de ejemplo.' } },
   ],
   all: 'En un alojamiento pequeño, quien hace el check-in también <strong>prepara el desayuno</strong>. Y quien dirige, si hace falta, <strong>coge la aspiradora</strong>. Taskato Pro no te obliga a elegir: quien dirige lo ve todo y <strong>tiene sus tareas, como los demás</strong>.',
   screens: { h2: 'Así es por dentro', lead: 'Pantallas de la versión en pruebas, con datos de ejemplo. Es una web: se abre en el móvil, sin instalar nada.', items: [
     ['Elena', 've el sábado entero: quién sale, quién entra y quién se encarga.', 'Pantalla de apartamentos: el sábado, con las salidas, las limpiezas y las llegadas de cada apartamento y quién hace cada una.'],
+    ['Elena', 'revisa lo que ha salido de la foto antes de crearlo.', 'Pantalla de revisión: cuatro tareas leídas de la página, cada una con su persona, su día y su apartamento.'],
     ['Marco', 'encuentra las llaves del 204 dentro de la tarea, y sabe qué viene después.', 'Pantalla de tareas: el check-out del apartamento 204, con dónde están las llaves y la limpieza que espera a que termine.'],
   ] },
   yours: {
@@ -77,8 +79,10 @@ const es: ProText = {
     h2: 'En qué punto estamos', lead: 'Taskato Pro todavía no está abierto a todo el mundo. Lo que está en pruebas ya está hecho, pero aún no lo hemos usado con reservas de verdad.',
     done: ['Ya funciona', ['Tareas con persona, hora y avisos', 'Tareas enlazadas: una espera a otra y se mueven juntas', 'Dictado en español, inglés e italiano', 'Fotos y notas en cada tarea', 'Datos a medida de cada oficio', 'Tu nombre, tu logotipo y tu color', 'Web y iPhone']],
     trying: ['En pruebas', ['Tareas que nacen solas de las reservas de Airbnb y Booking', 'Trabajo repartido entre el equipo, según quién está libre', 'Ficha de cada casa, con horarios, llaves y códigos', 'Aviso de averías desde la tarea', 'Dictado en griego y albanés']],
-    doing: ['En construcción', ['Tareas a partir de una foto del cuaderno', 'Llaves y averías en la app de iPhone', 'App para Android']],
+    doing: ['En construcción', ['Llaves y averías en la app de iPhone', 'App para Android']],
+    photo: 'Tareas a partir de una foto del cuaderno',
   },
+  price: { h2: 'Un precio por negocio, no por persona', lead: 'Quien limpia, quien recibe y quien dirige entran todos en el mismo precio.', label: 'Apartamentos que llevas', month: 'al mes', free: 'Un apartamento con sus reservas y hasta {people} personas. Con {ai} usos de la IA al mes por persona.', paid: 'Hasta {flats} apartamentos y {people} personas. Con {ai} usos de la IA al mes para todo el equipo.', big: 'Hablemos', bigNote: 'Más de {flats} apartamentos, o con tu propia marca: te hacemos un presupuesto.', notes: 'Sin IVA. 30 días con todo, sin tarjeta. Si pagas el año, dos meses de regalo.' },
   faq: {
     h2: 'Antes de escribirnos',
     items: [
@@ -120,12 +124,13 @@ const en: ProText = {
     { time: '12:40', h2: '“The tap is dripping”', p: 'Ellen runs the place, and today she’s cleaning too. She sees the tap in 303, says so out loud and carries on. Mark gets it downstairs.', card: { title: 'Ellen dictates', quote: '“The bathroom tap in 303 is dripping, ask Mark to stop by before three”', rows: [['Fix the tap, 303', 'Mark, 14:00', 'done']] } },
     { time: '15:10', h2: 'Whoever welcomes them knows it all', p: 'How many they are, where the keys are and whether the flat is ready: it’s inside the task, not in a chat from three days ago.', card: { title: 'Check-in, 204', rows: [['Guests', '2, arriving at 15:00'], ['Keys', 'Board at the desk'], ['Welcomed by', 'Mark']] } },
     { time: '18:40', h2: 'One page, four tasks', p: 'Ellen likes to write things down in her notebook. She takes a photo of the page, and each line becomes a task she checks before sending it.', card: { title: 'For Sunday', rows: [] },
-      page: { title: 'For Sunday', shoot: 'Take the photo', again: 'Back to the notebook', lines: [['102 bathroom bulb, Mark', 'Change the bulb, 102', 'Mark'], ['201 cot, by 4 pm', 'Bring the cot, 201', '16:00'], ['pick up sheets, Sara', 'Pick up the sheets', 'Sara'], ['buy coffee', 'Buy coffee', 'Who?', 'ask']] } },
+      page: { title: 'For Sunday', shoot: 'Take the photo', again: 'Back to the notebook', lines: [['102 bathroom bulb, Mark', 'Change the bulb, 102', 'Mark'], ['201 cot by 4 pm, Julia', 'Bring the cot, 201', 'Julia, 16:00'], ['pick up sheets, Sara', 'Pick up the sheets', 'Sara'], ['buy coffee', 'Buy coffee', 'Who?', 'ask']] } },
     { time: '22:00', h2: 'Every light is on', p: 'Ellen goes up to the roof and looks over the day in a minute: what got done, who did it and what’s left for tomorrow.', card: { title: 'Saturday', rows: [['Done', '16', 'done'], ['For tomorrow', '4']], note: 'People and flats are examples.' } },
   ],
   all: 'In a small place, whoever does check-in also <strong>makes breakfast</strong>. And whoever runs it will, if needed, <strong>pick up the vacuum</strong>. Taskato Pro doesn’t make you choose: the manager sees everything and <strong>has tasks of their own, like everyone else</strong>.',
   screens: { h2: 'This is the inside', lead: 'Screens from the version being tested, with sample data. It’s a website: it opens on the phone, with nothing to install.', items: [
     ['Ellen', 'sees the whole Saturday: who leaves, who arrives and who takes care of it.', 'Apartments screen: Saturday, with the check-outs, cleaning and arrivals of each flat and who does each one.'],
+    ['Ellen', 'checks what came out of the photo before creating it.', 'Review screen: four tasks read from the page, each with its person, day and flat.'],
     ['Mark', 'finds the keys to 204 inside the task, and knows what comes next.', 'Tasks screen: the check-out of flat 204, with where the keys are and the cleaning that waits for it.'],
   ] },
   yours: {
@@ -143,8 +148,10 @@ const en: ProText = {
     h2: 'Where we are', lead: 'Taskato Pro isn’t open to everyone yet. What’s being tested is built, but we haven’t used it with real bookings yet.',
     done: ['Already works', ['Tasks with a person, a time and alerts', 'Linked tasks: one waits for another, and they move together', 'Dictation in English, Spanish and Italian', 'Photos and notes on every task', 'Details to suit each trade', 'Your name, your logo and your colour', 'Web and iPhone']],
     trying: ['Being tested', ['Tasks that create themselves from Airbnb and Booking reservations', 'Work shared out across the team, by who is free', 'A page for each house, with times, keys and codes', 'Fault reports from inside the task', 'Dictation in Greek and Albanian']],
-    doing: ['Being built', ['Tasks from a photo of the notebook', 'Keys and faults in the iPhone app', 'Android app']],
+    doing: ['Being built', ['Keys and faults in the iPhone app', 'Android app']],
+    photo: 'Tasks from a photo of the notebook',
   },
+  price: { h2: 'One price for the business, not for each person', lead: 'Whoever cleans, welcomes and manages all come under the same price.', label: 'Flats you look after', month: 'a month', free: 'One flat with its bookings and up to {people} people. With {ai} uses of AI a month each.', paid: 'Up to {flats} flats and {people} people. With {ai} uses of AI a month for the whole team.', big: 'Let’s talk', bigNote: 'More than {flats} flats, or with your own brand: we’ll send you a quote.', notes: 'VAT not included. 30 days with everything, no card. Pay for the year and two months are on us.' },
   faq: {
     h2: 'Before you write',
     items: [
@@ -186,12 +193,13 @@ const it: ProText = {
     { time: '12:40', h2: '«Il rubinetto perde»', p: 'Elena dirige, e oggi fa anche le pulizie. Vede il rubinetto del 303, lo dice a voce e va avanti. A Marco arriva al piano terra.', card: { title: 'Elena detta', quote: '«Al 303 perde il rubinetto del bagno, Marco passi prima delle tre»', rows: [['Riparare il rubinetto, 303', 'Marco, 14:00', 'done']] } },
     { time: '15:10', h2: 'Chi accoglie sa già tutto', p: 'Quanti sono, dove sono le chiavi e se l’appartamento è pronto: è dentro l’attività, non in una chat di tre giorni fa.', card: { title: 'Check-in, 204', rows: [['Ospiti', '2, arrivano alle 15:00'], ['Chiavi', 'Bacheca della reception'], ['Accoglie', 'Marco']] } },
     { time: '18:40', h2: 'Una pagina, quattro attività', p: 'A Elena piace scrivere sul quaderno. Fotografa la pagina, e ogni riga diventa un’attività che controlla prima di inviarla.', card: { title: 'Per domenica', rows: [] },
-      page: { title: 'Per domenica', shoot: 'Scatta la foto', again: 'Torna al quaderno', lines: [['102 lampadina bagno, Marco', 'Cambiare la lampadina, 102', 'Marco'], ['201 culla, alle 16', 'Portare la culla, 201', '16:00'], ['ritirare lenzuola, Sara', 'Ritirare le lenzuola', 'Sara'], ['comprare caffè', 'Comprare il caffè', 'Chi?', 'ask']] } },
+      page: { title: 'Per domenica', shoot: 'Scatta la foto', again: 'Torna al quaderno', lines: [['102 lampadina bagno, Marco', 'Cambiare la lampadina, 102', 'Marco'], ['201 culla alle 16, Giulia', 'Portare la culla, 201', 'Giulia, 16:00'], ['ritirare lenzuola, Sara', 'Ritirare le lenzuola', 'Sara'], ['comprare caffè', 'Comprare il caffè', 'Chi?', 'ask']] } },
     { time: '22:00', h2: 'Tutte le luci accese', p: 'Elena sale in terrazza e guarda la giornata in un minuto: cosa è stato fatto, chi l’ha fatto e cosa resta per domani.', card: { title: 'Sabato', rows: [['Fatte', '16', 'done'], ['Per domani', '4']], note: 'Persone e appartamenti di esempio.' } },
   ],
   all: 'In una struttura piccola chi fa il check-in <strong>prepara anche la colazione</strong>. E chi dirige, se serve, <strong>prende in mano l’aspirapolvere</strong>. Taskato Pro non ti fa scegliere: chi dirige vede tutto e <strong>ha le sue attività, come gli altri</strong>.',
   screens: { h2: 'Dentro è così', lead: 'Schermate della versione in prova, con dati di esempio. È un sito: si apre dal telefono, senza installare nulla.', items: [
     ['Elena', 'vede il sabato intero: chi esce, chi entra e chi se ne occupa.', 'Schermata degli appartamenti: il sabato, con le uscite, le pulizie e gli arrivi di ogni appartamento e chi se ne occupa.'],
+    ['Elena', 'controlla quello che è uscito dalla foto prima di crearlo.', 'Schermata di controllo: quattro attività lette dalla pagina, ognuna con persona, giorno e appartamento.'],
     ['Marco', 'trova le chiavi del 204 dentro l’attività, e sa cosa viene dopo.', 'Schermata delle attività: il check-out dell’appartamento 204, con il posto delle chiavi e la pulizia che aspetta.'],
   ] },
   yours: {
@@ -209,8 +217,10 @@ const it: ProText = {
     h2: 'A che punto siamo', lead: 'Taskato Pro non è ancora aperto a tutti. Quello che è in prova è già fatto, ma non l’abbiamo ancora usato con prenotazioni vere.',
     done: ['Funziona già', ['Attività con persona, ora e avvisi', 'Attività collegate: una aspetta l’altra e si spostano insieme', 'Dettatura in italiano, spagnolo e inglese', 'Foto e note su ogni attività', 'Dati su misura per ogni mestiere', 'Il tuo nome, il tuo logo e il tuo colore', 'Web e iPhone']],
     trying: ['In prova', ['Attività che nascono da sole dalle prenotazioni di Airbnb e Booking', 'Lavoro diviso tra il team, secondo chi è libero', 'Scheda di ogni casa, con orari, chiavi e codici', 'Segnalazione dei guasti dall’attività', 'Dettatura in greco e albanese']],
-    doing: ['In costruzione', ['Attività da una foto del quaderno', 'Chiavi e guasti nell’app per iPhone', 'App per Android']],
+    doing: ['In costruzione', ['Chiavi e guasti nell’app per iPhone', 'App per Android']],
+    photo: 'Attività da una foto del quaderno',
   },
+  price: { h2: 'Un prezzo per struttura, non a persona', lead: 'Chi pulisce, chi accoglie e chi dirige rientrano tutti nello stesso prezzo.', label: 'Appartamenti che gestisci', month: 'al mese', free: 'Un appartamento con le sue prenotazioni e fino a {people} persone. Con {ai} usi dell’IA al mese a persona.', paid: 'Fino a {flats} appartamenti e {people} persone. Con {ai} usi dell’IA al mese per tutto il team.', big: 'Parliamone', bigNote: 'Più di {flats} appartamenti, o con il tuo marchio: ti facciamo un preventivo.', notes: 'IVA esclusa. 30 giorni con tutto, senza carta. Se paghi l’anno, due mesi in regalo.' },
   faq: {
     h2: 'Prima di scriverci',
     items: [

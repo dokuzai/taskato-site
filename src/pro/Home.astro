@@ -7,11 +7,13 @@ import { img } from '../lib/site';
 import { proHere } from './here';
 import { STAFF } from './look';
 import { ROOMS, stateOf, turns } from './day';
+import { MOST, PLANS } from './price';
+import { PHOTO, PRICES } from './ready';
 import { along, ARRIVE, CLOSE, clock, OPEN, plan } from './plan';
 
-const { p, to, lang } = proHere(Astro.url), L = p.plan, D = p.dial, first = plan(12);
-/** Tasks from a photo: until the app does it for real, the page says so. */
-const PHOTO = false;
+const { p, to, lang, site } = proHere(Astro.url), L = p.plan, D = p.dial, first = plan(12);
+const state3 = PHOTO ? [p.state.done, [p.state.trying[0], [p.state.photo, ...p.state.trying[1]]], p.state.doing] : [p.state.done, p.state.trying, [p.state.doing[0], [p.state.photo, ...p.state.doing[1]]]];
+const SHOTS = [1, 3, 2]; // the pictures, in the order of the texts
 const AT = 10.33, state = ROOMS.map((r) => stateOf(r.n, AT, turns({ out: 12, two: false })));
 const COLOURS = ['#0062DB', '#0A7350', '#7A48B8', '#8F4B00', '#0F1B3D'];
 const faqLd = { '@type': 'FAQPage', mainEntity: p.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
@@ -80,14 +82,14 @@ const cut = (s: string) => { const i = s.indexOf(' '); return [s.slice(0, i), s.
   </div>
 
   <div class="solid"><section class="where" data-top="on-ink"><div class="wrap"><p class="big" set:html={p.all} /></div></section>
-    <section class="phones inside" id="hace" data-top="on-light">
+    <section class:list={['phones', 'inside', PHOTO && 'three']} id="hace" data-top="on-light">
       <div class="wrap">
         <div class="about"><h2>{p.screens.h2}</h2><p class="lead">{p.screens.lead}</p></div>
         <div class="row" tabindex="0" role="group" aria-label={p.screens.h2}>
-          {p.screens.items.map(([who, what, alt], i) => (
+          {p.screens.items.map((x, i) => [...x, SHOTS[i]] as const).filter((x) => PHOTO || x[3] !== 3).map(([who, what, alt, n]) => (
             <figure class="ph">
               <figcaption><strong>{who}</strong> {what}</figcaption>
-              <div class="frame"><img src={img(`pro/app-${lang}-${i + 1}.webp`)} alt={alt} width="780" height="1696" loading="lazy" decoding="async" /></div>
+              <div class="frame"><img src={img(`pro/app-${lang}-${n}.webp`)} alt={alt} width="780" height="1696" loading="lazy" decoding="async" /></div>
             </figure>
           ))}
         </div>
@@ -125,10 +127,26 @@ const cut = (s: string) => { const i = s.indexOf(' '); return [s.slice(0, i), s.
       <div class="wrap">
         <header><h2>{p.state.h2}</h2><p class="lead">{p.state.lead}</p></header>
         <div class="lists">
-          {([['works', p.state.done], ['trying', p.state.trying], ['making', p.state.doing]] as const).map(([k, [name, items]]) => <div class={k}><h3>{name}</h3><ul>{items.map((x) => <li>{x}</li>)}</ul></div>)}
+          {(state3 as [string, string[]][]).map(([name, items], i) => <div class={['works', 'trying', 'making'][i]}><h3>{name}</h3><ul>{items.map((x) => <li>{x}</li>)}</ul></div>)}
         </div>
       </div>
     </section>
+
+    {PRICES && (
+      <section class="tariff" data-tariff data-plans={JSON.stringify(PLANS)} data-money={site.t.money} data-say={JSON.stringify(p.price)} data-top="on-night">
+        <div class="wrap">
+          <div class="about"><h2>{p.price.h2}</h2><p class="lead">{p.price.lead}</p></div>
+          <div class="reckon">
+            <label for="pisos">{p.price.label} <output for="pisos" data-flats>10</output></label>
+            <input id="pisos" type="range" min="1" max={MOST} value="10" data-many />
+            <div class="block" aria-hidden="true">{Array.from({ length: MOST }, (_, i) => <i class:list={[i < 10 && 'on']}></i>)}</div>
+            <p class="sum" aria-live="polite"><strong data-euros>{fill(site.t.money, { n: PLANS[1].euros })}</strong> <span data-month>{p.price.month}</span></p>
+            <p data-what>{fill(p.price.paid, PLANS[1])}</p>
+            <p class="tiny">{p.price.notes}</p>
+          </div>
+        </div>
+      </section>
+    )}
 
     <section class="questions" id="preguntas" data-top="on-light">
       <div class="wrap"><h2>{p.faq.h2}</h2><div class="faqs">{p.faq.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div>
@@ -143,5 +161,6 @@ const cut = (s: string) => { const i = s.indexOf(' '); return [s.slice(0, i), s.
     // The town has to be chosen before the code that draws it runs.
     import '../lib/city/bay';
     void import('./home');
+    if (document.querySelector('[data-tariff]')) void import('./tariff');
   </script>
 </Layout>
