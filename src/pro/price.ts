@@ -1,0 +1,10 @@
+// What a business would pay, by the flats it looks after. A proposal: see PRICES in ready.ts.
+export type Plan = { flats: number; people: number; ai: number; euros: number };
+export const PLANS: readonly Plan[] = [
+  { flats: 1, people: 5, ai: 10, euros: 0 }, // here `ai` is for each person; above, for the whole business
+  { flats: 15, people: 10, ai: 500, euros: 49 },
+  { flats: 40, people: 30, ai: 1500, euros: 99 },
+];
+export const MOST = 48;
+/** The plan for this many flats; null: too many for a listed price. */
+export const planFor = (flats: number): Plan | null => PLANS.find((p) => flats <= p.flats) ?? null;

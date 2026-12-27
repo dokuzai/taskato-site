@@ -8,7 +8,7 @@
 .pro .btn:not(.btn-quiet){background:var(--ink);color:#fff}
 .pro .btn:not(.btn-quiet):hover{background:#26367C}
 .pro.night .top:not(.on-light,.on-own) .btn{background:#fff;color:var(--ink)}
-.pro .top.on-ink .btn{background:#fff;color:var(--ink)}
+.pro .top:is(.on-ink,.on-night) .btn{background:#fff;color:var(--ink)}
 :where(.pro) [data-state=g]{--s:var(--g);--on:#fff}:where(.pro) [data-state=o]{--s:var(--o);--on:var(--ink)}:where(.pro) [data-state=c]{--s:var(--c);--on:#fff}:where(.pro) [data-state=r]{--s:var(--r);--on:#fff}
 
 /* who is who in the building */
@@ -162,6 +162,31 @@
   .pro .inside .row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76%,360px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding:var(--pad);scrollbar-width:none}
   .pro .inside .frame{height:min(118vw,560px)}.pro .inside .ph+.ph .frame{height:min(128vw,600px)}
 }
+
+@media (min-width:861px){
+  /* three phones need the whole width: the words go above them */
+  :where(.pro) .inside.three>.wrap{grid-template-columns:minmax(0,1fr)}
+  .pro .inside.three .row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pro .inside.three .ph{--h:.9}.pro .inside.three .ph:nth-child(2){--h:1.12}.pro .inside.three .ph:nth-child(3){--h:1}
+}
+
+/* the price, counted in windows */
+:where(.pro) .tariff{background:var(--night);color:#fff;--fg:#fff;--fg-soft:#B9C6EE}
+:where(.pro) .tariff>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:center;padding-block:clamp(72px,10vw,150px)}
+.pro .tariff h2{font-size:clamp(2.4rem,4.6vw,4.4rem);max-width:10em}
+:where(.pro) .tariff .lead{margin-top:1em;max-width:20em}
+:where(.pro) .reckon label{display:flex;justify-content:space-between;align-items:baseline;font-size:1.2rem}
+:where(.pro) .reckon output{font-size:2rem;font-variant-numeric:tabular-nums}
+:where(.pro) .reckon input{width:100%;height:44px;margin:0;accent-color:var(--lamp);cursor:pointer}
+:where(.pro) .block{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(5px,.7vw,10px);padding:clamp(12px,1.4vw,20px);margin:10px 0 24px;background:#27346B;border-radius:6px 6px 0 0;border-bottom:10px solid #1D2857}
+:where(.pro) .block i{aspect-ratio:4/5;border-radius:3px;background:#131D49;transition:background .25s}
+:where(.pro) .block i.on{background:linear-gradient(#FFE1A6,#FFBE5C)}
+:where(.pro) .reckon p{margin:0 0 .5em;max-width:30em}
+:where(.pro) .reckon p:not(.sum,.tiny){min-height:3em}
+:where(.pro) .reckon .sum{font-size:1.4rem}
+:where(.pro) .reckon .sum strong{margin-inline-end:.12em;font-size:clamp(3.2rem,5.4vw,4.8rem);font-weight:500;letter-spacing:-.05em;line-height:1.05}
+:where(.pro) .reckon .tiny{color:var(--fg-soft)}
+@media (max-width:860px){:where(.pro) .tariff>.wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* where it stands */
 :where(.pro) .status{background:var(--haze)}
