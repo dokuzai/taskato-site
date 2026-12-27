@@ -3,7 +3,7 @@
   Taskato Pro: the same hand as Taskato, cut open for a business. Ink where Taskato is blue; blue stays for what is
   being worked on. Four states run through everything: guests (ink), leaving (amber), cleaning (blue), ready (green).
 */
-.pro{--g:#0F1B3D;--o:#F0A02C;--c:#0A7BFF;--r:#26A65B}
+.pro{--g:#0F1B3D;--o:#F0A02C;--c:#0A6BE0;--r:#26A65B}
 .pro .brand b{font-weight:400}
 .pro .btn:not(.btn-quiet){background:var(--ink);color:#fff}
 .pro .btn:not(.btn-quiet):hover{background:#26367C}
@@ -73,9 +73,9 @@
 :where(.pro) .card dl .done{margin:0!important;padding:0;background:none;color:#0C5A2C;font-weight:600}
 :where(.pro) .card .dim:first-child{margin:0}
 /* what she dictates is heard word by word */
-:where(.pro) .chapter .quote span{opacity:.18;transition:opacity .25s}
-:where(.pro) .chapter.on .quote span{opacity:1;transition-delay:calc(.5s + var(--n)*.13s)}
-.no-city:where(.pro) .chapter .quote span{opacity:1}
+:where(.pro) .chapter .quote span[aria-hidden]{opacity:.18;transition:opacity .25s}
+:where(.pro) .chapter.on .quote span[aria-hidden]{opacity:1;transition-delay:calc(.5s + var(--n)*.13s)}
+.no-city:where(.pro) .chapter .quote span[aria-hidden]{opacity:1}
 /* without the building there is no Saturday to drag */
 .no-city:where(.pro) .dial{display:none}
 :where(.pro) .plan>label{display:block;font-weight:600;font-size:1.2rem;letter-spacing:-.01em}
