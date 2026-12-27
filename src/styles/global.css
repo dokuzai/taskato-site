@@ -614,9 +614,17 @@ html[lang=ar] body .spoken b{line-height:1.45}
 html[lang=ru]{--font:"Familjen Grotesk Variable","Onest Variable",system-ui,sans-serif}
 /* «Конфиденциальность» is one word: it has to fit a small phone. */
 html[lang=ru] .page-head h1{font-size:min(9vw,max(3rem,7vw),6rem)}
-@media (max-width:820px),(max-aspect-ratio:21/20){html[lang=ru] .hero h1{font-size:clamp(3.8rem,21vw,10rem)}}
 
 /* ---------- Greek letters: Commissioner, with the weight and the width of Familjen Grotesk ---------- */
 @font-face{font-family:"Commissioner Variable";font-display:swap;font-weight:100 900;src:url(@fontsource-variable/commissioner/files/commissioner-greek-wght-normal.woff2) format("woff2-variations");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 html[lang=el]{--font:"Familjen Grotesk Variable","Commissioner Variable",system-ui,sans-serif}
 @media (max-width:420px){html[lang=el] .roles label span{font-size:clamp(.74rem,3.7vw,.95rem);letter-spacing:-.02em;padding-inline:0}}
+/* the sayings with long halves keep each half on one line */
+:is(html[lang=en],html[lang=ru],html[lang=el]) .hero h1{white-space:nowrap}
+html[lang=en] .hero h1{font-size:min(8.4vw,20vh,11rem);line-height:.9}
+html[lang=ru] .hero h1{font-size:min(10.4vw,23vh,12rem)}
+@media (max-width:820px),(max-aspect-ratio:21/20){
+  html[lang=en] .hero h1{font-size:min(14.4vw,9rem)}
+  html[lang=ru] .hero h1{font-size:min(18.4vw,10rem)}
+  html[lang=el] .hero h1{font-size:min(19.4vw,10rem)}
+}

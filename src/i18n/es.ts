@@ -8,7 +8,7 @@ export const es = {
     body: 'Hola,\n\nMe gustaría ver Taskato con mi equipo.\n\nNombre:\nAgencia:\nCiudad y país:\nPersonas en el equipo:\n\nGracias.',
   },
   money: '{n} €',
-  image: 'Una ciudad en miniatura por la mañana, con el texto «Lo dices. Se hace.»',
+  image: 'Una ciudad en miniatura por la mañana, con el texto «Dicho y hecho.»',
   pages: {
     home: { title: 'Taskato: tareas por voz para agencias inmobiliarias', desc: 'El responsable dicta, cada agente recibe su tarea y Taskato la sigue hasta que está hecha. Para agencias y redes inmobiliarias. Gratis para siempre.' },
     product: { title: 'Gestión de tareas para inmobiliarias', name: 'Producto', desc: 'Tareas dictadas, citas con ruta, avisos, planes de acción, cartera y cumplimiento por oficina: todo lo que hace Taskato para una agencia inmobiliaria.' },
@@ -37,7 +37,7 @@ export const es = {
   cta: { title: 'Pruébalo con tu equipo', lead: 'Pides acceso, te damos de alta y empiezas a repartir tareas. Gratis para siempre.' },
 
   home: {
-    h1: ['Lo dices.', 'Se hace.'],
+    h1: ['Dicho', 'y hecho.'],
     lead: 'Taskato convierte lo que dictas en tareas para cada agente de tu inmobiliaria y las sigue hasta que están hechas.',
     day: 'Mira un día',
     pins: { office: 'Javier, en la oficina', goya: 'Triana 14', carlos: 'Carlos', wait: 'Sin aceptar', head: 'Marta, dirección', initials: ['JO', 'CR', 'AM', 'MG'] },
