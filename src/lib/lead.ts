@@ -6,11 +6,11 @@ import { fill, LANG_NAME, LANGS, type Lang } from '../i18n/lang.ts';
 /** ISO codes: the form shows each country in the visitor's language. «XX» is any other. */
 export const COUNTRIES = [
   'ES', 'IT', 'MX', 'CO', 'AR', 'CL', 'PE', 'EC', 'UY', 'PY', 'BO', 'VE', 'GT', 'CR', 'PA', 'DO', 'PR', 'SV', 'HN', 'NI', 'BR',
-  'GB', 'IE', 'US', 'CA', 'AU', 'PT', 'FR', 'DE', 'AT', 'CH', 'BE', 'NL', 'MT', 'SM', 'AD', 'AE', 'XX',
+  'TR', 'CY', 'GB', 'IE', 'US', 'CA', 'AU', 'PT', 'FR', 'DE', 'AT', 'CH', 'BE', 'NL', 'MT', 'SM', 'AD', 'AE', 'XX',
 ] as const;
 /** Where most visitors in each language are: these go first in the list. */
-const NEAR: Record<Lang, string[]> = { es: ['ES', 'MX', 'CO', 'AR', 'CL', 'PE'], en: ['GB', 'IE', 'US'], it: ['IT', 'CH', 'SM'] };
-const OTHER: Record<Lang, string> = { es: 'Otro', en: 'Other', it: 'Altro' };
+const NEAR: Record<Lang, string[]> = { es: ['ES', 'MX', 'CO', 'AR', 'CL', 'PE'], en: ['GB', 'IE', 'US'], it: ['IT', 'CH', 'SM'], tr: ['TR', 'CY', 'DE'] };
+const OTHER: Record<Lang, string> = { es: 'Otro', en: 'Other', it: 'Altro', tr: 'Diğer' };
 export const countryName = (code: string, lang: Lang) => (code === 'XX' ? OTHER[lang] : new Intl.DisplayNames(lang, { type: 'region' }).of(code)!);
 export const countries = (lang: Lang): [string, string][] => {
   const rest = COUNTRIES.filter((c) => c !== 'XX' && !NEAR[lang].includes(c)).map((c) => [c, countryName(c, lang)] as [string, string]).sort((a, b) => a[1].localeCompare(b[1], lang));
@@ -18,16 +18,17 @@ export const countries = (lang: Lang): [string, string][] => {
 };
 
 type Choice = Record<string, Record<Lang, string>>;
-const same = (s: string) => ({ es: s, en: s, it: s });
-export const TEAM_SIZES: Choice = { 1: { es: 'Solo yo', en: 'Just me', it: 'Solo io' }, '2–10': same('2–10'), '11–30': same('11–30'), '31–100': same('31–100'), '100+': { es: 'Más de 100', en: 'More than 100', it: 'Più di 100' } };
-export const LEVELS: Choice = { l1: { es: '1 (agentes)', en: '1 (agents)', it: '1 (agenti)' }, l2: { es: '2 (manager y agentes)', en: '2 (manager and agents)', it: '2 (responsabile e agenti)' }, l3: same('3'), l4: { es: '4 o más', en: '4 or more', it: '4 o più' } };
-export const CHANNELS: Choice = { Telegram: same('Telegram'), WhatsApp: same('WhatsApp'), any: { es: 'Indiferente', en: 'No preference', it: 'Indifferente' } };
+const same = (s: string) => ({ es: s, en: s, it: s, tr: s });
+export const TEAM_SIZES: Choice = { 1: { es: 'Solo yo', en: 'Just me', it: 'Solo io', tr: 'Yalnızca ben' }, '2–10': same('2–10'), '11–30': same('11–30'), '31–100': same('31–100'), '100+': { es: 'Más de 100', en: 'More than 100', it: 'Più di 100', tr: '100’den fazla' } };
+export const LEVELS: Choice = { l1: { es: '1 (agentes)', en: '1 (agents)', it: '1 (agenti)', tr: '1 (danışmanlar)' }, l2: { es: '2 (manager y agentes)', en: '2 (manager and agents)', it: '2 (responsabile e agenti)', tr: '2 (yönetici ve danışmanlar)' }, l3: same('3'), l4: { es: '4 o más', en: '4 or more', it: '4 o più', tr: '4 ya da daha fazla' } };
+export const CHANNELS: Choice = { Telegram: same('Telegram'), WhatsApp: same('WhatsApp'), any: { es: 'Indiferente', en: 'No preference', it: 'Indifferente', tr: 'Fark etmez' } };
 
 /** What the form says next to a field that needs fixing. The page and the server use the same words. */
 export const ERRORS: Record<Lang, { name: string; email: string; country: string; privacy: string; value: string }> = {
   es: { name: 'Indica tu nombre.', email: 'Indica un correo electrónico válido.', country: 'Elige tu país.', privacy: 'Debes aceptar la política de privacidad para que podamos responderte.', value: 'Valor no válido.' },
   en: { name: 'Tell us your name.', email: 'Enter a valid email address.', country: 'Choose your country.', privacy: 'You need to accept the privacy policy so that we can reply to you.', value: 'Invalid value.' },
   it: { name: 'Scrivi il tuo nome.', email: 'Scrivi un indirizzo email valido.', country: 'Scegli il tuo paese.', privacy: 'Devi accettare l’informativa sulla privacy perché possiamo risponderti.', value: 'Valore non valido.' },
+  tr: { name: 'Adınızı yazın.', email: 'Geçerli bir e-posta adresi yazın.', country: 'Ülkenizi seçin.', privacy: 'Size yanıt verebilmemiz için gizlilik politikasını kabul etmeniz gerekir.', value: 'Geçersiz değer.' },
 };
 
 export type Lead = {
@@ -122,6 +123,11 @@ const CONFIRM: Record<Lang, { subject: string; hello: string; thanks: string; ne
     subject: 'Abbiamo ricevuto il tuo messaggio a {product}', hello: 'Ciao {name},', thanks: 'grazie per il tuo interesse per {product}. Abbiamo ricevuto il tuo messaggio e ti risponderemo di persona, di solito entro uno o due giorni lavorativi.',
     news: 'Ti manderemo anche le novità per email, come ci hai chiesto. Puoi cancellarti in qualsiasi momento rispondendo a questa email.', noNews: 'Non ti manderemo novità: solo la risposta al tuo messaggio.',
     add: 'Se vuoi aggiungere qualcosa, rispondi a questo messaggio o scrivi a {contact}.', bye: 'A presto,', team: 'Il team di {product}',
+  },
+  tr: {
+    subject: '{product} mesajınızı aldı', hello: 'Merhaba {name},', thanks: '{product} ile ilgilendiğiniz için teşekkürler. Mesajınızı aldık; genellikle bir iki iş günü içinde size bir insan yanıt verir.',
+    news: 'İstediğiniz gibi, haberleri de e-postayla göndereceğiz. Bu e-postayı yanıtlayarak istediğiniz zaman çıkabilirsiniz.', noNews: 'Size haber bülteni göndermeyeceğiz: yalnızca mesajınızın yanıtını.',
+    add: 'Eklemek istediğiniz bir şey varsa bu mesajı yanıtlayın ya da {contact} adresine yazın.', bye: 'Sevgiler,', team: '{product} ekibi',
   },
 };
 

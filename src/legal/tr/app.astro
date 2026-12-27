@@ -1,0 +1,68 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal title="Taskato uygulamasının gizliliği" lead="iPhone ve Android için Taskato uygulamalarının, web hizmetinin ve Telegram botunun hangi verileri, ne için ve kimlerle kullandığı.">
+  <p><em>Son güncelleme: 9 Aralık 2026.</em></p>
+
+  <h2>1. Kim kimdir</h2>
+  <p>Taskato, emlak ekipleri için bir hizmettir: yönetici görev verir (sesle de verebilir), her danışman görevi kabul eder, reddeder ya da kapatır. Hizmeti {SITE.company} sunar, [TAMAMLANACAK: adres ve sicil numarası], iletişim <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <ul>
+    <li><strong>Emlak ofisiniz</strong> (sizi davet eden şirket) hangi görevlerin kaydedileceğine ve kimlerin göreceğine karar verir: bu verilerin <strong>veri sorumlusudur</strong>.</li>
+    <li><strong>{SITE.company}</strong> verileri ofisiniz adına, bir veri işleme sözleşmesi kapsamında işler: <strong>veri işleyendir</strong>. Erişim ve güvenlik için gereken hesap verilerinde [TAMAMLANACAK: veri sorumlusu mu veri işleyen mi olduğu hukuk danışmanıyla kesinleştirilecek] sıfatıyla hareket ederiz.</li>
+  </ul>
+  <p>Yalnızca müşterimiz olan bir ofisin davetiyle giriş yapabilirsiniz. Uygulamada uydurma verilerle, hesap gerektirmeden çalışan bir <strong>demo modu</strong> da vardır: bu modda telefondan hiçbir şey çıkmaz.</p>
+
+  <h2>2. Hangi verileri işliyoruz</h2>
+  <div class="tbl-wrap" tabindex="0">
+    <table>
+      <thead><tr><th>Veri</th><th>Ne için</th><th>Ne kadar süre</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hesap:</strong> iş e-postası, ad, emlak ofisi, şube ve rol</td><td>E-postayla gelen kodla giriş yapmanız ve sizi ilgilendireni görmeniz</td><td>Ofisiniz sizi hizmette tuttuğu sürece ya da hesabın silinmesini isteyene kadar</td></tr>
+        <tr><td><strong>Görevler:</strong> başlık, tür, tarih, notlar, ret nedeni, sonuç ve değişiklik geçmişi</td><td>Hizmetin çalışması</td><td>Ofisiniz müşterimiz olduğu sürece; sonrasında onunla yapılan sözleşmeye göre</td></tr>
+        <tr><td><strong>Ses kayıtları</strong> (yalnızca yöneticiler): kaydettiğiniz ses ve yazıya dökülmüş hâli</td><td>Söylediğinizi, bakıp onaylayacağınız bir görev önerisine çevirmek</td><td>Ses: 30 gün, sonra otomatik silinir. Metin: görevle birlikte</td></tr>
+        <tr><td><strong>Telegram</strong> (bağlarsanız): sohbet kimliği ve kullanıcı adı</td><td>Size bildirim göndermek, düğmeli ya da sesli yanıtlarınızı almak</td><td>Ayarlardan bağlantıyı kesene kadar</td></tr>
+        <tr><td><strong>Teknik veriler:</strong> IP adresi, cihaz türü, hata kayıtları</td><td>Güvenlik ve arızaların giderilmesi</td><td>[TAMAMLANACAK: kayıtların saklama süresi, örn. 30 gün]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Uygulama <strong>mikrofonu</strong> yalnızca siz kayıt düğmesine bastığınız sürece kullanır. Rehberinize, fotoğraflarınıza ya da konumunuza erişmez. Oturumunuz telefonun kendisinde şifreli olarak saklanır (iPhone’da Anahtar Zinciri, Android’de uygulamanın özel alanı).</p>
+  <p>Uygulamalarda reklam <strong>yoktur</strong>, uygulamalar ya da siteler arası izleme <strong>yoktur</strong>, üçüncü taraf analiz aracı <strong>yoktur</strong>; verileri de <strong>satmayız</strong>. Ses kayıtlarınızı ya da görevlerinizi yapay zekâ modellerini eğitmek için <strong>kullanmayız</strong>: Anthropic, API’si üzerinden aldığı verilerle eğitim yapmaz; Google da ücretli API’sinde (bizim kullandığımız) yapmaz; Deepgram’da ise sesimizle model geliştirmeyi kapattık. [TAMAMLANACAK: seçilen sağlayıcı ElevenLabs ise koşulları doğrulanacak.]</p>
+
+  <h2>3. Yapay zekâ</h2>
+  <p>Bir yönetici görevi sesle verdiğinde ses, bir yazıya dökme hizmetiyle metne çevrilir ve metin, görevi (kim, ne, ne zaman) öneren bir dil modeline gönderilir (ofisinizin seçimine göre Anthropic’in Claude’u ya da Google’ın Gemini’ı). <strong>Yönetici öneriye bakıp onaylamadan danışmana hiçbir şey ulaşmaz.</strong> Ses hiçbir zaman dil modeline gönderilmez, yalnızca metin gönderilir.</p>
+
+  <h2>4. Hizmet sağlayıcılar (alt veri işleyenler)</h2>
+  <div class="tbl-wrap" tabindex="0">
+    <table>
+      <thead><tr><th>Sağlayıcı</th><th>Hizmet</th><th>Yer</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Supabase</strong></td><td>Veritabanı, giriş ve seslerin saklanması</td><td>AB (Frankfurt)</td></tr>
+        <tr><td><strong>Vercel</strong></td><td>Uygulamanın ve web sitesinin sunucuları</td><td>Hizmet için AB (Frankfurt); web sitesi için küresel ağ</td></tr>
+        <tr><td><strong>Anthropic</strong> (Claude) ya da <strong>Google</strong> (Gemini), ofisinizin seçimine göre</td><td>Metinden görev önermek</td><td>ABD</td></tr>
+        <tr><td><strong>Deepgram</strong> ya da <strong>ElevenLabs</strong> [TAMAMLANACAK: hangisi olduğu belirtilecek]</td><td>Sesi yazıya dökmek</td><td>ABD [ya da plana göre AB]</td></tr>
+        <tr><td><strong>Resend</strong></td><td>Giriş kodunu içeren e-postalar</td><td>ABD</td></tr>
+        <tr><td><strong>Telegram</strong></td><td>Yalnızca hesabınızı bağlarsanız: botun mesajları</td><td>Telegram’ın politikasına göre</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Avrupa Ekonomik Alanı dışına aktarımlarda, sağlayıcı sertifikalıysa AB-ABD Veri Gizliliği Çerçevesi’ne, değilse standart sözleşme maddelerine dayanırız. [TAMAMLANACAK: her sağlayıcının güvencesi doğrulanacak ve veri işleme sözleşmeleri imzalanacak.]</p>
+
+  <h2>5. Güvenlik</h2>
+  <p>Bütün iletişim şifrelidir (HTTPS). Herkes yalnızca rolünün ve ofisinin izin verdiğini görür; bu kuralı veritabanının kendisi uygular. Sesler özel bir depolama alanında tutulur.</p>
+
+  <h2>6. Hesabınızı silmek</h2>
+  <p>Uygulamadan (<strong>Settings → Delete my account</strong>), web’den (<strong>Settings → Your account</strong>) ya da <a href={`mailto:${SITE.email}`}>{SITE.email}</a> adresine yazarak. Ayrıntılar <a href={to('remove')}>Hesabınızı silin</a> sayfasında.</p>
+
+  <h2>7. Haklarınız</h2>
+  <p>Verilerinize erişmeyi, düzeltilmesini, silinmesini, işlenmesine itiraz etmeyi, işlemenin sınırlanmasını ve verilerin taşınmasını isteyebilirsiniz. Görev verilerinin sorumlusu ofisiniz olduğu için, gerektiğinde isteğinizi ona iletiriz. Bize <a href={`mailto:${SITE.email}`}>{SITE.email}</a> adresinden yazın. Ülkenizdeki veri koruma kurumuna da şikâyette bulunabilirsiniz.</p>
+
+  <h2>8. Reşit olmayanlar</h2>
+  <p>Taskato profesyoneller için bir iş aracıdır ve 18 yaşından küçüklere yönelik değildir.</p>
+
+  <h2>9. Değişiklikler</h2>
+  <p>Bu politikayı değiştirirsek yukarıdaki tarihi güncelleriz; değişiklik önemliyse uygulamada da haber veririz.</p>
+  <p class="small muted">Bu web sitesi (iletişim formu, çerezler) <a href={to('privacy')}>sitenin gizlilik politikası</a> kapsamındadır.</p>
+</Legal>

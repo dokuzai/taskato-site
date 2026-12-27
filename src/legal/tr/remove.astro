@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal draft={false} title="Taskato hesabınızı silin" lead={`Taskato, ${SITE.company} şirketinin bir uygulamasıdır. Hesabınızın silinmesini istediğiniz zaman isteyebilirsiniz.`}>
+  <h2>Nasıl istenir</h2>
+  <ol>
+    <li><strong>Uygulamada</strong> (iPhone ya da Android): <strong>Settings → Delete my account</strong> yolunu izleyin ve onaylayın.</li>
+    <li><strong>Web’de</strong>: giriş yapın, <strong>Settings → Your account</strong> bölümüne gidin, kutuyu işaretleyin ve “Request deletion” düğmesine basın.</li>
+    <li><strong>E-postayla</strong>: Taskato’ya girerken kullandığınız adresten <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Taskato hesabımı silin')}`}>{SITE.email}</a> adresine yazın.</li>
+  </ol>
+  <p><strong>En geç 30 gün içinde</strong> siler ve e-postayla haber veririz.</p>
+  <h2>Neler silinir</h2>
+  <ul>
+    <li>Profiliniz: e-posta, ad ve ofis üyeliği.</li>
+    <li>Hâlâ saklanan ses kayıtlarınız (ses ve metin).</li>
+    <li>Telegram bağlantısı.</li>
+  </ul>
+  <h2>Neler kalır</h2>
+  <p>Ofisinizin size verdiği ya da sizin oluşturduğunuz görevler, şirketin iş kayıtları olduğu için <strong>adınız olmadan</strong> ofisin geçmişinde kalır. Onların da silinmesini isterseniz ofisinizden isteyin ya da bize yazın, iletelim.</p>
+  <p class="small muted">Daha fazla bilgi <a href={to('app')}>uygulamanın gizlilik politikasında</a>.</p>
+</Legal>

@@ -4,18 +4,19 @@ import { read, TEAMS } from '../src/lib/dictation.ts';
 import { es } from '../src/i18n/es.ts';
 import { en } from '../src/i18n/en.ts';
 import { it } from '../src/i18n/it.ts';
+import { tr } from '../src/i18n/tr.ts';
 
 const monday = new Date(2027, 0, 4, 9, 0);
-const is = (lang: 'es' | 'en' | 'it', text: string, want: Partial<ReturnType<typeof read>>) => {
+const is = (lang: 'es' | 'en' | 'it' | 'tr', text: string, want: Partial<ReturnType<typeof read>>) => {
   const r = read(text, lang, monday);
   assert.deepEqual(Object.fromEntries(Object.keys(want).map((k) => [k, r[k as keyof typeof r]])), want, text);
 };
 
 test('the examples on the home page', () => {
   const [visit, call, photos] = es.home.say.examples.map((e) => e[1]);
-  is('es', visit, { who: 'Carlos Ruiz', task: 'Enseñar el ático de Goya 14 a la familia Ortega', place: 'Goya 14, ático', when: 'Mañana, 11:00' });
+  is('es', visit, { who: 'Carlos Ruiz', task: 'Enseñar el ático de Triana 14 a la familia Ortega', place: 'Triana 14, ático', when: 'Mañana, 11:00' });
   is('es', call, { who: 'Guadalupe Martínez', task: 'Llamar al señor Pérez', when: 'Hoy, 17:00', place: '' });
-  is('es', photos, { who: 'Lucía Fernández', task: 'Hacer las fotos del local de Hortaleza', when: 'Viernes 8' });
+  is('es', photos, { who: 'Lucía Fernández', task: 'Hacer las fotos del local de Vegueta', when: 'Viernes 8' });
 });
 test('the examples in English', () => {
   const [visit, call, photos] = en.home.say.examples.map((e) => e[1]);
@@ -25,9 +26,15 @@ test('the examples in English', () => {
 });
 test('the examples in Italian', () => {
   const [visit, call, photos] = it.home.say.examples.map((e) => e[1]);
-  is('it', visit, { who: 'Carlo Ruggeri', task: 'Mostrare l’attico di via Dante 14 alla famiglia Conti', place: 'Via Dante 14, attico', when: 'Domani, 11:00' });
+  is('it', visit, { who: 'Carlo Ruggeri', task: 'Mostrare l’attico di via Margutta 14 alla famiglia Conti', place: 'Via Margutta 14, attico', when: 'Domani, 11:00' });
   is('it', call, { who: 'Giuseppina Martini', task: 'Chiamare il signor Pavesi', when: 'Oggi, 17:00', place: '' });
   is('it', photos, { who: 'Lucia Ferrari', task: 'Fare le foto del negozio di via Garibaldi', place: 'Via Garibaldi, negozio', when: 'Venerdì 8' });
+});
+test('the examples in Turkish', () => {
+  const [visit, call, photos] = tr.home.say.examples.map((e) => e[1]);
+  is('tr', visit, { who: 'Cem Aydın', task: 'Bağdat Caddesi 14’teki çatı katını Demir ailesine göster', place: 'Bağdat Caddesi 14, çatı katı', when: 'Yarın, 11:00' });
+  is('tr', call, { who: 'Ayşegül Şahin', task: 'Kemal Bey’i ara', when: 'Bugün, 17:00', place: '' });
+  is('tr', photos, { who: 'Leyla Arslan', task: 'Moda’daki dükkânın fotoğraflarını çek', place: 'Moda, dükkân', when: '8 Cuma' });
 });
 test('hours said in different ways', () => {
   is('es', 'Lupita, llama al señor Pérez hoy a las 5 y media', { when: 'Hoy, 17:30' });
@@ -37,8 +44,16 @@ test('hours said in different ways', () => {
   is('it', 'Andrea, telefona alla signora Riva dopodomani alle 9 e un quarto', { who: 'Andrea Moretti', task: 'Chiamare la signora Riva', when: 'Mercoledì 6, 9:15' });
   is('it', 'Di\' a Carlo di mostrare la casa di Monza a Paolo Neri alle 16:30', { task: 'Mostrare la casa di Monza a Paolo Neri', when: 'Oggi, 16:30' });
 });
+test('other ways to say it in Turkish', () => {
+  is('tr', "Emre'ye söyle, öbür gün sabah 9'da Selin Hanım'a Nişantaşı'ndaki daireyi göstersin", { who: 'Emre Yıldız', when: '6 Çarşamba, 9:00' });
+  is('tr', "Leyla, Beşiktaş'taki dairenin fotoğraflarını pazartesi çek", { task: 'Beşiktaş’taki dairenin fotoğraflarını çek', when: '11 Pazartesi', place: 'Beşiktaş, daire' });
+  is('tr', 'Cem Ali Öz’ü akşam yedi buçukta arasın', { who: 'Cem Aydın', task: 'Ali Öz’ü ara', when: 'Bugün, 19:30' });
+  is('tr', 'Emre, saat 16:30’da Bağdat Caddesi 14’teki evi Deniz Hanım’a göster', { task: 'Bağdat Caddesi 14’teki evi Deniz Hanım’a göster', when: 'Bugün, 16:30' });
+  is('tr', 'Ayşe imzayı al', { who: 'Ayşegül Şahin', task: 'İmzayı al', when: '' });
+  is('tr', 'Biri dükkânın fotoğraflarını çeksin', { who: '', when: '', place: '' });
+});
 test('missing data stays empty', () => {
-  is('es', 'Hay que hacer las fotos del local de Hortaleza el viernes', { who: '', task: 'Hacer las fotos del local de Hortaleza', when: 'Viernes 8' });
+  is('es', 'Hay que hacer las fotos del local de Vegueta el viernes', { who: '', task: 'Hacer las fotos del local de Vegueta', when: 'Viernes 8' });
   is('en', 'Someone has to take the photos of the shop', { who: '', when: '', place: '' });
 });
 test('free text is kept as the title', () => {

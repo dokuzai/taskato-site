@@ -7,10 +7,23 @@ float voiceAt(vec2 p){
   return mix(uVoice[k],uVoice[k+1],fract(i))*exp(-d*.035);
 }`;
 
+// Distance to the water, positive on land: the twin of `shore` in cities.ts.
+const LAND = `
+uniform float uWater;
+float land(vec2 p){
+  if(uWater<.5) return 99.;
+  if(uWater<1.5||uWater>2.5){
+    float d=(p.y+62.-46.*smoothstep(5.,60.,p.x)-sin(p.x*.11)*1.2)*.75;
+    return uWater<1.5?d:max(d,min(p.x-70.-sin(p.y*.09)*3.,-34.-p.y));
+  }
+  return abs(p.x-(12.+30.*smoothstep(-100.,-10.,p.y)))-7.;
+}`;
+
 const PLACE = `
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor;
 layout(location=2) in vec3 iPos; layout(location=3) in vec3 iSize; layout(location=4) in vec3 iCol; layout(location=5) in vec2 iKind;
 ${WAVE}
+${LAND}
 vec3 place(out float grow){
   vec3 c=iPos; grow=1.;
   if(iKind.x>3.5&&iKind.x<5.5){
@@ -19,7 +32,8 @@ vec3 place(out float grow){
   }
   float w=voiceAt(c.xz);
   if(iKind.x>.5&&iKind.x<2.5) grow=1.+w*.8; 
-  vec3 p=c+aPos*iSize;
+  float there=iKind.x>3.5&&iKind.x<5.5?smoothstep(1.,3.5,land(c.xz)):1.; // no car drives into the water
+  vec3 p=c+aPos*iSize*there;
   p.y*=grow;
   if(iKind.x>2.5&&iKind.x<5.5) p.y+=w*1.4;
   return p;
@@ -61,9 +75,12 @@ export const TOWN_FS = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 vPos; in vec3 vNor; in vec3 vCol; in vec3 vLocal; flat in vec3 vSize; flat in vec2 vKind;
 uniform vec3 uEye; uniform mat4 uSunVP; uniform sampler2DShadow uShadow; uniform vec3 uAmbient; uniform float uLit; uniform vec4 uGlow; uniform vec3 uGlowCol;
+uniform vec4 uBlind; uniform float uHaze; uniform float uTime;
 ${SKY}
+${LAND}
 out vec4 o;
 float hash(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yzx+33.33); return fract((p.x+p.y)*p.z); }
+float soft(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i.xyx),hash((i+vec2(1,0)).xyx),f.x),mix(hash((i+vec2(0,1)).xyx),hash((i+vec2(1,1)).xyx),f.x),f.y); }
 float shade(vec3 n){
   vec4 q=uSunVP*vec4(vPos+n*.12,1.); vec3 s=q.xyz*.5+.5;
   if(s.x<0.||s.x>1.||s.y<0.||s.y>1.) return 1.;
@@ -93,13 +110,58 @@ void main(){
     vec3 warm=mix(vec3(1.,.62,.24),vec3(1.,.83,.52),id2);
     // Slatted shutters half down on some windows, as on any street here.
     float sill=(!shop&&id2>.45)?smoothstep(hi.y-(id2-.4)*.7-w.y,hi.y-(id2-.4)*.7+w.y,f.y)*(1.-far):0.;
-    vec3 blind=vCol*.80;
+    vec3 blind=mix(vCol*.80,uBlind.rgb,uBlind.a);
     col=mix(col,mix(glass,blind,sill),pane);
     glow+=warm*on*pane*(1.-sill*.8)*(.35+uNight*1.35);
     // a string course at every floor
     float line=1.-smoothstep(.0,.05+w.y,f.y); col*=1.-line*.07*(1.-far);
   }
-  float sun=max(dot(n,uSun),0.)*shade(n);
+  bool round=vKind.x>8.5&&vKind.x<9.5;
+  if((vKind.x>7.5&&vKind.x<9.5||vKind.x>11.5)&&abs(n.y)<.1){
+    // Stone with openings: rows of arches, or tall narrow windows.
+    bool tall=vKind.x>11.5, side=abs(n.x)>.5; float wide,u;
+    if(round){ vec2 q=vLocal.xz/vSize.xz-.5; wide=1.57*(vSize.x+vSize.z); u=(atan(q.x,q.y)/6.28318+.5)*wide; }
+    else { wide=side?vSize.z:vSize.x; u=side?vLocal.z:vLocal.x; }
+    float nU=max(1.,floor(wide/(tall?.85:1.5))), nV=max(1.,floor(vSize.y/(tall?3.2:2.9)));
+    vec2 g=vec2(u/wide*nU,vLocal.y/vSize.y*nV), f=fract(g), w=min(fwidth(g),.5)*.9; float far=smoothstep(.2,.7,max(w.x,w.y));
+    float r=tall?.24:.29, top=tall?.72:.56, k=nU/wide*vSize.y/nV; // k: keeps the arch round
+    vec2 e=vec2(abs(f.x-.5),max(0.,f.y-top)*k); float inside=length(e)-r;
+    float open=(1.-smoothstep(-w.x,w.x,inside))*smoothstep(.1-w.y,.1+w.y,f.y);
+    open=mix(open,r*2.*(top-.02),far);
+    float id=hash(vec3(floor(g),floor(vKind.y*997.)));
+    col=mix(col,col*(tall?vec3(.34,.40,.52):vec3(.42,.36,.36)),open);
+    glow+=vec3(1.,.70,.34)*open*uNight*(tall?step(id,.55)*.9:.75);
+    col*=1.-(1.-smoothstep(.0,.05+w.y,f.y))*.14*(1.-far);
+  }
+  if(vKind.x>9.5&&vKind.x<10.5){
+    vec3 r=reflect(-v,n); r.y=abs(r.y); vec2 g=vec2((vPos.x+vPos.z)*1.1,vPos.y*.8), w=fwidth(g); vec2 f=abs(fract(g)-.5);
+    float line=max(smoothstep(.5-w.x*1.5,.5,f.x),smoothstep(.5-w.y*1.5,.5,f.y))*(1.-smoothstep(.2,.6,max(w.x,w.y)));
+    col=mix(vCol*.75,skyAt(r),.35)*(1.-line*.16);
+    glow+=vec3(1.,.82,.52)*step(hash(vec3(floor(g),3.)),uLit*.45)*uNight*.4*(1.-line);
+  }
+  if(vKind.x>10.5&&vKind.x<11.5) glow+=vCol*(.10+uNight*1.1);
+  float wet=0.;
+  if(vKind.x<.5&&n.y>.5){
+    float d=land(vPos.xz), edge=fwidth(d)+.02;
+    if(d<9.){
+      float calm=1.-smoothstep(60.,170.,dist);
+      float swell=soft(vPos.xz*vec2(.32,.9)+vec2(uTime*.10,uTime*.16))+soft(vPos.xz*vec2(.7,1.7)-vec2(uTime*.13,-uTime*.09))-1.;
+      vec3 nw=normalize(vec3(swell*.10*calm,1.,swell*.16*calm)); vec3 r=reflect(-v,nw); r.y=abs(r.y);
+      bool sea=uWater<1.5||uWater>2.5, sand=uWater<1.5; float brim=sand?8.:2.4;
+      vec3 deep=sea?vec3(.012,.17,.36):vec3(.10,.20,.27), shallow=sea?vec3(.10,.60,.62):vec3(.17,.29,.34);
+      vec3 water=mix(shallow,deep,smoothstep(0.,sea?26.:6.,-d))*(1.+swell*.16*calm);
+      float fres=.05+.55*pow(1.-max(dot(v,nw),0.),4.);
+      water=mix(water,skyAt(r)/max(uAmbient+uSunCol*.6,.05),fres*.55);
+      water+=uSunCol*pow(max(dot(r,uSun),0.),90.)*.7;
+      // Foam comes and goes along the sand.
+      float tide=.9+.5*sin(uTime*.5+vPos.x*.18); if(sand) water=mix(water,vec3(.95),smoothstep(-tide-.5,-tide+.3,d)*.8);
+      vec3 bank=sand?vec3(.92,.74,.46)*(1.-smoothstep(1.6,.2,d)*.22):vec3(.78,.76,.72);
+      wet=1.-smoothstep(-edge,edge,d);
+      col=mix(mix(col,bank,1.-smoothstep(brim-edge,brim+edge,d)),water,wet);
+      glow+=vec3(1.,.66,.30)*uNight*wet*exp(d*.22)*.22*(.6+swell);
+    }
+  }
+  float sun=mix(max(dot(n,uSun),0.),.75,wet)*mix(shade(n),1.,wet*.6);
   float up=n.y*.5+.5;
   float base=vKind.x>5.5||vKind.x<.5?1.:mix(.72,1.,smoothstep(0.,2.6,vPos.y));
   vec3 bounce=uHorizon*.20*(1.-up);
@@ -110,11 +172,11 @@ void main(){
     vec2 q=abs(mod(vPos.xz+vec2(6.5,6.5),13.)-6.5); vec2 e=vec2(q.x-6.5,q.y-6.5);
     vec2 a=mod(vPos.xz,6.5)-3.25;
     float s1=exp(-(e.x*e.x)*.5-a.y*a.y*.32), s2=exp(-(e.y*e.y)*.5-a.x*a.x*.32);
-    lit+=vec3(1.,.70,.36)*(s1+s2)*uNight*.55*col;
+    lit+=vec3(1.,.70,.36)*(s1+s2)*uNight*.55*col*(1.-wet);
   }
   // A soft pool of light around the place the story is talking about.
   float gl=exp(-dot(vPos.xz-uGlow.xy,vPos.xz-uGlow.xy)/(uGlow.z*uGlow.z)); lit+=uGlowCol*gl*uGlow.w*(.35+.65*col);
-  float fog=1.-exp(-pow(max(dist-38.,0.)*.0125,1.7));
+  float fog=1.-exp(-pow(max(dist-38.,0.)*.0125*uHaze,1.7));
   vec3 d=-v;
   lit=mix(lit,skyAt(normalize(vec3(d.x,0.,d.z))),clamp(fog,0.,1.));
   o=vec4(show(lit),1.);

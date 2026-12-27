@@ -1,4 +1,5 @@
-import { at, buildTown, ROUTE, shapes, type Place, type Shape } from './town';
+import { shapes, type Shape } from './shapes';
+import { at, buildTown, CITY, ROUTE, type Place } from './town';
 import { clamp, cross, lerp, lookAt, mix3, mul, norm, ortho, perspective, project, smooth, sub, type V3 } from './math';
 import { SHADOW_FS, SHADOW_VS, SKY_FS, SKY_VS, TOWN_FS, TOWN_VS, WAY_FS, WAY_VS } from './shaders';
 
@@ -56,7 +57,7 @@ function walkway() {
   return { pts: pts.map((p, i) => { if (i) len += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); return [p[0], p[1], len] as V3; }), len };
 }
 const WAY = walkway();
-/** A point on the route, from 0 (Serrano) to 1 (Goya 14). */
+/** A point on the route, from 0 (his last visit) to 1 («goya»). */
 export function onRoute(t: number): V3 {
   const s = clamp(t) * WAY.len, i = Math.max(1, WAY.pts.findIndex((p) => p[2] >= s)), a = WAY.pts[i - 1], b = WAY.pts[i];
   const k = (s - a[2]) / (b[2] - a[2] || 1);
@@ -172,7 +173,7 @@ export class City {
     const sunEye: V3 = [centre[0] + L.dir[0] * 120, L.dir[1] * 120, centre[2] + L.dir[2] * 120];
     const sunVP = mul(ortho(62, 10, 260), lookAt(sunEye, centre));
 
-    const common = (u: Record<string, WebGLUniformLocation>) => { gl.uniform1fv(u.uVoice, this.voice); gl.uniform1f(u.uPhase, this.phase); gl.uniform2f(u.uFrom, this.from[0], this.from[2]); gl.uniform1f(u.uTime, time); gl.uniformMatrix4fv(u.uSunVP, false, sunVP); };
+    const common = (u: Record<string, WebGLUniformLocation>) => { gl.uniform1fv(u.uVoice, this.voice); gl.uniform1f(u.uPhase, this.phase); gl.uniform2f(u.uFrom, this.from[0], this.from[2]); gl.uniform1f(u.uTime, time); gl.uniform1f(u.uWater, CITY.water); gl.uniformMatrix4fv(u.uSunVP, false, sunVP); };
     const all = () => { for (const p of this.parts) { gl.bindVertexArray(p.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, p.verts, p.count); } };
 
     // The shadows are drawn again only when the sun or a building has moved.
@@ -200,6 +201,7 @@ export class City {
     gl.useProgram(T.p); common(T.u); sky(T.u);
     gl.uniformMatrix4fv(T.u.uVP, false, this.vp); gl.uniform3fv(T.u.uEye, f.eye); gl.uniform3fv(T.u.uAmbient, L.amb); gl.uniform1f(T.u.uLit, f.lit ?? L.lit);
     gl.uniform4f(T.u.uGlow, f.glowPos[0], f.glowPos[2], 7, f.glow); gl.uniform3f(T.u.uGlowCol, 0.1, 0.45, 1);
+    gl.uniform4f(T.u.uBlind, ...CITY.blind, CITY.blindTint); gl.uniform1f(T.u.uHaze, CITY.haze);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.shadow.tex); gl.uniform1i(T.u.uShadow, 0);
     all();
 
