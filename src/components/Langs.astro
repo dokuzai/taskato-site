@@ -1,0 +1,9 @@
+---
+// This same page in the other languages.
+import { here } from '../i18n';
+import { LANG_NAME, LANGS } from '../i18n/lang';
+import { ROUTES } from '../i18n/routes';
+import { u } from '../lib/site';
+const { id, lang } = here(Astro.url);
+---
+<ul class="langs">{LANGS.map((l) => <li><a href={u(ROUTES[id][l])} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a></li>)}</ul>

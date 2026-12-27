@@ -1,0 +1,39 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal title="Informativa sui cookie" lead="Quali cookie e quale memoria usa questo sito sul tuo dispositivo, e come cambiare la tua scelta.">
+  <p><em>Ultimo aggiornamento: [DA COMPLETARE: data].</em></p>
+
+  <h2>1. Cosa sono i cookie</h2>
+  <p>I cookie sono piccoli file che un sito web salva nel tuo browser. Alcuni sono necessari perché il sito funzioni; altri, come quelli analitici, si usano solo se li accetti.</p>
+
+  <h2>2. Cosa usiamo</h2>
+  <div class="tbl-wrap" tabindex="0">
+    <table class="tbl">
+      <thead><tr><th>Nome</th><th>Titolare</th><th>Tipo e finalità</th><th>Durata</th></tr></thead>
+      <tbody>
+        <tr><td><code>et-consent</code> (memoria locale)</td><td>{SITE.company}</td><td><strong>Tecnico, necessario.</strong> Ricorda se hai accettato o rifiutato l’analisi. Non ti identifica.</td><td>12 mesi; poi te lo chiediamo di nuovo</td></tr>
+        <tr><td><code>_ga</code></td><td>Google (Google Analytics 4)</td><td><strong>Analitico, solo con il tuo consenso.</strong> Distingue i visitatori in forma pseudonima per contare le visite.</td><td>2 anni</td></tr>
+        <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google (Google Analytics 4)</td><td><strong>Analitico, solo con il tuo consenso.</strong> Mantiene lo stato della sessione.</td><td>2 anni</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Finché non accetti, il sito <strong>non carica Google Analytics</strong> né altro codice di Google. Non usiamo cookie pubblicitari o di social network, e non abbiamo attivato le funzioni pubblicitarie di Google Analytics. [DA COMPLETARE: verificare con un controllo tecnico prima di pubblicare.]</p>
+
+  <h2>3. A cosa ci serve Google Analytics</h2>
+  <p>A sapere, in forma aggregata, quante persone visitano il sito, quali pagine guardano, da quale paese e tipo di dispositivo, e quante inviano il modulo di contatto. Non lo usiamo per creare profili pubblicitari. Google Analytics 4 non registra né conserva gli indirizzi IP. Conserviamo i dati di Analytics per [DA COMPLETARE: 2 o 14 mesi, secondo l’impostazione di conservazione di GA4].</p>
+  <p>Google agisce come responsabile del trattamento e può trattare dati fuori dal tuo paese, anche negli Stati Uniti. Maggiori informazioni su <a href="https://policies.google.com/technologies/partner-sites?hl=it" rel="noopener">come Google usa i dati dei siti che utilizzano i suoi servizi</a>. [DA COMPLETARE: confermare le garanzie di trasferimento (Data Privacy Framework UE-USA / clausole contrattuali tipo) e accettare le condizioni di trattamento dei dati di Google Analytics.]</p>
+
+  <h2>4. Come accettare, rifiutare o cambiare la tua scelta</h2>
+  <p>Se l’analisi è attiva, la prima volta che entri ti mostriamo un avviso con le opzioni «Accetta», «Rifiuta» e «Personalizza». Puoi cambiare idea in qualsiasi momento dal link <button type="button" class="link-btn" data-cc-open>Impostazioni cookie</button> (anche in fondo a ogni pagina). Se ritiri il consenso, smettiamo di caricare Google Analytics e cancelliamo i suoi cookie da questo sito.</p>
+  <p>Puoi anche bloccare o cancellare i cookie dalle impostazioni del tuo browser.</p>
+
+  <h2>5. Hosting e modulo</h2>
+  <p>Il sito è ospitato su Vercel. Vercel non installa cookie nel tuo browser quando lo visiti, ma tratta dati tecnici della connessione (come l’indirizzo IP) per fornire la pagina e proteggerla. Il modulo di contatto non usa cookie. [DA COMPLETARE: confermare.] Maggiori dettagli nell’<a href={to('privacy')}>informativa sulla privacy</a>.</p>
+
+  <h2>6. Modifiche</h2>
+  <p>Se aggiungiamo nuovi cookie o finalità, aggiorneremo questa informativa e ti chiederemo di nuovo il consenso. Contatto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</Legal>

@@ -1,16 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { find } from '../src/lib/ask.ts';
-import { FAQ } from '../src/lib/faq.ts';
+import { faq } from '../src/lib/faq.ts';
+import { es } from '../src/i18n/es.ts';
+import { en } from '../src/i18n/en.ts';
+import { it } from '../src/i18n/it.ts';
 
-const answer = (q: string) => FAQ[find(q, FAQ)]?.q ?? null;
+const LISTS = { es: faq(es), en: faq(en), it: faq(it) };
+const answer = (lang: keyof typeof LISTS, q: string) => LISTS[lang][find(q, LISTS[lang], lang)]?.id ?? null;
 
-test('every written question finds itself', () => { for (const f of FAQ) assert.equal(answer(f.q), f.q); });
+test('every written question finds itself', () => { for (const lang of ['es', 'en', 'it'] as const) for (const f of LISTS[lang]) assert.equal(answer(lang, f.q), f.id, f.q); });
 test('other words for the same question', () => {
-  assert.equal(answer('cuánto cuesta'), '¿De verdad es gratis para siempre?');
-  assert.equal(answer('whatsapp'), '¿Y WhatsApp?');
-  assert.equal(answer('¿Se guarda el audio?'), '¿Qué pasa con las notas de voz?');
-  assert.equal(answer('está en italiano?'), '¿En qué idiomas está?');
-  assert.equal(answer('uso Inmovilla'), '¿Sustituye a mi CRM?');
+  const cases = {
+    es: { 'cuánto cuesta': 'free', whatsapp: 'whatsapp', '¿Se guarda el audio?': 'voice', 'está en italiano?': 'langs', 'uso Inmovilla': 'crm' },
+    en: { 'how much is it?': 'free', whatsapp: 'whatsapp', 'do you keep the audio?': 'voice', 'is it in Italian?': 'langs', 'I use Hubspot': 'crm' },
+    it: { 'quanto costa': 'free', whatsapp: 'whatsapp', 'si salva l’audio?': 'voice', 'c’è in inglese?': 'langs', 'uso Getrix': 'crm' },
+  };
+  for (const lang of ['es', 'en', 'it'] as const) for (const [q, id] of Object.entries(cases[lang])) assert.equal(answer(lang, q), id, q);
 });
-test('no answer is better than a wrong one', () => { assert.equal(answer('receta de paella'), null); assert.equal(answer(''), null); assert.equal(answer('¿?'), null); });
+test('no answer is better than a wrong one', () => {
+  for (const q of ['receta de paella', '', '¿?']) assert.equal(answer('es', q), null);
+  assert.equal(answer('en', 'paella recipe'), null); assert.equal(answer('it', 'ricetta della carbonara'), null);
+});

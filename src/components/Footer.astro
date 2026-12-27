@@ -1,30 +1,28 @@
 ---
 import Mark from './Mark.astro';
-import { GA_ID, LINKS, SITE, u } from '../lib/site';
+import Langs from './Langs.astro';
+import { here } from '../i18n';
+import type { PageId } from '../i18n/routes';
+import { GA_ID, LINKS, SITE } from '../lib/site';
+const { t, to } = here(Astro.url), c = t.chrome;
+const link = (p: PageId, name = t.pages[p].name) => ({ href: to(p), name });
+const columns = [
+  [link('product'), link('pricing'), link('faq'), link('security')],
+  [link('contact', c.talk), link('help'), { href: LINKS.android, name: c.android }, link('about')],
+  [link('notice'), link('privacy'), link('cookies'), link('terms')],
+];
 ---
 <footer class="foot">
   <div class="wrap foot-in">
     <p class="brand"><Mark /><span>{SITE.name}</span></p>
-    <nav aria-label="Pie de página">
-      <ul>
-        <li><a href={u('/producto/')}>Producto</a></li>
-        <li><a href={u('/precios/')}>Precios</a></li>
-        <li><a href={u('/faq/')}>Preguntas</a></li>
-        <li><a href={u('/seguridad/')}>Seguridad</a></li>
-      </ul>
-      <ul>
-        <li><a href={u('/demo/')}>Habla con nosotros</a></li>
-        <li><a href={u('/ayuda/')}>Ayuda</a></li>
-        <li><a href={LINKS.android}>App para Android</a></li>
-        <li><a href={u('/sobre-nosotros/')}>Sobre nosotros</a></li>
-      </ul>
-      <ul>
-        <li><a href={u('/legal/aviso-legal/')}>Aviso legal</a></li>
-        <li><a href={u('/legal/privacidad/')}>Privacidad</a></li>
-        <li><a href={u('/legal/cookies/')}>Cookies</a></li>
-        <li><a href={u('/legal/terminos/')}>Términos</a></li>
-        {GA_ID && <li><button type="button" class="link-btn" data-cc-open>Configurar cookies</button></li>}
-      </ul>
+    <nav aria-label={c.foot}>
+      {columns.map((col, i) => (
+        <ul>
+          {col.map((l) => <li><a href={l.href}>{l.name}</a></li>)}
+          {i === 2 && GA_ID && <li><button type="button" class="link-btn" data-cc-open>{c.cookies}</button></li>}
+        </ul>
+      ))}
+      <Langs />
     </nav>
     <p class="small">© {SITE.year} {SITE.company}. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
   </div>

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Town from '../components/Town.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import Say from '../components/Say.astro';
+import { here } from '../i18n';
+import { fill } from '../i18n/lang';
+import { LINKS } from '../lib/site';
+import { AI_PRICE } from '../lib/price';
+const { t, mail } = here(Astro.url), p = t.pricing;
+const MAX = 40;
+---
+<Base city="night">
+  <Town night />
+  <section class="view first bill-view" data-view="hero">
+    <div class="wrap">
+      <div><h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p></div>
+      <div class="meter" data-meter data-price={AI_PRICE}>
+        <p class="sum" aria-live="polite"><strong data-sum>{fill(t.money, { n: 0 })}</strong> {p.month}</p>
+        <p data-text>{p.live.none}</p>
+        <label for="ia">{p.slider}</label>
+        <input id="ia" type="range" min="0" max={MAX} value="0" aria-valuetext={fill(p.live.value, { n: 0, sum: 0 })} />
+      </div>
+    </div>
+  </section>
+
+  <section class="solid act free" data-top="on-light">
+    <div class="wrap">
+      <header><h2>{p.freeTitle}</h2><p class="lead">{p.freeLead}</p></header>
+      <ul class="zero">{p.free.map((x) => <li>{x}</li>)}</ul>
+      <a class="btn" href={LINKS.access}>{t.chrome.accessFree}</a>
+    </div>
+  </section>
+
+  <section class="solid act lamp" data-top="on-own">
+    <div class="wrap">
+      <header><h2>{p.aiTitle}</h2><p class="lead">{p.aiLead}</p></header>
+      <div class="pairs">
+        {p.pairs.map(([what, a, b]) => <section><h3>{what}</h3><p class="without"><span>{p.without}</span>{a}</p><p class="with"><span>{p.with}</span>{b}</p></section>)}
+      </div>
+      <p class="btn-row"><a class="btn" href={mail(t.mail.ai)}>{p.write}</a></p>
+      <p class="small">{p.small}</p>
+    </div>
+  </section>
+
+  <section class="solid questions" data-top="on-light">
+    <div class="wrap"><h2>{p.about}</h2><Faq topic="price" /></div>
+  </section>
+  <Cta title={p.end} />
+  <Say texts={{ ...p.live, money: t.money }} />
+  <script>
+    import { fill, say } from '../scripts/say';
+    import { DAWN, town } from '../scripts/town';
+    const dark = -0.03;
+    const scene = town({
+      hero: { wide: { eye: [-24, 25, 47], look: [6, 9, -22], fov: 0.68, hour: 21.6, lit: dark, shift: [0.3, 0] }, tall: { fov: 0.78, shift: [0, -0.04] } },
+      dawn: DAWN,
+    });
+    const t = say<Record<string, string>>();
+    const el = document.querySelector<HTMLElement>('[data-meter]')!, input = el.querySelector('input')!, price = Number(el.dataset.price);
+    const show = () => {
+      const n = Number(input.value);
+      el.querySelector('[data-sum]')!.textContent = fill(t.money, { n: n * price });
+      el.querySelector('[data-text]')!.textContent = fill(n === 0 ? t.none : n === 1 ? t.one : t.some, { n });
+      input.setAttribute('aria-valuetext', fill(t.value, { n, sum: n * price }));
+      scene.views.hero.wide.lit = dark + 0.95 * Math.pow(n / Number(input.max), 0.8);
+      scene.draw();
+    };
+    input.addEventListener('input', show); show();
+  </script>
+</Base>

@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Town from '../components/Town.astro';
+import Cta from '../components/Cta.astro';
+import { here } from '../i18n';
+const { t, rich } = here(Astro.url), s = t.security;
+// Nine example tasks in the town, and the lowest role that sees each.
+const TASKS: [string, 1 | 2 | 3][] = [['goya', 1], ['13,7,-13', 1], ['encargo', 2], ['oficina', 2], ['26,8,-39', 2], ['serrano', 3], ['hortaleza', 3], ['direccion', 3], ['-13,9,-52', 3]];
+---
+<Base city>
+  <Town>
+    {TASKS.map(([at, n], i) => <div class="pin task-pin" data-pin={at} data-in="hero" data-level={n} hidden={n > 1}><i></i><span>{s.tasks[i]}</span></div>)}
+  </Town>
+  <section class="view first" data-view="hero">
+    <div class="wrap">
+      <div><h1>{s.h1}</h1>
+      <p class="lead">{s.lead}</p></div>
+      <fieldset class="roles" data-roles>
+        <legend>{s.as}</legend>
+        <div>{s.roles.map(([r, d], i) => <label><input data-text={d} type="radio" name="rol" value={i + 1} checked={i === 0} /><span>{r}</span></label>)}</div>
+        <p aria-live="polite" data-role-text>{s.roles[0][1]}</p>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="solid act fading" data-top="on-light">
+    <div class="wrap">
+      <header><h2>{s.audio.h2}</h2><p class="lead">{s.audio.lead}</p></header>
+      <figure aria-label={s.audio.label}>
+        <div class="fade" aria-hidden="true">{Array.from({ length: 72 }, (_, i) => <i style={`--h:${(18 + 82 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37 + 1))).toFixed(0)}%;--o:${Math.max(0.05, 1 - i / 70).toFixed(2)}`}></i>)}</div>
+        <div class="days" aria-hidden="true">{s.audio.days.map((d) => <span>{d}</span>)}</div>
+        <p class="kept">{t.contact.live.quote.replace('{text}', t.home.say.examples[0][1])}</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="solid act ink" data-top="on-ink">
+    <div class="wrap">
+      <header><h2>{s.way.h2}</h2><p class="lead">{s.way.lead}</p></header>
+      <ol class="path">{s.way.items.map(([h, d]) => <li><h3>{h}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="solid act" data-top="on-light">
+    <div class="wrap halves">
+      {[s.also, s.lack].map((c) => <div><h2>{c.h2}</h2>{c.items.map(([h, d]) => <><h3>{h}</h3><p>{d}</p></>)}</div>)}
+      <p class="muted" set:html={rich(s.more)} />
+    </div>
+  </section>
+  <Cta />
+  <script>
+    import { DAWN, town, type View } from '../scripts/town';
+    const SEEN: View[] = [
+      { wide: { eye: [0, 26, 22], look: [17, 5, -13], fov: 0.6, hour: 13, shift: [0.26, 0] }, tall: { eye: [12, 38, 34], look: [19, 4, -14], fov: 0.62, shift: [0, -0.3] } },
+      { wide: { eye: [-12, 40, 36], look: [8, 3, -16], fov: 0.62, hour: 13.4, shift: [0.4, -0.04] }, tall: { eye: [-43.7, 17.7, 7.3], look: [0, 2, -11.2], fov: 0.85, shift: [0, -0.45] } },
+      { wide: { eye: [-24, 62, 62], look: [0, 2, -18], fov: 0.72, hour: 14, shift: [0.42, -0.02] }, tall: { eye: [-99.2, 32.5, 83.6], look: [-28.5, 0, 8], fov: 0.85, shift: [0, -0.45] } },
+    ];
+    const scene = town({ hero: SEEN[0], dawn: DAWN });
+    const box = document.querySelector<HTMLElement>('[data-roles]')!, text = box.querySelector('[data-role-text]')!;
+    const pins = [...document.querySelectorAll<HTMLElement>('[data-level]')];
+    const show = () => {
+      const role = box.querySelector<HTMLInputElement>(':checked')!, n = Number(role.value);
+      text.textContent = role.dataset.text!;
+      pins.forEach((p) => { p.hidden = Number(p.dataset.level) > n; });
+      scene.views.hero = SEEN[n - 1]; scene.draw();
+    };
+    box.addEventListener('change', show); show();
+  </script>
+</Base>

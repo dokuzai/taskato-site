@@ -4,23 +4,25 @@
 // The choice is kept in localStorage (strictly necessary, exempt from consent) and asked again after 12 months
 // or when CONSENT_VERSION changes (bump it whenever the cookie policy adds new purposes).
 // Rendered only when PUBLIC_GA_ID is set: without it the site sets no cookies and shows no banner.
-import { GA_ID, u } from '../lib/site';
+import { here } from '../i18n';
+import { GA_ID } from '../lib/site';
+const { t, rich } = here(Astro.url), c = t.cookies;
 const CONSENT_VERSION = 1;
 ---
 {GA_ID && (
   <>
     <div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-t" hidden>
       <h2 id="cc-t">Cookies</h2>
-      <p>Usamos cookies de analítica (Google Analytics) para saber cuántas personas visitan la web y qué páginas les interesan. Solo se activan si las aceptas. Más información en la <a href={u('/legal/cookies/')}>política de cookies</a>.</p>
+      <p set:html={rich(c.text)} />
       <div class="cc-opts" id="cc-opts" hidden>
-        <label><input type="checkbox" checked disabled /> <span><strong>Técnicas</strong> (siempre activas): recuerdan tu elección sobre cookies.</span></label>
-        <label><input type="checkbox" id="cc-a" /> <span><strong>Analítica</strong>: Google Analytics 4, estadísticas de uso anónimas y agregadas.</span></label>
+        <label><input type="checkbox" checked disabled /> <span set:html={c.technical} /></label>
+        <label><input type="checkbox" id="cc-a" /> <span set:html={c.analytics} /></label>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn btn-ghost" data-cc="reject">Rechazar</button>
-        <button type="button" class="btn btn-ghost" data-cc="config" aria-expanded="false" aria-controls="cc-opts">Configurar</button>
-        <button type="button" class="btn btn-ghost" data-cc="save" hidden>Guardar selección</button>
-        <button type="button" class="btn btn-primary" data-cc="accept">Aceptar</button>
+        <button type="button" class="btn btn-ghost" data-cc="reject">{c.reject}</button>
+        <button type="button" class="btn btn-ghost" data-cc="config" aria-expanded="false" aria-controls="cc-opts">{c.set}</button>
+        <button type="button" class="btn btn-ghost" data-cc="save" hidden>{c.save}</button>
+        <button type="button" class="btn btn-primary" data-cc="accept">{c.accept}</button>
       </div>
     </div>
     <script is:inline define:vars={{ GA_ID, CONSENT_VERSION }}>

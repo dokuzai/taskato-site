@@ -1,0 +1,26 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const APP = 'Taskato';
+const subject = encodeURIComponent(`Eliminar mi cuenta de ${APP}`);
+const { to } = here(Astro.url);
+---
+<Legal draft={false} title={`Eliminar tu cuenta de ${APP}`} lead={`${APP} es una app de ${SITE.company}. Puedes pedir que eliminemos tu cuenta en cualquier momento.`}>
+  <h2>Cómo pedirlo</h2>
+  <ol>
+    <li><strong>En la app</strong> (iPhone o Android): <strong>Ajustes → Eliminar mi cuenta</strong> y confirma.</li>
+    <li><strong>En la web</strong>: entra, ve a <strong>Ajustes → Tu cuenta</strong>, marca la casilla y pulsa «Solicitar la eliminación».</li>
+    <li><strong>Por correo</strong>: escribe a <a href={`mailto:${SITE.email}?subject=${subject}`}>{SITE.email}</a> desde el correo con el que entras en {APP}.</li>
+  </ol>
+  <p>La eliminamos en un <strong>plazo máximo de 30 días</strong> y te lo confirmamos por correo.</p>
+  <h2>Qué se borra</h2>
+  <ul>
+    <li>Tu perfil: correo, nombre y pertenencia a la agencia.</li>
+    <li>Tus notas de voz (audio y transcripción) que aún se conserven.</li>
+    <li>La conexión con Telegram.</li>
+  </ul>
+  <h2>Qué se conserva</h2>
+  <p>Las tareas que tu agencia te asignó o que tú creaste siguen en el historial de la agencia, <strong>sin tu nombre</strong>, porque son registros de trabajo de la empresa. Si quieres que también se borren, pídeselo a tu agencia o escríbenos y se lo trasladamos.</p>
+  <p class="small muted">Más información en la <a href={to('app')}>política de privacidad de la app</a>.</p>
+</Legal>

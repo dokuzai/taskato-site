@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal draft={false} title="Eliminare il tuo account Taskato" lead={`Taskato è un’app di ${SITE.company}. Puoi chiederci di eliminare il tuo account in qualsiasi momento.`}>
+  <h2>Come chiederlo</h2>
+  <ol>
+    <li><strong>Nell’app</strong> (iPhone o Android): <strong>Opzioni → Elimina il mio account</strong> e conferma.</li>
+    <li><strong>Sul web</strong>: accedi, vai in <strong>Opzioni → Il tuo account</strong>, spunta la casella e premi «Richiedi l’eliminazione».</li>
+    <li><strong>Per email</strong>: scrivi a <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Eliminare il mio account Taskato')}`}>{SITE.email}</a> dall’indirizzo con cui entri in Taskato.</li>
+  </ol>
+  <p>Lo eliminiamo entro un <strong>massimo di 30 giorni</strong> e te lo confermiamo per email.</p>
+  <h2>Cosa si cancella</h2>
+  <ul>
+    <li>Il tuo profilo: email, nome e appartenenza all’agenzia.</li>
+    <li>Le tue note vocali (audio e trascrizione) ancora conservate.</li>
+    <li>Il collegamento con Telegram.</li>
+  </ul>
+  <h2>Cosa si conserva</h2>
+  <p>Le attività che la tua agenzia ti ha affidato o che hai creato restano nella cronologia dell’agenzia, <strong>senza il tuo nome</strong>, perché sono registri di lavoro dell’azienda. Se vuoi che si cancellino anche quelle, chiedilo alla tua agenzia, oppure scrivici e glielo riferiamo.</p>
+  <p class="small muted">Maggiori informazioni nell’<a href={to('app')}>informativa sulla privacy dell’app</a>.</p>
+</Legal>

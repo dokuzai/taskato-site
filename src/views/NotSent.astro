@@ -1,0 +1,12 @@
+---
+// Shown only to visitors without JavaScript when the form could not be processed.
+import Base from '../layouts/Base.astro';
+import Full from '../components/Full.astro';
+import { here } from '../i18n';
+const { t, to, mail } = here(Astro.url), n = t.error;
+---
+<Base city>
+  <Full title={n.title} lead={n.lead}>
+    <a class="btn" href={to('contact')}>{n.back}</a><a class="btn btn-quiet" href={mail(undefined, t.mail.body)}>{n.write}</a>
+  </Full>
+</Base>

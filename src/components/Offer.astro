@@ -1,0 +1,26 @@
+---
+// Arriving from outside with a browser in another of our languages: one line offers this page in it.
+// Nobody is moved without asking, so search engines and shared links always get the page they asked for. Nothing is stored.
+import { DICT, here } from '../i18n';
+import { LANGS } from '../i18n/lang';
+import { ROUTES } from '../i18n/routes';
+import { u } from '../lib/site';
+const { id, lang } = here(Astro.url);
+---
+{LANGS.filter((l) => l !== lang).map((l) => (
+  <aside class="offer" lang={l} data-offer={l} aria-label={DICT[l].chrome.language} hidden>
+    <a href={u(ROUTES[id][l])} hreflang={l}>{DICT[l].chrome.offer}</a>
+    <button type="button" aria-label={DICT[l].chrome.close}></button>
+  </aside>
+))}
+<script is:inline>
+  (function () {
+    if (document.referrer && new URL(document.referrer).host === location.host) return;
+    var offers = [].slice.call(document.querySelectorAll('[data-offer]')), here = document.documentElement.lang;
+    (navigator.languages || [navigator.language]).some(function (tag) {
+      var l = tag.slice(0, 2).toLowerCase(), box = offers.filter(function (o) { return o.dataset.offer === l; })[0];
+      if (box) { box.hidden = false; box.querySelector('button').addEventListener('click', function () { box.remove(); }); }
+      return box || l === here;
+    });
+  })();
+</script>

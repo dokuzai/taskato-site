@@ -4,9 +4,12 @@ import { City, blend, mistAt, onRoute, type Shot } from '../lib/city/engine';
 import { at, type Place } from '../lib/city/town';
 import { clamp, smooth, type V3 } from '../lib/city/math';
 import { read, type Reading } from '../lib/dictation';
+import { fill, lang, say as texts } from './say';
 import { calm, header, run, steady } from './stage';
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector(s) as T;
+
+const t = texts<Record<'say' | 'check' | 'sent' | 'noWho' | 'noWhen' | 'noPlace' | 'done' | 'mic' | 'micOn' | 'micOff', string>>();
 
 const SHOTS: Shot[] = [
   { eye: [-10, 20, 52], look: [4, 14.5, -16], fov: 0.68, hour: 9 },
@@ -164,15 +167,15 @@ function to(next: typeof step) {
   step = next;
   form.dataset.step = next;
   heard.hidden = next === 'say';
-  go.textContent = { say: 'Crear la tarea', check: 'Confirmar y enviar', sent: 'Encargar otra cosa' }[next];
+  go.textContent = t[next];
   if (next === 'say') { status.textContent = ''; ask.hidden = true; go.disabled = false; }
 }
 
 function understand() {
   form.classList.remove('talking');
-  order = read(text.value);
+  order = read(text.value, lang);
   const f = order as unknown as Record<string, string>;
-  const empty: Record<string, string> = { who: 'Falta elegir', when: 'Sin fecha', place: 'Sin dirección' };
+  const empty: Record<string, string> = { who: t.noWho, when: t.noWhen, place: t.noPlace };
   form.querySelectorAll<HTMLElement>('[data-f]').forEach((el) => { const k = el.dataset.f!; el.textContent = f[k] || empty[k] || ''; el.classList.toggle('none', !f[k]); });
   to('check');
   ask.hidden = !!order.who; go.disabled = !order.who;
@@ -204,7 +207,7 @@ function send() {
   sent = calm ? 1 : performance.now();
   go.disabled = true;
   if (innerWidth <= 820) form.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' });
-  later(calm ? 0 : 1100, () => { status.textContent = `${who} ya tiene la tarea. Es una prueba: aquí no se envía nada.`; go.disabled = false; document.dispatchEvent(new Event('taskato:draw')); });
+  later(calm ? 0 : 1100, () => { status.textContent = fill(t.done, { who }); go.disabled = false; document.dispatchEvent(new Event('taskato:draw')); });
 }
 
 form.addEventListener('submit', (e) => {
@@ -237,9 +240,9 @@ micBtn.addEventListener('click', async () => {
     ac.createMediaStreamSource(stream).connect(meter);
     stop(); sway = 1;
     level = () => { meter.getFloatTimeDomainData(data); let s = 0; for (const v of data) s += v * v; return clamp(Math.sqrt(s / data.length) * 7); };
-    mic = { stop() { stream.getTracks().forEach((t) => t.stop()); void ac.close(); mic = null; level = () => 0; micBtn.setAttribute('aria-pressed', 'false'); micBtn.textContent = 'Mueve la ciudad con tu voz'; } };
-    micBtn.setAttribute('aria-pressed', 'true'); micBtn.textContent = 'Habla: la ciudad te oye. No se graba. Parar';
-  } catch { micBtn.textContent = 'El micrófono no está disponible en este navegador'; micBtn.disabled = true; }
+    mic = { stop() { stream.getTracks().forEach((t) => t.stop()); void ac.close(); mic = null; level = () => 0; micBtn.setAttribute('aria-pressed', 'false'); micBtn.textContent = t.mic; } };
+    micBtn.setAttribute('aria-pressed', 'true'); micBtn.textContent = t.micOn;
+  } catch { micBtn.textContent = t.micOff; micBtn.disabled = true; }
 });
 
 // The page opens with the example already said: it is understood once, while the town and the sentence stay still.

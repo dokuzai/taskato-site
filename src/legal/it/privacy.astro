@@ -1,0 +1,64 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal title="Informativa sulla privacy" lead="Come trattiamo i dati personali che ci fornisci attraverso questo sito, che tu sia in Italia, in un altro paese dell’UE o altrove.">
+  <p><em>Ultimo aggiornamento: [DA COMPLETARE: data].</em></p>
+
+  <h2>1. Titolare del trattamento</h2>
+  <p>{SITE.company}, [DA COMPLETARE: indirizzo e numero di registro]. Contatto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{SITE.company} ha sede fuori dall’Unione Europea e offre i suoi servizi a persone nell’UE, quindi le si applica il Regolamento generale sulla protezione dei dati (GDPR). [DA COMPLETARE: nominare e indicare un rappresentante nell’UE (art. 27 GDPR) e, se necessario, un responsabile della protezione dei dati.]</p>
+
+  <h2>2. Quali dati trattiamo e perché</h2>
+  <ul>
+    <li><strong>Modulo di contatto:</strong> nome, email, azienda, paese, dimensione del team, livelli gerarchici, CRM, canale preferito, lingua della pagina e quello che scrivi nel messaggio. Finalità: rispondere alla tua richiesta, inviarti una conferma automatica e, se ce lo chiedi, offrirti una dimostrazione o una prova.</li>
+    <li><strong>Novità per email (facoltativo):</strong> se spunti la casella, salviamo il tuo nome e la tua email nella nostra lista di contatti per mandarti novità su Taskato. Puoi cancellarti in qualsiasi momento.</li>
+    <li><strong>Email che ci mandi</strong> direttamente: i dati che includi, per risponderti.</li>
+    <li><strong>Analisi (solo con il tuo consenso):</strong> dati di navigazione pseudonimi tramite Google Analytics 4. Dettagli nell’<a href={to('cookies')}>informativa sui cookie</a>.</li>
+    <li><strong>Dati tecnici:</strong> il fornitore di hosting tratta dati di connessione, come l’indirizzo IP, per fornire il sito e proteggerlo dagli abusi (per esempio, limitando gli invii ripetuti del modulo).</li>
+  </ul>
+
+  <h2>3. Base giuridica</h2>
+  <ul>
+    <li>Rispondere alla tua richiesta: misure precontrattuali su tua richiesta e il tuo consenso all’invio del modulo (art. 6.1.b e 6.1.a GDPR).</li>
+    <li>Novità per email: il tuo consenso, che dai spuntando la casella e puoi ritirare quando vuoi (art. 6.1.a).</li>
+    <li>Analisi: il tuo consenso ai cookie analitici (art. 6.1.a GDPR e norme nazionali sui cookie).</li>
+    <li>Sicurezza del sito: il nostro legittimo interesse a evitare abusi (art. 6.1.f).</li>
+  </ul>
+  <p>[DA COMPLETARE: rivedere con un legale.]</p>
+
+  <h2>4. Conservazione</h2>
+  <p>Messaggi di contatto: finché dura la conversazione e, al massimo, [DA COMPLETARE: periodo, es. 24 mesi] dall’ultimo contatto. Novità per email: finché non ti cancelli. Analisi: secondo l’<a href={to('cookies')}>informativa sui cookie</a>. [DA COMPLETARE: confermare i periodi.]</p>
+
+  <h2>5. Fornitori (responsabili del trattamento)</h2>
+  <div class="tbl-wrap" tabindex="0">
+    <table>
+      <thead><tr><th>Fornitore</th><th>Servizio</th><th>Luogo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Vercel Inc.</strong></td><td>Hosting del sito e del modulo</td><td>USA (rete globale)</td></tr>
+        <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Invio delle email del modulo e lista dei contatti</td><td>USA</td></tr>
+        <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, solo con il consenso</td><td>UE e USA</td></tr>
+        <tr><td>[DA COMPLETARE: fornitore della casella {SITE.email}]</td><td>Posta elettronica</td><td>[DA COMPLETARE]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Non vendiamo i tuoi dati né li cediamo a terzi per la loro pubblicità. [DA COMPLETARE: confermare la ragione sociale di ogni fornitore e firmare i loro accordi sul trattamento dei dati (DPA).]</p>
+
+  <h2>6. Trasferimenti internazionali</h2>
+  <p>Sia {SITE.company} sia diversi fornitori si trovano fuori dall’UE, quindi i tuoi dati possono essere trattati negli Emirati Arabi Uniti e negli Stati Uniti. Per i trasferimenti dall’UE ci basiamo sulle garanzie del GDPR: il Data Privacy Framework UE-USA quando il fornitore è certificato e, negli altri casi, le clausole contrattuali tipo della Commissione europea. [DA COMPLETARE: verificare la certificazione di ogni fornitore e la garanzia applicabile a {SITE.company} negli EAU.]</p>
+
+  <h2>7. I tuoi diritti</h2>
+  <p>Puoi chiedere l’accesso, la rettifica, la cancellazione, l’opposizione, la limitazione e la portabilità dei tuoi dati, e ritirare il consenso in qualsiasi momento, scrivendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Ti risponderemo entro il termine previsto dalla legge applicabile (nell’UE, un mese).</p>
+  <p>Se non sei soddisfatto, puoi presentare reclamo all’autorità di protezione dei dati del tuo paese, per esempio:</p>
+  <ul>
+    <li><strong>Italia:</strong> Garante per la protezione dei dati personali.</li>
+    <li><strong>Spagna:</strong> Agencia Española de Protección de Datos (AEPD).</li>
+    <li><strong>Svizzera, Regno Unito, America Latina e altri paesi:</strong> l’autorità di protezione dei dati corrispondente.</li>
+  </ul>
+  <p>[DA COMPLETARE: rivedere con un legale gli obblighi specifici di ogni paese in cui si raccolgono contatti (informativa, registrazione delle banche dati, trasferimenti).]</p>
+
+  <h2>8. Il prodotto</h2>
+  <p>Il trattamento dei dati delle reti clienti e dei loro clienti finali in «{SITE.name}» è descritto in un’informativa specifica, la <a href={to('app')}>privacy dell’app</a>, ed è regolato da un accordo sul trattamento dei dati. Questa informativa non riguarda quel servizio.</p>
+</Legal>

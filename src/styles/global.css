@@ -119,6 +119,8 @@ strong{font-weight:600}
 .hero{min-height:100svh;padding:clamp(92px,13vh,140px) var(--pad) clamp(20px,4vh,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);gap:32px;align-items:end;align-content:space-between;max-width:1560px;margin-inline:auto;position:relative}
 .hero-text{align-self:start}
 .hero h1{font-size:clamp(4rem,min(11.4vw,23vh),12.5rem);line-height:.84;letter-spacing:-.055em;margin-left:-.05em}
+/* the accent of È needs room */
+:lang(it) .hero h1{line-height:.96}
 .hero .lead{margin:clamp(18px,3vh,32px) 0 0;max-width:27em}
 .say{grid-column:2;grid-row:1/3;background:#fff;color:var(--ink);--fg:var(--ink);border-radius:28px;padding:22px;box-shadow:0 2px 4px rgb(15 27 61/.06),0 40px 70px -30px rgb(15 27 61/.45);display:grid}
 .say{scroll-margin-bottom:20px}
@@ -564,4 +566,29 @@ code{font-size:.95em;background:var(--haze);border-radius:6px;padding:.1em .35em
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* languages */
+.langs{list-style:none;margin:0;padding:0}
+.langs a{color:inherit;text-decoration:none}
+.top nav .langs{display:none}
+.lang-menu{position:relative}
+.lang-menu summary{display:flex;align-items:center;gap:.5em;min-height:44px;cursor:pointer;list-style:none}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-menu summary::after{content:"";width:.42em;height:.42em;margin-top:-.25em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lang-menu .langs{position:absolute;right:-14px;top:100%;padding:8px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 24px 50px -18px rgb(15 27 61/.5)}
+.lang-menu .langs a{display:block;padding:.5em 1.1em;border-radius:14px}
+.lang-menu .langs a:hover{background:var(--haze)}
+.langs [aria-current]{font-weight:600}
+.lang-menu [aria-current]{color:var(--blue)}
+.offer{position:absolute;z-index:15;right:max(var(--pad),calc(50vw - 780px + var(--pad)));top:80px;display:flex;align-items:center;border-radius:99px;background:var(--ink);color:#fff;font-size:1rem;animation:rise .5s var(--ease) 1.2s backwards}
+.offer a{padding:.6em 0 .6em 1.25em;color:#fff;font-weight:500;white-space:nowrap}
+.offer button{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.offer button::before,.offer button::after{content:"";position:absolute;left:15px;top:21px;width:13px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+.offer button::after{transform:rotate(-45deg)}
+.offer :focus-visible{outline-color:#9CC7FF}
+@media (max-width:760px){
+  .lang-menu{display:none}
+  .offer{top:70px}
+  .top nav .langs{display:flex;gap:22px;margin-top:14px;font-size:1.125rem;font-weight:500;letter-spacing:0}
 }

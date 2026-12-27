@@ -1,0 +1,23 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal title="Términos y condiciones" lead="Condiciones de uso de este sitio web y marco previsto del servicio.">
+  <p><em>Última actualización: [PENDIENTE: fecha].</em></p>
+  <h2>1. Aceptación</h2>
+  <p>Al usar este sitio aceptas estos términos. Si no estás de acuerdo, no lo utilices.</p>
+  <h2>2. Uso del sitio</h2>
+  <p>El sitio ofrece información sobre «{SITE.name}», un producto de {SITE.company}. No es una oferta contractual ni una promesa de disponibilidad, funciones, plazos o precios.</p>
+  <h2>3. Solicitudes y demostraciones</h2>
+  <p>Pedir acceso, escribirnos o solicitar una demostración no crea ninguna obligación de compra ni de prestación del servicio por nuestra parte.</p>
+  <h2>4. Precios</h2>
+  <p>Taskato es gratuito. Las funciones de inteligencia artificial cuestan 20 € al mes por persona, sin incluir los impuestos aplicables, y hoy no se pueden contratar en línea. [PENDIENTE: revisar.]</p>
+  <h2>5. Condiciones del servicio</h2>
+  <p>El servicio se regirá por unos términos específicos, que incluirán, como mínimo: descripción del servicio y niveles de soporte, facturación y cancelación, uso aceptable, propiedad de los datos, subencargados, limitación de responsabilidad, legislación aplicable y resolución de conflictos. [PENDIENTE: redactar con asesoría jurídica.]</p>
+  <h2>6. Propiedad intelectual</h2>
+  <p>Ver el <a href={to('notice')}>aviso legal</a>.</p>
+  <h2>7. Contacto</h2>
+  <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+</Legal>

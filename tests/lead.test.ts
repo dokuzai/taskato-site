@@ -1,12 +1,12 @@
 // Unit tests for the demo / waitlist form logic. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseLead, notifyEmail, confirmEmail, esc, MIN_FILL_SECONDS } from '../src/lib/lead.ts';
+import { countries, COUNTRIES, parseLead, notifyEmail, confirmEmail, esc, MIN_FILL_SECONDS } from '../src/lib/lead.ts';
 
 const NOW = 1_800_000_000_000;
 const valid = {
-  name: '  Ana   García ', email: 'Ana@Example.COM', company: 'Red Sol', country: 'México',
-  teamSize: '11–30', levels: '3', crm: 'EasyBroker', channel: 'WhatsApp', message: 'Hola',
+  name: '  Ana   García ', email: 'Ana@Example.COM', company: 'Red Sol', country: 'MX',
+  teamSize: '11–30', levels: 'l3', crm: 'EasyBroker', channel: 'WhatsApp', message: 'Hola',
   privacy: 'on', waitlist: 'on', website: '', ts: String(NOW - 10_000),
 };
 
@@ -32,6 +32,24 @@ test('requires name, valid email, known country and privacy consent', () => {
 test('rejects values outside the select lists', () => {
   const r = parseLead({ ...valid, teamSize: '9999', channel: 'Fax' }, NOW);
   assert.ok(!r.ok && r.errors.teamSize && r.errors.channel);
+});
+
+test('answers in the language of the page; the team always reads Spanish', () => {
+  const r = parseLead({ ...valid, lang: 'it', name: '' }, NOW);
+  assert.ok(!r.ok && r.errors.name === 'Scrivi il tuo nome.');
+  const ok = parseLead({ ...valid, lang: 'en', teamSize: '100+' }, NOW);
+  assert.ok(ok.ok);
+  assert.match(confirmEmail(ok.lead, 'Taskato', 'x@y.z').text, /^Hello Ana,/);
+  assert.match(notifyEmail(ok.lead, 'Taskato').text, /País: México\nTamaño del equipo: Más de 100[\s\S]*Idioma: English/);
+  assert.equal((parseLead({ ...valid, lang: 'xx' }, NOW) as { lead: { lang: string } }).lead.lang, 'es');
+});
+
+test('every language offers the same countries, its own first', () => {
+  for (const [lang, first] of [['es', 'España'], ['en', 'United Kingdom'], ['it', 'Italia']] as const) {
+    const list = countries(lang);
+    assert.equal(list[0][1], first);
+    assert.deepEqual(list.map((c) => c[0]).sort(), [...COUNTRIES].sort());
+  }
 });
 
 test('flags bots: honeypot filled', () => {

@@ -1,0 +1,30 @@
+---
+// Every page in every language. The addresses are in src/i18n/routes.ts, the words in src/i18n, the pages in src/views and src/legal.
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import About from '../views/About.astro';
+import Contact from '../views/Contact.astro';
+import Help from '../views/Help.astro';
+import Home from '../views/Home.astro';
+import NotFound from '../views/NotFound.astro';
+import NotSent from '../views/NotSent.astro';
+import Pricing from '../views/Pricing.astro';
+import Product from '../views/Product.astro';
+import Questions from '../views/Questions.astro';
+import Security from '../views/Security.astro';
+import Thanks from '../views/Thanks.astro';
+import { LANGS } from '../i18n/lang';
+import { PAGE_IDS, pageAt, ROUTES, type PageId } from '../i18n/routes';
+
+export const getStaticPaths = () =>
+  PAGE_IDS.flatMap((id) => LANGS.map((lang) => ({ id, lang })))
+    .filter(({ id, lang }) => id !== 'notfound' || lang !== 'es') // that one is 404.astro
+    .map(({ id, lang }) => ({ params: { path: ROUTES[id][lang].slice(1, -1) || undefined }, props: { id, lang } }));
+
+const VIEWS: Partial<Record<PageId, AstroComponentFactory>> = {
+  home: Home, product: Product, pricing: Pricing, faq: Questions, security: Security, contact: Contact, about: About, help: Help, thanks: Thanks, error: NotSent, notfound: NotFound,
+};
+const TEXTS = import.meta.glob<{ default: AstroComponentFactory }>('../legal/*/*.astro', { eager: true });
+const { id, lang } = Astro.props as ReturnType<typeof pageAt>;
+const View = VIEWS[id] ?? TEXTS[`../legal/${lang}/${id}.astro`].default;
+---
+<View />

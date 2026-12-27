@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Town from '../components/Town.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import Say from '../components/Say.astro';
+import { here } from '../i18n';
+import { faq, TOPICS, type FaqId } from '../lib/faq';
+const { t, rich } = here(Astro.url), q = t.faq, FAQ = faq(t);
+const ld = { '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+// Questions asked from the roofs. `wide` ones only where there is room.
+const ROOFS: [string, FaqId, boolean?][] = [['encargo', 'whatsapp'], ['goya', 'crm'], ['13,8,0', 'wrong', true], ['0,2,0', 'start', true], ['direccion', 'who']];
+---
+<Base jsonld={[ld]} city>
+  <Town>
+    {ROOFS.map(([at, id, wide]) => <button type="button" class:list={['pin', 'bubble', wide && 'wide-only']} data-pin={at} data-in="hero" data-q={id}><span>{q.items[id].q}</span></button>)}
+  </Town>
+  <section class="view first" data-view="hero">
+    <div class="wrap">
+      <div><h1>{q.h1}</h1>
+      <p class="lead">{q.lead}</p></div>
+      <form class="ask-box" data-ask-box role="search">
+        <label class="sr" for="duda">{q.label}</label>
+        <input id="duda" type="search" placeholder={q.placeholder} autocomplete="off" enterkeyhint="search" maxlength="120" />
+        <button class="btn" type="submit">{q.ask}</button>
+        <div class="answer" data-answer aria-live="polite" hidden><h2></h2><p></p></div>
+      </form>
+    </div>
+  </section>
+  <section class="solid act" data-top="on-light">
+    <div class="wrap">
+      <h2>{q.all}</h2>
+      <div class="topics">{TOPICS.map((x) => <section><h3>{q.topics[x]}</h3><Faq topic={x} /></section>)}</div>
+      <p set:html={rich(q.missing)} />
+    </div>
+  </section>
+  <Cta />
+  <Say texts={{ list: FAQ, none: q.none, noneText: rich(q.noneText) }} />
+  <script>
+    import { DAWN, town } from '../scripts/town';
+    import { find, type Entry } from '../lib/ask';
+    import { lang, say } from '../scripts/say';
+    const { list, none, noneText } = say<{ list: (Entry & { id: string })[]; none: string; noneText: string }>();
+    town({
+      hero: { wide: { eye: [-20, 27, 46], look: [4, 7, -16], fov: 0.66, hour: 17.4, shift: [0.2, 0.02] }, tall: { eye: [-41.4, 36.2, 35.7], look: [5.8, 6, -15.4], fov: 0.85, shift: [0, -0.45] } },
+      dawn: DAWN,
+    });
+    const box = document.querySelector<HTMLFormElement>('[data-ask-box]')!, input = box.querySelector('input')!, out = box.querySelector<HTMLElement>('[data-answer]')!;
+    const roofs = [...document.querySelectorAll<HTMLButtonElement>('[data-q]')];
+    const answer = (i: number) => {
+      const f = list[i];
+      out.querySelector('h2')!.textContent = f ? f.q : none;
+      const p = out.querySelector('p')!;
+      if (f) p.textContent = f.a;
+      else p.innerHTML = noneText; // our own text, with its link
+      out.hidden = false;
+      roofs.forEach((r) => r.setAttribute('aria-pressed', String(!!f && r.dataset.q === f.id)));
+    };
+    box.addEventListener('submit', (e) => { e.preventDefault(); if (input.value.trim()) answer(find(input.value, list, lang)); else input.focus(); });
+    roofs.forEach((r) => r.addEventListener('click', () => { const i = list.findIndex((f) => f.id === r.dataset.q); input.value = list[i].q; answer(i); }));
+  </script>
+</Base>

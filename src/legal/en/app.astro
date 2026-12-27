@@ -1,0 +1,68 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal title="Privacy of the Taskato app" lead="What data the Taskato apps for iPhone and Android, the web service and the Telegram bot use, what for and with whom.">
+  <p><em>Last updated: 9 December 2026.</em></p>
+
+  <h2>1. Who is who</h2>
+  <p>Taskato is a service for real estate teams: a manager gives tasks (also by dictating them) and each agent accepts, rejects or closes them. It is provided by {SITE.company}, [PENDING: address and registration number], contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <ul>
+    <li><strong>Your agency</strong> (the company that invited you) decides which tasks are recorded and who sees them: it is the <strong>controller</strong> of that data.</li>
+    <li><strong>{SITE.company}</strong> processes the data on behalf of your agency, under a data processing agreement: it is the <strong>processor</strong>. For the account data we need to provide access and security, we act [PENDING: confirm with legal counsel whether as controller or processor].</li>
+  </ul>
+  <p>You can only sign in with an invitation from a client agency. The app also has a <strong>demo mode</strong> with invented data that works without an account: in that mode nothing leaves the phone.</p>
+
+  <h2>2. What data we process</h2>
+  <div class="tbl-wrap" tabindex="0">
+    <table>
+      <thead><tr><th>Data</th><th>What for</th><th>How long</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Account:</strong> work email, name, agency, office and role</td><td>Giving you access with a code by email and showing you what concerns you</td><td>For as long as your agency keeps you in the service, or until you ask to delete the account</td></tr>
+        <tr><td><strong>Tasks:</strong> title, type, date, notes, reason for rejecting, result and history of changes</td><td>Running the service</td><td>For as long as your agency is a client; then, as set in the contract with it</td></tr>
+        <tr><td><strong>Voice notes</strong> (managers only): the audio you record and its transcript</td><td>Turning what you dictate into a proposed task that you check and confirm</td><td>Audio: 30 days, then deleted automatically. Transcript: with the task</td></tr>
+        <tr><td><strong>Telegram</strong> (if you connect it): chat identifier and username</td><td>Sending you notifications and receiving your answers with buttons or voice notes</td><td>Until you disconnect it in Settings</td></tr>
+        <tr><td><strong>Technical data:</strong> IP address, type of device, error logs</td><td>Security and fixing faults</td><td>[PENDING: log retention, e.g. 30 days]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The app uses the <strong>microphone</strong> only while you press the record button. It does not access your contacts, photos or location. Your session is stored encrypted on the phone itself (Keychain on iPhone, the app’s private storage on Android).</p>
+  <p>There is <strong>no</strong> advertising, <strong>no</strong> tracking across apps or websites and <strong>no</strong> third-party analytics in the apps, and we do <strong>not</strong> sell data. We do <strong>not</strong> use your voice notes or tasks to train artificial intelligence models: Anthropic does not train on the data it receives through its API, neither does Google on its paid API (the one we use), and on Deepgram we have turned off model improvement with our audio. [PENDING: confirm the terms of ElevenLabs if it is the chosen provider.]</p>
+
+  <h2>3. Artificial intelligence</h2>
+  <p>When a manager dictates a task, the audio is transcribed with a speech-to-text service and the transcript is sent to a language model (Claude by Anthropic or Gemini by Google, whichever your agency chooses) that proposes the task (who, what, when). <strong>Nothing reaches an agent until the manager checks and confirms the proposal.</strong> The audio is never sent to the language model, only the text.</p>
+
+  <h2>4. Providers (sub-processors)</h2>
+  <div class="tbl-wrap" tabindex="0">
+    <table>
+      <thead><tr><th>Provider</th><th>Service</th><th>Location</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Supabase</strong></td><td>Database, sign-in and audio storage</td><td>EU (Frankfurt)</td></tr>
+        <tr><td><strong>Vercel</strong></td><td>Servers of the app and the website</td><td>EU (Frankfurt) for the service; global network for the website</td></tr>
+        <tr><td><strong>Anthropic</strong> (Claude) or <strong>Google</strong> (Gemini), whichever your agency chooses</td><td>Proposing the task from the transcript</td><td>US</td></tr>
+        <tr><td><strong>Deepgram</strong> or <strong>ElevenLabs</strong> [PENDING: state which one]</td><td>Transcribing the audio</td><td>US [or EU, depending on the plan]</td></tr>
+        <tr><td><strong>Resend</strong></td><td>Emails with the access code</td><td>US</td></tr>
+        <tr><td><strong>Telegram</strong></td><td>Only if you connect your account: the bot’s messages</td><td>According to Telegram’s policy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>For transfers outside the European Economic Area we rely on the EU-US Data Privacy Framework when the provider is certified and, if not, on standard contractual clauses. [PENDING: verify each provider’s safeguard and sign their data processing agreements.]</p>
+
+  <h2>5. Security</h2>
+  <p>All communications are encrypted (HTTPS). Each person only sees what their role and office allow; the database itself applies this rule. Audio is kept in private storage.</p>
+
+  <h2>6. Deleting your account</h2>
+  <p>From the app (<strong>Settings → Delete my account</strong>), from the web (<strong>Settings → Your account</strong>) or by writing to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Details in <a href={to('remove')}>Delete your account</a>.</p>
+
+  <h2>7. Your rights</h2>
+  <p>You can ask for access, rectification, erasure, objection, restriction and portability. As your agency is the controller of the task data, we will pass your request on to it where appropriate. Write to us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. You can also complain to the data protection authority of your country.</p>
+
+  <h2>8. Minors</h2>
+  <p>Taskato is a work tool for professionals and is not aimed at people under 18.</p>
+
+  <h2>9. Changes</h2>
+  <p>If we change this policy, we will update the date above and, if the change is important, we will tell you in the app.</p>
+  <p class="small muted">This website (contact form, cookies) is covered by the <a href={to('privacy')}>site’s privacy policy</a>.</p>
+</Legal>

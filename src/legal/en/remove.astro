@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal draft={false} title="Delete your Taskato account" lead={`Taskato is an app by ${SITE.company}. You can ask us to delete your account at any time.`}>
+  <h2>How to ask for it</h2>
+  <ol>
+    <li><strong>In the app</strong> (iPhone or Android): <strong>Settings → Delete my account</strong> and confirm.</li>
+    <li><strong>On the web</strong>: sign in, go to <strong>Settings → Your account</strong>, tick the box and press “Request deletion”.</li>
+    <li><strong>By email</strong>: write to <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Delete my Taskato account')}`}>{SITE.email}</a> from the email you use to sign in to Taskato.</li>
+  </ol>
+  <p>We delete it within <strong>30 days at most</strong> and confirm it by email.</p>
+  <h2>What is erased</h2>
+  <ul>
+    <li>Your profile: email, name and membership of the agency.</li>
+    <li>Any of your voice notes (audio and transcript) still kept.</li>
+    <li>The connection with Telegram.</li>
+  </ul>
+  <h2>What is kept</h2>
+  <p>The tasks your agency gave you or that you created stay in the agency’s history, <strong>without your name</strong>, because they are the company’s work records. If you want them erased too, ask your agency, or write to us and we will pass it on.</p>
+  <p class="small muted">More information in the <a href={to('app')}>app’s privacy policy</a>.</p>
+</Legal>
