@@ -12,19 +12,25 @@ import Product from '../views/Product.astro';
 import Questions from '../views/Questions.astro';
 import Security from '../views/Security.astro';
 import Thanks from '../views/Thanks.astro';
+import ProContact from '../pro/Contact.astro';
+import ProHome from '../pro/Home.astro';
+import ProThanks from '../pro/Thanks.astro';
+import { PRO_LANGS, PRO_PAGES, PRO_ROUTES, type ProPage } from '../pro/routes';
 import { LANGS } from '../i18n/lang';
 import { PAGE_IDS, pageAt, ROUTES, type PageId } from '../i18n/routes';
 
 export const getStaticPaths = () =>
   PAGE_IDS.flatMap((id) => LANGS.map((lang) => ({ id, lang })))
     .filter(({ id, lang }) => id !== 'notfound' || lang !== 'es') // that one is 404.astro
-    .map(({ id, lang }) => ({ params: { path: ROUTES[id][lang].slice(1, -1) || undefined }, props: { id, lang } }));
+    .map(({ id, lang }) => ({ params: { path: ROUTES[id][lang].slice(1, -1) || undefined }, props: { id, lang, pro: undefined as ProPage | undefined } }))
+    .concat(PRO_PAGES.flatMap((pro) => PRO_LANGS.map((lang) => ({ params: { path: PRO_ROUTES[pro][lang].slice(1, -1) }, props: { id: 'home' as const, lang, pro } }))));
+const PRO: Record<ProPage, AstroComponentFactory> = { home: ProHome, contact: ProContact, thanks: ProThanks };
 
 const VIEWS: Partial<Record<PageId, AstroComponentFactory>> = {
   home: Home, product: Product, pricing: Pricing, faq: Questions, security: Security, contact: Contact, about: About, help: Help, thanks: Thanks, error: NotSent, notfound: NotFound,
 };
 const TEXTS = import.meta.glob<{ default: AstroComponentFactory }>('../legal/*/*.astro', { eager: true });
-const { id, lang } = Astro.props as ReturnType<typeof pageAt>;
-const View = VIEWS[id] ?? TEXTS[`../legal/${lang}/${id}.astro`].default;
+const { id, lang, pro } = Astro.props as ReturnType<typeof pageAt> & { pro?: ProPage };
+const View = pro ? PRO[pro] : VIEWS[id] ?? TEXTS[`../legal/${lang}/${id}.astro`].default;
 ---
 <View />

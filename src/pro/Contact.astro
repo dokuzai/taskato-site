@@ -1,0 +1,18 @@
+---
+import Layout from './Layout.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { proHere } from './here';
+const { p, to } = proHere(Astro.url), c = p.contact;
+---
+<Layout>
+  <section class="view first contact" data-view="hero">
+    <div class="wrap">
+      <div class="contact-text"><h1>{c.h1}</h1><p class="lead">{c.lead}</p></div>
+      <div class="sheet"><LeadForm pro={c.form} thanks={to('thanks')} /></div>
+    </div>
+  </section>
+  <script>
+    import { town } from '../scripts/town';
+    town({ hero: { wide: { eye: [-30, 18, 60], look: [0, 12, -30], fov: 0.72, hour: 9.8 }, tall: { eye: [-14, 22, 84], look: [2, 18, -30], fov: 0.78 } } });
+  </script>
+</Layout>

@@ -32,5 +32,5 @@ export const FALLBACK: Lang = 'en';
 /** Which page and language a path (without the base) is. */
 export function pageAt(path: string): { id: PageId; lang: Lang } {
   for (const id of PAGE_IDS) for (const lang of LANGS) if (ROUTES[id][lang] === path) return { id, lang };
-  return { id: 'notfound', lang: 'es' };
+  return { id: 'notfound', lang: LANGS.find((l) => path.startsWith(`/${l}/`)) ?? 'es' }; // also the pages of Taskato Pro
 }

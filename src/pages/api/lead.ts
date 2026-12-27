@@ -9,6 +9,7 @@ import { parseLead, notifyEmail, confirmEmail, type Lead } from '../../lib/lead'
 import { SITE, u } from '../../lib/site';
 import { LANGS } from '../../i18n/lang';
 import { ROUTES } from '../../i18n/routes';
+import { proPath } from '../../pro/routes';
 
 export const prerender = false;
 
@@ -38,14 +39,14 @@ async function resend(path: string, key: string, body: unknown) {
 async function deliver(lead: Lead, env: Record<string, string | undefined>) {
   const key = env.RESEND_API_KEY, from = env.RESEND_FROM;
   if (!key || !from) throw new Error('RESEND_API_KEY / RESEND_FROM not configured');
-  const to = env.LEAD_NOTIFY_TO || SITE.email;
+  const to = env.LEAD_NOTIFY_TO || SITE.email, product = lead.pro ? `${SITE.name} Pro` : SITE.name;
 
   // 1. Notify the team (required: if this fails the visitor is told to use email instead).
-  const n = notifyEmail(lead, SITE.name);
+  const n = notifyEmail(lead, product);
   await resend('/emails', key, { from, to: [to], reply_to: lead.email, subject: n.subject, html: n.html, text: n.text });
 
   // 2 and 3 are best effort: the request already reached us.
-  const c = confirmEmail(lead, SITE.name, SITE.email);
+  const c = confirmEmail(lead, product, SITE.email);
   const extra: Promise<unknown>[] = [
     resend('/emails', key, { from, to: [lead.email], reply_to: SITE.email, subject: c.subject, html: c.html, text: c.text }),
   ];
@@ -98,7 +99,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     console.error('[lead] delivery failed:', e);
     return reply(502, { ok: false, error: 'send' }, failUrl('send'));
   }
-  return reply(200, { ok: true }, u(ROUTES.thanks[lang]));
+  return reply(200, { ok: true }, u(result.lead.pro ? proPath('thanks', lang) : ROUTES.thanks[lang]));
 };
 
 // Anything other than POST: send people to the form.
