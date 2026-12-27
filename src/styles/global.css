@@ -198,7 +198,7 @@ strong{font-weight:600}
   .scene{justify-content:space-between;padding-top:84px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
   .tell{max-width:34em;min-width:0;position:relative}
   /* while the words come up over the roofs, they bring their own sky */
-  .tell::before{content:"";position:absolute;z-index:-1;inset:-44px calc(var(--pad)*-1) -22px;background:linear-gradient(transparent,var(--mist) 44px calc(100% - 26px),transparent);opacity:.86}
+  [data-story] .tell::before{content:"";position:absolute;z-index:-1;inset:-44px calc(var(--pad)*-1) -22px;background:linear-gradient(transparent,var(--mist) 44px calc(100% - 26px),transparent);opacity:.86}
   .tell h2{font-size:clamp(2.1rem,9vw,3.6rem)}
   .tell time{font-size:1em}
   .tell p{margin-top:.7em}
