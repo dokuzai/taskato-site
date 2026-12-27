@@ -1,0 +1,68 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal title="Privatësia e aplikacionit Taskato" lead="Cilat të dhëna përdorin aplikacionet Taskato për iPhone dhe Android, shërbimi web dhe boti në Telegram, përse dhe me kë.">
+  <p><em>Përditësimi i fundit: 9 dhjetor 2026.</em></p>
+
+  <h2>1. Kush është kush</h2>
+  <p>Taskato është një shërbim për ekipet imobiliare: drejtuesi jep detyra (edhe duke i diktuar) dhe çdo agjent i pranon, i refuzon ose i mbyll. E ofron {SITE.company}, [PËR T’U PLOTËSUAR: adresa dhe numri i regjistrimit], kontakt <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <ul>
+    <li><strong>Agjencia juaj</strong> (kompania që ju ftoi) vendos cilat detyra regjistrohen dhe kush i sheh: ajo është <strong>kontrolluesi</strong> i këtyre të dhënave.</li>
+    <li><strong>{SITE.company}</strong> i përpunon të dhënat për llogari të agjencisë suaj, me marrëveshje përpunimi: ajo është <strong>përpunuesi</strong>. Për të dhënat e llogarisë që na duhen për hyrjen dhe sigurinë veprojmë [PËR T’U PLOTËSUAR: të konfirmohet me këshilltar ligjor nëse si kontrollues apo si përpunues].</li>
+  </ul>
+  <p>Mund të hyni vetëm me ftesë nga një agjenci kliente. Aplikacioni ka edhe një <strong>mënyrë demo</strong> me të dhëna të trilluara, pa llogari: në të asgjë nuk del nga telefoni.</p>
+
+  <h2>2. Cilat të dhëna përpunojmë</h2>
+  <div class="tbl-wrap" tabindex="0">
+    <table>
+      <thead><tr><th>Të dhënat</th><th>Përse</th><th>Sa kohë</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Llogaria:</strong> email-i i punës, emri, agjencia, zyra dhe roli</td><td>Që të hyni me një kod në email dhe të shihni çfarë ju takon</td><td>Sa kohë agjencia ju mban në shërbim ose derisa të kërkoni fshirjen e llogarisë</td></tr>
+        <tr><td><strong>Detyrat:</strong> titulli, lloji, data, shënimet, arsyeja e refuzimit, rezultati dhe historiku i ndryshimeve</td><td>Që shërbimi të punojë</td><td>Sa kohë agjencia është kliente, pastaj siç thotë kontrata me të</td></tr>
+        <tr><td><strong>Mesazhet zanore</strong> (vetëm drejtuesit): audioja që regjistroni dhe teksti i saj</td><td>Që diktimi të bëhet një propozim detyre që ju e kontrolloni dhe e konfirmoni</td><td>Audioja: 30 ditë, pastaj fshihet vetë. Teksti: bashkë me detyrën</td></tr>
+        <tr><td><strong>Telegram</strong> (nëse e lidhni): identifikuesi i bisedës dhe emri i përdoruesit</td><td>Për t’ju dërguar njoftime dhe për të marrë përgjigjet me butona ose me zë</td><td>Derisa ta shkëputni te Settings</td></tr>
+        <tr><td><strong>Të dhëna teknike:</strong> adresa IP, lloji i pajisjes, regjistrat e gabimeve</td><td>Siguria dhe ndreqja e defekteve</td><td>[PËR T’U PLOTËSUAR: ruajtja e regjistrave, p.sh. 30 ditë]</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Aplikacioni e përdor <strong>mikrofonin</strong> vetëm sa mbani shtypur butonin e regjistrimit. Nuk hyn te kontaktet, fotot ose vendndodhja juaj. Sesioni ruhet i koduar në vetë telefonin (Keychain në iPhone, hapësira private e aplikacionit në Android).</p>
+  <p>Në aplikacione <strong>nuk</strong> ka reklama, <strong>nuk</strong> ka gjurmim nëpër aplikacione ose faqe të tjera, <strong>nuk</strong> ka analitikë nga të tretë dhe <strong>nuk</strong> shesim të dhëna. <strong>Nuk</strong> i përdorim mesazhet zanore ose detyrat tuaja për të stërvitur modele të inteligjencës artificiale: Anthropic nuk stërvit me të dhënat që merr përmes API-t të vet, as Google në API-n me pagesë (atë që përdorim), dhe te Deepgram e kemi çaktivizuar përmirësimin e modeleve me audion tonë. [PËR T’U PLOTËSUAR: të konfirmohen kushtet e ElevenLabs, nëse zgjidhet.]</p>
+
+  <h2>3. Inteligjenca artificiale</h2>
+  <p>Kur një drejtues dikton një detyrë, audioja kthehet në tekst nga një shërbim transkriptimi dhe teksti i dërgohet një modeli gjuhësor (Claude i Anthropic ose Gemini i Google, cilin të zgjedhë agjencia juaj), që propozon detyrën (kush, çfarë, kur). <strong>Asgjë nuk i shkon një agjenti para se drejtuesi ta kontrollojë dhe ta konfirmojë propozimin.</strong> Audioja nuk i dërgohet kurrë modelit gjuhësor, vetëm teksti.</p>
+
+  <h2>4. Ofruesit (nënpërpunuesit)</h2>
+  <div class="tbl-wrap" tabindex="0">
+    <table>
+      <thead><tr><th>Ofruesi</th><th>Shërbimi</th><th>Vendi</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Supabase</strong></td><td>Baza e të dhënave, hyrja dhe ruajtja e audios</td><td>BE (Frankfurt)</td></tr>
+        <tr><td><strong>Vercel</strong></td><td>Serverët e aplikacionit dhe të faqes</td><td>BE (Frankfurt) për shërbimin, rrjet botëror për faqen</td></tr>
+        <tr><td><strong>Anthropic</strong> (Claude) ose <strong>Google</strong> (Gemini), cilin të zgjedhë agjencia</td><td>Propozimi i detyrës nga teksti</td><td>SHBA</td></tr>
+        <tr><td><strong>Deepgram</strong> ose <strong>ElevenLabs</strong> [PËR T’U PLOTËSUAR: të thuhet cili]</td><td>Kthimi i audios në tekst</td><td>SHBA [ose BE, sipas planit]</td></tr>
+        <tr><td><strong>Resend</strong></td><td>Email-et me kodin e hyrjes</td><td>SHBA</td></tr>
+        <tr><td><strong>Telegram</strong></td><td>Vetëm nëse e lidhni llogarinë: mesazhet e botit</td><td>Sipas politikës së Telegram</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Për transferimet jashtë Zonës Ekonomike Evropiane mbështetemi te Kuadri i Privatësisë së të Dhënave BE-SHBA kur ofruesi është i certifikuar dhe, nëse jo, te klauzolat standarde kontraktore. [PËR T’U PLOTËSUAR: të verifikohet garancia e çdo ofruesi dhe të nënshkruhen marrëveshjet e përpunimit.]</p>
+
+  <h2>5. Siguria</h2>
+  <p>I gjithë komunikimi është i koduar (HTTPS). Secili sheh vetëm atë që i lejojnë roli dhe zyra, dhe këtë rregull e zbaton vetë baza e të dhënave. Audioja ruhet në hapësirë private.</p>
+
+  <h2>6. Fshirja e llogarisë</h2>
+  <p>Nga aplikacioni (<strong>Settings → Delete my account</strong>), nga web-i (<strong>Settings → Your account</strong>) ose duke shkruar te <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Hollësitë te <a href={to('remove')}>Fshini llogarinë</a>.</p>
+
+  <h2>7. Të drejtat tuaja</h2>
+  <p>Mund të kërkoni qasje, ndreqje, fshirje, kundërshtim, kufizim dhe transferueshmëri. Meqë kontrolluesi i të dhënave të detyrave është agjencia juaj, do t’ia përcjellim asaj kërkesën kur duhet. Na shkruani te <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Mund t’i ankoheni edhe autoritetit për mbrojtjen e të dhënave në vendin tuaj.</p>
+
+  <h2>8. Të miturit</h2>
+  <p>Taskato është vegël pune për profesionistë dhe nuk u drejtohet personave nën 18 vjeç.</p>
+
+  <h2>9. Ndryshime</h2>
+  <p>Nëse e ndryshojmë këtë politikë, do ta përditësojmë datën më sipër dhe, nëse ndryshimi është i rëndësishëm, do t’ju njoftojmë në aplikacion.</p>
+  <p class="small muted">Kjo faqe (formulari i kontaktit, cookies) mbulohet nga <a href={to('privacy')}>politika e privatësisë e faqes</a>.</p>
+</Legal>

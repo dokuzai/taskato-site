@@ -533,4 +533,243 @@ const moscow: City = {
   },
 };
 
-export const CITIES: Record<Lang, City> = { es: palmas, it: roma, en: london, tr: istanbul, ar: dubai, ru: moscow };
+/* ---------- Athens: the Acropolis over the houses, and the Saronic gulf ---------- */
+
+const athens: City = {
+  walls: all('#FFFFFF', '#FFFFFF', '#FBF1DC', '#F6DFB0', '#F2CB98', '#FFFFFF', '#EFBFA2', '#D5E5F0', '#F9E6BD', '#BFD8EA'),
+  roofs: all('#D98E68', '#CF8461', '#E0A17C'), flats: all('#F7F2E8', '#EFE7DA', '#E6DCCB', '#FAF7F0'), leaves: all('#8FAE84', '#7DA57A', '#A3B98E', '#6E9C72'),
+  trees: ['round', 'round', 'cypress', 'pine'], flat: 0.62, chimneys: 0.2,
+  height: (rnd) => 2.4 + rnd() * 3.4,
+  cars: [['#F7CB3B', 1.5, 0.56], ['#FFFFFF', 1.5, 0.55], ['#F7CB3B', 1.5, 0.56], ['#3F82C9', 3.4, 1], ['#FFFFFF', 1.5, 0.55], ['#8FB4D2', 1.5, 0.55]].map(([c, l, h]) => [hex(c as string), l as number, h as number]),
+  blind: hex('#3E7DB8'), blindTint: 0.6, water: 1, haze: 0.62, told: hex('#FFFFFF'), heights: { direccion: 10 }, aim: 13,
+  clear: [[19, -36, 12.5], [23, -24.5, 5.4], [-14, -43, 6], [0, -40, 6], [-44, -50, 13], [-28, -42, 5.4]],
+  monuments({ add, tree, rnd }) {
+    const marble = hex('#FBF1DC'), warm = hex('#F1DFBC'), shade = hex('#EFE0BF'), rock = hex('#DCD0B4'), grass = hex('#B4CB98'), white = hex('#FFFFFF'), blue = hex('#3F86C8'), tile = hex('#D98E68');
+    /** A column with its base and its square top. */
+    const column = (x: number, y: number, z: number, h: number, w: number) => {
+      add('cylinder', [x, y, z], [w, h, w], marble, KIND.stone); add('box', [x, y + h - w * 0.35, z], [w * 1.35, w * 0.35, w * 1.35], warm, KIND.stone);
+    };
+    /** Columns all around: `nx` across the front, `nz` along the side. */
+    const colonnade = (x: number, y: number, z: number, w: number, d: number, h: number, nx: number, nz: number, r: number) => {
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) if (i === 0 || j === 0 || i === nx - 1 || j === nz - 1) column(x - w / 2 + (w * i) / (nx - 1), y, z - d / 2 + (d * j) / (nz - 1), h, r);
+    };
+
+    // The rock: slopes with olive trees and cypresses, and the old walls that make the top flat.
+    const ax = 19, az = -36, top = 9;
+    add('ball', [ax, -0.6, az], [14.6, 8.2, 12], grass, KIND.stone); add('ball', [ax + 5, -0.5, az - 1], [10.4, 8.4, 10.4], rock, KIND.stone); add('ball', [ax - 6, -0.5, az + 1], [8, 7.4, 9.4], rock, KIND.stone);
+    for (const [x, z, w, d, y] of [[0, 0, 19, 13, top], [-7.4, 2.4, 8, 8.4, top - 1], [2, 5.4, 10, 5, top - 0.6]]) { add('box', [ax + x, 2, az + z], [w, y - 2, d], shade, KIND.stone); add('box', [ax + x, y - 2.6, az + z], [w + 0.12, 0.22, d + 0.12], hex('#D9C59B'), KIND.stone); add('box', [ax + x, y, az + z], [w + 0.4, 0.3, d + 0.4], warm, KIND.stone); }
+    // Boulders against the walls, so the rock and the walls grow into each other.
+    for (const [x, z, w, h, d] of [[-10.6, 6, 3.8, 4.6, 2.8], [-6.6, 7.4, 3.6, 4, 2.4], [-3.6, 8.4, 3, 4.7, 2], [0.6, 8.6, 3.2, 3.8, 1.8], [7.4, 7, 4.4, 4.6, 2.6], [10, 4.4, 4, 5.2, 4.4], [-11.6, 1, 2.6, 5, 4.4], [-10, -4.6, 3, 5.2, 3.6], [10.6, -2, 3.4, 5, 5]]) add('ball', [ax + x, 0.4, az + z], [w, h, d], h > 4.65 ? rock : grass, KIND.stone);
+    for (let k = 0; k < 34; k++) {
+      const a = rnd() * Math.PI * 2, r = 0.86 + rnd() * 0.16, x = Math.sin(a) * 14.6 * r, z = Math.cos(a) * 12 * r, y = 8.2 * Math.sqrt(Math.max(0, 1 - r * r)) - 1;
+      if (Math.abs(x - 4) < 6 && z > 4) continue; // the theatre is there
+      add('ball', [ax + x, Math.max(0.6, y) + 0.7, az + z], k % 3 ? [0.95, 1, 0.95] : [0.42, 1.9, 0.42], hex(k % 3 ? '#8FAE84' : '#5F9068'), KIND.tree);
+    }
+
+    // The Parthenon: steps, columns all around, the front with its pediment, and open to the sky behind it.
+    const px = ax + 2.6, pz = az - 0.4, py = top + 0.3;
+    for (const k of [0, 1, 2]) add('box', [px, py + k * 0.28, pz], [11.6 - k * 0.55, 0.28, 12.4 - k * 0.55], marble, KIND.stone);
+    const base = py + 0.84, W = 9.4, D = 10.4, H = 5;
+    colonnade(px, base, pz, W, D, H, 8, 9, 0.78);
+    add('box', [px, base, pz - 0.6], [7.6, 4.6, 8.4], hex('#F3D9A6'), KIND.lamp);
+    for (const [x, z, w, d] of [[2, 8.1, 9.6, 0.4], [-7.4, 6.8, 7.6, 0.4], [-11.6, 2.4, 0.4, 7], [9.7, 0, 0.4, 12]]) add('box', [ax + x, 5.6, az + z], [w, 0.24, d], hex('#F3D9A6'), KIND.lamp); // the floodlights
+    for (const s of [-1, 1]) { add('box', [px, base + H, pz + (s * D) / 2], [W + 1.1, 1.1, 1.15], marble, KIND.stone); add('box', [px + (s * W) / 2, base + H, pz], [1.15, 1.1, D], marble, KIND.stone); add('box', [px, base + H + 1.1, pz + (s * D) / 2], [W + 1.6, 0.25, 1.6], warm, KIND.stone); add('gableZ', [px, base + H + 1.35, pz + (s * D) / 2], [W + 1.5, 2.1, 1.3], marble, KIND.stone); }
+    for (let k = 0; k < 9; k++) add('box', [px - W / 2 + k * (W / 8), base + H + 0.28, pz + D / 2 + 0.6], [0.3, 0.6, 0.06], shade, KIND.stone);
+
+    // The gate, the small temple of Athena Nike on its bastion, and the Erechtheion with its porch of maidens.
+    const gx = ax - 7.6, gz = az + 3.4, gy = top - 0.7;
+    add('box', [gx, gy, gz - 1.6], [6, 2.8, 1.2], warm, KIND.arches); for (let k = 0; k < 6; k++) column(gx - 2.7 + k * 1.08, gy, gz, 3, 0.46);
+    add('box', [gx, gy + 3, gz - 0.8], [6.4, 0.55, 2.4], marble, KIND.stone); add('gableZ', [gx, gy + 3.55, gz - 0.8], [6.5, 1.2, 2.5], marble, KIND.stone);
+    add('box', [ax - 1.4, 2, az + 6.6], [2.8, top - 1.6, 2.8], shade, KIND.stone); for (const z of [-0.8, 0.8]) for (let k = 0; k < 4; k++) column(ax - 2.3 + k * 0.6, top + 0.4, az + 6.6 + z, 1.5, 0.24);
+    add('box', [ax - 1.4, top + 0.4, az + 6.6], [1.5, 1.4, 1], marble, KIND.stone); add('box', [ax - 1.4, top + 1.9, az + 6.6], [2.3, 0.32, 2.1], marble, KIND.stone); add('gableZ', [ax - 1.4, top + 2.2, az + 6.6], [2.4, 0.6, 2.2], marble, KIND.stone);
+    const ex = ax - 6.4, ez = az - 4;
+    add('box', [ex, top + 0.3, ez], [4.4, 3, 3], warm, KIND.arches); add('gableX', [ex, top + 3.3, ez], [4.8, 1, 3.4], marble, KIND.stone);
+    add('box', [ex + 0.6, top + 0.3, ez + 2.3], [2.4, 0.6, 1.5], marble, KIND.stone); for (const s of [-0.9, -0.3, 0.3, 0.9]) { add('cone', [ex + 0.6 + s, top + 0.9, ez + 2.8], [0.42, 1.5, 0.42], marble, KIND.stone); add('ball', [ex + 0.6 + s, top + 2.1, ez + 2.8], [0.17, 0.22, 0.17], marble, KIND.stone); }
+    add('box', [ex + 0.6, top + 2.3, ez + 2.3], [2.6, 0.35, 1.7], marble, KIND.stone);
+    // The flag at the far end of the rock.
+    add('cylinder', [ax + 9, top, az - 5], [0.16, 5.4, 0.16], white, KIND.stone); for (let k = 0; k < 5; k++) add('box', [ax + 10.3, top + 3.6 + k * 0.34, az - 5], [2.6, 0.34, 0.08], k % 2 ? white : blue, KIND.stone);
+
+    // The theatre at the foot of the rock: rows of marble in half a circle, and the tall wall with arches.
+    const tx = 23, tz = -25;
+    add('cylinder', [tx, 0, tz + 0.6], [10.4, 0.24, 10.4], hex('#EDE4D0'), KIND.slab); add('cylinder', [tx, 0.24, tz + 0.6], [3.4, 0.06, 3.4], shade, KIND.slab);
+    for (let row = 0; row < 7; row++) { const r = 2.1 + row * 0.55, n = 10 + row * 3; for (let k = 0; k <= n; k++) { const a = Math.PI / 2 + (Math.PI * k) / n; add('box', [tx + Math.sin(a) * r, 0.2, tz + 0.4 + Math.cos(a) * r], [0.72, 0.35 + row * 0.55, 0.72], row % 2 ? marble : warm, KIND.stone); } }
+    add('box', [tx, 0.2, tz + 3.4], [10.6, 2.1, 0.7], shade, KIND.arches); for (const s of [-1, 1]) add('box', [tx + s * 4.6, 0.2, tz + 3.2], [1.8, 4.2, 1.2], shade, KIND.arches);
+
+    // What is left of the temple of Zeus: the tallest columns of the city.
+    add('box', [-14, 0, -43], [11, 0.2, 9], hex('#D9DDBA'), KIND.slab); add('box', [-14, 0.2, -43], [9, 0.35, 6.4], warm, KIND.stone);
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) if (i + j !== 0 && !(i === 1 && j === 1) && !(i === 0 && j === 1)) column(-17.6 + i * 1.8, 0.55, -45.2 + j * 2.2, 8.4, 0.86);
+    for (const j of [0, 2]) add('box', [-12.2, 8.9, -45.2 + j * 2.2], [6.4, 0.8, 1], marble, KIND.stone); add('box', [-10.4, 8.9, -43], [1, 0.8, 4.6], marble, KIND.stone);
+    column(-18.6, 0.55, -40.8, 8.4, 0.86);
+
+    // The marble stadium, open towards the viewer.
+    const sx = 0, sz = -40;
+    add('box', [sx, 0, sz + 0.6], [11.4, 0.2, 12.4], hex('#EDE4D0'), KIND.slab); add('box', [sx, 0.2, sz + 1.6], [3.4, 0.05, 9.4], hex('#D9A07E'), KIND.slab);
+    for (let k = 0; k < 6; k++) { const o = 2 + k * 0.56, h = 0.4 + k * 0.42; for (const s of [-1, 1]) add('box', [sx + s * o, 0.2, sz + 1.6], [0.56, h, 9.4], k % 2 ? marble : white, KIND.stone); for (let a = 0; a <= 12; a++) { const t = (Math.PI * a) / 12; add('box', [sx + Math.cos(t) * o, 0.2, sz - 3.1 - Math.sin(t) * o * 0.8], [0.8, h, 0.8], k % 2 ? marble : white, KIND.stone); } }
+
+    // The parliament, over its square.
+    add('box', [-28, 0, -41], [10.4, 0.2, 9.4], hex('#EDE4D0'), KIND.slab); add('box', [-28, 0.2, -42.6], [9, 5.4, 4.6], hex('#F3D9A4'), KIND.gothic); add('box', [-28, 5.6, -42.6], [9.4, 0.35, 5], white, KIND.stone);
+    for (let k = 0; k < 6; k++) column(-29.9 + k * 0.76, 0.2, -39.6, 3, 0.32); add('box', [-28, 3.2, -39.8], [4.6, 0.45, 1.6], white, KIND.stone); add('gableZ', [-28, 5.9, -40.6], [4.4, 1.1, 1.2], white, KIND.stone);
+    for (const x of [-32, -24]) for (const z of [-38, -40]) tree(x, z, 0.9, 'cypress');
+
+    // Lycabettus: a pointed hill in the middle of the houses, with its white chapel.
+    add('ball', [-44, -1, -50], [14, 11, 12.6], hex('#A3C08C'), KIND.stone); add('ball', [-43, 2, -50.4], [9, 12.6, 8.4], hex('#9CBB88'), KIND.stone);
+    add('ball', [-44, 3, -49.6], [4.6, 13, 4.4], rock, KIND.stone); add('ball', [-46.4, 3, -48.6], [3.6, 9.8, 3.4], rock, KIND.stone); add('box', [-44, 15, -50], [4, 1.3, 3.6], shade, KIND.stone);
+    const chapel = (x: number, y: number, z: number, k: number) => {
+      add('box', [x, y, z], [2 * k, 1.5 * k, 2.4 * k], white, KIND.arches); add('cylinder', [x, y + 1.5 * k, z], [1.5 * k, 0.6 * k, 1.5 * k], white, KIND.stone); add('ball', [x, y + 2.1 * k, z], [0.8 * k, 0.75 * k, 0.8 * k], blue, KIND.stone);
+      add('box', [x, y + 2.8 * k, z], [0.08 * k, 0.6 * k, 0.08 * k], white, KIND.stone); add('box', [x, y + 3.1 * k, z], [0.34 * k, 0.08 * k, 0.08 * k], white, KIND.stone);
+      add('box', [x - 1.2 * k, y, z + 1.4 * k], [0.7 * k, 2.6 * k, 0.5 * k], white, KIND.arches); add('gableX', [x - 1.2 * k, y + 2.6 * k, z + 1.4 * k], [0.8 * k, 0.4 * k, 0.55 * k], white, KIND.stone);
+    };
+    chapel(-44, 16.3, -50, 0.95);
+    for (let k = 0; k < 26; k++) { const a = rnd() * Math.PI * 2, q = 0.45 + rnd() * 0.5; add('ball', [-43 + Math.sin(a) * 9 * q, 1.7 + 12.6 * Math.sqrt(1 - q * q), -50.4 + Math.cos(a) * 8.4 * q], k % 2 ? [0.42, 1.6, 0.42] : [0.95, 0.8, 0.95], hex(k % 2 ? '#6E9C72' : '#7DA57A'), KIND.tree); }
+    for (let k = 0; k < 40; k++) { const a = rnd() * Math.PI * 2, r = 0.62 + rnd() * 0.36; add('ball', [-44 + Math.sin(a) * 14 * r, 11 * Math.sqrt(1 - r * r) - 0.4, -50 + Math.cos(a) * 12.6 * r], k % 3 ? [1.05, 0.85, 1.05] : [0.45, 1.8, 0.45], hex(k % 2 ? '#7DA57A' : '#6E9C72'), KIND.tree); }
+
+    // A Byzantine church by the houses, and white chapels by the water.
+    add('box', [6.6, 0.2, -52.5], [3.6, 2.6, 4.4], hex('#E3BE9A'), KIND.arches); add('gableZ', [6.6, 2.8, -52.5], [3.9, 0.8, 4.6], tile, KIND.stone); add('cylinder', [6.6, 3, -52.5], [2, 1.6, 2], hex('#E3BE9A'), KIND.archesRound); add('ball', [6.6, 4.6, -52.5], [1.15, 0.8, 1.15], tile, KIND.stone);
+    chapel(39, 0.2, -23, 1.5); chapel(-6, 0.2, -53, 1.2);
+
+    // The gulf: palms and parasols on the sand, a ferry, sails, a trireme and the islands.
+    for (let x = -88; x < 84; x += 4.2) {
+      let z = -75; while (shore(1, x, z) < 8.6 && z < 20) z += 0.5;
+      const near = Math.hypot((x - ax) / 15, (z - az) / 12.6) < 1;
+      if (z < 20 && !near) tree(x, z, 0.95, rnd() < 0.5 ? 'pine' : 'palm');
+      const d = z - 4.6; if (z < 20 && rnd() < 0.7 && shore(1, x + 1, d) > 1.6) { add('box', [x + 1, 0.05, d], [0.09, 1.1, 0.09], white, KIND.stone); add('cone', [x + 1, 0.95, d], [1.7, 0.5, 1.7], rnd() < 0.5 ? blue : white, KIND.stone); }
+    }
+    const fx = 42, fz = -70;
+    add('box', [fx, 0, fz], [17, 1.6, 4.4], blue, KIND.stone); add('box', [fx, 1.6, fz], [16.4, 1.7, 4.2], white, KIND.gothic); add('box', [fx - 0.6, 3.3, fz], [13, 1.4, 3.8], white, KIND.gothic); add('box', [fx - 1.4, 4.7, fz], [9, 1.1, 3.2], white, KIND.arches); add('box', [fx - 4.4, 5.8, fz], [1.7, 2, 1.5], blue, KIND.stone); add('pyramid', [fx + 9.2, 0, fz], [3.4, 1.6, 4.4], blue, KIND.stone);
+    for (const [x, z, k] of [[20, -74, 1.2], [60, -52, 1], [4, -90, 1.4], [70, -88, 1.7], [-20, -84, 1.3], [50, -46, 0.85], [26, -110, 2]]) {
+      add('box', [x, 0.02, z], [2.6 * k, 0.45 * k, 0.8 * k], white, KIND.stone); add('pyramid', [x - 0.35 * k, 0.6 * k, z], [1.7 * k, 3.6 * k, 0.12 * k], white, KIND.stone); add('pyramid', [x + 0.75 * k, 0.6 * k, z], [1 * k, 2.5 * k, 0.12 * k], hex('#CFE2F2'), KIND.stone);
+    }
+    const qx = 6, qz = -73;
+    add('box', [qx, 0.1, qz], [8.4, 0.7, 1.3], hex('#B98A5E'), KIND.stone); add('box', [qx, 0.8, qz], [8, 0.2, 1.5], hex('#9A6E48'), KIND.stone); add('pyramid', [qx + 4.6, 0.1, qz], [1.4, 1.7, 0.9], hex('#B98A5E'), KIND.stone); add('box', [qx - 4.1, 0.6, qz], [0.5, 1.8, 0.8], hex('#9A6E48'), KIND.stone);
+    add('box', [qx, 0.9, qz], [0.16, 4.6, 0.16], hex('#9A6E48'), KIND.stone); for (let k = 0; k < 5; k++) add('box', [qx, 2.1 + k * 0.6, qz + 0.12], [3.8, 0.6, 0.12], k % 2 ? blue : white, KIND.stone);
+    for (let k = 0; k < 11; k++) add('box', [qx - 3.2 + k * 0.62, 0.25, qz + 1], [0.09, 0.08, 1.5], shade, KIND.stone);
+    for (const [x, z, w, h] of [[-40, -128, 44, 6.4], [2, -140, 36, 9], [44, -134, 46, 6], [92, -122, 34, 8]]) { add('ball', [x, -1, z], [w * 0.6, h, 7], hex('#A9B8A6'), KIND.stone); add('ball', [x + w * 0.4, -1, z + 2], [w * 0.4, h * 0.62, 6], hex('#B6C1AC'), KIND.stone); }
+  },
+};
+
+/* ---------- An Albanian town that is on no map: Krujë, Berat, Gjirokastër, Tirana and the Riviera in one bay ---------- */
+
+const albania: City = {
+  walls: all('#FFFFFF', '#FFFFFF', '#FBF3E4', '#F7E3BE', '#F3CFA0', '#FFFFFF', '#F2C3A8', '#CFE3DC', '#F9EBC8', '#D6E4F0', '#E9D3E0'),
+  roofs: all('#D59B7B', '#DDA888', '#CB9072', '#DFB090'), flats: all('#F3ECE0', '#E9E1D3'), leaves: all('#7FA97C', '#93B586', '#6A9C72', '#A4BA92'),
+  trees: ['round', 'round', 'cypress', 'pine'], flat: 0.36, chimneys: 0.5,
+  height: (rnd) => 2.4 + rnd() * 3.3,
+  cars: [['#FFFFFF', 1.5, 0.55], ['#F2C53D', 1.5, 0.56], ['#4C86C6', 1.5, 0.55], ['#FFFFFF', 3.2, 1], ['#8FB4D2', 1.5, 0.55], ['#5FA08A', 1.5, 0.55]].map(([c, l, h]) => [hex(c as string), l as number, h as number]),
+  blind: hex('#8A5E42'), blindTint: 0.55, water: 1, haze: 0.6, told: hex('#FFFFFF'), crown: hex('#D79E7E'), heights: { direccion: 9 }, aim: 13,
+  clear: [[19, -36, 12.8], [23, -23.5, 5.6], [-14, -43, 8], [0, -41, 6.4], [-44, -50, 13], [-28, -42, 6]],
+  monuments({ add, tree, rnd }) {
+    const white = hex('#FFFFFF'), stone = hex('#E6DAC2'), old = hex('#D8C9AC'), rock = hex('#D3CAB6'), grass = hex('#A9C592'), tile = hex('#D39674'), wood = hex('#9A7457'), slate = hex('#B4B9BC'), pane = hex('#3F5570'), warm = hex('#F6D9A0'), flag = hex('#D5434A'), dark = hex('#33343C'), lead = hex('#A9B7C0'), gold = hex('#E7C46A'), paving = hex('#EFE7D8');
+    /** The flag, with the eagle as a small dark sign. */
+    const banner = (x: number, y: number, z: number, k: number) => {
+      add('cylinder', [x, y, z], [0.16 * k, 5 * k, 0.16 * k], white, KIND.stone); add('box', [x + 1.35 * k, y + 3.1 * k, z], [2.6 * k, 1.8 * k, 0.08], flag, KIND.stone);
+      add('box', [x + 1.35 * k, y + 3.4 * k, z + 0.06], [0.24 * k, 1.1 * k, 0.06], dark, KIND.stone); for (const s of [-1, 1]) for (const [dx, y0, h] of [[0.26, 3.75, 0.62], [0.5, 3.95, 0.5], [0.72, 4.1, 0.34]]) add('box', [x + (1.35 + s * dx) * k, y + y0 * k, z + 0.06], [0.24 * k, h * k, 0.06], dark, KIND.stone);
+    };
+    /** Battlements along a wall, on the side that faces the viewer and on the other. */
+    const merlons = (x: number, y: number, z: number, w: number, d: number) => {
+      for (let q = -w / 2 + 0.3; q < w / 2; q += 1.05) for (const s of [-1, 1]) add('box', [x + q, y, z + (s * d) / 2], [0.58, 0.6, 0.34], stone, KIND.stone);
+      for (let q = -d / 2 + 0.8; q < d / 2 - 0.4; q += 1.05) for (const s of [-1, 1]) add('box', [x + (s * w) / 2, y, z + q], [0.34, 0.6, 0.58], stone, KIND.stone);
+    };
+    /** A house of Berat: white, on a stone foot, with a row of big windows under a wide roof of tiles. */
+    const windows = (x: number, y: number, z: number, w: number, foot: number) => {
+      add('box', [x, y - foot, z], [w - 0.25, foot + 0.9, 2.5], old, KIND.stone); add('box', [x, y + 0.9, z + 0.12], [w, 2.5, 2.7], white, KIND.stone);
+      const n = Math.round(w / 0.86); for (let k = 0; k < n; k++) for (const [row, h] of [[1.25, 1.1], [2.65, 0.6]]) { const u = x - w / 2 + ((k + 0.5) * w) / n; add('box', [u, y + row - 0.12, z + 1.48], [0.56, 0.09, 0.1], wood, KIND.stone); add('box', [u, y + row, z + 1.5], [0.42, h, 0.05], rnd() < 0.36 ? warm : pane, rnd() < 0.5 ? KIND.lamp : KIND.stone); }
+      add('box', [x, y + 3.4, z + 0.15], [w + 0.7, 0.16, 3.5], wood, KIND.stone); add('gableX', [x, y + 3.55, z + 0.15], [w + 0.8, 0.95, 3.6], tile, KIND.stone);
+    };
+    /** A tower house of Gjirokastër: stone below, white above, under a roof of grey slabs. */
+    const kulla = (x: number, y: number, z: number, k: number) => {
+      add('box', [x, y, z], [3 * k, 3.4 * k, 2.8 * k], old, KIND.stone); add('box', [x, y + 0.2 * k, z + 1.42 * k], [0.8 * k, 1.3 * k, 0.06], wood, KIND.stone);
+      add('box', [x, y + 3.4 * k, z + 0.12], [3.3 * k, 1.7 * k, 3 * k], white, KIND.stone); for (const u of [-1.1, -0.37, 0.37, 1.1]) add('box', [x + u * k, y + 3.75 * k, z + 1.53 * k + 0.12], [0.44 * k, 0.95 * k, 0.05], u < 0 ? warm : pane, u < 0 ? KIND.lamp : KIND.stone);
+      add('pyramid', [x, y + 5.1 * k, z + 0.1], [4.1 * k, 1.35 * k, 3.8 * k], slate, KIND.stone);
+    };
+
+    // The castle hill: rock behind, and on the side of the town the houses of a thousand windows, one row over another.
+    const ax = 19, az = -36, top = 9.4;
+    add('ball', [ax, -0.6, az], [14.4, 8.6, 12], grass, KIND.stone); add('ball', [ax + 5.4, -0.5, az - 1.6], [9.6, 9, 9.6], rock, KIND.stone); add('ball', [ax - 5, -0.5, az - 2], [9, 8.8, 8.6], rock, KIND.stone);
+    for (const [row, z, y, n, from] of [[0, 9.6, 0.4, 4, -8.4], [1, 6.9, 3.1, 4, -6.6], [2, 4.2, 5.7, 3, -5.2]]) for (let k = 0; k < n; k++) {
+      const x = from + k * 4.5 + (rnd() - 0.5) * 0.5; if (row === 0 && x > 1) continue; // the ancient stage is there
+      windows(ax + x, y + (rnd() - 0.5) * 0.5, az + z - Math.abs(x) * 0.12, 3.5 + rnd() * 0.6, y > 1 ? 2.4 : 0.3);
+    }
+    for (let k = 0; k < 30; k++) {
+      const a = rnd() * Math.PI * 2, r = 0.8 + rnd() * 0.2, x = Math.sin(a) * 14.4 * r, z = Math.cos(a) * 12 * r; if (z > 2 && Math.abs(x) < 11) continue;
+      add('ball', [ax + x, Math.max(0.6, 8.6 * Math.sqrt(Math.max(0, 1 - r * r)) - 1) + 0.7, az + z], k % 3 ? [1, 1, 1] : [0.44, 1.9, 0.44], hex(k % 3 ? '#8FB184' : '#5F9068'), KIND.tree);
+    }
+    // The castle of Krujë: the walls, the keep with its arches, the round watchtower and the flag.
+    add('box', [ax, 3, az - 2.4], [17, top - 3, 9.4], old, KIND.stone); add('box', [ax, top - 0.7, az - 2.4], [17.2, 0.26, 9.6], stone, KIND.stone); merlons(ax, top, az - 2.4, 16.8, 9.2);
+    for (const [x, z] of [[-8.4, 2.2], [8.4, 2.2], [-8.4, -7], [8.4, -7]]) { add('cylinder', [ax + x, 1.6, az + z], [3.2, top - 0.2, 3.2], old, KIND.stone); add('cylinder', [ax + x, top + 1.4, az + z], [3.5, 0.4, 3.5], stone, KIND.stone); for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI * 2; add('box', [ax + x + Math.sin(a) * 1.5, top + 1.8, az + z + Math.cos(a) * 1.5], [0.5, 0.55, 0.5], stone, KIND.stone); } }
+    add('box', [ax + 2.4, top, az - 3.4], [8, 4.2, 5], hex('#F0E2C4'), KIND.arches); add('box', [ax + 2.4, top + 4.2, az - 3.4], [8.4, 0.3, 5.4], stone, KIND.stone); merlons(ax + 2.4, top + 4.5, az - 3.4, 8, 5);
+    for (const s of [-1, 1]) { add('box', [ax + 2.4 + s * 3.4, top, az - 0.9], [1.7, 5.8, 1.7], hex('#F0E2C4'), KIND.gothic); add('box', [ax + 2.4 + s * 3.4, top + 5.8, az - 0.9], [2, 0.3, 2], stone, KIND.stone); merlons(ax + 2.4 + s * 3.4, top + 6.1, az - 0.9, 1.7, 1.7); }
+    add('cylinder', [ax - 4.4, top - 0.4, az - 2.8], [3.4, 8.4, 3.4], hex('#EBDDBF'), KIND.stone); add('cylinder', [ax - 4.4, top + 5.6, az - 2.8], [3.44, 1.6, 3.44], hex('#EBDDBF'), KIND.archesRound); add('cylinder', [ax - 4.4, top + 8, az - 2.8], [3.9, 0.4, 3.9], stone, KIND.stone);
+    for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; add('box', [ax - 4.4 + Math.sin(a) * 1.7, top + 8.4, az - 2.8 + Math.cos(a) * 1.7], [0.55, 0.6, 0.55], stone, KIND.stone); }
+    banner(ax + 8.4, top + 1.6, az + 2.2, 0.9); // low enough to stay clear of the first words on a phone
+
+    // Apollonia: the six columns that are left of its council house, with the steps of the small theatre in front.
+    const tx = 23.4, tz = -26;
+    add('box', [tx, 0, tz + 2.4], [11, 0.22, 9.4], hex('#D9DFBC'), KIND.slab); add('box', [tx, 0.2, tz], [9, 0.5, 2.6], stone, KIND.stone); add('box', [tx, 0.7, tz - 0.7], [7.6, 3.6, 0.4], old, KIND.arches);
+    for (let k = 0; k < 6; k++) { const x = tx - 3.6 + k * 1.44; add('cylinder', [x, 0.7, tz + 0.4], [0.56, 3.9, 0.56], white, KIND.stone); add('cone', [x, 4.3, tz + 0.4], [0.5, 0.1, 0.5], white, KIND.stone); add('box', [x, 4.3, tz + 0.4], [0.85, 0.35, 0.85], stone, KIND.stone); }
+    add('box', [tx, 4.65, tz + 0.2], [8.6, 0.7, 1.5], white, KIND.stone); add('gableZ', [tx, 5.35, tz + 0.2], [8.8, 1.7, 1.6], stone, KIND.stone);
+    for (let row = 0; row < 4; row++) { const r = 1.6 + row * 0.6, n = 8 + row * 3; for (let k = 0; k <= n; k++) { const a = -Math.PI / 2 + (Math.PI * k) / n; add('box', [tx + Math.sin(a) * r, 0.2, tz + 3 + Math.cos(a) * r], [0.7, 0.25 + row * 0.3, 0.7], row % 2 ? white : stone, KIND.stone); } }
+
+    // The square: the mosque of Et’hem Bey, the clock tower and Skanderbeg on his horse.
+    const mx = -15.6, mz = -46;
+    add('box', [-14, 0, -42.6], [14.4, 0.2, 13], paving, KIND.slab);
+    add('box', [mx, 0.2, mz], [5.2, 4, 5.2], hex('#FBEFD6'), KIND.gothic); add('cylinder', [mx, 4.2, mz], [4.8, 0.9, 4.8], hex('#FBEFD6'), KIND.archesRound); add('ball', [mx, 5, mz], [2.45, 2.1, 2.45], lead, KIND.stone); add('box', [mx, 7, mz], [0.12, 0.9, 0.12], gold, KIND.stone);
+    add('box', [mx, 0.2, mz + 3.6], [7.4, 2.5, 2.4], hex('#FBEFD6'), KIND.arches); add('box', [mx, 2.7, mz + 3.6], [7.8, 0.2, 2.8], wood, KIND.stone); add('gableX', [mx, 2.9, mz + 3.6], [7.9, 0.7, 2.9], tile, KIND.stone);
+    add('cylinder', [mx + 4, 0.2, mz + 1], [1.1, 9.4, 1.1], white, KIND.stone); add('cylinder', [mx + 4, 7.4, mz + 1], [1.8, 0.4, 1.8], stone, KIND.stone); add('cone', [mx + 4, 9.6, mz + 1], [1.3, 2.6, 1.3], lead, KIND.stone); add('box', [mx + 4, 12.1, mz + 1], [0.1, 0.7, 0.1], gold, KIND.stone);
+    add('box', [-9.4, 0.2, -46.6], [2.3, 11, 2.3], hex('#EBD9B4'), KIND.stone); for (const y of [3.4, 7]) add('box', [-9.4, y, -46.6], [2.5, 0.22, 2.5], stone, KIND.stone); add('box', [-9.4, 10.8, -46.6], [2.9, 0.3, 2.9], stone, KIND.stone); add('box', [-9.4, 11.1, -46.6], [1.9, 1.7, 1.9], hex('#EBD9B4'), KIND.arches); add('pyramid', [-9.4, 12.8, -46.6], [2.5, 2, 2.5], tile, KIND.stone);
+    for (const [x, z, w, d] of [[-9.4, -45.42, 1.4, 0.08], [-8.22, -46.6, 0.08, 1.4]]) { add('box', [x, 8.2, z], [w, 1.4, d], hex('#FFF3CF'), KIND.lamp); add('box', [x + (w < 1 ? 0.05 : 0), 8.85, z + (d < 1 ? 0.05 : 0)], [w < 1 ? 0.06 : 0.1, 0.55, d < 1 ? 0.06 : 0.1], dark, KIND.stone); }
+    const hx = -11.4, hz = -39.6, bronze = hex('#6F7F78');
+    add('box', [hx, 0.2, hz], [3.4, 0.4, 2.2], stone, KIND.stone); add('box', [hx, 0.6, hz], [2.6, 1.7, 1.4], old, KIND.stone);
+    add('ball', [hx, 3.7, hz], [1.05, 0.5, 0.42], bronze, KIND.stone); for (const [u, w] of [[-0.75, 0.2], [-0.6, -0.2], [0.55, 0.2]]) add('box', [hx + u, 2.3, hz + w], [0.18, 1.2, 0.18], bronze, KIND.stone); add('box', [hx + 0.95, 2.95, hz - 0.2], [0.55, 0.16, 0.16], bronze, KIND.stone);
+    add('box', [hx + 0.95, 3.8, hz], [0.36, 1, 0.3], bronze, KIND.stone); add('ball', [hx + 1.2, 4.8, hz], [0.42, 0.22, 0.2], bronze, KIND.stone); add('cone', [hx - 1.05, 2.8, hz], [0.3, 1.1, 0.3], bronze, KIND.stone);
+    add('cone', [hx, 3.95, hz], [0.85, 1.5, 0.7], bronze, KIND.stone); add('ball', [hx, 5.3, hz], [0.24, 0.3, 0.24], bronze, KIND.stone); add('cone', [hx, 5.5, hz], [0.36, 0.34, 0.3], bronze, KIND.stone); add('box', [hx + 0.5, 4.7, hz + 0.3], [0.9, 0.09, 0.09], bronze, KIND.stone);
+    for (const x of [-20, -7.8]) for (const z of [-38, -40.6]) tree(x, z, 0.9, 'round');
+
+    // The old bridge of Mes over its river, between two meadows.
+    const bx = 0, bz = -41.4;
+    add('box', [bx, 0, bz], [12.4, 0.2, 11], hex('#C3D6A2'), KIND.slab); add('box', [bx, 0.2, bz], [6.6, 0.04, 11], hex('#5FB6BE'), KIND.slab); for (const s of [-1, 1]) add('box', [bx + s * 3.5, 0.2, bz], [0.6, 0.12, 11], paving, KIND.slab);
+    const hump = (x: number) => 0.5 + 3.5 * Math.max(0, 1 - (x / 6) ** 2), arch = (x: number) => (Math.abs(x) < 3.1 ? 2.9 * Math.sqrt(1 - (x / 3.1) ** 2) : Math.abs(Math.abs(x) - 4.5) < 0.62 ? 0.9 : 0);
+    for (let x = -6; x < 6; x += 0.25) { const lo = Math.max(0.2, arch(x + 0.125)), hi = hump(x + 0.125); add('box', [bx + x + 0.125, lo, bz], [0.26, hi - lo, 2], old, KIND.stone); for (const s of [-1, 1]) add('box', [bx + x + 0.125, hi, bz + s * 0.9], [0.26, 0.32, 0.2], stone, KIND.stone); }
+    for (const [x, z] of [[-5, -45.6], [5, -45.2], [-5.2, -37.4], [5.2, -37.2]]) tree(x, z, 1, x < 0 ? 'cypress' : 'round');
+
+    // The pyramid of Tirana with its steps, and a church of Berat.
+    add('box', [-28, 0, -42], [11.6, 0.2, 10.6], paving, KIND.slab);
+    for (let k = 0; k < 9; k++) add('cylinder', [-28, 0.2 + k * 0.6, -42.4], [9.8 - k * 0.98, 0.6, 9.8 - k * 0.98], k % 2 ? white : hex('#EEF1F3'), KIND.stone);
+    for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + 0.26; for (let j = 0; j < 8; j++) { const r = 4.5 - j * 0.5; add('box', [-28 + Math.sin(a) * r, 0.2, -42.4 + Math.cos(a) * r], [0.7, 1 + j * 0.62, 0.7], hex('#8FBAD6'), KIND.stone); } }
+    [['#F2C53D', -31.6, -37.8], ['#5FA08A', -24.6, -37.6], ['#4C86C6', -28.6, -37.2]].forEach(([c, x, z]) => add('box', [x as number, 0.2, z as number], [1.2, 1.1, 1.2], hex(c as string), KIND.arches));
+    add('box', [7, 0.2, -52], [3.4, 2.6, 4.6], stone, KIND.arches); add('gableZ', [7, 2.8, -52], [3.8, 0.9, 4.9], tile, KIND.stone); add('cylinder', [7, 3, -52.4], [1.9, 2, 1.9], old, KIND.archesRound); add('cone', [7, 5, -52.4], [2.4, 1, 2.4], tile, KIND.stone); add('box', [7, 5.9, -52.4], [0.08, 0.7, 0.08], gold, KIND.stone); add('box', [7, 6.25, -52.4], [0.36, 0.08, 0.08], gold, KIND.stone);
+    add('box', [4.6, 0.2, -50.4], [1.3, 5, 1.3], old, KIND.arches); add('pyramid', [4.6, 5.2, -50.4], [1.7, 0.9, 1.7], tile, KIND.stone);
+
+    // The stone town: tower houses climbing to a long wall with its clock.
+    const gx = -44, gz = -50;
+    add('ball', [gx, -1, gz], [14, 9.6, 12.6], hex('#9FBC8C'), KIND.stone); add('ball', [gx + 1, 1, gz - 1], [9.6, 10.4, 7.6], rock, KIND.stone);
+    add('box', [gx, 6, gz - 1.4], [14, 6.6, 4.6], old, KIND.arches); add('box', [gx, 12.6, gz - 1.4], [14.3, 0.3, 4.9], stone, KIND.stone); merlons(gx, 12.9, gz - 1.4, 14, 4.6);
+    add('box', [gx + 5, 9, gz - 1.4], [2.4, 9.4, 2.4], stone, KIND.stone); add('box', [gx + 5, 16.4, gz - 0.16], [1.3, 1.3, 0.08], hex('#FFF3CF'), KIND.lamp); add('box', [gx + 5, 18.4, gz - 1.4], [2.7, 0.3, 2.7], stone, KIND.stone); add('pyramid', [gx + 5, 18.7, gz - 1.4], [2.7, 1.8, 2.7], slate, KIND.stone);
+    for (const [x, y, z, k] of [[-8.4, 3.6, 5.4, 0.86], [-3.6, 5.2, 4.6, 0.9], [1.4, 5.2, 4.8, 0.86], [6.2, 4, 5, 0.9], [-5.8, 1.6, 9, 0.95], [-0.8, 2, 9.4, 0.9], [4.2, 1.6, 9.2, 0.95], [9.8, 1.2, 6.4, 0.9]]) { add('box', [gx + x, 0, gz + z], [3 * k, y + 0.1, 2.8 * k], old, KIND.stone); kulla(gx + x, y, gz + z, k); }
+    for (let k = 0; k < 26; k++) { const a = rnd() * Math.PI * 2, r = 0.74 + rnd() * 0.24, z = Math.cos(a) * 12.6 * r; add('ball', [gx + Math.sin(a) * 14 * r, 9.6 * Math.sqrt(1 - r * r) - 0.4, gz + z], k % 3 ? [1, 0.9, 1] : [0.45, 1.8, 0.45], hex(k % 2 ? '#7DA57A' : '#6E9C72'), KIND.tree); }
+
+    // The Riviera: palms and straw parasols, and here and there one of the old bunkers, painted by now.
+    let painted = 0;
+    for (let x = -88; x < 84; x += 4.2) {
+      let z = -75; while (shore(1, x, z) < 8.6 && z < 20) z += 0.5;
+      if (z < 20 && Math.hypot((x - ax) / 15, (z - az) / 12.6) >= 1) tree(x, z, 0.95, rnd() < 0.45 ? 'pine' : 'palm');
+      const d = z - 4.6; if (z >= 20 || shore(1, x + 1, d) < 1.6) continue;
+      if (rnd() < 0.22) { const c = hex(['#7FC0C9', '#F2C53D', '#E9A08A', '#C9CDCB'][painted++ % 4]); add('cylinder', [x + 1, 0, d], [2.5, 0.75, 2.5], hex('#DDDCD4'), KIND.stone); add('ball', [x + 1, 0.7, d], [1.35, 0.85, 1.35], c, KIND.stone); add('box', [x + 1, 0.32, d + 1.22], [0.9, 0.2, 0.1], dark, KIND.stone); }
+      else if (rnd() < 0.8) { add('box', [x + 1, 0.05, d], [0.09, 1.1, 0.09], white, KIND.stone); add('cone', [x + 1, 0.95, d], [1.7, 0.6, 1.7], hex('#E3C68A'), KIND.stone); }
+    }
+    // The bay: the green islets of Ksamil, sails, fishing boats, and the mountains that fall into the sea with snow on top.
+    for (const [x, z, k] of [[42, -62, 1], [56, -72, 1.4], [34, -84, 1.2]]) { add('ball', [x, -0.6, z], [6 * k, 1.5, 3.8 * k], hex('#EAD9B0'), KIND.stone); add('ball', [x, -0.3, z], [4.8 * k, 2.2 * k, 2.9 * k], hex('#7FAE7E'), KIND.stone); for (let q = 0; q < 9; q++) add('ball', [x + (rnd() - 0.5) * 7 * k, 1.7 * k, z + (rnd() - 0.5) * 3 * k], q % 3 ? [1.1, 1, 1.1] : [0.5, 1.9, 0.5], hex(q % 2 ? '#6A9C72' : '#7FA97C'), KIND.tree); }
+    for (const [x, z, k] of [[18, -72, 1.2], [60, -52, 1], [4, -92, 1.4], [74, -88, 1.6], [-20, -84, 1.3], [48, -48, 0.85]]) { add('box', [x, 0.02, z], [2.6 * k, 0.45 * k, 0.8 * k], white, KIND.stone); add('pyramid', [x - 0.35 * k, 0.6 * k, z], [1.7 * k, 3.6 * k, 0.12 * k], white, KIND.stone); add('pyramid', [x + 0.75 * k, 0.6 * k, z], [1 * k, 2.5 * k, 0.12 * k], hex('#CFE2F2'), KIND.stone); }
+    for (const [x, z, c] of [[8, -68, '#4C86C6'], [28, -64, '#F2C53D'], [-8, -72, '#5FA08A']] as [number, number, string][]) { add('box', [x, 0.02, z], [2.6, 0.55, 0.95], hex(c), KIND.stone); add('box', [x - 0.5, 0.55, z], [0.9, 0.8, 0.7], white, KIND.stone); }
+    // Each mountain is a crowd of peaks, the snow on the highest ones, and round green hills at its feet.
+    for (const [x, z, w, h] of [[-112, -124, 44, 25], [-80, -138, 48, 32], [-44, -146, 46, 25], [-10, -152, 46, 30], [26, -154, 46, 23], [60, -150, 44, 28], [96, -138, 44, 21]]) {
+      for (const [u, v, k, d] of [[0, 0, 1, 0], [-0.3, 0.05, 0.74, 5], [0.27, 0.04, 0.82, 4], [0.52, 0.02, 0.56, 7], [-0.55, 0, 0.5, 8], [0.1, 0, 0.58, 10]]) {
+        const q = h * k * (0.93 + rnd() * 0.14), px = x + u * w + rnd() * 3, pz = z + d, pw = w * (0.42 + k * 0.4);
+        add('pyramid', [px, -1, pz], [pw, q, 20], hex(d > 6 ? '#9DB7A6' : d > 3 ? '#94AEA5' : '#8BA5A2'), KIND.stone);
+        if (q > 17) { add('pyramid', [px, -1 + q * 0.7, pz + 0.1], [pw * 0.31, q * 0.31, 6.4], hex('#FFFFFF'), KIND.stone); add('pyramid', [px + pw * 0.07, -1 + q * 0.6, pz + 1.2], [pw * 0.14, q * 0.26, 5], hex('#FFFFFF'), KIND.stone); }
+      }
+      for (const u of [-0.45, -0.05, 0.4]) add('ball', [x + u * w, -1.5, z + 16], [w * 0.3, h * (0.2 + rnd() * 0.12), 9], hex('#A6BFA4'), KIND.stone);
+    }
+  },
+};
+
+export const CITIES: Record<Lang, City> = { es: palmas, it: roma, en: london, tr: istanbul, ar: dubai, ru: moscow, el: athens, sq: albania };

@@ -1,14 +1,16 @@
 import { BASE, LINKS, SITE, u } from '../lib/site';
 import { ar } from './ar';
+import { el } from './el';
 import { en } from './en';
 import { es, type Dict } from './es';
 import { it } from './it';
 import { ru } from './ru';
+import { sq } from './sq';
 import { tr } from './tr';
 import type { Lang } from './lang';
 import { pageAt, ROUTES, type PageId } from './routes';
 
-export const DICT: Record<Lang, Dict> = { es, en, it, tr, ar, ru };
+export const DICT: Record<Lang, Dict> = { es, en, it, tr, ar, ru, el, sq };
 
 /** What a page or component needs to speak: its texts, its language and the way to the other pages. */
 export function here(url: URL) {
