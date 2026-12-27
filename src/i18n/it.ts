@@ -8,7 +8,7 @@ export const it: Dict = {
     body: 'Ciao,\n\nmi piacerebbe vedere Taskato con il mio team.\n\nNome:\nAgenzia:\nCittà e paese:\nPersone nel team:\n\nGrazie.',
   },
   money: '{n} €',
-  image: 'Una città in miniatura di mattina, con la scritta «Lo dici. È fatto.»',
+  image: 'Una città in miniatura di mattina, con la scritta «Detto, fatto.»',
   pages: {
     home: { title: 'Taskato: attività a voce per agenzie immobiliari', desc: 'Il responsabile detta, ogni agente riceve la sua attività e Taskato la segue finché non è fatta. Per agenzie e reti immobiliari. Gratis per sempre.' },
     product: { title: 'Gestione delle attività per agenzie immobiliari', name: 'Prodotto', desc: 'Attività dettate, visite con il percorso, avvisi, piani d’azione, contatti e completamento per ufficio: tutto quello che fa Taskato per un’agenzia immobiliare.' },
@@ -36,7 +36,7 @@ export const it: Dict = {
   cta: { title: 'Provalo con il tuo team', lead: 'Chiedi l’accesso, ti attiviamo e cominci a distribuire attività. Gratis per sempre.' },
 
   home: {
-    h1: ['Lo dici.', 'È fatto.'],
+    h1: ['Detto,', 'fatto.'],
     lead: 'Taskato trasforma quello che detti in attività per ogni agente della tua agenzia immobiliare e le segue finché non sono fatte.',
     day: 'Guarda come va',
     pins: { office: 'Jacopo, in ufficio', goya: 'Via Margutta 14', carlos: 'Carlo', wait: 'Non accettata', head: 'Marta, direzione', initials: ['JO', 'CR', 'AM', 'MG'] },

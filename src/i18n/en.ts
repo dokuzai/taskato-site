@@ -8,7 +8,7 @@ export const en: Dict = {
     body: 'Hello,\n\nI’d like to see Taskato with my team.\n\nName:\nAgency:\nCity and country:\nPeople on the team:\n\nThank you.',
   },
   money: '€{n}',
-  image: 'A miniature town in the morning, with the words “You say it. It’s done.”',
+  image: 'A miniature town in the morning, with the words “No sooner said than done.”',
   pages: {
     home: { title: 'Taskato: voice tasks for real estate agencies', desc: 'The manager says it, each agent gets their task and Taskato follows it until it’s done. For estate agencies and property networks. Free forever.' },
     product: { title: 'Task management for real estate agencies', name: 'Product', desc: 'Dictated tasks, viewings with directions, reminders, action plans, contacts and completion by office: everything Taskato does for an estate agency.' },
@@ -36,7 +36,7 @@ export const en: Dict = {
   cta: { title: 'Try it with your team', lead: 'You ask for access, we set you up and you start handing out tasks. Free forever.' },
 
   home: {
-    h1: ['You say it.', 'It’s done.'],
+    h1: ['No sooner said', 'than done.'],
     lead: 'Taskato turns what you say into tasks for each agent in your estate agency, and follows them until they’re done.',
     day: 'Watch a day',
     pins: { office: 'James, at the office', goya: '14 Mill Lane', carlos: 'Charlie', wait: 'Not accepted', head: 'Martha, director', initials: ['JO', 'CR', 'AM', 'MG'] },

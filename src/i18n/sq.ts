@@ -8,7 +8,7 @@ export const sq: Dict = {
     body: 'Përshëndetje,\n\ndo të doja ta shihja Taskato me ekipin tim.\n\nEmri:\nAgjencia:\nQyteti dhe shteti:\nPersona në ekip:\n\nFaleminderit.',
   },
   money: '{n} €',
-  image: 'Një qytet shqiptar në miniaturë në mëngjes, me fjalët «E thoni. U bë.»',
+  image: 'Një qytet shqiptar në miniaturë në mëngjes, me fjalët «U tha, u bë.»',
   pages: {
     home: { title: 'Taskato: detyra me zë për agjencitë imobiliare', desc: 'Drejtuesi flet, çdo agjent merr detyrën e vet dhe Taskato e ndjek derisa të kryhet. Për agjenci imobiliare dhe rrjete zyrash. Falas përgjithmonë.' },
     product: { title: 'Menaxhimi i detyrave për agjenci imobiliare', name: 'Produkti', desc: 'Detyra me zë, vizita me itinerar, kujtesa, plane veprimi, kontakte dhe rezultate sipas zyrës: gjithçka që bën Taskato për një agjenci imobiliare.' },
@@ -36,7 +36,7 @@ export const sq: Dict = {
   cta: { title: 'Provojeni me ekipin tuaj', lead: 'Ju kërkoni hyrjen, ne jua hapim dhe filloni të ndani detyra. Falas përgjithmonë.' },
 
   home: {
-    h1: ['E thoni.', 'U bë.'],
+    h1: ['U tha,', 'u bë.'],
     lead: 'Taskato i kthen fjalët tuaja në detyra për çdo agjent të agjencisë dhe i ndjek derisa të kryhen.',
     day: 'Shihni një ditë',
     pins: { office: 'Besniku, në zyrë', goya: 'Rruga e Ullinjve 14', carlos: 'Genti', wait: 'Pa u pranuar', head: 'Mirela, drejtoreshë', initials: ['BK', 'GH', 'DL', 'MG'] },
