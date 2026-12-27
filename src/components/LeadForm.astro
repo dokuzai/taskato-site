@@ -3,8 +3,11 @@
 import { here } from '../i18n';
 import { CHANNELS, countries, ERRORS, LEVELS, TEAM_SIZES } from '../lib/lead';
 import { u } from '../lib/site';
-const { t, to, mail, rich, lang } = here(Astro.url), f = t.form;
-const texts = { ...f.live, errors: ERRORS[lang], thanks: to('thanks') };
+/** Taskato Pro asks a little less, in its own words, and thanks on its own page. */
+interface Props { pro?: Partial<ReturnType<typeof here>['t']['form']>; thanks?: string }
+const { pro, thanks } = Astro.props;
+const { t, to, mail, rich, lang } = here(Astro.url), f = { ...t.form, ...pro };
+const texts = { ...f.live, errors: ERRORS[lang], thanks: thanks ?? to('thanks') };
 ---
 <form id="formulario" class="lead-form" method="post" action={u('/api/lead/')} novalidate data-say={JSON.stringify(texts)}>
   <div class="f-grid">
@@ -34,18 +37,18 @@ const texts = { ...f.live, errors: ERRORS[lang], thanks: to('thanks') };
       <span>{f.team}</span>
       <select name="teamSize"><option value="">—</option>{Object.entries(TEAM_SIZES).map(([v, c]) => <option value={v}>{c[lang]}</option>)}</select>
     </label>
-    <label class="f">
+    {!pro && <label class="f">
       <span>{f.levels}</span>
       <select name="levels"><option value="">—</option>{Object.entries(LEVELS).map(([v, c]) => <option value={v}>{c[lang]}</option>)}</select>
-    </label>
+    </label>}
     <label class="f">
       <span>{f.crm}</span>
       <input name="crm" maxlength="100" placeholder={f.crmHint} />
     </label>
-    <label class="f">
+    {!pro && <label class="f">
       <span>{f.channel}</span>
       <select name="channel"><option value="">—</option>{Object.entries(CHANNELS).map(([v, c]) => <option value={v}>{c[lang]}</option>)}</select>
-    </label>
+    </label>}
   </div>
   <label class="f">
     <span>{f.message}</span>
@@ -55,6 +58,7 @@ const texts = { ...f.live, errors: ERRORS[lang], thanks: to('thanks') };
   <!-- Anti-spam: hidden honeypot + render time. People never see or fill these. -->
   <div class="hp" aria-hidden="true"><label>No rellenar <input name="website" tabindex="-1" autocomplete="off" /></label></div>
   <input type="hidden" name="lang" value={lang} />
+  {pro && <input type="hidden" name="product" value="pro" />}
   <input type="hidden" name="ts" value={String(Date.now())} /><!-- build time without JS; JS sets page-load time -->
 
   <label class="f-check">

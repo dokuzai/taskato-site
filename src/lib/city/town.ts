@@ -1,4 +1,5 @@
 import { CITIES, KIND, hex, shore, type City, type Tree } from './cities';
+import { BAY } from './bay';
 import type { V3 } from './math';
 import type { Shape } from './shapes';
 
@@ -12,7 +13,7 @@ type Item = { p: V3; s: V3; c: V3; kind: number; seed: number };
 export type Town = Record<Shape, Float32Array>;
 
 /** The city of this page. */
-export const CITY: City = CITIES[document.documentElement.lang as keyof typeof CITIES] ?? CITIES.es;
+export const CITY: City = document.documentElement.dataset.town === 'bay' ? BAY : CITIES[document.documentElement.lang as keyof typeof CITIES] ?? CITIES.es;
 
 function random(seed: number) {
   let a = seed >>> 0;
@@ -77,6 +78,13 @@ export function buildTown(): Town {
     }
   };
 
+  const pack = (items: Item[]) => new Float32Array(items.flatMap((o) => [...o.p, ...o.s, ...o.c, o.kind, o.seed]));
+  const packed = () => {
+    for (const o of [...out.box, ...out.gableX, ...out.gableZ]) if (o.kind !== KIND.tree && o.kind !== KIND.carX && o.kind !== KIND.carZ) roofs.push([o.p[0], o.p[2], o.s[0] / 2, o.s[2] / 2, o.p[1] + o.s[1]]);
+    return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, pack(v)])) as Town;
+  };
+  if (CITY.build) { CITY.build({ add, tree, rnd }); return packed(); }
+
   const special = new Map((Object.keys(PLACES) as Place[]).map((p) => [PLACES[p].block.join(), heightOf(p)]));
   const parks = new Set(['0,0', '1,-2', '-2,1', '3,1', '-4,-1', '4,-3', '-1,-3', '-5,2', '5,0', '2,2']);
 
@@ -132,9 +140,7 @@ export function buildTown(): Town {
     add('box', p, onX ? [long, high, 0.72] : [0.72, high, long], paint, onX ? KIND.carX : KIND.carZ);
   }
 
-  const pack = (items: Item[]) => new Float32Array(items.flatMap((o) => [...o.p, ...o.s, ...o.c, o.kind, o.seed]));
-  for (const o of [...out.box, ...out.gableX, ...out.gableZ]) if (o.kind !== KIND.tree && o.kind !== KIND.carX && o.kind !== KIND.carZ) roofs.push([o.p[0], o.p[2], o.s[0] / 2, o.s[2] / 2, o.p[1] + o.s[1]]);
-  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, pack(v)])) as Town;
+  return packed();
 }
 
 /** What is built: centre, half sizes and top. Filled by `buildTown`. */

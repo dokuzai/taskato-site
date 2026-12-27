@@ -31,6 +31,15 @@ El árabe se lee de derecha a izquierda: `dirOf` pone `dir="rtl"` en la página,
 
 Para añadir un idioma: `src/i18n/lang.ts`, un diccionario, sus rutas, sus textos legales, las reglas de `dictation.ts` y `ask.ts`, los textos de `lead.ts`, una ciudad en `cities.ts` y sus imágenes (cielos, `og-image`, pantallas de la app).
 
+## Taskato Pro
+
+La versión para otros negocios, que empieza por el alojamiento, vive en `/pro/`, `/en/pro/` y `/it/pro/` (los idiomas de la app). Todo lo suyo está en `src/pro/`; comparte motor 3D, formulario y textos legales con el resto.
+
+- `routes.ts` (direcciones), `text.ts` (todos los textos), `plan.ts` (las cuentas del día de cambio y el estado de las casas a cada hora), `Layout.astro`, `Home.astro`, `Contact.astro`, `Thanks.astro`, `home.ts`, `pro.css`.
+- El pueblo de la bahía es inventado: `src/lib/city/bay.ts`, activado con `data-town="bay"` en `<html>`.
+- **No está abierto al público**: la página lo dice y separa «Ya funciona» de «En construcción» (`state` en `text.ts`). Al terminar algo, moverlo de una lista a la otra. No hay precio decidido.
+- El formulario envía `product=pro`: los correos dicen «Taskato Pro».
+
 ## Buscadores
 
 Cada página tiene título y descripción propios, dirección canónica, `hreflang` recíproco (con inglés como `x-default`), imagen para compartir en su idioma y datos estructurados. `sitemap.xml` y `robots.txt` se generan solos. Los textos legales en borrador, los avisos del formulario y la 404 llevan `noindex`: cuando los legales sean definitivos, sácalos de `HIDDEN`.

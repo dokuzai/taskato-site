@@ -1,0 +1,95 @@
+---
+// The frame of the Taskato Pro pages: their own header and footer, and the village on the bay behind them.
+import '@fontsource-variable/familjen-grotesk/index.css';
+import '../styles/global.css';
+import './pro.css';
+import font from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
+import CookieConsent from '../components/CookieConsent.astro';
+import Mark from '../components/Mark.astro';
+import { LANG_NAME, LOCALE } from '../i18n/lang';
+import { GA_ID, SITE, img, u } from '../lib/site';
+import { proHere } from './here';
+import { PRO_FALLBACK, PRO_FOUND, PRO_LANGS, PRO_ROUTES } from './routes';
+
+interface Props { jsonld?: Record<string, unknown>[] }
+const { jsonld = [] } = Astro.props;
+const { id, lang, p, to, site } = proHere(Astro.url), c = site.t.chrome;
+const { title, desc } = p.pages[id], found = PRO_FOUND.includes(id), NAME = `${SITE.name} Pro`;
+const at = (l: (typeof PRO_LANGS)[number], page = id) => `${SITE.origin.replace(/\/$/, '')}${u(PRO_ROUTES[page][l])}`;
+const image = `${SITE.origin.replace(/\/$/, '')}${img(`pro/og-${lang}.jpg`)}`;
+const home = id === 'home' ? '' : to('home');
+const nav = [['sabado', p.nav.day], ['hace', p.nav.does], ['preguntas', p.nav.faq]];
+const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, publisher: { '@type': 'Organization', name: SITE.company, email: SITE.email } }, ...jsonld];
+---
+<!doctype html>
+<html lang={lang} class="has-city pro" data-town="bay">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#F5F9FF" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    {found ? <link rel="canonical" href={at(lang)} /> : <meta name="robots" content="noindex" />}
+    {found && PRO_LANGS.map((l) => <link rel="alternate" hreflang={l} href={at(l)} />)}
+    {found && <link rel="alternate" hreflang="x-default" href={at(PRO_FALLBACK)} />}
+    <link rel="icon" type="image/svg+xml" href={img('pro/icon.svg')} />
+    <link rel="apple-touch-icon" href={img('pro/apple-touch-icon.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={LOCALE[lang]} />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={at(lang)} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={p.hero.h1.join(' ')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': ld })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{c.skip}</a>
+    <header class="top">
+      <a class="brand" href={to('home')} aria-label={`${NAME}, ${c.home}`}><Mark pro /><span>{SITE.name} <b>Pro</b></span></a>
+      <nav id="site-nav" aria-label={c.main}>
+        {nav.map(([a, name]) => <a href={`${home}#${a}`}>{name}</a>)}
+        <ul class="langs">{PRO_LANGS.map((l) => <li><a href={u(PRO_ROUTES[id][l])} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a></li>)}</ul>
+      </nav>
+      <details class="lang-menu"><summary aria-label={`${c.language}: ${LANG_NAME[lang]}`}>{LANG_NAME[lang]}</summary>
+        <ul class="langs">{PRO_LANGS.map((l) => <li><a href={u(PRO_ROUTES[id][l])} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a></li>)}</ul>
+      </details>
+      {id !== 'contact' && <a class="btn btn-sm" href={to('contact')}>{p.nav.talk}</a>}
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={c.menu}><i></i><i></i></button>
+    </header>
+    <main id="main" tabindex="-1">
+      <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}</style></noscript>
+      <div class="stage" data-stage style={`--poster:url(${img('pro/bay.webp')})`} aria-hidden="true"><canvas></canvas><div class="mist"></div></div>
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p class="brand"><Mark pro /><span>{SITE.name} <b>Pro</b></span></p>
+        <nav aria-label={c.foot}>
+          <ul>{nav.map(([a, name]) => <li><a href={`${home}#${a}`}>{name}</a></li>)}<li><a href={to('contact')}>{p.nav.talk}</a></li></ul>
+          <ul><li><a href={site.to('home')}>{p.nav.siteOf}</a></li><li><a href={site.to('security')}>{site.t.pages.security.name}</a></li><li><a href={site.to('about')}>{site.t.pages.about.name}</a></li></ul>
+          <ul>{(['notice', 'privacy', 'cookies'] as const).map((k) => <li><a href={site.to(k)}>{site.t.pages[k].name}</a></li>)}{GA_ID && <li><button type="button" class="link-btn" data-cc-open>{c.cookies}</button></li>}</ul>
+        </nav>
+        <p class="small">© {SITE.year} {SITE.company}. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+    </footer>
+    <CookieConsent />
+    <script>
+      const top = document.querySelector<HTMLElement>('.top')!, b = top.querySelector<HTMLButtonElement>('.menu-btn')!, l = top.querySelector<HTMLDetailsElement>('.lang-menu')!;
+      const set = (o: boolean) => { top.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); };
+      b.addEventListener('click', () => set(!top.classList.contains('open')));
+      document.getElementById('site-nav')!.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+      document.addEventListener('click', (e) => { if (!l.contains(e.target as Node)) l.open = false; });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (l.open) { l.open = false; l.querySelector('summary')!.focus(); }
+        if (top.classList.contains('open')) { set(false); b.focus(); }
+      });
+    </script>
+  </body>
+</html>

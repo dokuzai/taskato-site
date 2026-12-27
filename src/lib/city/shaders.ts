@@ -10,7 +10,9 @@ float voiceAt(vec2 p){
 // Distance to the water, positive on land: the twin of `shore` in cities.ts.
 const LAND = `
 uniform float uWater;
+float bay(float x){ return 12.-112.*(1.-smoothstep(-78.,-14.,x))+sin(x*.13)*1.6; }
 float land(vec2 p){
+  if(uWater>8.5){ float s=(bay(p.x+1.)-bay(p.x-1.))*.5; return (bay(p.x)-p.y)/sqrt(1.+s*s); }
   if(uWater<.5) return 99.;
   if(uWater<1.5||uWater>2.5){
     float d=(p.y+62.-46.*smoothstep(5.,60.,p.x)-sin(p.x*.11)*1.2)*.75;
@@ -147,7 +149,7 @@ void main(){
       float calm=1.-smoothstep(60.,170.,dist);
       float swell=soft(vPos.xz*vec2(.32,.9)+vec2(uTime*.10,uTime*.16))+soft(vPos.xz*vec2(.7,1.7)-vec2(uTime*.13,-uTime*.09))-1.;
       vec3 nw=normalize(vec3(swell*.10*calm,1.,swell*.16*calm)); vec3 r=reflect(-v,nw); r.y=abs(r.y);
-      bool sea=uWater<1.5||uWater>2.5, sand=uWater<1.5; float brim=sand?8.:2.4;
+      bool sea=uWater<1.5||uWater>2.5, sand=uWater<1.5||uWater>8.5; float brim=sand?8.:2.4;
       vec3 deep=sea?vec3(.012,.17,.36):vec3(.10,.20,.27), shallow=sea?vec3(.10,.60,.62):vec3(.17,.29,.34);
       vec3 water=mix(shallow,deep,smoothstep(0.,sea?26.:6.,-d))*(1.+swell*.16*calm);
       float fres=.05+.55*pow(1.-max(dot(v,nw),0.),4.);

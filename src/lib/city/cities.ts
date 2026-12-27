@@ -29,8 +29,8 @@ export type City = {
   cars: [V3, number, number][];
   /** The shutters, and how much of their own colour they have. */
   blind: V3; blindTint: number;
-  /** 0 dry land, 1 the sea in front of the town, 2 a river through it, 3 a strait with land across. The shapes are in `shore`, here and in the shader. */
-  water: 0 | 1 | 2 | 3;
+  /** 9: the bay of Taskato Pro, with the sea in front of it and to its left. 0 dry land, 1 the sea in front of the town, 2 a river through it, 3 a strait with land across. The shapes are in `shore`, here and in the shader. */
+  water: 0 | 1 | 2 | 3 | 9;
   /** Thickness of the haze: 1 hides what is 150 units away. */
   haze: number;
   /** Share of the low flat houses with a wind tower on the roof. */
@@ -44,11 +44,18 @@ export type City = {
   /** Circles left free of blocks: x, z, radius. */
   clear: V3[];
   monuments: (kit: Kit) => void;
+  /** Builds everything instead of the streets and blocks of town.ts. */
+  build?: (kit: Kit) => void;
 };
 
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** Distance to the water, positive on land. The shader has its twin: change both. */
 export function shore(water: number, x: number, z: number): number {
+  if (water === 9) {
+    const line = (a: number) => 12 - 112 * (1 - smooth(-78, -14, a)) + Math.sin(a * 0.13) * 1.6;
+    const slope = (line(x + 1) - line(x - 1)) / 2;
+    return (line(x) - z) / Math.sqrt(1 + slope * slope);
+  }
   if (water === 1 || water === 3) {
     const d = (z + 62 - 46 * smooth(5, 60, x) - Math.sin(x * 0.11) * 1.2) * 0.75;
     return water === 1 ? d : Math.max(d, Math.min(x - 70 - Math.sin(z * 0.09) * 3, -34 - z));

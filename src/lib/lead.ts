@@ -36,6 +36,8 @@ export const ERRORS: Record<Lang, { name: string; email: string; country: string
 };
 
 export type Lead = {
+  /** Written from the pages of Taskato Pro. */
+  pro: boolean;
   lang: Lang; name: string; email: string; company: string; country: string; teamSize: string; levels: string;
   crm: string; channel: string; message: string; waitlist: boolean;
 };
@@ -60,6 +62,7 @@ export function parseLead(form: Record<string, unknown>, now = Date.now()): Lead
   const lang = LANGS.find((l) => l === form.lang) ?? 'es', say = ERRORS[lang];
   const lead: Lead = {
     lang,
+    pro: form.product === 'pro',
     name: clean(form.name, 100).replace(/\s+/g, ' '),
     email: clean(form.email, 254).toLowerCase(),
     company: clean(form.company, 150),

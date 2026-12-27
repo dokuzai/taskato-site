@@ -3,11 +3,12 @@ import Mark from './Mark.astro';
 import Langs from './Langs.astro';
 import { here } from '../i18n';
 import type { PageId } from '../i18n/routes';
-import { GA_ID, LINKS, SITE } from '../lib/site';
-const { t, to } = here(Astro.url), c = t.chrome;
+import { GA_ID, LINKS, SITE, u } from '../lib/site';
+import { proPath } from '../pro/routes';
+const { t, to, lang } = here(Astro.url), c = t.chrome;
 const link = (p: PageId, name = t.pages[p].name) => ({ href: to(p), name });
 const columns = [
-  [link('product'), link('pricing'), link('faq'), link('security')],
+  [link('product'), link('pricing'), link('faq'), link('security'), { href: u(proPath('home', lang)), name: 'Taskato Pro' }],
   [link('contact', c.talk), link('help'), { href: LINKS.android, name: c.android }, link('about')],
   [link('notice'), link('privacy'), link('cookies'), link('terms')],
 ];

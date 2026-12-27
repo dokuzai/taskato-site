@@ -1,0 +1,114 @@
+---
+import Layout from './Layout.astro';
+import Say from '../components/Say.astro';
+import { fill } from '../i18n/lang';
+import { proHere } from './here';
+import { along, ARRIVE, CLOSE, clock, DAY, OPEN, plan } from './plan';
+
+const { p, to } = proHere(Astro.url), L = p.plan, start = plan(11);
+const COLOURS = ['#0062DB', '#0A7350', '#7A48B8', '#8F4B00', '#0F1B3D'];
+const faqLd = { '@type': 'FAQPage', mainEntity: p.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const span = ([a, b]: [number, number]) => `--a:${along(a)}%;--b:${along(b)}%`;
+---
+<Layout jsonld={[faqLd]}>
+  <div class="roofs" aria-hidden="true">
+    {p.houses.map((name, i) => <div class="pin house" data-house={i} data-state={DAY[0][i]}><i></i><span>{fill(p.house, { name })}</span></div>)}
+  </div>
+
+  <section class="view first pro-hero" data-view="hero">
+    <div class="wrap">
+      <h1>{p.hero.h1[0]}<br />{p.hero.h1[1]}</h1>
+      <div class="under">
+        <div>
+          <p class="lead">{p.hero.lead}</p>
+          <p class="btn-row"><a class="btn" href={to('contact')}>{p.hero.try}</a><a class="btn btn-quiet" href="#sabado">{p.hero.see}</a></p>
+          <p class="soon">{p.hero.soon}</p>
+        </div>
+        <form class="plan" data-plan>
+          <h2>{L.title}</h2>
+          <label for="salida">{L.move}</label>
+          <div class="lanes" style={`--guests:${along(ARRIVE)}%`}>
+            <p class="lane"><span>{L.out}<small data-t="out">11:00</small></span><i class="bed"><input id="salida" type="range" min={OPEN} max={CLOSE} step="0.25" value="11" aria-valuetext="11:00" data-out /></i></p>
+            <p class="lane"><span>{L.clean}<small data-t="clean">{clock(start.clean[0])}</small></span><i class="bed"><b class="bar" data-bar="clean" style={span(start.clean)}><em data-who>{L.live.one}</em></b></i></p>
+            <p class="lane"><span>{L.prep}<small data-t="prep">{clock(start.prep[0])}</small></span><i class="bed"><b class="bar prep" data-bar="prep" style={span(start.prep)}></b></i></p>
+            <p class="guests"><span>{clock(ARRIVE)} {L.arrive}</span></p>
+          </div>
+          <p class="verdict" role="status" data-verdict>{fill(L.live.early, { t: clock(start.prep[1]), n: start.slack })}</p>
+          <button class="btn btn-sm" type="button" data-two aria-pressed="false">{L.live.add}</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="saturday" id="sabado">
+    {p.hours.map((h, i) => (
+      <section class="view hour" data-view={`h${i}`}>
+        <div class="wrap"><div class="tell"><h2><time datetime={h.time.padStart(5, '0')}>{h.time}</time>{h.h2}</h2><p>{h.p}</p></div></div>
+      </section>
+    ))}
+    <div class="board" data-board>
+      <ul aria-label={p.board}>
+        {p.houses.map((name, i) => <li data-house={i} data-state={DAY[0][i]}><b>{name}</b><span>{p.states[DAY[0][i] as keyof typeof p.states]}</span></li>)}
+      </ul>
+      <div class="cards">
+        {p.hours.map(({ card }, i) => (
+          <div class:list={['slip', { on: i === 0 }]} data-slip={i}>
+            <p class="who">{card.title}</p>
+            {card.quote && <p class="said">{card.quote}</p>}
+            <dl>{card.rows.map(([what, detail, tone]) => <div><dt>{what}</dt><dd class={tone}>{detail}</dd></div>)}</dl>
+            {card.note && <p class="tiny">{card.note}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="solid">
+    <section class="where" data-top="on-ink"><div class="wrap"><p class="big" set:html={p.all} /></div></section>
+
+    <section class="act yours" id="hace" data-top="on-light">
+      <div class="wrap">
+        <div>
+          <h2>{p.yours.h2}</h2>
+          <p class="lead">{p.yours.lead}</p>
+          <label class="f named"><span>{p.yours.name}</span><input maxlength="28" value={p.yours.first} data-name autocomplete="off" /></label>
+          <fieldset><legend>{p.yours.colour}</legend><div class="dyes">{COLOURS.map((c, i) => <label style={`--c:${c}`}><input type="radio" name="colour" value={c} checked={i === 0} aria-label={p.yours.colours[i]} /><i></i></label>)}</div></fieldset>
+          <fieldset><legend>{p.yours.trade}</legend><div class="choices">{p.yours.trades.map((t, i) => <button type="button" aria-pressed={String(i === 0)} data-trade={i}>{t.name}</button>)}</div></fieldset>
+        </div>
+        <div class="phone" data-phone aria-live="polite">
+          <p class="bar-top"><b data-initial>{p.yours.first[0]}</b><span data-shown>{p.yours.first}</span></p>
+          <div class="screen">
+            <p class="day">{p.yours.today}</p>
+            {p.yours.trades.map((t, i) => (
+              <div class="job" data-job={i} hidden={i > 0}>
+                <p class="task">{t.task}</p><p class="dim">{p.yours.who}</p>
+                <dl>{t.fields.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                <p class="pair"><span>{p.yours.later}</span><span class="yes">{p.yours.confirm}</span></p>
+              </div>
+            ))}
+            <i class="ghost"></i><i class="ghost"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="act status" data-top="on-own">
+      <div class="wrap">
+        <header><h2>{p.state.h2}</h2><p class="lead">{p.state.lead}</p></header>
+        <div class="lists">
+          {([['works', p.state.done], ['making', p.state.doing]] as const).map(([k, [name, items]]) => <div class={k}><h3>{name}</h3><ul>{items.map((x) => <li>{x}</li>)}</ul></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="questions" id="preguntas" data-top="on-light">
+      <div class="wrap"><h2>{p.faq.h2}</h2><div class="faqs">{p.faq.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div>
+    </section>
+  </div>
+
+  <section class="view close" data-view="dawn">
+    <div class="wrap"><h2>{p.end.h2}</h2><p class="lead">{p.end.lead}</p><p class="btn-row"><a class="btn" href={to('contact')}>{p.hero.try}</a></p></div>
+  </section>
+  <Say texts={{ plan: L.live, states: p.states }} />
+  <script>import './home';</script>
+</Layout>
