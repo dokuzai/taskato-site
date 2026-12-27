@@ -5,59 +5,69 @@ import font from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-l
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
-import { PAGES, SITE, u, img } from '../lib/site';
+import Offer from '../components/Offer.astro';
+import { here } from '../i18n';
+import { LANGS, LOCALE } from '../i18n/lang';
+import { FALLBACK, HIDDEN, ROUTES, type PageId } from '../i18n/routes';
+import { SITE, u, img } from '../lib/site';
 
-interface Props { title?: string; description?: string; noindex?: boolean; image?: string; jsonld?: Record<string, unknown>[]; city?: boolean | 'night'; }
-const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
-const info = PAGES.find((p) => p.path === path);
-const { title = info?.title ?? SITE.name, description = info?.desc ?? '', noindex = false, image = 'og-image.jpg', jsonld = [], city = false } = Astro.props;
-const fullTitle = path === '/' ? title : `${title} · ${SITE.name}`;
+interface Props { jsonld?: Record<string, unknown>[]; city?: boolean | 'night'; }
+const { jsonld = [], city = false } = Astro.props;
+const { t, id, lang } = here(Astro.url);
+const { title, desc: description } = t.pages[id], hidden = HIDDEN.includes(id);
+const fullTitle = id === 'home' ? title : `${title} · ${SITE.name}`;
 const origin = SITE.origin.replace(/\/$/, '');
-const canonical = `${origin}${Astro.url.pathname}`;
-const ogImage = `${origin}${img(image)}`;
-// Structured data: the organisation and the site on every page, plus whatever the page adds (e.g. FAQPage).
+const at = (p: PageId, l = lang) => `${origin}${u(ROUTES[p][l])}`;
+const canonical = at(id), image = `${origin}${img(lang === 'es' ? 'og-image.jpg' : `og-image-${lang}.jpg`)}`;
+// Structured data: who makes Taskato and the site on every page, the way here from the home page, plus whatever the page adds.
+const maker = { '@type': 'Organization', '@id': `${at('home', 'es')}#maker`, name: SITE.company, url: at('home', 'es'), email: SITE.email, logo: `${origin}${img('apple-touch-icon.png')}`, brand: { '@type': 'Brand', name: SITE.name } };
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.company, url: `${origin}${u('/')}`, email: SITE.email, logo: `${origin}${img('apple-touch-icon.png')}` },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${origin}${u('/')}`, inLanguage: 'es' },
+  maker,
+  { '@type': 'WebSite', '@id': `${at('home')}#site`, name: SITE.name, url: at('home'), inLanguage: lang, publisher: { '@id': maker['@id'] } },
+  ...(id === 'home' || hidden ? [] : [{ '@type': 'BreadcrumbList', itemListElement: (['home', id] as PageId[]).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p === 'home' ? SITE.name : t.pages[p].name, item: at(p) })) }]),
   ...jsonld,
 ];
 ---
 <!doctype html>
-<html lang="es" class={city ? (city === 'night' ? 'has-city night' : 'has-city') : undefined} style={city === 'night' ? '--mist:#26367C' : undefined}>
+<html lang={lang} class={city ? (city === 'night' ? 'has-city night' : 'has-city') : undefined} style={city === 'night' ? '--mist:#26367C' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F5F9FF" />
-    {noindex && <meta name="robots" content="noindex" />}
+    {hidden && <meta name="robots" content="noindex" />}
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
-    <link rel="canonical" href={canonical} />
+    {!hidden && <link rel="canonical" href={canonical} />}
+    {!hidden && LANGS.map((l) => <link rel="alternate" hreflang={l} href={at(id, l)} />)}
+    {!hidden && <link rel="alternate" hreflang="x-default" href={at(id, FALLBACK)} />}
     <link rel="icon" type="image/png" href={img('favicon.png')} />
     <link rel="apple-touch-icon" href={img('apple-touch-icon.png')} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={SITE.locales[0]} />
-    {SITE.locales.slice(1).map((l) => <meta property="og:locale:alternate" content={l} />)}
+    <meta property="og:locale" content={LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALE[l]} />)}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.image} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    <meta name="twitter:image" content={image} />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': ld })} />
   </head>
   <body>
-    <a class="skip" href="#main">Saltar al contenido</a>
-    <Header current={path} />
+    <a class="skip" href="#main">{t.chrome.skip}</a>
+    <Header />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
+    <Offer />
     <CookieConsent />
   </body>
 </html>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Full from '../components/Full.astro';
+import { here } from '../i18n';
+const { t, to } = here(Astro.url), n = t.thanks;
+---
+<Base city>
+  <Full title={n.title} lead={n.lead} pin={n.pin}>
+    <a class="btn" href={to('home')}>{n.back}</a>
+  </Full>
+</Base>

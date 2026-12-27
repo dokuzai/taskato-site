@@ -1,0 +1,39 @@
+---
+import Legal from '../../components/Legal.astro';
+import { here } from '../../i18n';
+import { SITE } from '../../lib/site';
+const { to } = here(Astro.url);
+---
+<Legal title="Cookie policy" lead="Which cookies and storage this site uses on your device, and how to change your choice.">
+  <p><em>Last updated: [PENDING: date].</em></p>
+
+  <h2>1. What cookies are</h2>
+  <p>Cookies are small files that a website saves in your browser. Some are needed for the site to work; others, such as analytics cookies, are used only if you accept them.</p>
+
+  <h2>2. What we use</h2>
+  <div class="tbl-wrap" tabindex="0">
+    <table class="tbl">
+      <thead><tr><th>Name</th><th>Owner</th><th>Type and purpose</th><th>Duration</th></tr></thead>
+      <tbody>
+        <tr><td><code>et-consent</code> (local storage)</td><td>{SITE.company}</td><td><strong>Technical, necessary.</strong> Remembers whether you accepted or rejected analytics. It does not identify you.</td><td>12 months; then we ask you again</td></tr>
+        <tr><td><code>_ga</code></td><td>Google (Google Analytics 4)</td><td><strong>Analytics, only with your consent.</strong> Tells visitors apart pseudonymously to count visits.</td><td>2 years</td></tr>
+        <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google (Google Analytics 4)</td><td><strong>Analytics, only with your consent.</strong> Keeps the state of the session.</td><td>2 years</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Until you accept, the site <strong>does not load Google Analytics</strong> or any other Google code. We do not use advertising or social media cookies, and we have not turned on the advertising features of Google Analytics. [PENDING: verify with a technical audit before publishing.]</p>
+
+  <h2>3. What we use Google Analytics for</h2>
+  <p>To know, in aggregate, how many people visit the site, which pages they look at, from which country and type of device, and how many send the contact form. We do not use it for advertising profiles. Google Analytics 4 does not log or store IP addresses. We keep Analytics data for [PENDING: 2 or 14 months, depending on the GA4 retention setting].</p>
+  <p>Google acts as a processor and may process data outside your country, including in the United States. More information in <a href="https://policies.google.com/technologies/partner-sites?hl=en" rel="noopener">how Google uses data from sites that use its services</a>. [PENDING: confirm transfer safeguards (EU-US Data Privacy Framework / standard contractual clauses) and accept the Google Analytics data processing terms.]</p>
+
+  <h2>4. How to accept, reject or change your choice</h2>
+  <p>If analytics is active, the first time you visit we show a notice with the options “Accept”, “Reject” and “Settings”. You can change your mind at any time from the <button type="button" class="link-btn" data-cc-open>Cookie settings</button> link (also at the foot of every page). If you withdraw your consent, we stop loading Google Analytics and delete its cookies from this site.</p>
+  <p>You can also block or delete cookies in your browser settings.</p>
+
+  <h2>5. Hosting and form</h2>
+  <p>The site is hosted on Vercel. Vercel does not set cookies in your browser when you visit, but it processes technical connection data (such as the IP address) to serve and protect the page. The contact form does not use cookies. [PENDING: confirm.] More details in the <a href={to('privacy')}>privacy policy</a>.</p>
+
+  <h2>6. Changes</h2>
+  <p>If we add new cookies or purposes, we will update this policy and ask for your consent again. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</Legal>

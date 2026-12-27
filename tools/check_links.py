@@ -10,6 +10,7 @@ class P(HTMLParser):
         a = dict(a)
         for k in ('href','src','poster'):
             if k in a: s.l.append(a[k])
+        if t=='link' and a.get('rel')=='alternate': s.l.append(a.get('href',''))
         if t=='meta' and a.get('property') in ('og:image','og:url') : s.l.append(a.get('content',''))
 def get(u):
     r = urllib.request.Request(u, headers={'User-Agent':'link-check'})

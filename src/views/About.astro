@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Town from '../components/Town.astro';
+import Cta from '../components/Cta.astro';
+import { here } from '../i18n';
+const { t, rich } = here(Astro.url), a = t.about;
+const ROOFS: [string, boolean?][] = [['encargo'], ['13,10,-26'], ['13,7,0', true], ['39,10,-26', true]];
+---
+<Base city>
+  <Town>{ROOFS.map(([at, wide], i) => <div class:list={['pin', 'bubble', wide && 'wide-only']} data-pin={at} data-in="hero" aria-hidden="true"><span>{a.heard[i]}</span></div>)}</Town>
+  <section class="view first" data-view="hero">
+    <div class="wrap">
+      <h1>{a.h1}</h1>
+      <p class="lead">{a.lead}</p>
+    </div>
+  </section>
+  <section class="solid act ink" data-top="on-ink">
+    <div class="wrap">
+      {a.big.map((x) => <p class="big" set:html={x} />)}
+    </div>
+  </section>
+  <section class="solid act" data-top="on-light">
+    <div class="wrap halves">
+      <div><h2>{a.whom[0]}</h2><p class="lead">{a.whom[1]}</p></div>
+      <div><h2>{a.we[0]}</h2><p class="lead">{a.we[1]}</p><p set:html={rich(a.we[2])} /></div>
+    </div>
+  </section>
+  <Cta title={a.end[0]} lead={a.end[1]} />
+  <script>
+    import { DAWN, town } from '../scripts/town';
+    town({
+      hero: { wide: { eye: [-22, 19, 44], look: [8, 11, -18], fov: 0.66, hour: 18.6, shift: [0.26, -0.06] }, tall: { eye: [2.3, 22.8, 15.9], look: [6.4, 6, -31], fov: 0.8, shift: [0, -0.45] } },
+      dawn: DAWN,
+    });
+  </script>
+</Base>

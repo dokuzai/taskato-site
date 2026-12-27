@@ -1,0 +1,6 @@
+---
+// The texts a page's script needs, in the page's language.
+interface Props { texts: unknown }
+const { texts } = Astro.props;
+---
+<script type="application/json" id="say" set:html={JSON.stringify(texts).replace(/</g, '\\u003c')} />

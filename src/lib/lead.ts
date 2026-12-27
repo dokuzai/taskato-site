@@ -1,17 +1,37 @@
 // Contact form: field definitions, validation and the emails sent through Resend.
 // Pure functions (no I/O) so they can be tested without network access.
 
+import { fill, LANG_NAME, LANGS, type Lang } from '../i18n/lang.ts';
+
+/** ISO codes: the form shows each country in the visitor's language. «XX» is any other. */
 export const COUNTRIES = [
-  'España', 'México', 'Colombia', 'Argentina', 'Chile', 'Perú', 'Ecuador', 'Uruguay', 'Paraguay', 'Bolivia',
-  'Venezuela', 'Guatemala', 'Costa Rica', 'Panamá', 'República Dominicana', 'Puerto Rico', 'El Salvador',
-  'Honduras', 'Nicaragua', 'Estados Unidos', 'Otro',
+  'ES', 'IT', 'MX', 'CO', 'AR', 'CL', 'PE', 'EC', 'UY', 'PY', 'BO', 'VE', 'GT', 'CR', 'PA', 'DO', 'PR', 'SV', 'HN', 'NI', 'BR',
+  'GB', 'IE', 'US', 'CA', 'AU', 'PT', 'FR', 'DE', 'AT', 'CH', 'BE', 'NL', 'MT', 'SM', 'AD', 'AE', 'XX',
 ] as const;
-export const TEAM_SIZES = ['Solo yo', '2–10', '11–30', '31–100', 'Más de 100'] as const;
-export const LEVELS = ['1 (agentes)', '2 (manager y agentes)', '3', '4 o más'] as const;
-export const CHANNELS = ['Telegram', 'WhatsApp', 'Indiferente'] as const;
+/** Where most visitors in each language are: these go first in the list. */
+const NEAR: Record<Lang, string[]> = { es: ['ES', 'MX', 'CO', 'AR', 'CL', 'PE'], en: ['GB', 'IE', 'US'], it: ['IT', 'CH', 'SM'] };
+const OTHER: Record<Lang, string> = { es: 'Otro', en: 'Other', it: 'Altro' };
+export const countryName = (code: string, lang: Lang) => (code === 'XX' ? OTHER[lang] : new Intl.DisplayNames(lang, { type: 'region' }).of(code)!);
+export const countries = (lang: Lang): [string, string][] => {
+  const rest = COUNTRIES.filter((c) => c !== 'XX' && !NEAR[lang].includes(c)).map((c) => [c, countryName(c, lang)] as [string, string]).sort((a, b) => a[1].localeCompare(b[1], lang));
+  return [...NEAR[lang].map((c) => [c, countryName(c, lang)] as [string, string]), ...rest, ['XX', OTHER[lang]]];
+};
+
+type Choice = Record<string, Record<Lang, string>>;
+const same = (s: string) => ({ es: s, en: s, it: s });
+export const TEAM_SIZES: Choice = { 1: { es: 'Solo yo', en: 'Just me', it: 'Solo io' }, '2–10': same('2–10'), '11–30': same('11–30'), '31–100': same('31–100'), '100+': { es: 'Más de 100', en: 'More than 100', it: 'Più di 100' } };
+export const LEVELS: Choice = { l1: { es: '1 (agentes)', en: '1 (agents)', it: '1 (agenti)' }, l2: { es: '2 (manager y agentes)', en: '2 (manager and agents)', it: '2 (responsabile e agenti)' }, l3: same('3'), l4: { es: '4 o más', en: '4 or more', it: '4 o più' } };
+export const CHANNELS: Choice = { Telegram: same('Telegram'), WhatsApp: same('WhatsApp'), any: { es: 'Indiferente', en: 'No preference', it: 'Indifferente' } };
+
+/** What the form says next to a field that needs fixing. The page and the server use the same words. */
+export const ERRORS: Record<Lang, { name: string; email: string; country: string; privacy: string; value: string }> = {
+  es: { name: 'Indica tu nombre.', email: 'Indica un correo electrónico válido.', country: 'Elige tu país.', privacy: 'Debes aceptar la política de privacidad para que podamos responderte.', value: 'Valor no válido.' },
+  en: { name: 'Tell us your name.', email: 'Enter a valid email address.', country: 'Choose your country.', privacy: 'You need to accept the privacy policy so that we can reply to you.', value: 'Invalid value.' },
+  it: { name: 'Scrivi il tuo nome.', email: 'Scrivi un indirizzo email valido.', country: 'Scegli il tuo paese.', privacy: 'Devi accettare l’informativa sulla privacy perché possiamo risponderti.', value: 'Valore non valido.' },
+};
 
 export type Lead = {
-  name: string; email: string; company: string; country: string; teamSize: string; levels: string;
+  lang: Lang;  name: string; email: string; company: string; country: string; teamSize: string; levels: string;
   crm: string; channel: string; message: string; waitlist: boolean;
 };
 
@@ -32,7 +52,9 @@ export function parseLead(form: Record<string, unknown>, now = Date.now()): Lead
   const started = Number(clean(form.ts, 20) || NaN);
   if (!Number.isFinite(started) || started <= 0 || now - started < MIN_FILL_SECONDS * 1000) return { ok: false, errors: {}, spam: true };
 
+  const lang = LANGS.find((l) => l === form.lang) ?? 'es', say = ERRORS[lang];
   const lead: Lead = {
+    lang,
     name: clean(form.name, 100).replace(/\s+/g, ' '),
     email: clean(form.email, 254).toLowerCase(),
     company: clean(form.company, 150),
@@ -45,14 +67,14 @@ export function parseLead(form: Record<string, unknown>, now = Date.now()): Lead
     waitlist: form.waitlist === 'on' || form.waitlist === true || form.waitlist === 'true',
   };
   const errors: Record<string, string> = {};
-  if (lead.name.length < 2) errors.name = 'Indica tu nombre.';
-  if (!EMAIL_RE.test(lead.email)) errors.email = 'Indica un correo electrónico válido.';
-  if (!oneOf(COUNTRIES, lead.country)) errors.country = 'Elige tu país.';
-  if (lead.teamSize && !oneOf(TEAM_SIZES, lead.teamSize)) errors.teamSize = 'Valor no válido.';
-  if (lead.levels && !oneOf(LEVELS, lead.levels)) errors.levels = 'Valor no válido.';
-  if (lead.channel && !oneOf(CHANNELS, lead.channel)) errors.channel = 'Valor no válido.';
+  if (lead.name.length < 2) errors.name = say.name;
+  if (!EMAIL_RE.test(lead.email)) errors.email = say.email;
+  if (!oneOf(COUNTRIES, lead.country)) errors.country = say.country;
+  if (lead.teamSize && !Object.hasOwn(TEAM_SIZES, lead.teamSize)) errors.teamSize = say.value;
+  if (lead.levels && !Object.hasOwn(LEVELS, lead.levels)) errors.levels = say.value;
+  if (lead.channel && !Object.hasOwn(CHANNELS, lead.channel)) errors.channel = say.value;
   if (!(form.privacy === 'on' || form.privacy === true || form.privacy === 'true'))
-    errors.privacy = 'Debes aceptar la política de privacidad para que podamos responderte.';
+    errors.privacy = say.privacy;
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, lead };
 }
 
@@ -62,13 +84,20 @@ export const esc = (s: string) =>
 const ROWS: [keyof Lead, string][] = [
   ['name', 'Nombre'], ['email', 'Correo'], ['company', 'Empresa / red'], ['country', 'País'],
   ['teamSize', 'Tamaño del equipo'], ['levels', 'Niveles de jerarquía'], ['crm', 'CRM'],
-  ['channel', 'Canal preferido'], ['waitlist', 'Novedades por correo'], ['message', 'Mensaje'],
+  ['channel', 'Canal preferido'], ['lang', 'Idioma'], ['waitlist', 'Novedades por correo'], ['message', 'Mensaje'],
 ];
-const val = (l: Lead, k: keyof Lead) => (k === 'waitlist' ? (l.waitlist ? 'Sí (consentimiento dado)' : 'No') : String(l[k] || '—'));
+/** The team reads every message in Spanish, whatever language it was written in. */
+const val = (l: Lead, k: keyof Lead) => {
+  if (k === 'waitlist') return l.waitlist ? 'Sí (consentimiento dado)' : 'No';
+  if (k === 'lang') return LANG_NAME[l.lang];
+  if (k === 'country') return countryName(l.country, 'es');
+  const v = String(l[k] || '—');
+  return ({ teamSize: TEAM_SIZES, levels: LEVELS, channel: CHANNELS } as Partial<Record<keyof Lead, Choice>>)[k]?.[v]?.es ?? v;
+};
 
 /** Internal notification to the team. */
 export function notifyEmail(l: Lead, product: string) {
-  const subject = `Nuevo mensaje: ${l.name}${l.company ? ` (${l.company})` : ''} · ${l.country}`.slice(0, 180);
+  const subject = `Nuevo mensaje: ${l.name}${l.company ? ` (${l.company})` : ''} · ${countryName(l.country, 'es')}`.slice(0, 180);
   const text = ROWS.map(([k, t]) => `${t}: ${val(l, k)}`).join('\n');
   const html = `<h2 style="font-family:sans-serif">Nuevo mensaje desde la web de ${esc(product)}</h2>
 <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${ROWS.map(
@@ -78,23 +107,29 @@ export function notifyEmail(l: Lead, product: string) {
   return { subject, text, html };
 }
 
-/** Automatic confirmation to the person who wrote (transactional: answers their own request). */
+const CONFIRM: Record<Lang, { subject: string; hello: string; thanks: string; news: string; noNews: string; add: string; bye: string; team: string }> = {
+  es: {
+    subject: 'Hemos recibido tu mensaje a {product}', hello: 'Hola, {name}:', thanks: 'Gracias por tu interés en {product}. Hemos recibido tu mensaje y te responderemos personalmente, normalmente en uno o dos días laborables.',
+    news: 'También te enviaremos novedades por correo, como nos has pedido. Puedes darte de baja en cualquier momento respondiendo a este correo.', noNews: 'No te enviaremos novedades: solo la respuesta a tu mensaje.',
+    add: 'Si necesitas añadir algo, responde a este mensaje o escribe a {contact}.', bye: 'Un saludo,', team: 'El equipo de {product}',
+  },
+  en: {
+    subject: 'We’ve received your message to {product}', hello: 'Hello {name},', thanks: 'Thank you for your interest in {product}. We’ve received your message and will reply personally, usually in one or two working days.',
+    news: 'We’ll also send you news by email, as you asked. You can unsubscribe at any time by replying to this email.', noNews: 'We won’t send you any news: only the reply to your message.',
+    add: 'If you need to add anything, reply to this message or write to {contact}.', bye: 'Best wishes,', team: 'The {product} team',
+  },
+  it: {
+    subject: 'Abbiamo ricevuto il tuo messaggio a {product}', hello: 'Ciao {name},', thanks: 'grazie per il tuo interesse per {product}. Abbiamo ricevuto il tuo messaggio e ti risponderemo di persona, di solito entro uno o due giorni lavorativi.',
+    news: 'Ti manderemo anche le novità per email, come ci hai chiesto. Puoi cancellarti in qualsiasi momento rispondendo a questa email.', noNews: 'Non ti manderemo novità: solo la risposta al tuo messaggio.',
+    add: 'Se vuoi aggiungere qualcosa, rispondi a questo messaggio o scrivi a {contact}.', bye: 'A presto,', team: 'Il team di {product}',
+  },
+};
+
+/** Automatic confirmation to the person who wrote (transactional: answers their own request), in the language of the page they used. */
 export function confirmEmail(l: Lead, product: string, contact: string) {
-  const first = l.name.split(' ')[0];
-  const subject = `Hemos recibido tu mensaje a ${product}`;
-  const lines = [
-    `Hola, ${first}:`,
-    '',
-    `Gracias por tu interés en ${product}. Hemos recibido tu mensaje y te responderemos personalmente, normalmente en uno o dos días laborables.`,
-    l.waitlist
-      ? 'También te enviaremos novedades por correo, como nos has pedido. Puedes darte de baja en cualquier momento respondiendo a este correo.'
-      : 'No te enviaremos novedades: solo la respuesta a tu mensaje.',
-    '',
-    `Si necesitas añadir algo, responde a este mensaje o escribe a ${contact}.`,
-    '',
-    `Un saludo,`,
-    `El equipo de ${product}`,
-  ];
+  const c = CONFIRM[l.lang], say = (s: string) => fill(s, { product, contact, name: l.name.split(' ')[0] });
+  const subject = say(c.subject);
+  const lines = [c.hello, '', c.thanks, l.waitlist ? c.news : c.noNews, '', c.add, '', c.bye, c.team].map(say);
   const text = lines.join('\n');
   const html = `<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#1c2430">${lines
     .map((x) => (x ? `<p style="margin:0 0 4px">${esc(x)}</p>` : '<br>'))

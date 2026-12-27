@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Town from '../components/Town.astro';
+import Mark from '../components/Mark.astro';
+import Cta from '../components/Cta.astro';
+import Say from '../components/Say.astro';
+import { here } from '../i18n';
+const { t } = here(Astro.url), p = t.product, { give, work, follow, link } = p;
+// Example data for the pieces that can be tried: the hours of a day of tasks, and of what Taskato tells and to whom.
+const DAY = ['9:30', '11:00', '13:00', '17:00'], NEWS = [7.5, 8, 9, 10.5, 12, 16.5, 20];
+/** The features that need the AI. */
+const AI = [give.items[0], work.items[4]];
+---
+
+<Base city>
+  <Town>
+    <a class="pin bubble" href="#encargar" data-pin="encargo" data-in="hero"><span>{give.title}</span></a>
+    <a class="pin bubble" href="#hacer" data-pin="6.5,1,-12" data-in="hero"><span>{work.title}</span></a>
+    <a class="pin bubble" href="#seguir" data-pin="goya" data-in="hero"><span>{follow.title}</span></a>
+    <a class="pin bubble" href="#conectar" data-pin="13,8,0" data-in="hero"><span>{link.title}</span></a>
+  </Town>
+  <section class="view first" data-view="hero">
+    <div class="wrap">
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </section>
+
+  <section class="solid act" id="encargar" data-top="on-light">
+    <div class="wrap">
+      <header><h2>{give.title}</h2><p class="lead">{give.lead}</p></header>
+      <div class="plan-play" data-plan>
+        <p class="play-title">{p.plan.title}</p>
+        <div class="choices" role="group" aria-label={p.plan.label}>{p.plan.items.map((x, i) => <button type="button" aria-pressed={String(i === 0)}>{x.when}</button>)}</div>
+        <div aria-live="polite">
+          {p.plan.items.map((x, i) => <ol class="chain" hidden={i > 0}>{x.steps.map(([d, t, w], n) => <li style={`--n:${n}`}><span class="day">{d}</span><strong>{t}</strong><span class="who">{w}</span></li>)}</ol>)}
+        </div>
+      </div>
+      <dl class="feats">{give.items.map((x) => <div><dt>{x[0]}{AI.includes(x) && <span class="ai">{p.ai}</span>}</dt><dd>{x[1]}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="solid act today" id="hacer" data-top="on-own" data-today>
+    <div class="wrap">
+      <header><h2>{work.title}</h2><p class="lead">{work.lead}</p></header>
+      <fieldset>
+        <legend><span data-left aria-live="polite">{p.left.all.replace('{n}', '4')}</span></legend>
+        {DAY.map((h, i) => <label><input type="checkbox" /><span class="tick" aria-hidden="true"></span><time>{h}</time><span class="what">{p.today[i]}</span></label>)}
+      </fieldset>
+      <dl class="feats">{work.items.map((x) => <div><dt>{x[0]}{AI.includes(x) && <span class="ai">{p.ai}</span>}</dt><dd>{x[1]}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="view hours" id="seguir" data-view="hours" data-hours>
+    <div class="wrap">
+      <header><h2>{follow.title}</h2><p class="lead">{follow.lead}</p></header>
+      <div class="clock">
+        <output for="hora" data-time>8:00</output>
+        <div class="card" aria-live="polite">{NEWS.map((h, i) => <div data-h={h} hidden={h !== 8}><p class="from"><Mark /> {p.news[i][0]}</p><p class="task">{p.news[i][1]}</p></div>)}</div>
+        <label class="sr" for="hora">{p.hour}</label>
+        <input id="hora" type="range" min="7.5" max="21.5" step="0.25" value="8" aria-valuetext="8:00" />
+      </div>
+    </div>
+  </section>
+  <section class="solid act" data-top="on-light">
+    <div class="wrap"><dl class="feats lone">{follow.items.map(([h, d]) => <div><dt>{h}</dt><dd>{d}</dd></div>)}</dl></div>
+  </section>
+
+  <section class="solid act ink beside" id="conectar" data-top="on-ink">
+    <div class="wrap">
+      <header><h2>{link.title}</h2><p class="lead">{link.lead}</p></header>
+      <div class="chat" data-chat>
+        <p class="play-title">{p.chat.title}</p>
+        <div class="msg in"><p><strong>{p.chat.task}</strong>{p.chat.info.map((x) => <><br />{x}</>)}</p></div>
+        <div class="keys">{p.chat.keys.map(([k, reply]) => <button type="button" data-say={k} data-reply={reply}>{k}</button>)}</div>
+        <div data-log aria-live="polite"></div>
+      </div>
+      <dl class="feats">{link.items.map(([h, d]) => <div><dt>{h}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+  <Cta title={p.end} />
+  <Say texts={p.left} />
+  <script>
+    import { DAWN, town } from '../scripts/town';
+    import { header } from '../scripts/stage';
+    import { fill, say } from '../scripts/say';
+    const t = say<{ all: string; some: string; one: string; none: string }>();
+    const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+    const scene = town({
+      hero: { wide: { eye: [2, 54, 38], look: [4, 0, -12], fov: 0.62, hour: 10, route: 1, shift: [0.3, -0.02] }, tall: { eye: [5.4, 61.3, 27.2], look: [14.3, 0, -20.8], fov: 0.85, shift: [0, -0.34] } },
+      hours: { wide: { eye: [-34, 22, 40], look: [-4, 9, -16], fov: 0.64, hour: 8, shift: [0.24, 0] }, tall: { fov: 0.74, shift: [0, -0.02] } },
+      dawn: DAWN,
+    });
+
+    const plan = $('[data-plan]'), picks = [...plan.querySelectorAll('button')], chains = [...plan.querySelectorAll('ol')];
+    picks.forEach((b, i) => b.addEventListener('click', () => { picks.forEach((x, j) => { x.setAttribute('aria-pressed', String(i === j)); chains[j].hidden = i !== j; }); }));
+
+    const today = $('[data-today]'), boxes = [...today.querySelectorAll('input')], left = $('[data-left]');
+    const count = () => {
+      const n = boxes.filter((b) => !b.checked).length;
+      left.textContent = fill(n === 0 ? t.none : n === 1 ? t.one : n === boxes.length ? t.all : t.some, { n });
+      today.classList.toggle('all-done', n === 0);
+      today.addEventListener('transitionend', header, { once: true }); header();
+    };
+    boxes.forEach((b) => b.addEventListener('change', count)); count();
+
+    const hours = $('[data-hours]'), range = $<HTMLInputElement>('input', hours), news = [...hours.querySelectorAll<HTMLElement>('[data-h]')];
+    const tell = () => {
+      const h = Number(range.value), text = `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+      $('[data-time]', hours).textContent = text; range.setAttribute('aria-valuetext', text);
+      const now = news.filter((n) => Number(n.dataset.h) <= h).pop();
+      news.forEach((n) => { if (n.hidden !== (n !== now)) n.hidden = n !== now; });
+      scene.views.hours.wide.hour = h; scene.draw();
+    };
+    range.addEventListener('input', tell); tell();
+
+    const chat = $('[data-chat]'), log = $('[data-log]', chat), keys = $('.keys', chat);
+    keys.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest('button'); if (!b) return;
+      const add = (side: string, text: string) => { const d = document.createElement('div'), p = document.createElement('p'); d.className = `msg ${side}`; p.textContent = text; d.append(p); log.append(d); };
+      log.replaceChildren(); add('out', b.dataset.say!); add('in', b.dataset.reply!);
+      keys.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    });
+  </script>
+</Base>

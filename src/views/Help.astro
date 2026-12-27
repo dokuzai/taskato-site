@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Town from '../components/Town.astro';
+import { here } from '../i18n';
+const { t, to, mail, rich } = here(Astro.url), h = t.help;
+const links = { mail: mail(t.mail.help), iphone: mail(t.mail.iphone) };
+---
+<Base city>
+  <Town />
+  <section class="view first help" data-view="hero">
+    <div class="wrap">
+      <div><h1>{h.h1}</h1>
+      <p class="lead" set:html={rich(h.lead, links)} /></div>
+      <nav class="choices" aria-label={h.label}>{h.topics.map((x) => <a href={`#${x.id}`}>{x.short}</a>)}</nav>
+    </div>
+  </section>
+  <div class="solid guide" data-top="on-light">
+    <div class="wrap">
+      {h.topics.map((x, i) => (
+        <section id={x.id}>
+          <h2>{x.title}</h2>
+          <div>{x.text.map((p) => <p set:html={rich(p, links)} />)}</div>
+          {i === 0 && <p class="code" aria-hidden="true">{[...'407215'].map((n) => <span>{n}</span>)}</p>}
+          {i === 3 && <p class="spoken" aria-label={h.spokenLabel} set:html={h.spoken} />}
+        </section>
+      ))}
+    </div>
+  </div>
+  <section class="solid act ink" data-top="on-ink">
+    <div class="wrap">
+      <h2>{h.still}</h2>
+      <p class="lead" set:html={rich(h.write, links)} />
+      <p><a href={to('app')}>{h.app}</a></p>
+    </div>
+  </section>
+  <script>
+    import { town } from '../scripts/town';
+    town({ hero: { wide: { eye: [-26, 17, 34], look: [2, 8, -14], fov: 0.64, hour: 12.5, shift: [0.2, 0] }, tall: { eye: [-22, 26, 46], fov: 0.72, shift: [0, -0.02] } } });
+  </script>
+</Base>

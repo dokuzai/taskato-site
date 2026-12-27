@@ -1,14 +1,15 @@
 ---
+// A page to read: the legal texts (drafts) and how to delete an account.
 import Base from '../layouts/Base.astro';
 import PageHead from './PageHead.astro';
 import Draft from './Draft.astro';
-interface Props { title: string; lead?: string }
-const { title, lead } = Astro.props;
+interface Props { title: string; lead?: string; draft?: boolean }
+const { title, lead, draft = true } = Astro.props;
 ---
 <Base>
   <PageHead title={title} lead={lead} />
   <section class="prose"><div class="wrap"><div class="inner">
-    <Draft />
+    {draft && <Draft />}
     <slot />
   </div></div></section>
 </Base>

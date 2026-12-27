@@ -1,26 +1,35 @@
 ---
 import Mark from './Mark.astro';
-import { LINKS, SITE, u } from '../lib/site';
-interface Props { current?: string }
-const { current = '/' } = Astro.props;
-const nav = [['/producto/', 'Producto'], ['/precios/', 'Precios'], ['/faq/', 'Preguntas']];
+import Langs from './Langs.astro';
+import { here } from '../i18n';
+import { LANG_NAME } from '../i18n/lang';
+import type { PageId } from '../i18n/routes';
+import { LINKS, SITE } from '../lib/site';
+const { t, to, id, lang } = here(Astro.url), c = t.chrome;
+const nav: PageId[] = ['product', 'pricing', 'faq'];
 ---
 <header class="top">
-  <a class="brand" href={u('/')} aria-label={`${SITE.name}, inicio`}><Mark /><span>{SITE.name}</span></a>
-  <slot name="clock" />
-  <nav id="site-nav" aria-label="Principal">
-    {nav.map(([p, l]) => <a href={u(p)} aria-current={current === p ? 'page' : undefined}>{l}</a>)}
-    <a href={LINKS.login}>Entrar</a>
+  <a class="brand" href={to('home')} aria-label={`${SITE.name}, ${c.home}`}><Mark /><span>{SITE.name}</span></a>
+  <nav id="site-nav" aria-label={c.main}>
+    {nav.map((p) => <a href={to(p)} aria-current={id === p ? 'page' : undefined}>{t.pages[p].name}</a>)}
+    <a href={LINKS.login}>{c.login}</a>
+    <Langs />
   </nav>
-  <a class="btn btn-sm" href={LINKS.access}>Pide acceso</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menú"><i></i><i></i></button>
+  <details class="lang-menu"><summary aria-label={`${c.language}: ${LANG_NAME[lang]}`}>{LANG_NAME[lang]}</summary><Langs /></details>
+  <a class="btn btn-sm" href={LINKS.access}>{c.access}</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={c.menu}><i></i><i></i></button>
 </header>
 <script is:inline>
   (function () {
-    var top = document.querySelector('.top'), b = top.querySelector('.menu-btn');
+    var top = document.querySelector('.top'), b = top.querySelector('.menu-btn'), l = top.querySelector('.lang-menu');
     function set(o) { top.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); }
     b.addEventListener('click', function () { set(!top.classList.contains('open')); });
     document.getElementById('site-nav').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && top.classList.contains('open')) { set(false); b.focus(); } });
+    document.addEventListener('click', function (e) { if (!l.contains(e.target)) l.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (l.open) { l.open = false; l.firstChild.focus(); }
+      if (top.classList.contains('open')) { set(false); b.focus(); }
+    });
   })();
 </script>

@@ -7,6 +7,8 @@
 import type { APIRoute } from 'astro';
 import { parseLead, notifyEmail, confirmEmail, type Lead } from '../../lib/lead';
 import { SITE, u } from '../../lib/site';
+import { LANGS } from '../../i18n/lang';
+import { ROUTES } from '../../i18n/routes';
 
 export const prerender = false;
 
@@ -63,7 +65,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     wantsJson
       ? new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
       : new Response(null, { status: 303, headers: { Location: redirect } });
-  const failUrl = (code: string) => `${u('/demo/error/')}?motivo=${code}`; // only used without JS
+  const referer = request.headers.get('referer') ?? '', from = new URL(URL.canParse(referer) ? referer : request.url);
+  let lang = LANGS.find((l) => from.pathname.startsWith(u(`/${l}/`))) ?? 'es';
+  const failUrl = (code: string) => `${u(ROUTES.error[lang])}?motivo=${code}`; // only used without JS
 
   // Only accept posts coming from this site.
   const origin = request.headers.get('origin');
@@ -80,10 +84,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return reply(400, { ok: false, error: 'invalid' }, failUrl('invalid'));
   }
 
+  lang = LANGS.find((l) => l === form.lang) ?? lang;
   const result = parseLead(form);
   if (!result.ok) {
     // Bots get a fake success so they learn nothing.
-    if (result.spam) return reply(200, { ok: true }, u('/demo/gracias/'));
+    if (result.spam) return reply(200, { ok: true }, u(ROUTES.thanks[lang]));
     return reply(422, { ok: false, error: 'invalid', fields: result.errors }, failUrl('invalid'));
   }
 
@@ -93,8 +98,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     console.error('[lead] delivery failed:', e);
     return reply(502, { ok: false, error: 'send' }, failUrl('send'));
   }
-  return reply(200, { ok: true }, u('/demo/gracias/'));
+  return reply(200, { ok: true }, u(ROUTES.thanks[lang]));
 };
 
 // Anything other than POST: send people to the form.
-export const ALL: APIRoute = () => new Response(null, { status: 303, headers: { Location: u('/demo/') } });
+export const ALL: APIRoute = () => new Response(null, { status: 303, headers: { Location: u(ROUTES.contact.es) } });

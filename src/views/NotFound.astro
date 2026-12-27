@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Full from '../components/Full.astro';
+import { here } from '../i18n';
+import { LANGS } from '../i18n/lang';
+import { ROUTES } from '../i18n/routes';
+import { u } from '../lib/site';
+const { t, to, lang } = here(Astro.url), n = t.notfound;
+// The host has one page for wrong addresses, in Spanish: under /en/ or /it/ it moves on to the one in that language.
+const others = lang === 'es' ? LANGS.filter((l) => l !== 'es').map((l) => [u(`/${l}/`), u(ROUTES.notfound[l])]) : [];
+---
+<Base city="night">
+  <script is:inline define:vars={{ others }}>
+    others.forEach(function (o) { if (location.pathname.indexOf(o[0]) === 0) location.replace(o[1]); });
+  </script>
+  <Full night title={n.title} lead={n.lead} pin={n.pin}>
+    <a class="btn btn-light" href={to('home')}>{n.back}</a><a class="btn btn-quiet" href={to('faq')}>{n.ask}</a>
+  </Full>
+</Base>

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Town from '../components/Town.astro';
+import Mark from '../components/Mark.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Say from '../components/Say.astro';
+import { here } from '../i18n';
+const { t, rich } = here(Astro.url), c = t.contact;
+---
+<Base city>
+  <Town />
+  <section class="view first contact" data-view="hero">
+    <div class="wrap">
+      <div class="contact-text">
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="card draft-task" data-draft hidden>
+          <p class="from"><Mark /> {c.card}</p>
+          <p class="task" data-d="task">{c.live.answer}</p>
+          <p class="dim" data-d="info"></p>
+          <p class="quote" data-d="note" hidden></p>
+        </div>
+        <p class="direct" set:html={rich(c.direct)} />
+      </div>
+      <div class="sheet"><LeadForm /></div>
+    </div>
+  </section>
+  <Say texts={c.live} />
+  <script>
+    import { fill, say } from '../scripts/say';
+    import { town } from '../scripts/town';
+    const t = say<Record<string, string>>();
+    town({ hero: { wide: { eye: [-14, 25, 48], look: [6, 10, -18], fov: 0.66, hour: 9.6 }, tall: { eye: [-14, 30, 60], look: [4, 14, -18], fov: 0.72 } } });
+
+    // While the form is being filled in, it shows what it will become for us: a task.
+    const form = document.querySelector<HTMLFormElement>('#formulario')!, card = document.querySelector<HTMLElement>('[data-draft]')!;
+    const part = (n: string) => card.querySelector<HTMLElement>(`[data-d=${n}]`)!;
+    const chosen = (k: string) => { const s = form.elements.namedItem(k) as HTMLSelectElement; return s.value && s.selectedOptions[0].text; };
+    const write = () => {
+      const d = new FormData(form), v = (k: string) => String(d.get(k) ?? '').trim();
+      const name = v('name').split(' ')[0], team = chosen('teamSize');
+      part('task').textContent = (name ? fill(t.answerTo, { name }) : t.answer) + (v('company') && fill(t.from, { company: v('company') }));
+      part('info').textContent = [chosen('country'), v('teamSize') === '1' ? chosen('teamSize') : team && fill(t.team, { n: team }), v('crm') && fill(t.crm, { crm: v('crm') })].filter(Boolean).join(', ') || t.soon;
+      part('note').textContent = v('message') ? fill(t.quote, { text: v('message').slice(0, 140) + (v('message').length > 140 ? '…' : '') }) : ''; part('note').hidden = !v('message');
+    };
+    card.hidden = false; write();
+    form.addEventListener('input', write); form.addEventListener('change', write);
+  </script>
+</Base>

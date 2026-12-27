@@ -1,0 +1,24 @@
+---
+import Legal from '../../components/Legal.astro';
+import { SITE } from '../../lib/site';
+---
+<Legal title="Note legali" lead="Informazioni generali sul titolare di questo sito web.">
+  <h2>1. Titolare del sito web</h2>
+  <div class="kv">
+    <strong>Denominazione</strong><span>{SITE.company}</span>
+    <strong>Forma giuridica</strong><span>FZCO (società di zona franca), IFZA, Dubai, Emirati Arabi Uniti [DA COMPLETARE: confermare]</span>
+    <strong>Sede legale</strong><span>[DA COMPLETARE: indirizzo completo]</span>
+    <strong>N. di licenza / registro</strong><span>[DA COMPLETARE: numero]</span>
+    <strong>Email</strong><span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+  </div>
+  <h2>2. Oggetto</h2>
+  <p>Questo sito presenta, a scopo informativo e commerciale, il prodotto «{SITE.name}». L’accesso al prodotto viene concesso alle agenzie su richiesta.</p>
+  <h2>3. Proprietà intellettuale</h2>
+  <p>I testi, le immagini e la città di questo sito appartengono a {SITE.company} o sono usati con autorizzazione, salvo diversa indicazione. È vietato riprodurli senza permesso. I nomi di terzi (CRM, piattaforme di messaggistica) appartengono ai rispettivi proprietari e sono citati solo a titolo informativo.</p>
+  <h2>4. Dati dimostrativi</h2>
+  <p>Gli esempi e i nomi di persone, clienti e immobili sono di fantasia e mostrati come esempio. Non rappresentano clienti, risultati o numeri reali.</p>
+  <h2>5. Responsabilità</h2>
+  <p>Il contenuto ha carattere orientativo. I prezzi e le funzioni descritti possono cambiare senza preavviso. [DA COMPLETARE: rivedere le clausole di esonero dalla responsabilità.]</p>
+  <h2>6. Legge applicabile e foro competente</h2>
+  <p>[DA COMPLETARE: stabilire con un legale la legge applicabile e i tribunali competenti, e se includere le informazioni richieste dalla normativa sui servizi della società dell’informazione e sui consumatori.]</p>
+</Legal>

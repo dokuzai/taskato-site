@@ -1,6 +1,6 @@
 # Taskato, sitio web
 
-Sitio web público (en español, para **España y América Latina**) de **Taskato**, la app de tareas para inmobiliarias. Un producto de DOKUZ AI FZCO. La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
+Sitio web público (en **español, inglés e italiano**) de **Taskato**, la app de tareas para inmobiliarias. Un producto de DOKUZ AI FZCO. La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
 
 Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las páginas son estáticas salvo una función serverless (`/api/lead/`) que envía el formulario con [Resend](https://resend.com). CSS plano y una sola tipografía (Familjen Grotesk). La ciudad de la portada es WebGL 2 propio, sin librerías.
 
@@ -15,13 +15,32 @@ Un día de trabajo en una ciudad en miniatura. Al bajar, la cámara y la hora av
 - «Mueve la ciudad con tu voz» usa solo el volumen del micrófono: no graba ni envía audio.
 - Sin WebGL 2 se ve una imagen fija (`cielo-manana.webp`); con «reducir movimiento» la ciudad solo se redibuja al desplazarse.
 
+## Idiomas
+
+El español vive en la raíz; el inglés en `/en/` y el italiano en `/it/`, con direcciones propias en cada idioma (`/precios/`, `/en/pricing/`, `/it/prezzi/`).
+
+- `src/i18n/es.ts`, `en.ts`, `it.ts`: todos los textos. El español define la forma; si falta una clave en otro idioma, `npm test` falla.
+- `src/i18n/routes.ts`: la dirección de cada página en cada idioma y qué páginas no van a buscadores (`HIDDEN`).
+- `src/views/`: una vista por página, la misma para los tres idiomas. `src/legal/{es,en,it}/`: textos legales completos.
+- `src/pages/[...path].astro` genera todas las páginas a partir de lo anterior.
+- Las capturas de `public/img/app/{en,it}/` son las españolas con los textos traducidos encima (los mismos textos de la app); cambiarlas por capturas reales cuando las haya.
+- A quien llega con el navegador en otro de los tres idiomas se le ofrece la página en el suyo (`Offer.astro`). Nunca se le redirige.
+
+Para añadir un idioma: `src/i18n/lang.ts`, un diccionario, sus rutas, sus textos legales y las reglas de `dictation.ts`.
+
+## Buscadores
+
+Cada página tiene título y descripción propios, dirección canónica, `hreflang` recíproco (con inglés como `x-default`), imagen para compartir en su idioma y datos estructurados. `sitemap.xml` y `robots.txt` se generan solos. Los textos legales en borrador, los avisos del formulario y la 404 llevan `noindex`: cuando los legales sean definitivos, sácalos de `HIDDEN`.
+
+**Al tener dominio propio**: 1) añadirlo en Vercel al proyecto y marcar `taskato-site.vercel.app` como redirección hacia él; 2) si la dirección canónica no cambia sola, poner `SITE_ORIGIN`; 3) volver a desplegar; 4) verificar el dominio en Google Search Console y Bing Webmaster Tools y enviar `/sitemap.xml`.
+
 ## Desarrollo
 
 ```bash
 npm install
 cp .env.example .env   # rellena lo que necesites (sin RESEND_* el formulario responde «no se pudo enviar»)
 npm run dev            # http://localhost:4321/
-npm test               # formulario, correos y prueba de dictado
+npm test               # formulario, correos, textos y prueba de dictado
 npm run build          # genera .vercel/output (estático + función)
 python3 -m http.server 4330 -d .vercel/output/static &   # y luego:
 python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recursos
@@ -64,10 +83,10 @@ En GA4: marca `generate_lead` como evento clave y ajusta la retención de datos 
 
 ## Estructura
 
-- `src/pages/`: páginas y `api/lead.ts`. Las direcciones antiguas (`/como-funciona/`, `/integraciones/`, `/soluciones/*`) redirigen desde `astro.config.mjs`
+- `src/pages/`: rutas, `sitemap.xml`, `robots.txt` y `api/lead.ts`. Las direcciones antiguas (`/como-funciona/`, `/integraciones/`, `/soluciones/*`) redirigen desde `astro.config.mjs`
 - `src/layouts/Base.astro`: cabecera, SEO y Open Graph, datos estructurados, banner de cookies y pie
-- `src/lib/site.ts`: datos del sitio, enlaces a la app (`LINKS`), `GA_ID`, lista de páginas (alimenta `sitemap.xml`)
-- `src/lib/content.ts`: precio de la IA (`AI_PRICE`), planes y funciones. `src/lib/faq.ts`: preguntas
+- `src/lib/site.ts`: datos del sitio, enlaces a la app (`LINKS`), `GA_ID`
+- `src/lib/price.ts`: precio de la IA (`AI_PRICE`). `src/lib/faq.ts`: preguntas y datos estructurados
 - `public/img`: capturas de la app, cielos, imagen para compartir e iconos
 - `.github/workflows/ci.yml`: auditoría de dependencias, pruebas, build y enlaces
 
@@ -78,9 +97,9 @@ Precios: Taskato es gratis para siempre; las funciones de IA cuestan 20 € al m
 - [ ] **Vercel**: crear el proyecto, configurar variables y retirar GitHub Pages (Settings → Pages → desactivar; borrar la rama `gh-pages`).
 - [ ] **Resend**: verificar el dominio del remitente, crear la API key y (opcional) el segmento de novedades.
 - [ ] **GA4**: crear la propiedad, poner `PUBLIC_GA_ID`, aceptar las condiciones de tratamiento de datos y fijar la retención.
-- [ ] **Contratar la IA**: cuando la app tenga cobro, cambiar «Escríbenos para activarla» en `src/pages/precios.astro` y la respuesta de `src/lib/faq.ts`.
+- [ ] **Contratar la IA**: cuando la app tenga cobro, cambiar «Escríbenos para activarla» en los tres diccionarios.
 - [ ] **WhatsApp**: hoy se anuncia como «en preparación»; actualizar cuando funcione.
-- [ ] **Dominio propio** (añadirlo en Vercel y poner `SITE_ORIGIN`).
+- [ ] **Dominio propio** (ver «Buscadores»).
 - [ ] **Textos legales**: aviso legal, privacidad, cookies y términos son **BORRADORES** con campos `[PENDIENTE: …]`; requieren revisión jurídica (incluido representante en la UE, art. 27 RGPD, y normativa de cada país de LatAm) antes de publicar el servicio.
 - [ ] **Privacidad de la app** (`legal/privacidad-app`): revisar lo que dice de contactos, calendario, fotos y avisos, que la app usa ahora.
 - [ ] Añadir testimonios, logos o cifras **solo cuando sean reales** (ahora no hay ninguno).
