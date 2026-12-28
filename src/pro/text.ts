@@ -83,12 +83,12 @@ const es: ProText = {
     doing: ['En construcción', ['Llaves y averías en la app de iPhone', 'App para Android']],
     photo: 'Tareas a partir de una foto del cuaderno',
   },
-  price: { h2: 'Un precio por negocio, no por persona', lead: 'Quien limpia, quien recibe y quien dirige entran todos en el mismo precio.', label: 'Apartamentos que llevas', month: 'al mes', free: 'Un apartamento con sus reservas y hasta {people} personas. Con {ai} usos de la IA al mes por persona.', paid: 'Hasta {flats} apartamentos y {people} personas. Con {ai} usos de la IA al mes para todo el equipo.', big: 'Hablemos', bigNote: 'Más de {flats} apartamentos, o con tu propia marca: te hacemos un presupuesto.', notes: 'Sin IVA. 30 días con todo, sin tarjeta. Si pagas el año, dos meses de regalo.' },
+  price: { h2: 'Un precio por negocio, no por persona', lead: 'Quien limpia, quien recibe y quien dirige entran todos en el mismo precio. Aún no se paga desde aquí: abrimos negocio a negocio, y se empieza escribiéndonos.', label: 'Apartamentos que llevas', month: 'al mes', free: 'Un apartamento con sus reservas y hasta {people} personas. Con {ai} usos de la IA al mes por persona.', paid: 'Hasta {flats} apartamentos y {people} personas. Con {ai} usos de la IA al mes para todo el equipo.', big: 'Hablemos', bigNote: 'Más de {flats} apartamentos, o una app solo con tu marca: te hacemos un presupuesto.', notes: 'IVA no incluido.' },
   faq: {
     h2: 'Antes de escribirnos',
     items: [
       ['¿Puedo usarlo ya?', 'Todavía no por tu cuenta. Lo abrimos alojamiento por alojamiento, empezando por quien lleva apartamentos turísticos. Escríbenos y te decimos cuándo.'],
-      ['¿Cuánto cuesta?', 'Aún no tiene precio. Lo sabrás antes de empezar, nunca después.'],
+      ['¿Cuánto cuesta?', 'Con un apartamento y hasta 5 personas, nada. Hasta 15 apartamentos y 10 personas, 49 € al mes; hasta 40 y 30 personas, 99 €. IVA no incluido. Aún no se paga desde la web: escríbenos y empezamos contigo.'],
       ['¿Tengo que cambiar mi programa de reservas?', 'No. Taskato Pro no toca precios, reservas ni pagos. Se ocupa del trabajo de las personas: quién hace qué, dónde y a qué hora.'],
       ['¿Cómo llegarán las reservas?', 'Con el enlace de calendario que Airbnb y Booking dan a cada anuncio, sin intermediarios. Trae las fechas y las cancelaciones, no los nombres: esos los añades tú, o pegas el correo de confirmación. Lo estamos probando.'],
       ['¿Quién ve las llaves y los códigos?', 'Quien dirige, y quien ha aceptado la tarea, solo desde 24 horas antes. Nadie más.'],
@@ -153,12 +153,12 @@ const en: ProText = {
     doing: ['Being built', ['Keys and faults in the iPhone app', 'Android app']],
     photo: 'Tasks from a photo of the notebook',
   },
-  price: { h2: 'One price for the business, not for each person', lead: 'Whoever cleans, welcomes and manages all come under the same price.', label: 'Flats you look after', month: 'a month', free: 'One flat with its bookings and up to {people} people. With {ai} uses of AI a month each.', paid: 'Up to {flats} flats and {people} people. With {ai} uses of AI a month for the whole team.', big: 'Let’s talk', bigNote: 'More than {flats} flats, or with your own brand: we’ll send you a quote.', notes: 'VAT not included. 30 days with everything, no card. Pay for the year and two months are on us.' },
+  price: { h2: 'One price for the business, not for each person', lead: 'Whoever cleans, welcomes and manages all come under the same price. You can’t pay here yet: we’re opening one business at a time, and it starts with a message.', label: 'Flats you look after', month: 'a month', free: 'One flat with its bookings and up to {people} people. With {ai} uses of AI a month each.', paid: 'Up to {flats} flats and {people} people. With {ai} uses of AI a month for the whole team.', big: 'Let’s talk', bigNote: 'More than {flats} flats, or an app under your brand alone: we’ll send you a quote.', notes: 'VAT not included.' },
   faq: {
     h2: 'Before you write',
     items: [
       ['Can I use it now?', 'Not on your own yet. We’re opening it one place at a time, starting with people who run holiday homes. Write to us and we’ll tell you when.'],
-      ['How much does it cost?', 'There’s no price yet. You’ll know it before you start, never after.'],
+      ['How much does it cost?', 'With one flat and up to 5 people, nothing. Up to 15 flats and 10 people, €49 a month; up to 40 flats and 30 people, €99. VAT not included. You can’t pay on the website yet: write to us and we’ll get you started.'],
       ['Do I have to change my booking software?', 'No. Taskato Pro doesn’t touch rates, bookings or payments. It looks after people’s work: who does what, where and when.'],
       ['How will bookings arrive?', 'Through the calendar link that Airbnb and Booking give each listing, with nobody in between. It brings dates and cancellations, not names: you add those, or paste the confirmation email. We’re testing it.'],
       ['Who can see keys and codes?', 'Whoever runs the place, and the person who accepted the task, only from 24 hours before. Nobody else.'],
@@ -223,12 +223,12 @@ const it: ProText = {
     doing: ['In costruzione', ['Chiavi e guasti nell’app per iPhone', 'App per Android']],
     photo: 'Attività da una foto del quaderno',
   },
-  price: { h2: 'Un prezzo per struttura, non a persona', lead: 'Chi pulisce, chi accoglie e chi dirige rientrano tutti nello stesso prezzo.', label: 'Appartamenti che gestisci', month: 'al mese', free: 'Un appartamento con le sue prenotazioni e fino a {people} persone. Con {ai} usi dell’IA al mese a persona.', paid: 'Fino a {flats} appartamenti e {people} persone. Con {ai} usi dell’IA al mese per tutto il team.', big: 'Parliamone', bigNote: 'Più di {flats} appartamenti, o con il tuo marchio: ti facciamo un preventivo.', notes: 'IVA esclusa. 30 giorni con tutto, senza carta. Se paghi l’anno, due mesi in regalo.' },
+  price: { h2: 'Un prezzo per struttura, non a persona', lead: 'Chi pulisce, chi accoglie e chi dirige rientrano tutti nello stesso prezzo. Da qui non si paga ancora: apriamo una struttura alla volta, e si comincia scrivendoci.', label: 'Appartamenti che gestisci', month: 'al mese', free: 'Un appartamento con le sue prenotazioni e fino a {people} persone. Con {ai} usi dell’IA al mese a persona.', paid: 'Fino a {flats} appartamenti e {people} persone. Con {ai} usi dell’IA al mese per tutto il team.', big: 'Parliamone', bigNote: 'Più di {flats} appartamenti, o un’app solo con il tuo marchio: ti facciamo un preventivo.', notes: 'IVA esclusa.' },
   faq: {
     h2: 'Prima di scriverci',
     items: [
       ['Posso già usarlo?', 'Non ancora da solo. Lo apriamo una struttura alla volta, a partire da chi gestisce case vacanza. Scrivici e ti diciamo quando.'],
-      ['Quanto costa?', 'Non ha ancora un prezzo. Lo saprai prima di cominciare, mai dopo.'],
+      ['Quanto costa?', 'Con un appartamento e fino a 5 persone, niente. Fino a 15 appartamenti e 10 persone, 49 € al mese; fino a 40 e 30 persone, 99 €. IVA esclusa. Dal sito non si paga ancora: scrivici e cominciamo insieme.'],
       ['Devo cambiare il gestionale delle prenotazioni?', 'No. Taskato Pro non tocca prezzi, prenotazioni né pagamenti. Si occupa del lavoro delle persone: chi fa cosa, dove e a che ora.'],
       ['Come arriveranno le prenotazioni?', 'Con il link del calendario che Airbnb e Booking danno a ogni annuncio, senza intermediari. Porta le date e le cancellazioni, non i nomi: quelli li aggiungi tu, o incolli l’email di conferma. Lo stiamo provando.'],
       ['Chi vede le chiavi e i codici?', 'Chi dirige, e chi ha accettato l’attività, solo da 24 ore prima. Nessun altro.'],
