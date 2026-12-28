@@ -70,7 +70,7 @@ export const tr: Dict = {
     },
     where: '<strong>iPhone</strong>’da, <strong>Android</strong>’de ve <strong>web</strong>’de. Bildirimler <strong>Telegram</strong> ve <strong>e-posta</strong> ile, randevular <strong>takviminizde</strong>. İsterseniz <strong>Claude</strong> da anlar. Uygulama ve sesli görev şimdilik İngilizce, İspanyolca ve İtalyanca.',
     all: 'Taskato’nun yaptığı her şey',
-    price: { h2: 'Sonsuza kadar ücretsiz. Yapay zekâ, yalnızca kullanana.', free: 'Her zaman. Görevler, randevular, bildirimler, uygulamalar ve ofis bazında takip.', ai: 'Yapay zekâ ile', aiText: 'Kişi başı, aylık. Görevi söyleyin, konuşarak kapatın, sizi anlayan bir botla yazışın.', more: 'Hangisinde ne var', offer: 'Yapay zekâlı Taskato', per: 'Aylık, kişi başı' },
+    price: { h2: 'Sonsuza kadar ücretsiz. Yapay zekâ, yalnızca kullanana.', free: 'Her zaman. Görevler, randevular, bildirimler, uygulamalar ve ofis bazında takip.', ai: 'Yapay zekâ ile', aiText: 'Kişi başı, aylık, KDV hariç. Görevi söyleyin, konuşarak kapatın, sizi anlayan bir botla yazışın.', more: 'Hangisinde ne var', offer: 'Yapay zekâlı Taskato', per: 'Aylık, kişi başı' },
     faq: { h2: 'Başlamadan önce', all: 'Bütün sorular' },
     dawn: 'Yarın sabah sekizde herkes ne yapacağını bilir.',
   },
@@ -158,7 +158,7 @@ export const tr: Dict = {
       ['Kapatmak', 'Tamamlandı diye işaretlersiniz.', 'Nasıl geçtiğini anlatırsınız; sonuç ve sıradaki adım kaydedilir.'],
       ['Telegram’da', 'Düğmelerle yanıtlarsınız.', 'Bir insana yazar ya da konuşur gibi anlatırsınız.'],
     ],
-    write: 'Açmamız için bize yazın', small: 'Henüz internetten satın alınamıyor. Ülkeye göre değişen vergiler dahil değildir.', about: 'Fiyat hakkında', end: 'Ücretsiz kısımla başlayın',
+    write: 'Açmamız için bize yazın', small: 'Henüz internetten satın alınamıyor. Fiyatlara KDV dahil değildir.', about: 'Fiyat hakkında', end: 'Ücretsiz kısımla başlayın',
   },
 
   faq: {
@@ -167,7 +167,7 @@ export const tr: Dict = {
     topics: { start: 'Başlarken', price: 'Fiyat', day: 'Günlük iş', data: 'Verileriniz' },
     items: {
       free: { k: 'fiyat kadar para ücret ödeme maliyet pahalı', q: 'Gerçekten sonsuza kadar ücretsiz mi?', a: 'Evet. Görevler, randevular, bildirimler, uygulamalar, portföy ve ofis bazında takip süresiz olarak ücretsiz. Yalnızca yapay zekâ için, o da kullanan kişi başına ödersiniz.' },
-      ai: { k: 'yapay zeka dikte özellik 20 euro dahil', q: 'Yapay zekâ kısmında neler var?', a: `Görevi sesle vermek, nasıl geçtiğini anlatarak kapatmak ve botla kendi cümlelerinizle konuşmak. Kişi başı ayda ${P}. Herkesin her ay ilk 10 kullanımı ücretsizdir. Onsuz da görevler kısa bir formla yazılır, gerisi aynı çalışır.` },
+      ai: { k: 'yapay zeka dikte özellik 20 euro dahil', q: 'Yapay zekâ kısmında neler var?', a: `Görevi sesle vermek, nasıl geçtiğini anlatarak kapatmak ve botla kendi cümlelerinizle konuşmak. Kişi başı ayda ${P}, KDV hariç. Herkesin her ay ilk 10 kullanımı ücretsizdir. Onsuz da görevler kısa bir formla yazılır, gerisi aynı çalışır.` },
       buy: { k: 'satın almak abonelik etkinleştirmek açmak', q: 'Yapay zekâyı nasıl açarım?', a: 'Bize yazın, birlikte ayarlayalım. Henüz internetten satın alınamıyor.' },
       start: { k: 'kayıt üye hesap giriş demo denemek erişim', q: 'Nasıl başlarım?', a: 'Ofisinizin adı ve e-postanızla erişim isteyin. İsteğinizi inceleriz, yönetici olarak girmeniz için size bir e-posta gelir. Ekibinizi oradan davet edersiniz.' },
       wrong: { k: 'hata yanlış düzeltmek', q: 'Beni yanlış anlarsa ne olur?', a: 'Göndermeden önce görevi kişi, tarih ve yer bilgisiyle görür, gerekeni düzeltirsiniz. Eksik bir şey varsa sorar. Siz onaylamadan kimseye bir şey gitmez.' },

@@ -21,7 +21,7 @@ const app = {
   operatingSystem: 'Web, iOS, Android', inLanguage: ['es', 'en', 'it'],
   offers: [
     { '@type': 'Offer', name: 'Taskato', price: '0', priceCurrency: 'EUR' },
-    { '@type': 'Offer', name: h.price.offer, price: String(AI_PRICE), priceCurrency: 'EUR', description: h.price.per },
+    { '@type': 'Offer', name: h.price.offer, price: String(AI_PRICE), priceCurrency: 'EUR', description: h.price.per, priceSpecification: { '@type': 'PriceSpecification', price: String(AI_PRICE), priceCurrency: 'EUR', valueAddedTaxIncluded: false } },
   ],
 };
 const faqLd = { '@type': 'FAQPage', mainEntity: faq(t).filter((f) => f.home).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
