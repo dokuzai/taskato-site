@@ -151,7 +151,7 @@ export const it: Dict = {
     live: { none: 'Nessuno usa l’IA. Tutto il team, gratis.', one: 'Una persona con l’IA. Il resto del team, gratis.', some: '{n} persone con l’IA. Il resto del team, gratis.', value: 'Persone: {n}. {sum} euro al mese' },
     freeTitle: 'Tutto questo costa 0 €', freeLead: 'Per tutto il team, senza scadenza e senza carta.',
     free: ['Attività e appuntamenti per tutto il team', 'App per iPhone e Android, e il web', 'Avvisi sul telefono, su Telegram e per email', 'Avviso al responsabile se qualcosa si blocca', 'Piani d’azione, modelli e attività che si ripetono', 'Archivio di contatti e immobili', 'Completamento per ufficio e per persona', 'Importazione via CSV e API'],
-    aiTitle: `Con l’IA, ${P} al mese a persona`, aiLead: 'Chi affida molte attività al giorno se ne accorge subito. Chi le riceve soltanto non ne ha bisogno. Decidi tu per chi.', without: 'Gratis', with: 'Con IA',
+    aiTitle: `Con l’IA, ${P} al mese a persona`, aiLead: 'Chi affida molte attività al giorno se ne accorge subito. Chi le riceve soltanto non ne ha bisogno. Decidi tu per chi. I primi 10 utilizzi di ogni mese sono gratis per ogni persona.', without: 'Gratis', with: 'Con IA',
     pairs: [
       ['Affidare un’attività', 'Compili un modulo breve.', 'Lo dici. L’attività si scrive da sola.'],
       ['Chiuderla', 'La segni come fatta.', 'Racconti com’è andata e resta il risultato, con la prossima cosa da fare.'],
@@ -166,7 +166,7 @@ export const it: Dict = {
     topics: { start: 'Cominciare', price: 'Prezzo', day: 'Ogni giorno', data: 'I tuoi dati' },
     items: {
       free: { k: 'prezzo costa costo pagare gratuito tariffa', q: 'È davvero gratis per sempre?', a: 'Sì. Attività, appuntamenti, avvisi, app, archivio e completamento per ufficio sono gratis, senza scadenza. Si paga solo l’intelligenza artificiale, e solo per chi la usa.' },
-      ai: { k: 'ia ai dettare prezzo 20 euro', q: 'Cosa comprende la parte di intelligenza artificiale?', a: `Dettare attività, chiuderle raccontando com’è andata e parlare con il bot a parole tue. Costa ${P} al mese a persona. Senza, le attività si scrivono in un modulo breve e tutto il resto funziona allo stesso modo.` },
+      ai: { k: 'ia ai dettare prezzo 20 euro', q: 'Cosa comprende la parte di intelligenza artificiale?', a: `Dettare attività, chiuderle raccontando com’è andata e parlare con il bot a parole tue. Costa ${P} al mese a persona. I primi 10 utilizzi di ogni mese sono gratis per ogni persona. Senza, le attività si scrivono in un modulo breve e tutto il resto funziona allo stesso modo.` },
       buy: { k: 'ia ai comprare acquistare pagare abbonamento', q: 'Come attivo l’intelligenza artificiale?', a: 'Scrivici e lo vediamo insieme. Non si può ancora acquistare online.' },
       start: { k: 'registrazione iscrizione accesso creare account entrare provare demo iniziare', q: 'Come comincio?', a: 'Chiedi l’accesso con il nome della tua agenzia e la tua email. Controlliamo la richiesta e ti arriva un’email per entrare come responsabile. Da lì inviti il tuo team.' },
       wrong: { k: 'errore sbaglia correggere dettatura', q: 'E se capisce male quello che dico?', a: 'Prima di inviare vedi l’attività con la persona, la data e il luogo, e correggi quello che serve. Se manca qualcosa, lo chiede. Nessuno riceve nulla finché non confermi.' },

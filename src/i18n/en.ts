@@ -151,7 +151,7 @@ export const en: Dict = {
     live: { none: 'Nobody uses the AI. The whole team, free.', one: 'One person with AI. The rest of the team, free.', some: '{n} people with AI. The rest of the team, free.', value: 'People: {n}. {sum} euros a month' },
     freeTitle: 'All of this costs €0', freeLead: 'For the whole team, with no end date and no card.',
     free: ['Tasks and appointments for the whole team', 'Apps for iPhone and Android, and the web', 'Notifications on the phone, on Telegram and by email', 'A word to the manager if something gets stuck', 'Action plans, templates and repeating tasks', 'Portfolio of contacts and properties', 'Completion by office and by person', 'Import by CSV and API'],
-    aiTitle: `With AI, ${P} a month per person`, aiLead: 'Someone who hands out many tasks a day notices at once. Someone who only receives them doesn’t need it. You decide who gets it.', without: 'Free', with: 'With AI',
+    aiTitle: `With AI, ${P} a month per person`, aiLead: 'Someone who hands out many tasks a day notices at once. Someone who only receives them doesn’t need it. You decide who gets it. Everyone’s first 10 uses each month are free.', without: 'Free', with: 'With AI',
     pairs: [
       ['Give a task', 'You fill in a short form.', 'You say it. The task writes itself.'],
       ['Close it', 'You mark it as done.', 'You say how it went and the result is saved, along with whatever comes next.'],
@@ -166,7 +166,7 @@ export const en: Dict = {
     topics: { start: 'Getting started', price: 'Price', day: 'Day to day', data: 'Your data' },
     items: {
       free: { k: 'price cost much pay pricing fee trial', q: 'Is it really free forever?', a: 'Yes. Tasks, appointments, notifications, apps, portfolio and completion by office are free, with no end date. You only pay for the artificial intelligence, and only for those who use it.' },
-      ai: { k: 'ai dictation price 20 euros included', q: 'What does the artificial intelligence part include?', a: `Dictating tasks, closing them by saying how it went, and talking to the bot in your own words. It costs ${P} a month per person. Without it, tasks are written in a short form and everything else works the same.` },
+      ai: { k: 'ai dictation price 20 euros included', q: 'What does the artificial intelligence part include?', a: `Dictating tasks, closing them by saying how it went, and talking to the bot in your own words. It costs ${P} a month per person. Everyone’s first 10 uses each month are free. Without it, tasks are written in a short form and everything else works the same.` },
       buy: { k: 'ai buy subscribe activate purchase', q: 'How do I turn on the artificial intelligence?', a: 'Write to us and we’ll sort it out with you. It can’t be bought online yet.' },
       start: { k: 'sign up register access create account login try demo begin', q: 'How do I get started?', a: 'Ask for access with your agency’s name and your email. We review the request and you get an email to sign in as a manager. From there you invite your team.' },
       wrong: { k: 'error mistake wrong correct dictation fail', q: 'What if it misunderstands me?', a: 'Before sending you see the task with the person, the date and the place, and you fix whatever needs fixing. If something is missing, it asks. Nobody gets anything until you confirm.' },

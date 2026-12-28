@@ -151,7 +151,7 @@ export const sq: Dict = {
     live: { none: 'Askush nuk e përdor IA. Gjithë ekipi, falas.', one: 'Një person me IA. Pjesa tjetër e ekipit, falas.', some: '{n} persona me IA. Pjesa tjetër e ekipit, falas.', value: 'Persona: {n}. {sum} euro në muaj' },
     freeTitle: 'E gjithë kjo kushton 0 €', freeLead: 'Për gjithë ekipin, pa afat dhe pa kartë.',
     free: ['Detyra dhe takime për gjithë ekipin', 'Aplikacione për iPhone dhe Android, dhe web', 'Njoftime në telefon, në Telegram dhe me email', 'Një njoftim drejtuesit nëse diçka ngec', 'Plane veprimi, modele dhe përsëritje', 'Arkivi i kontakteve dhe i pronave', 'Rezultate sipas zyrës dhe sipas personit', 'Importim me CSV dhe API'],
-    aiTitle: `Me IA, ${P} në muaj për person`, aiLead: 'Kush ndan shumë detyra në ditë e ndien menjëherë. Kush vetëm i merr, s’ka nevojë për të. Vendosni ju.', without: 'Falas', with: 'Me IA',
+    aiTitle: `Me IA, ${P} në muaj për person`, aiLead: 'Kush ndan shumë detyra në ditë e ndien menjëherë. Kush vetëm i merr, s’ka nevojë për të. Vendosni ju. 10 përdorimet e para të çdo muaji janë falas për secilin.', without: 'Falas', with: 'Me IA',
     pairs: [
       ['Të jepni një detyrë', 'Plotësoni një formular të shkurtër.', 'E thoni. Detyra shkruhet vetë.'],
       ['Ta mbyllni', 'E shënoni si të kryer.', 'Tregoni si shkoi dhe rezultati ruhet, bashkë me hapin tjetër.'],
@@ -166,7 +166,7 @@ export const sq: Dict = {
     topics: { start: 'Për fillim', price: 'Çmimi', day: 'Çdo ditë', data: 'Të dhënat tuaja' },
     items: {
       free: { k: 'çmimi kosto kushton sa paguaj pagesë tarifë provë', q: 'Vërtet është falas përgjithmonë?', a: 'Po. Detyrat, takimet, njoftimet, aplikacionet, arkivi i pronave dhe rezultatet sipas zyrës janë falas, pa afat. Paguani vetëm për inteligjencën artificiale dhe vetëm për ata që e përdorin.' },
-      ai: { k: 'ia ai diktim zë 20 euro përfshihet', q: 'Çfarë përfshin inteligjenca artificiale?', a: `Të diktoni detyra, t’i mbyllni duke treguar si shkuan dhe të flisni me botin me fjalët tuaja. Kushton ${P} në muaj për person. Pa të, detyrat shkruhen në një formular të shkurtër dhe gjithçka tjetër punon njësoj.` },
+      ai: { k: 'ia ai diktim zë 20 euro përfshihet', q: 'Çfarë përfshin inteligjenca artificiale?', a: `Të diktoni detyra, t’i mbyllni duke treguar si shkuan dhe të flisni me botin me fjalët tuaja. Kushton ${P} në muaj për person. 10 përdorimet e para të çdo muaji janë falas për secilin. Pa të, detyrat shkruhen në një formular të shkurtër dhe gjithçka tjetër punon njësoj.` },
       buy: { k: 'ia ai blej blerje abonim aktivizim', q: 'Si ta aktivizoj inteligjencën artificiale?', a: 'Na shkruani dhe e rregullojmë bashkë. Ende nuk blihet online.' },
       start: { k: 'regjistrim regjistrohem hyrje krijoj llogari provoj demo nis', q: 'Si t’ia filloj?', a: 'Kërkoni hyrjen me emrin e agjencisë dhe email-in tuaj. Ne e shqyrtojmë kërkesën dhe ju merrni një email për të hyrë si drejtues. Që aty ftoni ekipin.' },
       wrong: { k: 'gabim gabon ndreq korrigjoj diktim', q: 'Po nëse më keqkupton?', a: 'Para dërgimit e shihni detyrën me personin, datën dhe vendin, dhe ndreqni ç’duhet. Nëse mungon diçka, ju pyet. Derisa ta konfirmoni, askush nuk merr asgjë.' },
