@@ -8,7 +8,7 @@ import { proHere } from './here';
 import { STAFF } from './look';
 import { ROOMS, stateOf, turns } from './day';
 import { MOST, PLANS } from './price';
-import { PHOTO, PRICES } from './ready';
+import { PHOTO } from './ready';
 import { along, ARRIVE, CLOSE, clock, OPEN, plan } from './plan';
 
 const { p, to, lang, site } = proHere(Astro.url), L = p.plan, D = p.dial, first = plan(12);
@@ -133,21 +133,19 @@ const cut = (s: string) => { const i = s.indexOf(' '); return [s.slice(0, i), s.
       </div>
     </section>
 
-    {PRICES && (
-      <section class="tariff" data-tariff data-plans={JSON.stringify(PLANS)} data-money={site.t.money} data-say={JSON.stringify(p.price)} data-top="on-night">
-        <div class="wrap">
-          <div class="about"><h2>{p.price.h2}</h2><p class="lead">{p.price.lead}</p></div>
-          <div class="reckon">
-            <label for="pisos">{p.price.label} <output for="pisos" data-flats>10</output></label>
-            <input id="pisos" type="range" min="1" max={MOST} value="10" data-many />
-            <div class="block" aria-hidden="true">{Array.from({ length: MOST }, (_, i) => <i class:list={[i < 10 && 'on']}></i>)}</div>
-            <p class="sum" aria-live="polite"><strong data-euros>{fill(site.t.money, { n: PLANS[1].euros })}</strong> <span data-month>{p.price.month}</span></p>
-            <p data-what>{fill(p.price.paid, PLANS[1])}</p>
-            <p class="tiny">{p.price.notes}</p>
-          </div>
+    <section class="tariff" data-tariff data-plans={JSON.stringify(PLANS)} data-money={site.t.money} data-say={JSON.stringify(p.price)} data-top="on-night">
+      <div class="wrap">
+        <div class="about"><h2>{p.price.h2}</h2><p class="lead">{p.price.lead}</p></div>
+        <div class="reckon">
+          <label for="pisos">{p.price.label} <output for="pisos" data-flats>10</output></label>
+          <input id="pisos" type="range" min="1" max={MOST} value="10" data-many />
+          <div class="block" aria-hidden="true">{Array.from({ length: MOST }, (_, i) => <i class:list={[i < 10 && 'on']}></i>)}</div>
+          <p class="sum" aria-live="polite"><strong data-euros>{fill(site.t.money, { n: PLANS[1].euros })}</strong> <span data-month>{p.price.month}</span></p>
+          <p data-what>{fill(p.price.paid, PLANS[1])}</p>
+          <p class="tiny">{p.price.notes}</p>
         </div>
-      </section>
-    )}
+      </div>
+    </section>
 
     <section class="questions" id="preguntas" data-top="on-light">
       <div class="wrap"><h2>{p.faq.h2}</h2><div class="faqs">{p.faq.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></div>
