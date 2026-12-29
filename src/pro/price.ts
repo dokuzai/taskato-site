@@ -1,4 +1,4 @@
-// What a business would pay, by the flats it looks after. Gert approved the figures on 28/12/2026; the FAQ repeats them.
+// What a business would pay, by the flats it looks after. Gert approved the figures, the 30-day trial and the two free months of the yearly payment on 28/12/2026; the FAQ repeats them.
 export type Plan = { flats: number; people: number; ai: number; euros: number };
 export const PLANS: readonly Plan[] = [
   { flats: 1, people: 5, ai: 10, euros: 0 }, // here `ai` is for each person; above, for the whole business
