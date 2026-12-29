@@ -70,7 +70,7 @@ export const tr: Dict = {
     },
     where: '<strong>iPhone</strong>’da, <strong>Android</strong>’de ve <strong>web</strong>’de. Bildirimler <strong>Telegram</strong> ve <strong>e-posta</strong> ile, randevular <strong>takviminizde</strong>. İsterseniz <strong>Claude</strong> da anlar. Uygulama ve sesli görev şimdilik İngilizce, İspanyolca ve İtalyanca.',
     all: 'Taskato’nun yaptığı her şey',
-    price: { h2: 'Sonsuza kadar ücretsiz. Yapay zekâ, yalnızca kullanana.', free: 'Her zaman. Görevler, randevular, bildirimler, uygulamalar ve ofis bazında takip.', ai: 'Yapay zekâ ile', aiText: 'Kişi başı, aylık. Görevi söyleyin, konuşarak kapatın, sizi anlayan bir botla yazışın.', more: 'Hangisinde ne var', offer: 'Yapay zekâlı Taskato', per: 'Aylık, kişi başı' },
+    price: { h2: 'Sonsuza kadar ücretsiz. Yapay zekâ, yalnızca kullanana.', free: 'Her zaman. Görevler, randevular, bildirimler, uygulamalar ve ofis bazında takip.', ai: 'Yapay zekâ ile', aiText: 'Kişi başı, aylık, KDV hariç. Görevi söyleyin, konuşarak kapatın, sizi anlayan bir botla yazışın.', more: 'Hangisinde ne var', offer: 'Yapay zekâlı Taskato', per: 'Aylık, kişi başı' },
     faq: { h2: 'Başlamadan önce', all: 'Bütün sorular' },
     dawn: 'Yarın sabah sekizde herkes ne yapacağını bilir.',
   },
@@ -152,13 +152,13 @@ export const tr: Dict = {
     live: { none: 'Kimse yapay zekâ kullanmıyor. Bütün ekip ücretsiz.', one: 'Bir kişi yapay zekâ kullanıyor. Ekibin geri kalanı ücretsiz.', some: '{n} kişi yapay zekâ kullanıyor. Ekibin geri kalanı ücretsiz.', value: 'Kişi: {n}. Ayda {sum} euro' },
     freeTitle: 'Bunların hepsi 0 €', freeLead: 'Bütün ekip için, süresiz ve kartsız.',
     free: ['Bütün ekip için görevler ve randevular', 'iPhone, Android ve web', 'Telefona, Telegram’a ve e-postaya bildirim', 'Bir iş takılınca yöneticiye haber', 'İş planları, şablonlar ve tekrarlayan görevler', 'Kişi ve portföy listesi', 'Ofis ofis, kişi kişi takip', 'CSV ve API ile aktarım'],
-    aiTitle: `Yapay zekâ ile, kişi başı ayda ${P}`, aiLead: 'Günde çok görev veren farkı hemen görür. Yalnızca görev alanın ihtiyacı yoktur. Kimde olacağına siz karar verirsiniz.', without: 'Ücretsiz', with: 'Yapay zekâ ile',
+    aiTitle: `Yapay zekâ ile, kişi başı ayda ${P}`, aiLead: 'Günde çok görev veren farkı hemen görür. Yalnızca görev alanın ihtiyacı yoktur. Kimde olacağına siz karar verirsiniz. Herkesin her ay ilk 10 kullanımı ücretsizdir.', without: 'Ücretsiz', with: 'Yapay zekâ ile',
     pairs: [
       ['Görev vermek', 'Kısa bir form doldurursunuz.', 'Söylersiniz. Görev kendiliğinden yazılır.'],
       ['Kapatmak', 'Tamamlandı diye işaretlersiniz.', 'Nasıl geçtiğini anlatırsınız; sonuç ve sıradaki adım kaydedilir.'],
       ['Telegram’da', 'Düğmelerle yanıtlarsınız.', 'Bir insana yazar ya da konuşur gibi anlatırsınız.'],
     ],
-    write: 'Açmamız için bize yazın', small: 'Henüz internetten satın alınamıyor. Ülkeye göre değişen vergiler dahil değildir.', about: 'Fiyat hakkında', end: 'Ücretsiz kısımla başlayın',
+    write: 'Açmamız için bize yazın', small: 'Henüz internetten satın alınamıyor. Fiyatlara KDV dahil değildir.', about: 'Fiyat hakkında', end: 'Ücretsiz kısımla başlayın',
   },
 
   faq: {
@@ -167,7 +167,7 @@ export const tr: Dict = {
     topics: { start: 'Başlarken', price: 'Fiyat', day: 'Günlük iş', data: 'Verileriniz' },
     items: {
       free: { k: 'fiyat kadar para ücret ödeme maliyet pahalı', q: 'Gerçekten sonsuza kadar ücretsiz mi?', a: 'Evet. Görevler, randevular, bildirimler, uygulamalar, portföy ve ofis bazında takip süresiz olarak ücretsiz. Yalnızca yapay zekâ için, o da kullanan kişi başına ödersiniz.' },
-      ai: { k: 'yapay zeka dikte özellik 20 euro dahil', q: 'Yapay zekâ kısmında neler var?', a: `Görevi sesle vermek, nasıl geçtiğini anlatarak kapatmak ve botla kendi cümlelerinizle konuşmak. Kişi başı ayda ${P}. Onsuz da görevler kısa bir formla yazılır, gerisi aynı çalışır.` },
+      ai: { k: 'yapay zeka dikte özellik 20 euro dahil', q: 'Yapay zekâ kısmında neler var?', a: `Görevi sesle vermek, nasıl geçtiğini anlatarak kapatmak ve botla kendi cümlelerinizle konuşmak. Kişi başı ayda ${P}, KDV hariç. Herkesin her ay ilk 10 kullanımı ücretsizdir. Onsuz da görevler kısa bir formla yazılır, gerisi aynı çalışır.` },
       buy: { k: 'satın almak abonelik etkinleştirmek açmak', q: 'Yapay zekâyı nasıl açarım?', a: 'Bize yazın, birlikte ayarlayalım. Henüz internetten satın alınamıyor.' },
       start: { k: 'kayıt üye hesap giriş demo denemek erişim', q: 'Nasıl başlarım?', a: 'Ofisinizin adı ve e-postanızla erişim isteyin. İsteğinizi inceleriz, yönetici olarak girmeniz için size bir e-posta gelir. Ekibinizi oradan davet edersiniz.' },
       wrong: { k: 'hata yanlış düzeltmek', q: 'Beni yanlış anlarsa ne olur?', a: 'Göndermeden önce görevi kişi, tarih ve yer bilgisiyle görür, gerekeni düzeltirsiniz. Eksik bir şey varsa sorar. Siz onaylamadan kimseye bir şey gitmez.' },

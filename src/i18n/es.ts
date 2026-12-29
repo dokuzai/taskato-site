@@ -70,7 +70,7 @@ export const es = {
     },
     where: 'En el <strong>iPhone</strong>, en <strong>Android</strong> y en la <strong>web</strong>. Con avisos por <strong>Telegram</strong> y por <strong>correo</strong>, y las visitas en <strong>tu calendario</strong>. También te entiende <strong>Claude</strong>, si prefieres pedírselo a tu asistente.',
     all: 'Todo lo que hace Taskato',
-    price: { h2: 'Gratis para siempre. La IA, solo para quien la use.', free: 'Para siempre. Tareas, citas, avisos, apps y cumplimiento por oficina.', ai: 'Con inteligencia artificial', aiText: 'Al mes por persona. Dictar tareas, cerrarlas hablando y un bot que te entiende.', more: 'Qué incluye cada cosa', offer: 'Taskato con IA', per: 'Al mes, por persona' },
+    price: { h2: 'Gratis para siempre. La IA, solo para quien la use.', free: 'Para siempre. Tareas, citas, avisos, apps y cumplimiento por oficina.', ai: 'Con inteligencia artificial', aiText: 'Al mes por persona, IVA no incluido. Dictar tareas, cerrarlas hablando y un bot que te entiende.', more: 'Qué incluye cada cosa', offer: 'Taskato con IA', per: 'Al mes, por persona' },
     faq: { h2: 'Antes de empezar', all: 'Todas las preguntas' },
     dawn: 'Mañana, a las ocho, todos saben qué hacer.',
   },
@@ -152,13 +152,13 @@ export const es = {
     live: { none: 'Nadie usa la IA. Todo el equipo, gratis.', one: 'Una persona con IA. El resto del equipo, gratis.', some: '{n} personas con IA. El resto del equipo, gratis.', value: 'Personas: {n}. {sum} euros al mes' },
     freeTitle: 'Todo esto cuesta 0 €', freeLead: 'Para todo el equipo, sin fecha de fin y sin tarjeta.',
     free: ['Tareas y citas para todo el equipo', 'Apps para iPhone y Android, y la web', 'Avisos en el móvil, por Telegram y por correo', 'Aviso al responsable si algo se atasca', 'Planes de acción, plantillas y tareas que se repiten', 'Cartera de contactos e inmuebles', 'Cumplimiento por oficina y por persona', 'Importación por CSV y API'],
-    aiTitle: `Con IA, ${P} al mes por persona`, aiLead: 'Quien da muchas tareas al día la nota enseguida. Quien solo las recibe no la necesita. Tú decides para quién.', without: 'Gratis', with: 'Con IA',
+    aiTitle: `Con IA, ${P} al mes por persona`, aiLead: 'Quien da muchas tareas al día la nota enseguida. Quien solo las recibe no la necesita. Tú decides para quién. Los 10 primeros usos de cada mes son gratis para cada persona.', without: 'Gratis', with: 'Con IA',
     pairs: [
       ['Dar una tarea', 'Rellenas un formulario corto.', 'Lo dices. La tarea se escribe sola.'],
       ['Cerrarla', 'La marcas como hecha.', 'Cuentas cómo ha ido y queda el resultado, con lo siguiente que hay que hacer.'],
       ['En Telegram', 'Respondes con los botones.', 'Escribes o hablas, como a una persona.'],
     ],
-    write: 'Escríbenos para activarla', small: 'Todavía no se puede contratar en línea. Impuestos aparte, según el país.', about: 'Sobre el precio', end: 'Empieza por lo gratis',
+    write: 'Escríbenos para activarla', small: 'Todavía no se puede contratar en línea. Los precios no incluyen el IVA.', about: 'Sobre el precio', end: 'Empieza por lo gratis',
   },
 
   faq: {
@@ -168,7 +168,7 @@ export const es = {
     /** `k`: other words people use for the same question. */
     items: {
       free: { k: 'precio cuesta coste pagar gratuito tarifa', q: '¿De verdad es gratis para siempre?', a: 'Sí. Tareas, citas, avisos, apps, cartera y cumplimiento por oficina son gratis, sin fecha de fin. Solo se paga la inteligencia artificial, y solo por quien la usa.' },
-      ai: { k: 'ia dictar precio 20 euros', q: '¿Qué incluye la parte de inteligencia artificial?', a: `Dictar tareas, cerrarlas contando cómo ha ido y hablar con el bot con tus palabras. Cuesta ${P} al mes por persona. Sin ella, las tareas se escriben en un formulario corto y todo lo demás funciona igual.` },
+      ai: { k: 'ia dictar precio 20 euros', q: '¿Qué incluye la parte de inteligencia artificial?', a: `Dictar tareas, cerrarlas contando cómo ha ido y hablar con el bot con tus palabras. Cuesta ${P} al mes por persona, IVA no incluido. Los 10 primeros usos de cada mes son gratis para cada persona. Sin ella, las tareas se escriben en un formulario corto y todo lo demás funciona igual.` },
       buy: { k: 'ia contratar comprar pagar', q: '¿Cómo activo la inteligencia artificial?', a: 'Escríbenos y lo vemos contigo. Todavía no se puede contratar en línea.' },
       start: { k: 'registro alta acceso crear cuenta entrar probar demo', q: '¿Cómo empiezo?', a: 'Pide acceso con el nombre de tu agencia y tu correo. Revisamos la solicitud y te llega un correo para entrar como responsable. Desde ahí invitas a tu equipo.' },
       wrong: { k: 'error equivoca corregir dictado fallo', q: '¿Y si entiende mal lo que digo?', a: 'Antes de enviar ves la tarea con la persona, la fecha y el lugar, y corriges lo que haga falta. Si falta algo, lo pregunta. Nadie recibe nada hasta que confirmas.' },
