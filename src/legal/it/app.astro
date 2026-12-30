@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Ultimo aggiornamento: 30 dicembre 2026.</em></p>
 
   <h2>1. Chi è chi</h2>
-  <p>Taskato è un servizio per team immobiliari: un responsabile affida attività (anche dettandole a voce) e ogni agente le accetta, le rifiuta o le chiude. Lo fornisce {SITE.owner}, {SITE.address || '[DA COMPLETARE: indirizzo]'}, contatto <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>Taskato è un servizio per team immobiliari: un responsabile affida attività (anche dettandole a voce) e ogni agente le accetta, le rifiuta o le chiude. Lo fornisce {SITE.owner}, contatto <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <ul>
     <li><strong>La tua agenzia</strong> (l’azienda che ti ha invitato) decide quali attività si registrano e chi le vede: è il <strong>titolare del trattamento</strong> di quei dati.</li>
     <li><strong>{SITE.owner}</strong> tratta i dati per conto della tua agenzia, secondo un accordo sul trattamento dei dati: è il <strong>responsabile del trattamento</strong>. Per i dati del tuo account che servono per l’accesso e la sicurezza, {SITE.owner} è il <strong>titolare del trattamento</strong>.</li>

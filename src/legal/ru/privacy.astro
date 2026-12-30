@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Последнее обновление: 30 декабря 2026 года.</em></p>
 
   <h2>1. Кто отвечает за данные</h2>
-  <p>{SITE.owner}, {SITE.address || '[ЗАПОЛНИТЬ: адрес]'}. Связь: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{SITE.owner}. Связь: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <p>{SITE.owner} решает, какие данные обрабатываются на этом сайте, включая страницы Taskato Pro, и зачем. Обработка ведётся по Общему регламенту по защите данных (GDPR).</p>
 
   <h2>2. Какие данные мы обрабатываем и зачем</h2>
@@ -39,7 +39,7 @@ const { to } = here(Astro.url);
         <tr><td><strong>Vercel Inc.</strong></td><td>Хостинг сайта и формы</td><td>США (глобальная сеть)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Отправка писем из формы и список контактов</td><td>США</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, только с согласия</td><td>ЕС и США</td></tr>}
-        <tr><td>[ЗАПОЛНИТЬ: поставщик почтового ящика {SITE.email}]</td><td>Электронная почта</td><td>[ЗАПОЛНИТЬ]</td></tr>
+        <tr><td><strong>Google</strong> (Google Workspace)</td><td>Электронная почта</td><td>ЕС и США</td></tr>
       </tbody>
     </table>
   </div>

@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Son güncelleme: 30 Aralık 2026.</em></p>
 
   <h2>1. Veri sorumlusu</h2>
-  <p>{SITE.owner}, {SITE.address || '[TAMAMLANACAK: adres]'}. İletişim: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{SITE.owner}. İletişim: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <p>Taskato Pro sayfaları dahil bu sitede hangi verilerin neden işlendiğine {SITE.owner} karar verir. İşleme, Genel Veri Koruma Tüzüğü’ne (GDPR) uygun yapılır.</p>
 
   <h2>2. Hangi verileri, neden işliyoruz</h2>
@@ -39,7 +39,7 @@ const { to } = here(Astro.url);
         <tr><td><strong>Vercel Inc.</strong></td><td>Sitenin ve formun barındırılması</td><td>ABD (küresel ağ)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Form e-postalarının gönderimi ve iletişim listesi</td><td>ABD</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, yalnızca onayla</td><td>AB ve ABD</td></tr>}
-        <tr><td>[TAMAMLANACAK: {SITE.email} posta kutusunun sağlayıcısı]</td><td>E-posta</td><td>[TAMAMLANACAK]</td></tr>
+        <tr><td><strong>Google</strong> (Google Workspace)</td><td>E-posta</td><td>AB ve ABD</td></tr>
       </tbody>
     </table>
   </div>

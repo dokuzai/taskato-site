@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Ultimo aggiornamento: 30 dicembre 2026.</em></p>
 
   <h2>1. Titolare del trattamento</h2>
-  <p>{SITE.owner}, {SITE.address || '[DA COMPLETARE: indirizzo]'}. Contatto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{SITE.owner}. Contatto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <p>{SITE.owner} è la persona che decide quali dati si trattano su questo sito, comprese le pagine di Taskato Pro, e perché. Il trattamento segue il Regolamento generale sulla protezione dei dati (GDPR).</p>
 
   <h2>2. Quali dati trattiamo e perché</h2>
@@ -39,7 +39,7 @@ const { to } = here(Astro.url);
         <tr><td><strong>Vercel Inc.</strong></td><td>Hosting del sito e del modulo</td><td>USA (rete globale)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Invio delle email del modulo e lista dei contatti</td><td>USA</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, solo con il consenso</td><td>UE e USA</td></tr>}
-        <tr><td>[DA COMPLETARE: fornitore della casella {SITE.email}]</td><td>Posta elettronica</td><td>[DA COMPLETARE]</td></tr>
+        <tr><td><strong>Google</strong> (Google Workspace)</td><td>Posta elettronica</td><td>UE e USA</td></tr>
       </tbody>
     </table>
   </div>

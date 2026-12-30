@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Son güncelleme: 30 Aralık 2026.</em></p>
 
   <h2>1. Kim kimdir</h2>
-  <p>Taskato, emlak ekipleri için bir hizmettir: yönetici görev verir (sesle de verebilir), her danışman görevi kabul eder, reddeder ya da kapatır. Hizmeti {SITE.owner} sunar, {SITE.address || '[TAMAMLANACAK: adres]'}, iletişim <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>Taskato, emlak ekipleri için bir hizmettir: yönetici görev verir (sesle de verebilir), her danışman görevi kabul eder, reddeder ya da kapatır. Hizmeti {SITE.owner} sunar, iletişim <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <ul>
     <li><strong>Emlak ofisiniz</strong> (sizi davet eden şirket) hangi görevlerin kaydedileceğine ve kimlerin göreceğine karar verir: bu verilerin <strong>veri sorumlusudur</strong>.</li>
     <li><strong>{SITE.owner}</strong> verileri ofisiniz adına, bir veri işleme sözleşmesi kapsamında işler: <strong>veri işleyendir</strong>. Erişim ve güvenlik için gereken hesap verilerinde <strong>veri sorumlusu</strong> {SITE.owner}’dir.</li>

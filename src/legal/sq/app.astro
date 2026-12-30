@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Përditësimi i fundit: 30 dhjetor 2026.</em></p>
 
   <h2>1. Kush është kush</h2>
-  <p>Taskato është një shërbim për ekipet imobiliare: drejtuesi jep detyra (edhe duke i diktuar) dhe çdo agjent i pranon, i refuzon ose i mbyll. E ofron {SITE.owner}, {SITE.address || '[PËR T’U PLOTËSUAR: adresa]'}, kontakt <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>Taskato është një shërbim për ekipet imobiliare: drejtuesi jep detyra (edhe duke i diktuar) dhe çdo agjent i pranon, i refuzon ose i mbyll. E ofron {SITE.owner}, kontakt <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <ul>
     <li><strong>Agjencia juaj</strong> (kompania që ju ftoi) vendos cilat detyra regjistrohen dhe kush i sheh: ajo është <strong>kontrolluesi</strong> i këtyre të dhënave.</li>
     <li><strong>{SITE.owner}</strong> i përpunon të dhënat për llogari të agjencisë suaj, me marrëveshje përpunimi: pra është <strong>përpunuesi</strong>. Për të dhënat e llogarisë që duhen për hyrjen dhe sigurinë, <strong>kontrolluesi</strong> është {SITE.owner}.</li>

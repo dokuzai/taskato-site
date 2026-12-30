@@ -9,7 +9,7 @@ const { to } = here(Astro.url);
   <p><em>Última actualización: 30 de diciembre de 2026.</em></p>
 
   <h2>1. Quién es quién</h2>
-  <p>{APP} es un servicio para equipos inmobiliarios: un responsable asigna tareas (también dictándolas con la voz) y cada agente las acepta, rechaza o cierra. Lo presta {SITE.owner}, {SITE.address || '[PENDIENTE: domicilio]'}, contacto <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{APP} es un servicio para equipos inmobiliarios: un responsable asigna tareas (también dictándolas con la voz) y cada agente las acepta, rechaza o cierra. Lo presta {SITE.owner}, contacto <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <ul>
     <li><strong>Tu agencia</strong> (la empresa que te ha invitado) decide qué tareas se registran y quién las ve: es la <strong>responsable del tratamiento</strong> de esos datos.</li>
     <li><strong>{SITE.owner}</strong> trata los datos por cuenta de tu agencia, según un contrato de encargo del tratamiento: es el <strong>encargado del tratamiento</strong>. Para los datos de tu cuenta necesarios para el acceso y la seguridad, {SITE.owner} es el <strong>responsable del tratamiento</strong>.</li>

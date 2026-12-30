@@ -6,7 +6,6 @@ import { SITE } from '../../lib/site';
   <h2>1. مالك الموقع</h2>
   <div class="kv">
     <strong>المالك</strong><span>{SITE.owner}</span>
-    <strong>العنوان</strong><span>{SITE.address || '[قيد الاستكمال: العنوان]'}</span>
     <strong>البريد الإلكتروني</strong><span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
   </div>
   <h2>2. الغرض</h2>

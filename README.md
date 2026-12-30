@@ -1,6 +1,6 @@
 # Taskato, sitio web
 
-Sitio web público (en **español, inglés, italiano, turco, árabe, ruso, griego y albanés**) de **Taskato**, la app de tareas para inmobiliarias. Titular y responsable de los datos: Gert Meleqi (`SITE.owner` en `src/lib/site.ts`; el domicilio va en `SITE.address`). La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
+Sitio web público (en **español, inglés, italiano, turco, árabe, ruso, griego y albanés**) de **Taskato**, la app de tareas para inmobiliarias. Titular y responsable de los datos: Gert Meleqi (`SITE.owner` en `src/lib/site.ts`). La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
 
 Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las páginas son estáticas salvo una función serverless (`/api/lead/`) que envía el formulario con [Resend](https://resend.com). CSS plano y una sola tipografía (Familjen Grotesk). La ciudad de la portada es WebGL 2 propio, sin librerías.
 
@@ -112,7 +112,7 @@ Precios: Taskato es gratis para siempre; las funciones de IA cuestan 20 € al m
 - [ ] **Contratar la IA**: cuando la app tenga cobro, cambiar «Escríbenos para activarla» en los cuatro diccionarios.
 - [ ] **WhatsApp**: hoy se anuncia como «en preparación»; actualizar cuando funcione.
 - [ ] **Dominio propio** (ver «Buscadores»).
-- [ ] **Textos legales**: aviso legal, privacidad, cookies y términos son **BORRADORES**; faltan el domicilio (`SITE.address`) y la ley aplicable del aviso legal; requieren revisión jurídica (incluido representante en la UE, art. 27 RGPD, si el titular no reside en la UE, y normativa de cada país de LatAm) antes de publicar el servicio.
+- [ ] **Textos legales**: aviso legal, privacidad, cookies y términos son **BORRADORES**; falta la ley aplicable del aviso legal; requieren revisión jurídica (incluido representante en la UE, art. 27 RGPD, si el titular no reside en la UE, y normativa de cada país de LatAm) antes de publicar el servicio.
 - [ ] **Privacidad de la app** (`legal/privacidad-app`): revisar lo que dice de contactos, calendario, fotos y avisos, que la app usa ahora.
 - [ ] Añadir testimonios, logos o cifras **solo cuando sean reales** (ahora no hay ninguno).
 

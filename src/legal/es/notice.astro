@@ -6,7 +6,6 @@ import { SITE } from '../../lib/site';
   <h2>1. Titular del sitio web</h2>
   <div class="kv">
     <strong>Titular</strong><span>{SITE.owner}</span>
-    <strong>Domicilio</strong><span>{SITE.address || '[PENDIENTE: domicilio]'}</span>
     <strong>Correo electrónico</strong><span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
   </div>
   <h2>2. Objeto</h2>

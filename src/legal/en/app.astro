@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Last updated: 30 December 2026.</em></p>
 
   <h2>1. Who is who</h2>
-  <p>Taskato is a service for real estate teams: a manager gives tasks (also by dictating them) and each agent accepts, rejects or closes them. It is provided by {SITE.owner}, {SITE.address || '[PENDING: address]'}, contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>Taskato is a service for real estate teams: a manager gives tasks (also by dictating them) and each agent accepts, rejects or closes them. It is provided by {SITE.owner}, contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <ul>
     <li><strong>Your agency</strong> (the company that invited you) decides which tasks are recorded and who sees them: it is the <strong>controller</strong> of that data.</li>
     <li><strong>{SITE.owner}</strong> processes the data on behalf of your agency, under a data processing agreement: it is the <strong>processor</strong>. For the account data needed for access and security, {SITE.owner} is the <strong>controller</strong>.</li>

@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Last updated: 30 December 2026.</em></p>
 
   <h2>1. Controller</h2>
-  <p>{SITE.owner}, {SITE.address || '[PENDING: address]'}. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{SITE.owner}. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <p>{SITE.owner} is the person who decides what data is processed on this site, including the Taskato Pro pages, and why. The processing follows the General Data Protection Regulation (GDPR).</p>
 
   <h2>2. What data we process and why</h2>
@@ -39,7 +39,7 @@ const { to } = here(Astro.url);
         <tr><td><strong>Vercel Inc.</strong></td><td>Hosting of the site and the form</td><td>US (global network)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Sending the form’s emails and contact list</td><td>US</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, only with consent</td><td>EU and US</td></tr>}
-        <tr><td>[PENDING: provider of the {SITE.email} mailbox]</td><td>Email</td><td>[PENDING]</td></tr>
+        <tr><td><strong>Google</strong> (Google Workspace)</td><td>Email</td><td>EU and US</td></tr>
       </tbody>
     </table>
   </div>

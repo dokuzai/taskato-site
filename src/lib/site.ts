@@ -14,8 +14,6 @@ export const SITE = {
   name: 'Taskato',
   /** Who runs Taskato and decides what happens with people’s data (the controller). A person, not a company. */
   owner: 'Gert Meleqi',
-  /** Postal address for the legal pages. Empty = they show it as pending. */
-  address: '',
   email: 'hi@taskato.eu',
   origin: import.meta.env.SITE ?? 'http://localhost:4321',
   year: new Date().getFullYear(), // build year; the site is rebuilt on every deploy

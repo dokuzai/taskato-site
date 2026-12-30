@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Përditësimi i fundit: 30 dhjetor 2026.</em></p>
 
   <h2>1. Kontrolluesi</h2>
-  <p>{SITE.owner}, {SITE.address || '[PËR T’U PLOTËSUAR: adresa]'}. Kontakt: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{SITE.owner}. Kontakt: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <p>{SITE.owner} vendos cilat të dhëna përpunohen në këtë faqe, përfshirë faqet e Taskato Pro, dhe pse. Përpunimi ndjek Rregulloren e Përgjithshme për Mbrojtjen e të Dhënave (GDPR).</p>
 
   <h2>2. Cilat të dhëna përpunojmë dhe pse</h2>
@@ -39,7 +39,7 @@ const { to } = here(Astro.url);
         <tr><td><strong>Vercel Inc.</strong></td><td>Strehimi i faqes dhe i formularit</td><td>SHBA (rrjet botëror)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Dërgimi i email-eve të formularit dhe lista e kontakteve</td><td>SHBA</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, vetëm me pëlqim</td><td>BE dhe SHBA</td></tr>}
-        <tr><td>[PËR T’U PLOTËSUAR: ofruesi i kutisë {SITE.email}]</td><td>Email</td><td>[PËR T’U PLOTËSUAR]</td></tr>
+        <tr><td><strong>Google</strong> (Google Workspace)</td><td>Email</td><td>BE dhe SHBA</td></tr>
       </tbody>
     </table>
   </div>

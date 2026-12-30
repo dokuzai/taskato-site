@@ -8,7 +8,7 @@ const { to } = here(Astro.url);
   <p><em>Τελευταία ενημέρωση: 30 Δεκεμβρίου 2026.</em></p>
 
   <h2>1. Υπεύθυνος επεξεργασίας</h2>
-  <p>{SITE.owner}, {SITE.address || '[ΕΚΚΡΕΜΕΙ: διεύθυνση]'}. Επικοινωνία: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{SITE.owner}. Επικοινωνία: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <p>Ο {SITE.owner} αποφασίζει ποια δεδομένα τυγχάνουν επεξεργασίας σε αυτόν τον ιστότοπο, μαζί με τις σελίδες του Taskato Pro, και για ποιον λόγο. Η επεξεργασία ακολουθεί τον Γενικό Κανονισμό για την Προστασία Δεδομένων (ΓΚΠΔ).</p>
 
   <h2>2. Ποια δεδομένα επεξεργαζόμαστε και γιατί</h2>
@@ -39,7 +39,7 @@ const { to } = here(Astro.url);
         <tr><td><strong>Vercel Inc.</strong></td><td>Φιλοξενία του ιστότοπου και της φόρμας</td><td>ΗΠΑ (παγκόσμιο δίκτυο)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Αποστολή των email της φόρμας και λίστα επαφών</td><td>ΗΠΑ</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, μόνο με συγκατάθεση</td><td>ΕΕ και ΗΠΑ</td></tr>}
-        <tr><td>[ΕΚΚΡΕΜΕΙ: πάροχος του γραμματοκιβωτίου {SITE.email}]</td><td>Email</td><td>[ΕΚΚΡΕΜΕΙ]</td></tr>
+        <tr><td><strong>Google</strong> (Google Workspace)</td><td>Email</td><td>ΕΕ και ΗΠΑ</td></tr>
       </tbody>
     </table>
   </div>
