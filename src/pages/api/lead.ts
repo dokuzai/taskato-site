@@ -8,7 +8,7 @@ import type { APIRoute } from 'astro';
 import { parseLead, notifyEmail, confirmEmail, type Lead } from '../../lib/lead';
 import { SITE, u } from '../../lib/site';
 import { LANGS } from '../../i18n/lang';
-import { ROUTES } from '../../i18n/routes';
+import { FALLBACK, ROUTES } from '../../i18n/routes';
 import { proPath } from '../../pro/routes';
 
 export const prerender = false;
@@ -67,7 +67,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       ? new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
       : new Response(null, { status: 303, headers: { Location: redirect } });
   const referer = request.headers.get('referer') ?? '', from = new URL(URL.canParse(referer) ? referer : request.url);
-  let lang = LANGS.find((l) => from.pathname.startsWith(u(`/${l}/`))) ?? 'es';
+  let lang = LANGS.find((l) => from.pathname.startsWith(u(`/${l}/`))) ?? FALLBACK;
   const failUrl = (code: string) => `${u(ROUTES.error[lang])}?motivo=${code}`; // only used without JS
 
   // Only accept posts coming from this site.
@@ -103,4 +103,4 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 };
 
 // Anything other than POST: send people to the form.
-export const ALL: APIRoute = () => new Response(null, { status: 303, headers: { Location: u(ROUTES.contact.es) } });
+export const ALL: APIRoute = () => new Response(null, { status: 303, headers: { Location: u(ROUTES.contact[FALLBACK]) } });

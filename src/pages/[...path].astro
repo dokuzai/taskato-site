@@ -17,11 +17,11 @@ import ProHome from '../pro/Home.astro';
 import ProThanks from '../pro/Thanks.astro';
 import { PRO_LANGS, PRO_PAGES, PRO_ROUTES, type ProPage } from '../pro/routes';
 import { LANGS } from '../i18n/lang';
-import { PAGE_IDS, pageAt, ROUTES, type PageId } from '../i18n/routes';
+import { FALLBACK, PAGE_IDS, pageAt, ROUTES, type PageId } from '../i18n/routes';
 
 export const getStaticPaths = () =>
   PAGE_IDS.flatMap((id) => LANGS.map((lang) => ({ id, lang })))
-    .filter(({ id, lang }) => id !== 'notfound' || lang !== 'es') // that one is 404.astro
+    .filter(({ id, lang }) => id !== 'notfound' || lang !== FALLBACK) // that one is 404.astro
     .map(({ id, lang }) => ({ params: { path: ROUTES[id][lang].slice(1, -1) || undefined }, props: { id, lang, pro: undefined as ProPage | undefined } }))
     .concat(PRO_PAGES.flatMap((pro) => PRO_LANGS.map((lang) => ({ params: { path: PRO_ROUTES[pro][lang].slice(1, -1) }, props: { id: 'home' as const, lang, pro } }))));
 const PRO: Record<ProPage, AstroComponentFactory> = { home: ProHome, hotel: ProHome, restaurant: ProHome, cleaning: ProHome, building: ProHome, service: ProHome, contact: ProContact, thanks: ProThanks };

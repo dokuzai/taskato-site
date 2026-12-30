@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
+import { MOVED } from './src/i18n/moved.ts';
 
 // Hosted on Vercel: static pages + one serverless route (/api/lead/) that sends the form through Resend.
 // SITE_ORIGIN = public origin used in canonical URLs, Open Graph and the sitemap.
@@ -13,12 +14,13 @@ export default defineConfig({
   build: { format: 'directory' },
   // Pages of the previous site, so old links still arrive somewhere useful.
   redirects: {
-    '/como-funciona/': '/',
-    '/integraciones/': '/producto/',
-    '/soluciones/': '/producto/',
-    '/soluciones/agencias/': '/producto/',
-    '/soluciones/redes-y-franquicias/': '/producto/',
-    '/soluciones/agentes-independientes/': '/producto/',
+    ...MOVED,
+    '/como-funciona/': '/es/',
+    '/integraciones/': '/es/producto/',
+    '/soluciones/': '/es/producto/',
+    '/soluciones/agencias/': '/es/producto/',
+    '/soluciones/redes-y-franquicias/': '/es/producto/',
+    '/soluciones/agentes-independientes/': '/es/producto/',
   },
   adapter: vercel(),
 });

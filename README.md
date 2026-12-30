@@ -20,9 +20,10 @@ Un día de trabajo en una ciudad en miniatura. Al bajar, la cámara y la hora av
 
 ## Idiomas
 
-El español vive en la raíz; el inglés en `/en/`, el italiano en `/it/`, el turco en `/tr/`, el árabe en `/ar/`, el ruso en `/ru/`, el griego en `/el/` y el albanés en `/sq/`, con direcciones propias en cada idioma (`/precios/`, `/en/pricing/`, `/it/prezzi/`, `/tr/fiyatlar/`, `/ar/pricing/`, `/ru/ceny/`, `/el/times/`, `/sq/cmimet/`).
+El inglés vive en la raíz (desde el 31/12/2026; antes, el español); el español en `/es/`, el italiano en `/it/`, el turco en `/tr/`, el árabe en `/ar/`, el ruso en `/ru/`, el griego en `/el/` y el albanés en `/sq/`, con direcciones propias en cada idioma (`/pricing/`, `/es/precios/`, `/it/prezzi/`, `/tr/fiyatlar/`, `/ar/pricing/`, `/ru/ceny/`, `/el/times/`, `/sq/cmimet/`).
 
 - `src/i18n/es.ts`, `en.ts`, `it.ts`, `tr.ts`, `ar.ts`, `ru.ts`, `el.ts`, `sq.ts`: todos los textos. El español define la forma; si falta una clave en otro idioma, `npm test` falla.
+- `src/i18n/moved.ts`: las direcciones de antes (español en la raíz, inglés en `/en/`) y adónde llevan ahora.
 - `src/i18n/routes.ts`: la dirección de cada página en cada idioma y qué páginas no van a buscadores (`HIDDEN`).
 - `src/views/`: una vista por página, la misma para todos los idiomas. `src/legal/{es,en,it,tr,ar,ru,el,sq}/`: textos legales completos.
 - `src/pages/[...path].astro` genera todas las páginas a partir de lo anterior.
@@ -36,9 +37,9 @@ Para añadir un idioma: `src/i18n/lang.ts`, un diccionario, sus rutas, sus texto
 
 ## Taskato Pro
 
-La versión para otros negocios, que empieza por el alojamiento, vive en `/pro/`, `/en/pro/` y `/it/pro/` (los idiomas de la app). Todo lo suyo está en `src/pro/`; comparte motor 3D, formulario y textos legales con el resto.
+La versión para otros negocios, que empieza por el alojamiento, vive en `/pro/` (inglés), `/es/pro/` y `/it/pro/` (los idiomas de la app). Todo lo suyo está en `src/pro/`; comparte motor 3D, formulario y textos legales con el resto.
 
-- **Lo primero es el oficio.** Quien entra elige a qué se dedica en la primera pantalla y cambia todo: palabras, horas, precio y escena 3D. Cada oficio (`TRADES` en `routes.ts`) tiene su página estática en cada idioma; `/pro/` es la de pisos turísticos. Sin JavaScript los botones son enlaces; con él, `switch.ts` trae la otra página, cambia lo que es distinto y levanta la escena nueva.
+- **Lo primero es el oficio.** Quien entra elige a qué se dedica en la primera pantalla y cambia todo: palabras, horas, precio y escena 3D. Cada oficio (`TRADES` en `routes.ts`) tiene su página estática en cada idioma; la portada (`/pro/`) es la de pisos turísticos. Sin JavaScript los botones son enlaces; con él, `switch.ts` trae la otra página, cambia lo que es distinto y levanta la escena nueva.
 - Textos: `text.ts` (los comunes y los de pisos turísticos) y `trades.ts` (lo que cambia en cada oficio). `plan.ts` y `day.ts` son las cuentas del día: solo números, con pruebas.
 - Escenas: `worlds/` tiene una por oficio (`hotel.ts` lleva pisos y hotel, y además `restaurant`, `cleaning`, `building`, `service`), todas sobre `world.ts`. Todo lo que se mueve es función de la hora.
 - Precio (`price.ts`): los pisos turísticos cuentan por pisos; los demás oficios, por personas.
@@ -88,7 +89,7 @@ python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recu
 
 `src/components/LeadForm.astro` → `POST /api/lead/` (`src/pages/api/lead.ts`, lógica en `src/lib/lead.ts`):
 
-1. Valida los datos (también sin JavaScript: envío normal + redirección a `/demo/gracias/` o `/demo/error/`).
+1. Valida los datos (también sin JavaScript: envío normal + redirección a `/contact/thanks/` o `/contact/error/`, en su idioma).
 2. Envía un aviso al equipo (`reply_to` = la persona, para contestar directamente).
 3. Envía una confirmación automática a la persona.
 4. **Solo si marca la casilla de novedades** (consentimiento expreso, desmarcada por defecto), la añade como contacto en Resend (y al segmento, si está configurado).

@@ -4,11 +4,12 @@
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { rmSync } from 'node:fs';
+import { ROUTES } from '../src/i18n/routes.ts';
 import { pageOf, PRO_LANGS, PRO_ROUTES, stillOf, TRADES } from '../src/pro/routes.ts';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const [address, ...only] = process.argv.slice(2), origin = address.replace(/\/$/, "");
-const PATHS = { es: '/', en: '/en/', it: '/it/', tr: '/tr/', ar: '/ar/', ru: '/ru/', el: '/el/', sq: '/sq/' };
+const PATHS = { ...ROUTES.home };
 for (const t of TRADES) for (const l of PRO_LANGS) PATHS[stillOf(t, l)] = PRO_ROUTES[pageOf(t)][l]; // one for each trade of Taskato Pro
 // Wider than any window that uses them (see Still.astro).
 const SHAPES = { movil: [500, 800], tableta: [856, 900], ancha: [1512, 560] };

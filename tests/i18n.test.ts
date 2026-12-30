@@ -9,8 +9,10 @@ import { tr } from '../src/i18n/tr.ts';
 import { ru } from '../src/i18n/ru.ts';
 import { el } from '../src/i18n/el.ts';
 import { sq } from '../src/i18n/sq.ts';
-import { HIDDEN, PAGE_IDS, pageAt, ROUTES } from '../src/i18n/routes.ts';
+import { FALLBACK, HIDDEN, PAGE_IDS, pageAt, ROUTES } from '../src/i18n/routes.ts';
 import { LANGS } from '../src/i18n/lang.ts';
+import { MOVED } from '../src/i18n/moved.ts';
+import { PRO_ROUTES } from '../src/pro/routes.ts';
 
 /** Every text with its path, and what must match between languages: placeholders and links. */
 const texts = (o: unknown, at = ''): [string, string][] => (typeof o === 'string' ? [[at, o]] : Object.entries(o as object).flatMap(([k, v]) => texts(v, `${at}.${k}`)));
@@ -40,6 +42,14 @@ test('titles and descriptions fit in a search result', () => {
 });
 test('Google reads one site with one name, at its root', () => {
   const base = readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8');
-  assert.match(base, /'@type': 'WebSite', '@id': `\$\{at\('home', 'es'\)\}#site`[^\n]*url: at\('home', 'es'\)/);
-  assert.equal(ROUTES.home.es, '/');
+  assert.match(base, /'@type': 'WebSite', '@id': `\$\{at\('home', FALLBACK\)\}#site`[^\n]*url: at\('home', FALLBACK\)/);
+  assert.equal(ROUTES.home[FALLBACK], '/');
+});
+test('the addresses from when Spanish was at the root lead to the same page', () => {
+  const live = new Set([ROUTES, PRO_ROUTES].flatMap((all) => Object.values(all).flatMap((r) => Object.values(r) as string[])));
+  for (const [from, to] of Object.entries(MOVED)) { assert.ok(!live.has(from), from); assert.ok(live.has(to), to); }
+  assert.equal(MOVED['/en/'], '/');
+  assert.equal(MOVED['/en/pricing/'], '/pricing/');
+  assert.equal(MOVED['/legal/privacidad/'], '/es/legal/privacidad/');
+  assert.equal(MOVED['/pro/obras/'], '/es/pro/obras/');
 });

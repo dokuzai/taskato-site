@@ -5,7 +5,7 @@ import { countries, COUNTRIES, parseLead, notifyEmail, confirmEmail, esc, MIN_FI
 
 const NOW = 1_800_000_000_000;
 const valid = {
-  name: '  Ana   García ', email: 'Ana@Example.COM', company: 'Red Sol', country: 'MX',
+  lang: 'es', name: '  Ana   García ', email: 'Ana@Example.COM', company: 'Red Sol', country: 'MX',
   teamSize: '11–30', levels: 'l3', crm: 'EasyBroker', channel: 'WhatsApp', message: 'Hola',
   privacy: 'on', waitlist: 'on', website: '', ts: String(NOW - 10_000),
 };
@@ -41,7 +41,7 @@ test('answers in the language of the page; the team always reads Spanish', () =>
   assert.ok(ok.ok);
   assert.match(confirmEmail(ok.lead, 'Taskato', 'x@y.z').text, /^Hello Ana,/);
   assert.match(notifyEmail(ok.lead, 'Taskato').text, /País: México\nTamaño del equipo: Más de 100[\s\S]*Idioma: English/);
-  assert.equal((parseLead({ ...valid, lang: 'xx' }, NOW) as { lead: { lang: string } }).lead.lang, 'es');
+  assert.equal((parseLead({ ...valid, lang: 'xx' }, NOW) as { lead: { lang: string } }).lead.lang, 'en');
 });
 
 test('every language offers the same countries, its own first', () => {

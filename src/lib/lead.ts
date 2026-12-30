@@ -62,7 +62,7 @@ export function parseLead(form: Record<string, unknown>, now = Date.now()): Lead
   const started = Number(clean(form.ts, 20) || NaN);
   if (!Number.isFinite(started) || started <= 0 || now - started < MIN_FILL_SECONDS * 1000) return { ok: false, errors: {}, spam: true };
 
-  const lang = LANGS.find((l) => l === form.lang) ?? 'es', say = ERRORS[lang];
+  const lang = LANGS.find((l) => l === form.lang) ?? 'en', say = ERRORS[lang];
   const lead: Lead = {
     lang,
     pro: form.product === 'pro',

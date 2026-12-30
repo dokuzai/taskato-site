@@ -37,7 +37,7 @@ test('its addresses are its own, and keep the language of the visitor', () => {
     assert.deepEqual(proPageAt(PRO_ROUTES[id][l]), { id, lang: l });
     assert.equal(pageAt(PRO_ROUTES[id][l]).lang, l);
   }
-  assert.equal(proPath('home', 'tr'), '/en/pro/');
+  assert.equal(proPath('home', 'tr'), '/pro/');
 });
 test('a late check-out moves the whole chain', () => {
   const p = plan(11);
