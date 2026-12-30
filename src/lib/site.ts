@@ -1,7 +1,7 @@
 // Central site data. Edit here, not in every page.
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, ''); // '' or '/taskato-site'
 
-/** Internal URL helper: u('/precios/') -> '/taskato-site/precios/' */
+/** Internal URL helper: u('/pricing/') -> '/taskato-site/pricing/' */
 export const u = (p: string) => `${BASE}${p.startsWith('/') ? p : '/' + p}`;
 /** Image helper */
 export const img = (n: string) => `${BASE}/img/${n}`;

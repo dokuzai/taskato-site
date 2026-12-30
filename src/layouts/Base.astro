@@ -24,11 +24,11 @@ const origin = SITE.origin.replace(/\/$/, '');
 const at = (p: PageId, l = lang) => `${origin}${u(ROUTES[p][l])}`;
 const canonical = at(id), image = `${origin}${img(lang === 'es' ? 'og-image.jpg' : `og-image-${lang}.jpg`)}`;
 // Structured data: who makes Taskato and the site on every page, the way here from the home page, plus whatever the page adds.
-const maker = { '@type': 'Person', '@id': `${at('home', 'es')}#maker`, name: SITE.owner, url: at('home', 'es'), email: SITE.email };
+const maker = { '@type': 'Person', '@id': `${at('home', FALLBACK)}#maker`, name: SITE.owner, url: at('home', FALLBACK), email: SITE.email };
 const ld = [
   maker,
   // One site for Google, whatever the language: it takes the name of a site from its root, never from a folder such as /it/.
-  { '@type': 'WebSite', '@id': `${at('home', 'es')}#site`, name: SITE.name, alternateName: new URL(SITE.origin).hostname, url: at('home', 'es'), inLanguage: LANGS, publisher: { '@id': maker['@id'] } },
+  { '@type': 'WebSite', '@id': `${at('home', FALLBACK)}#site`, name: SITE.name, alternateName: new URL(SITE.origin).hostname, url: at('home', FALLBACK), inLanguage: LANGS, publisher: { '@id': maker['@id'] } },
   ...(id === 'home' || hidden ? [] : [{ '@type': 'BreadcrumbList', itemListElement: (['home', id] as PageId[]).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p === 'home' ? SITE.name : t.pages[p].name, item: at(p) })) }]),
   ...jsonld,
 ];
