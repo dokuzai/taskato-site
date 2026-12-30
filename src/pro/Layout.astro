@@ -5,6 +5,7 @@ import '../styles/global.css';
 import './pro.css';
 import font from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
 import CookieConsent from '../components/CookieConsent.astro';
+import Favorite from '../components/Favorite.astro';
 import Still from '../components/Still.astro';
 import Mark from '../components/Mark.astro';
 import { LANG_NAME, LOCALE } from '../i18n/lang';
@@ -20,7 +21,7 @@ const at = (l: (typeof PRO_LANGS)[number], page = id) => `${SITE.origin.replace(
 const image = `${SITE.origin.replace(/\/$/, '')}${img(`pro/og-${lang}.jpg`)}`;
 const home = id === 'home' ? '' : to('home');
 const nav = [['sabado', p.nav.day], ['hace', p.nav.does], ['preguntas', p.nav.faq]];
-const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, publisher: { '@type': 'Person', name: SITE.owner, email: SITE.email } }, ...jsonld];
+const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, isPartOf: { '@id': `${SITE.origin.replace(/\/$/, '')}${u('/')}#site` }, publisher: { '@type': 'Person', name: SITE.owner, email: SITE.email } }, ...jsonld];
 ---
 <!doctype html>
 <html lang={lang} class="has-city pro" data-town="bay">
@@ -58,6 +59,7 @@ const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, 
         {nav.map(([a, name]) => <a href={`${home}#${a}`}>{name}</a>)}
         <ul class="langs">{PRO_LANGS.map((l) => <li><a href={u(PRO_ROUTES[id][l])} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a></li>)}</ul>
       </nav>
+      <Favorite text={c.favorite} />
       <details class="lang-menu"><summary aria-label={`${c.language}: ${LANG_NAME[lang]}`}>{LANG_NAME[lang]}</summary>
         <ul class="langs">{PRO_LANGS.map((l) => <li><a href={u(PRO_ROUTES[id][l])} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a></li>)}</ul>
       </details>

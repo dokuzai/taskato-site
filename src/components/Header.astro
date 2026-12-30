@@ -1,4 +1,5 @@
 ---
+import Favorite from './Favorite.astro';
 import Mark from './Mark.astro';
 import Langs from './Langs.astro';
 import { here } from '../i18n';
@@ -15,6 +16,7 @@ const nav: PageId[] = ['product', 'pricing', 'faq'];
     <a href={LINKS.login}>{c.login}</a>
     <Langs />
   </nav>
+  <Favorite text={c.favorite} />
   <details class="lang-menu"><summary aria-label={`${c.language}: ${LANG_NAME[lang]}`}>{LANG_NAME[lang]}</summary><Langs /></details>
   <a class="btn btn-sm" href={LINKS.access}>{c.access}</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={c.menu}><i></i><i></i></button>

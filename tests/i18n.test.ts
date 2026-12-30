@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { es } from '../src/i18n/es.ts';
 import { ar } from '../src/i18n/ar.ts';
 import { en } from '../src/i18n/en.ts';
@@ -36,4 +37,9 @@ test('titles and descriptions fit in a search result', () => {
     assert.ok(full.length <= 62, `${lang} ${id}: ${full.length} ${full}`);
     assert.ok(desc.length >= 70 && desc.length <= 165, `${lang} ${id}: ${desc.length}`);
   }
+});
+test('Google reads one site with one name, at its root', () => {
+  const base = readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8');
+  assert.match(base, /'@type': 'WebSite', '@id': `\$\{at\('home', 'es'\)\}#site`[^\n]*url: at\('home', 'es'\)/);
+  assert.equal(ROUTES.home.es, '/');
 });

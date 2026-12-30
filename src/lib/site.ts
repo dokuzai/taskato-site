@@ -21,3 +21,12 @@ export const SITE = {
 
 /** GA4 Measurement ID (G-XXXXXXX). Empty = no analytics and no cookie banner. Set PUBLIC_GA_ID in Vercel. */
 export const GA_ID: string = import.meta.env.PUBLIC_GA_ID ?? '';
+
+/**
+ * The invitation to add the site to the visitor's favorites on Google. Google only offers there the sites it already lists:
+ * on 30/12/2026 taskato.eu gave «no results». Turn it on once https://www.google.com/preferences/favorites?q=taskato.eu finds it.
+ * FAVORITE_ALL=1 npm run build shows it on your own machine.
+ */
+export const FAVORITE: boolean = false || (typeof process !== 'undefined' && process.env.FAVORITE_ALL === '1');
+/** Favorites work for a whole domain, never for a folder such as /pro/. */
+export const FAVORITE_URL = 'https://www.google.com/preferences/favorites?q=taskato.eu';

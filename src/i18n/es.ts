@@ -30,7 +30,7 @@ export const es = {
   },
   chrome: {
     skip: 'Saltar al contenido', home: 'inicio', main: 'Principal', foot: 'Pie de página', menu: 'Menú', language: 'Idioma',
-    login: 'Entrar', access: 'Pide acceso', accessFree: 'Pide acceso gratis', talk: 'Habla con nosotros', android: 'App para Android', cookies: 'Configurar cookies',
+    login: 'Entrar', access: 'Pide acceso', accessFree: 'Pide acceso gratis', talk: 'Habla con nosotros', android: 'App para Android', favorite: ['Ayúdanos a crecer en Google', 'añade Taskato a tus favoritos'], cookies: 'Configurar cookies',
     /** Offered to visitors whose browser speaks this language. */
     offer: 'Taskato también está en español', close: 'Cerrar',
   },
