@@ -30,7 +30,7 @@ export const it: Dict = {
   },
   chrome: {
     skip: 'Vai al contenuto', home: 'pagina iniziale', main: 'Principale', foot: 'Piè di pagina', menu: 'Menu', language: 'Lingua',
-    login: 'Accedi', access: 'Chiedi l’accesso', accessFree: 'Chiedi l’accesso', talk: 'Parla con noi', android: 'App per Android', cookies: 'Impostazioni cookie',
+    login: 'Accedi', access: 'Chiedi l’accesso', accessFree: 'Chiedi l’accesso', talk: 'Parla con noi', android: 'App per Android', favorite: ['Aiutaci a crescere su Google', 'aggiungi Taskato ai tuoi preferiti'], cookies: 'Impostazioni cookie',
     offer: 'Taskato è anche in italiano', close: 'Chiudi',
   },
   cta: { title: 'Provalo con il tuo team', lead: 'Chiedi l’accesso, ti attiviamo e cominci a distribuire attività. Gratis per sempre.' },

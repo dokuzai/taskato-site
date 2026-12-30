@@ -636,6 +636,17 @@ html[lang=ar] body{line-height:1.7}
 html[lang=ar] body *,html[lang=ar] body :is(.task,.with){letter-spacing:0}
 html[lang=ar] body :is(h1,h2){line-height:1.25}
 html[lang=ar] body :is(h3,p,li,dt,label,legend,summary,figcaption,.say textarea,.chain strong,.prices dd span,.feats dd){line-height:1.5}
+/* the invitation to add the site to the favorites on Google */
+.fav{display:inline-flex;align-items:center;gap:.5em;min-height:44px;color:inherit;font-weight:500;text-decoration:none;white-space:nowrap}
+.fav:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.fav svg{flex:none;width:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+@media (max-width:1180px){
+  .fav{position:absolute;top:calc(100% - 8px);inset-inline-start:var(--pad);font-size:1rem;transition:opacity .25s,visibility .25s}
+  .fav.gone,.open .fav{opacity:0;visibility:hidden}
+  :root:not(.has-city) .fav,:root:has(.offer:not([hidden])) .fav{display:none}
+  :root:has(.fav) .hero{padding-top:max(108px,13vh)}
+  :root:has(.fav) .pro-hero>.wrap{padding-top:104px}
+}
 [dir=rtl] .offer{right:auto;left:max(var(--pad),calc(50vw - 780px + var(--pad)))}
 html[lang=ar] body .guide section p.spoken{line-height:2.4}
 html[lang=ar] body .spoken b{line-height:1.45}
