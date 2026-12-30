@@ -1,6 +1,6 @@
 # Taskato, sitio web
 
-Sitio web público (en **español, inglés, italiano, turco, árabe, ruso, griego y albanés**) de **Taskato**, la app de tareas para inmobiliarias. Titular y responsable de los datos: Gert Meleqi (`SITE.owner` en `src/lib/site.ts`). La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
+Sitio web público (en **español, inglés, italiano, turco, árabe, ruso, griego y albanés**) de **Taskato**, la app de tareas para inmobiliarias. Titular y responsable de los datos: Gert Meleqi (`SITE.owner` en `src/lib/site.ts`). La app está en `app.taskato.eu`; el acceso se pide en `/alta` y se revisa a mano.
 
 Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las páginas son estáticas salvo una función serverless (`/api/lead/`) que envía el formulario con [Resend](https://resend.com). CSS plano y una sola tipografía (Familjen Grotesk). La ciudad de la portada es WebGL 2 propio, sin librerías.
 

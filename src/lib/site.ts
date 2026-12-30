@@ -7,7 +7,7 @@ export const u = (p: string) => `${BASE}${p.startsWith('/') ? p : '/' + p}`;
 export const img = (n: string) => `${BASE}/img/${n}`;
 
 /** The product itself: sign in, ask for access, the Android app. */
-const APP = 'https://taskato-app.vercel.app';
+const APP = 'https://app.taskato.eu';
 export const LINKS = { login: `${APP}/login`, access: `${APP}/alta`, android: `${APP}/taskato.apk`, mcp: `${APP}/api/mcp` };
 
 export const SITE = {
