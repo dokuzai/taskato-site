@@ -13,7 +13,10 @@ Un día de trabajo en una ciudad en miniatura. Al bajar, la cámara y la hora av
 - `src/scripts/town.ts`: la ciudad en las demás páginas. Cada sección `data-view` es un lugar y una hora; `src/scripts/stage.ts` tiene lo que comparten todas.
 - `src/lib/dictation.ts`: entiende la frase de la prueba con reglas sencillas, en el navegador. No llama a ninguna IA ni envía nada.
 - «Mueve la ciudad con tu voz» usa solo el volumen del micrófono: no graba ni envía audio.
-- Sin WebGL 2 se ve una imagen fija (`cielo-manana-{idioma}.webp`, `cielo-noche-{idioma}.webp`); con «reducir movimiento» la ciudad solo se redibuja al desplazarse.
+- Las portadas (también la de Pro) abren con una imagen fija idéntica a lo primero que dibuja la ciudad (`Still.astro`, `public/img/inicio/`). La ciudad en vivo se prepara cuando la página ya ha cargado, a trozos (`open` en `stage.ts`), y ocupa su lugar sin que se note.
+- La imagen se queda si no hay WebGL 2, si no hay tarjeta gráfica (dibujaría el procesador y bloquearía la página) o si las primeras imágenes, que nadie ve, tardan más de 125 ms (`prove` en `stage.ts`). PageSpeed no tiene tarjeta gráfica: mide la página con la imagen. En las demás páginas la imagen de reserva es `cielo-manana-{idioma}.webp` o `cielo-noche-{idioma}.webp`.
+- `?3d` en la dirección dibuja la ciudad aunque no haya tarjeta gráfica. **Si cambia la primera vista de una portada, rehacer las imágenes** con `node tools/stills.mjs http://localhost:4330/` (instrucciones dentro).
+- Con «reducir movimiento» la ciudad solo se redibuja al desplazarse.
 
 ## Idiomas
 

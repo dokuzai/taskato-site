@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Building from '../components/Building.astro';
 import Faq from '../components/Faq.astro';
+import Still from '../components/Still.astro';
 import Mark from '../components/Mark.astro';
 import Say from '../components/Say.astro';
 import { here } from '../i18n';
@@ -27,8 +28,8 @@ const app = {
 const faqLd = { '@type': 'FAQPage', mainEntity: faq(t).filter((f) => f.home).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Base jsonld={[app, faqLd]} city>
-  <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}</style></noscript>
   <div class="stage open" data-stage style={`--poster:url(${img(`cielo-manana-${lang}.webp`)})`} aria-hidden="true">
+    <Still name={lang} />
     <canvas data-city></canvas>
     <div class="mist"></div>
     <svg class="arcs"><path data-arc /></svg>

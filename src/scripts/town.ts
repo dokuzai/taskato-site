@@ -1,8 +1,8 @@
 // The town behind the inner pages. Each [data-view] section is a place and an hour; what covers the town hides the move.
-import { City, blend, mistAt, type Frame, type Shot } from '../lib/city/engine';
+import { ASKED, blend, mistAt, type City, type Frame, type Shot } from '../lib/city/engine';
 import { at, onRoof, type Place } from '../lib/city/town';
 import { clamp, lerp, mix3, type V3 } from '../lib/city/math';
-import { calm, header, lift, run, steady } from './stage';
+import { calm, header, lift, open, run, steady } from './stage';
 
 export type View = { wide: Shot; tall?: Partial<Shot>; /** where the camera has got to by the end of the section */ to?: { wide: Partial<Shot>; tall?: Partial<Shot> }; /** On a phone: from where to where the town is free of words, in pixels; what the camera looks at goes in the middle. */ gap?: () => [number, number] };
 /** What a page adds to each picture: `f` can still be changed, `far` is how much of the section has gone by. */
@@ -17,12 +17,11 @@ export function town(views: Record<string, View>, each?: Each) {
     return { el, at: p.includes(',') ? p.split(',').map(Number) as V3 : at(p as Place), views: el.dataset.in?.split(' '), label: el.classList.contains('bubble') ? el.querySelector('span') : null };
   });
   let city: City | null = null;
-  try { city = new City(canvas); for (const p of pins) if (p.el.dataset.pin!.includes(',')) p.at = onRoof(p.at); } catch { root.classList.add('no-city'); header(); }
 
   const narrow = () => innerHeight > innerWidth * 1.05 || innerWidth <= 820;
   const shotOf = (name: string, far: number): Frame => {
     const v = views[name], s: Shot = narrow() ? { ...v.wide, shift: [0, 0], ...v.tall } : v.wide;
-    const f = { ...blend(s, v.to ? { ...s, ...(narrow() ? v.to.tall ?? v.to.wide : v.to.wide) } : s, v.to ? far : 0), lit: s.lit }, room = narrow() ? v.gap?.() : null;
+    const f = { ...blend(s, v.to ? { ...s, ...(narrow() ? v.to.tall ?? v.to.wide : v.to.wide) } : s, v.to ? far : 0), lit: s.lit }, room = narrow() && ASKED !== 'centro' ? v.gap?.() : null;
     if (room) {
       const h = canvas.clientHeight; f.shift = [0, 1 - (room[0] + room[1]) / h];
       f.fov = 2 * Math.atan(Math.tan(f.fov / 2) * clamp((0.36 * h) / Math.max(1, room[1] - room[0]), 1, 1.3));
@@ -87,7 +86,12 @@ export function town(views: Record<string, View>, each?: Each) {
     }
     settle(city, dt, gap > 0.5);
   }
-  if (city) run(canvas, frame, () => { city = null; });
+  header();
+  void open(stage, canvas).then((c) => {
+    if (!(city = c)) return;
+    for (const p of pins) if (p.el.dataset.pin!.includes(',')) p.at = onRoof(p.at);
+    run(canvas, frame, () => { city = null; });
+  });
   return {
     views,
     /** Ask for a new picture; only needed when nothing moves by itself. */

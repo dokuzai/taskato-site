@@ -1,11 +1,11 @@
 // The home page: one working day in a town. Scrolling moves the camera and the clock;
 // what is dictated in the first screen travels through the buildings as sound.
-import { City, blend, look, mistAt, onRoute, type Shot } from '../lib/city/engine';
+import { blend, look, mistAt, onRoute, type City, type Shot } from '../lib/city/engine';
 import { at, CITY, type Place } from '../lib/city/town';
 import { clamp, smooth, type V3 } from '../lib/city/math';
 import { read, type Reading } from '../lib/dictation';
 import { fill, lang, say as texts } from './say';
-import { calm, header, lift, run, steady } from './stage';
+import { calm, header, lift, open, run, steady } from './stage';
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector(s) as T;
 
@@ -29,7 +29,6 @@ const pins = Object.fromEntries([...document.querySelectorAll<HTMLElement>('[dat
 const arc = $<SVGPathElement>('[data-arc]');
 
 let city: City | null = null;
-try { city = new City(canvas); } catch { root.classList.add('no-city'); }
 
 /* ---------- where we are in the day ---------- */
 
@@ -195,11 +194,10 @@ function frame(now: number, first: boolean) {
   settle(city, dt, Math.abs(want - eased) > 0.02);
 }
 
-if (city) {
-  run(canvas, frame, () => { city = null; });
-} else {
-  addEventListener('scroll', () => chapters.forEach((c) => c.classList.toggle('on', c.getBoundingClientRect().top < innerHeight * 0.6)), { passive: true });
-}
+/** Without the live town the chapters still arrive one by one. */
+const plain = () => { city = null; const on = () => chapters.forEach((c) => c.classList.toggle('on', c.getBoundingClientRect().top < innerHeight * 0.6)); on(); addEventListener('scroll', on, { passive: true }); micBtn.style.visibility = 'hidden'; mic?.stop(); };
+header();
+void open(stage, canvas).then((c) => { if ((city = c)) run(canvas, frame, plain); else plain(); });
 
 /* ---------- the dictation ---------- */
 
@@ -280,7 +278,7 @@ form.querySelectorAll<HTMLButtonElement>('[data-who]').forEach((b) => b.addEvent
 
 let mic: { stop: () => void } | null = null;
 const micBtn = $<HTMLButtonElement>('[data-mic]');
-if (!city || calm || !navigator.mediaDevices?.getUserMedia) micBtn.hidden = true;
+if (calm || !navigator.mediaDevices?.getUserMedia) micBtn.hidden = true;
 micBtn.addEventListener('click', async () => {
   if (mic) return mic.stop();
   try {
