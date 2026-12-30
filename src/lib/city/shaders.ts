@@ -1,7 +1,7 @@
 // The voice travels through the town: uVoice holds the last instants of sound, newest first,
 // and every building is as tall as the sound that is passing under it.
 const WAVE = `
-uniform float uVoice[32]; uniform float uPhase; uniform vec2 uFrom; uniform float uTime;
+uniform float uVoice[32]; uniform float uPhase; uniform vec2 uFrom; uniform float uTime; uniform float uRise;
 float voiceAt(vec2 p){
   float d=length(p-uFrom)*.42; float i=clamp(d+1.-uPhase,0.,30.); int k=int(i);
   return mix(uVoice[k],uVoice[k+1],fract(i))*exp(-d*.035);
@@ -38,6 +38,7 @@ vec3 place(out float grow){
   vec3 p=c+aPos*iSize*there;
   p.y*=grow;
   if(iKind.x>2.5&&iKind.x<5.5) p.y+=w*1.4;
+  p.y*=uRise;
   return p;
 }`;
 
@@ -81,14 +82,14 @@ uniform vec4 uBlind; uniform float uHaze; uniform float uTime;
 ${SKY}
 ${LAND}
 #ifdef ROOMS
-uniform float uCell[20]; uniform vec3 uHouse; uniform vec3 uCellSize;
+uniform float uCell[20]; uniform vec3 uHouse; uniform vec3 uCellSize; uniform vec2 uGrid; uniform vec3 uLamp;
 // The inside of the building: corners a little darker, and the lamp of the room.
 vec2 inside(vec3 p){
-  vec3 q=(p-uHouse)/uCellSize; if(q.x<0.||q.y<0.||q.x>=5.||q.y>=4.||q.z<-.02||q.z>1.) return vec2(1.,0.);
-  vec2 f=fract(q.xy); int i=int(q.y)*5+int(q.x);
+  vec3 q=(p-uHouse)/uCellSize; if(q.x<0.||q.y<0.||q.x>=uGrid.x||q.y>=uGrid.y||q.z<-.02||q.z>1.) return vec2(1.,0.);
+  vec2 f=fract(q.xy); int i=int(q.y)*int(uGrid.x)+int(q.x); if(uCell[i]<0.) return vec2(1.,0.);
   float side=min(f.x,1.-f.x)*uCellSize.x, top=(1.-f.y)*uCellSize.y;
   float ao=.999*mix(.80,1.,smoothstep(0.,.55,side))*mix(.80,1.,smoothstep(.05,.8,top))*mix(.80,1.,smoothstep(-.02,.55,q.z));
-  vec3 d=vec3(f.x*uCellSize.x-1.5,f.y*uCellSize.y-1.66,q.z*uCellSize.z-1.9);
+  vec3 d=vec3(f.x*uCellSize.x,f.y*uCellSize.y,q.z*uCellSize.z)-uLamp;
   return vec2(ao,uCell[i]*(.30+1.15/(1.+dot(d,d)*.75)));
 }
 #endif
@@ -228,8 +229,8 @@ void main(){
 
 /** Words that stand in the town: the picture of a text on a flat board. */
 export const SIGN_VS = `#version 300 es
-precision highp float; layout(location=0) in vec3 a; layout(location=1) in vec3 b; uniform mat4 uVP; out vec3 vT;
-void main(){ vT=b; gl_Position=uVP*vec4(a,1.); }`;
+precision highp float; layout(location=0) in vec3 a; layout(location=1) in vec3 b; uniform mat4 uVP; uniform float uRise; out vec3 vT;
+void main(){ vT=b; gl_Position=uVP*vec4(a.x,a.y*uRise,a.z,1.); }`;
 export const SIGN_FS = `#version 300 es
 precision highp float; in vec3 vT; uniform sampler2D uText; uniform float uNight; out vec4 o;
 void main(){ o=texture(uText,vT.xy); o.rgb*=mix(1.,mix(.35,1.,vT.z),uNight); }`;

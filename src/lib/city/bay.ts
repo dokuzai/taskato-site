@@ -1,9 +1,8 @@
 import { hex, KIND, shore, type City, type Kit } from './cities';
 import type { V3 } from './math';
 import { own } from './own';
-import { shell } from '../../pro/hotel';
 
-// The town of Taskato Pro: a building open at the front (src/pro/hotel.ts) and behind it a village on a bay, invented, with its houses on terraces above the beach.
+// The town of Taskato Pro: the business of the visitor (src/pro/worlds), open at the front, and behind it a village on a bay, invented, with its houses on terraces above the beach.
 // Unlike the cities it has no streets: the ground rises with the distance from the water.
 const CELL = 9, STEP = 2.5;
 const all = (...h: string[]) => h.map(hex);
@@ -43,7 +42,6 @@ function build({ add, tree, rnd }: Kit) {
     if (rnd() < 0.65) flowers(x - s * w * 0.3, y, z + d / 2 + 0.45);
   };
 
-  shell({ add, tree, rnd });
   const church = '-3,-7';
   for (let j = 0; j >= -14; j--) for (let i = -11; i <= 13; i++) {
     const [x, z] = centre([i, j]), y = ground(x, z), key = `${i},${j}`;

@@ -6,5 +6,7 @@ export const PLANS: readonly Plan[] = [
   { flats: 40, people: 30, ai: 1500, euros: 99 },
 ];
 export const MOST = 48;
+/** Only flats are counted one by one; every other trade counts its people, on the same plans. */
+export const COUNT = { flats: { most: MOST, start: 10 }, people: { most: 36, start: 8 } } as const;
 /** The plan for this many flats; null: too many for a listed price. */
-export const planFor = (flats: number): Plan | null => PLANS.find((p) => flats <= p.flats) ?? null;
+export const planFor = (n: number, by: 'flats' | 'people' = 'flats'): Plan | null => PLANS.find((p) => n <= p[by]) ?? null;

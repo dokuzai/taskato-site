@@ -1,18 +1,36 @@
 ---
 import Layout from './Layout.astro';
 import LeadForm from '../components/LeadForm.astro';
+import Say from '../components/Say.astro';
 import { proHere } from './here';
-const { p, to } = proHere(Astro.url), c = p.contact;
+import { TRADES } from './routes';
+import { PRO_TEXT } from './text';
+import { forTrade } from './trades';
+const { p, to, lang } = proHere(Astro.url), c = p.contact, o = p.yours.otherAsk;
+// Whoever comes from the page of a trade is asked in the words of that trade.
+const asks = Object.fromEntries([...TRADES.map((t) => { const { yours, contact: { h1, lead, form: { company, crm, crmHint, message } } } = forTrade(PRO_TEXT[lang], lang, t); return [t, { h1, lead, company, crm, crmHint, message, sign: yours.first }]; }), ['other', { ...o, sign: p.yours.first }]]);
 ---
 <Layout>
   <section class="view first contact" data-view="hero">
     <div class="wrap">
-      <div class="contact-text"><h1>{c.h1}</h1><p class="lead">{c.lead}</p></div>
+      <div class="contact-text"><h1 data-ask="h1">{c.h1}</h1><p class="lead" data-ask="lead">{c.lead}</p></div>
       <div class="sheet"><LeadForm pro={c.form} thanks={to('thanks')} /></div>
     </div>
   </section>
+  <Say texts={asks} />
+  <script is:inline>
+    (function () {
+      var t = new URLSearchParams(location.search).get('t') || 'rentals', all = JSON.parse(document.getElementById('say').textContent), ask = Object.hasOwn(all, t) && all[t], form = document.getElementById('formulario');
+      if (!ask) return;
+      if (location.search) form.elements.trade.value = t;
+      document.querySelectorAll('[data-ask]').forEach(function (el) { el.textContent = ask[el.dataset.ask]; });
+      form.elements.crm.placeholder = ask.crmHint; document.querySelector('[data-stage]').dataset.sign = ask.sign;
+    })();
+  </script>
   <script>
     import '../lib/city/bay';
-    void import('./still').then(({ still }) => still({ hero: { wide: { eye: [6, 13, 58], look: [12.8, 6, 0], fov: 0.5, hour: 9.8, shift: [-0.52, -0.42] }, tall: { eye: [8, 12, 46], look: [12.8, 6, 0], fov: 0.64, shift: [0, -0.1] } } }));
+    import { TRADES } from './routes';
+    const t = TRADES.find((x) => x === new URLSearchParams(location.search).get('t'));
+    void import('./still').then(({ still }) => still({ hero: { wide: { eye: [6, 13, 58], look: [12.8, 6, 0], fov: 0.5, hour: 9.8, shift: [-0.52, -0.42] }, tall: { eye: [8, 12, 46], look: [12.8, 6, 0], fov: 0.64, shift: [0, -0.1] } } }, t));
   </script>
 </Layout>

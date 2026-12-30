@@ -1,34 +1,37 @@
-// The building of the story, open at the front like a doll's house. `shell` is what never moves; `Life` draws the rest
+// Holiday flats and the hotel: a building open at the front like a doll's house. `shell` is what never moves; `draw` the rest
 // at a given hour: furniture, people, the lift, the colour and the name of the visitor's business.
-import { hex, KIND, type Kit } from '../lib/city/cities';
-import type { Add, Live } from '../lib/city/engine';
-import type { V3 } from '../lib/city/math';
-import { HOTEL as H, lamps, people, point, ROOMS, SEAT, stateOf, TABLES, turns, whereIs, type Choice, type Now, type Person, type State, type Turn } from './day';
-import { STAFF } from './look';
+import { hex, KIND, type Kit } from '../../lib/city/cities';
+import type { Add, Live } from '../../lib/city/engine';
+import type { V3 } from '../../lib/city/math';
+import { HOTEL as H, lamps, people, point, roomOf, ROOMS, SEAT, stateOf, STORY, TABLES, turns, whereIs, type Now, type Person, type Turn } from '../day';
+import { STAFF } from '../look';
+import { CHAINS, type Choice } from '../plan';
+import { CREAM, DARK, INK, LAMP, LEAF, OAK, POT, SHIRT, STATE, STEEL, terrace, WHITE, WOOD, World, type Line, type Scene, type Tip } from './world';
+import type { State } from '../day';
+import type { View } from '../../scripts/town';
 
 const { x: X, y: Y, front: F, bay: B, floor: FH, deep: D } = H, BACK = F - D, W = H.bays * B, TOP = Y + H.floors * FH, MID = X + W / 2;
 const S = KIND.stone, c = (h: string) => hex(h);
-const WHITE = c('#FFFFFF'), CREAM = c('#FBF3E4'), WOOD = c('#C99B6B'), OAK = c('#E2C29A'), DARK = c('#6B4B36'), INK = c('#24325F'), STEEL = c('#C9D2E0'), LEAF = c('#5FA36A'), POT = c('#D98F66');
 const PAINT = ['#F7E3C6', '#CFE3EE', '#DCE8CF', '#F4D6C6', '#E3DAF0', '#FBEBC2', '#CDE6E0', '#F6DDD8', '#D7E1F3', '#EFE3D0', '#D5E9D2', '#F9E0BE'].map(c);
 
 /* ---------- what never moves ---------- */
 
-export function shell({ add, tree }: Kit) {
+function shell({ add, tree }: Kit, hotel: boolean) {
   const box = (x: number, y: number, z: number, w: number, h: number, d: number, col: V3, kind: number = S) => add('box', [x, y, z], [w, h, d], col, kind);
-  // The terrace it stands on, the pool and the steps down to the sand.
-  box(MID - 1, 0, 1.6, W + 13, Y - 0.02, 14, c('#EFE4D0')); box(MID - 1, 0, 8.8, W + 13.4, Y - 0.16, 0.7, c('#E0D2B8'));
+  terrace({ add, tree } as Kit, false);
+  const WHITE = hotel ? c('#FFF1DF') : c('#FFFFFF'), OUT = hotel ? c('#E7A98C') : WHITE, WALL = hotel ? [c('#F3E3CF'), c('#E9DDEB')] : null;
   box(MID + 4.4, Y - 0.02, 6.6, 7.6, 0.1, 2.5, WHITE); box(MID + 4.4, Y + 0.02, 6.6, 7, 0.08, 1.95, c('#3FC0DC'));
-  for (const [i, x] of [-1.2, 0.2].entries()) { add('soft', [MID + x, Y, 6.9], [0.6, 0.3, 1.5], WHITE, S); add('soft', [MID + x, Y + 0.24, 6.3], [0.6, 0.36, 0.4], WHITE, S); if (!i) box(MID - 0.5, Y, 6.4, 0.07, 1.7, 0.07, WOOD); }
+  if (!hotel) for (const [i, x] of [-1.2, 0.2].entries()) { add('soft', [MID + x, Y, 6.9], [0.6, 0.3, 1.5], WHITE, S); add('soft', [MID + x, Y + 0.24, 6.3], [0.6, 0.36, 0.4], WHITE, S); if (!i) box(MID - 0.5, Y, 6.4, 0.07, 1.7, 0.07, WOOD); }
   // Slabs and walls: the front is missing, that is the point.
   for (let f = 0; f <= H.floors; f++) box(MID, Y + f * FH - 0.16, (BACK + F) / 2 - 0.65, W + 0.36, 0.16, D + 1.5, WHITE, KIND.plain + S);
   box(MID, Y, BACK - 1.45, W + 0.3, H.floors * FH - 0.05, 0.2, CREAM, KIND.wall); // a little inside the slabs and the side walls: two faces on one plane flicker
-  for (const s of [0, 1]) box(X + (s ? W + 0.09 : -0.09), Y, (BACK + F) / 2 - 0.7, 0.18, H.floors * FH, D + 1.4, WHITE);
+  for (const s of [0, 1]) box(X + (s ? W + 0.09 : -0.09), Y, (BACK + F) / 2 - 0.7, 0.18, H.floors * FH, D + 1.4, OUT);
   for (let f = 0; f < H.floors; f++) {
     const y = Y + f * FH, h = FH - 0.16;
     for (let b = 1; b < H.bays; b++) if (f || b !== 1) box(X + b * B, y, BACK + D / 2, 0.12, h, D, WHITE);
     for (let b = 0; b < H.bays; b++) {
       const r = ROOMS.findIndex((q) => q.f === f && q.b === b), x = X + b * B;
-      box(x + B / 2, y, BACK - 0.06, B, h, 0.12, r >= 0 ? PAINT[r] : b === 2 ? c('#EDE7DA') : f ? CREAM : b < 2 ? c('#F6D9B5') : b === 3 ? c('#C9DDE8') : c('#DDEBDD'));
+      box(x + B / 2, y, BACK - 0.06, B, h, 0.12, r >= 0 ? WALL?.[f % 2] ?? PAINT[r] : b === 2 ? c('#EDE7DA') : f ? CREAM : b < 2 ? c('#F6D9B5') : b === 3 ? c('#C9DDE8') : c('#DDEBDD'));
       box(x + B / 2, y, BACK + D / 2, B - 0.12, 0.03, D, f === 0 ? c('#E9DCC6') : b === 2 ? c('#E5DAC8') : c('#DDB68A')); // the floor
       if (r >= 0) { // the bathroom at the back on the right
         box(x + 2.55, y, BACK + 0.95, 0.07, h, 1.9, WHITE); box(x + 3, y + 0.03, BACK + 0.02, 0.9, h - 0.03, 0.05, c('#8CC6D2')); box(x + 3, y + 0.03, BACK + 0.95, 0.88, 0.02, 1.9, c('#BFDDE2'));
@@ -36,6 +39,10 @@ export function shell({ add, tree }: Kit) {
       if (b !== 2) box(x + (r >= 0 ? 2.12 : 2.75), y + 0.03, BACK + 0.02, 0.68, 1.6, 0.05, c('#A9764F')); // the door
       if (r >= 0) { box(x + B / 2, y, F + 0.02, B - 0.5, 0.05, 0.05, STEEL); }
     }
+  }
+  if (hotel) { // two masts by the steps, and the carpet that leads in
+    box(MID, Y, 5.6, 1.9, 0.03, 3.4, c('#C95F4B')); for (const s of [-1, 1]) { add('cylinder', [MID + s * 1.5, Y, 6.9], [0.09, 1, 0.09], c('#D9B25F'), S); add('puff', [MID + s * 1.5, Y + 1.05, 6.9], [0.1, 0.1, 0.1], c('#D9B25F'), S); add('cylinder', [MID + s * 1.5, Y, 4.6], [0.09, 1, 0.09], c('#D9B25F'), S); add('puff', [MID + s * 1.5, Y + 1.05, 4.6], [0.1, 0.1, 0.1], c('#D9B25F'), S); box(MID + s * 1.5, Y + 0.85, 5.75, 0.06, 0.06, 2.3, c('#C95F4B')); }
+    for (const s of [-1, 1]) add('box', [MID + s * 11.2, Y, 5.2], [0.12, 7.2, 0.12], c('#E6E9F0'), S);
   }
   // Ground floor: breakfast on the left.
   const g = (b: number, u: number, w: number, y = 0): V3 => { const p = point({ f: 0, b, u, w }); return [p[0], p[1] + y, p[2]]; };
@@ -75,48 +82,62 @@ export function shell({ add, tree }: Kit) {
 
 /* ---------- what lives in it ---------- */
 
-const SKIN = ['#F2C9A5', '#D9A074', '#F6D5B8', '#A9714B', '#E8B88F'].map(c), HAIR = ['#5A3A28', '#2B2230', '#C98F4B', '#8A4B2C', '#D8D3CC', '#3A2A22'].map(c);
-const SHIRT = ['#F9CF62', '#FFFFFF', '#F2A07C', '#8CCBDD', '#A5D6B4', '#F6BFC6', '#EFE3D0', '#9DBDE6'].map(c), TROUSER = ['#3F4F78', '#C9B38C', '#6E7FA6', '#8B6F5A'].map(c);
-const STATE: Record<State, V3> = { g: c('#33457F'), o: c('#F5A623'), c: c('#0A7BFF'), r: c('#22B35E') };
-const LAMP = c('#FFD9A0');
-export type Trade = 0 | 1 | 2 | 3 | 4 | 5;
+const VIEWS: Record<Scene, View> = {
+  hero: { wide: { eye: [2, 10.5, 40], look: [12.6, 6, 1], fov: 0.49, hour: 10.3, shift: [0.38, 0.02] }, tall: { eye: [8, 11, 42], look: [11.7, 7.8, 1], fov: 0.74 } },
+  h0: { wide: { eye: [5, 4.6, 16], look: [8.6, 2.6, 1.5], fov: 0.46, hour: 8.6, shift: [0.32, 0] }, tall: { eye: [6, 4.8, 19], look: [7.8, 1.9, 1.5], fov: 0.56 }, to: { wide: { eye: [6, 6, 22], look: [10, 4.4, 1.5] }, tall: { eye: [7, 6, 24], look: [9, 2.6, 1.5] } } },
+  h1: { wide: { eye: [16.4, 8.4, 14.5], look: [19.2, 6.3, 1.6], fov: 0.46, hour: 11.4, shift: [0.36, 0] }, tall: { eye: [17.4, 8, 19], look: [19.6, 6.4, 1.6], fov: 0.6 } },
+  h2: { wide: { eye: [17.6, 10, 11.4], look: [16.7, 8.6, 1.4], fov: 0.46, hour: 12.6, shift: [0.32, 0] }, tall: { eye: [17.6, 9.8, 14], look: [16.6, 8.6, 1.6], fov: 0.56 }, to: { wide: { eye: [12, 8.6, 25], look: [15.6, 5.6, 1.6] }, tall: { eye: [15, 8, 28], look: [16.2, 5.3, 1.6], fov: 0.7 } } },
+  h3: { wide: { eye: [18.4, 3.9, 13], look: [16, 2, 2], fov: 0.46, hour: 15.2, shift: [0.32, 0] }, tall: { eye: [17.6, 4, 14.5], look: [16.2, 1.7, 2], fov: 0.54 } },
+  h4: { wide: { eye: [4.4, 4, 10], look: [5.4, 1.6, 2.8], fov: 0.46, hour: 18.5, shift: [0.32, 0] }, tall: { eye: [6, 4, 11], look: [6.4, 1.5, 2.8], fov: 0.5 }, to: { wide: { eye: [5, 7, 25], look: [10, 4.6, 1.5] }, tall: { eye: [8, 7, 30], look: [9.6, 4.4, 1.5], fov: 0.66 } } },
+  h5: { wide: { eye: [6, 8, 34], look: [13, 6.4, 1], fov: 0.5, hour: 21.9, shift: [0.34, 0] }, tall: { eye: [9, 9, 40], look: [13, 7, 1], fov: 0.68 }, to: { wide: { eye: [9, 14.4, 37], look: [11.6, 8.6, 0], shift: [0.44, 0] }, tall: { eye: [11, 15, 39], look: [10.7, 9.4, 0] } } },
+  yours: { wide: { eye: [6, 13.4, 27], look: [10.7, 8, 1], fov: 0.6, hour: 17.6, shift: [0.44, 0.04] }, tall: { eye: [8, 12.6, 36], look: [10.3, 7.4, 1], fov: 0.68 } },
+  dawn: { wide: { eye: [26, 9, 46], look: [12, 9, -10], fov: 0.6, hour: 31.7, shift: [0.16, -0.3] }, tall: { eye: [17, 9, 40], look: [10.9, 6.6, 0], fov: 0.74 } },
+};
 
-export class Life implements Live {
+
+export class Building extends World {
   cells = new Float32Array(H.floors * H.bays);
-  house: Live['house'] = [X, Y, BACK, B, FH, D];
-  hour = 10; own: V3 = c('#0062DB'); trade: Trade = 0; drip = false;
-  /** How far each floor has got from the last trade to this one: it is drawn a moment smaller and then lands. */
-  private since = -9; private clock = 0;
-  private choice: Choice = { out: 12, two: false };
-  list: Turn[] = turns(this.choice);
-  crew: Person[] = people(this.choice);
-  constructor(public text: () => { name: string }) {}
+  house: Live['house'] = [X, Y, BACK, B, FH, D]; grid: Live['grid'] = [H.bays, H.floors]; lamp: V3 = [1.5, 1.66, 1.9];
+  list: Turn[]; crew: Person[];
+  places = ROOMS.length; first: [number, number] = [roomOf(STORY), roomOf(102)];
+  board = { p: [MID - 2.6, TOP + 0.62, F - 0.25] as V3, w: 9.9, h: 1.55 };
+  crewIn = { hero: [0, 1, 2, 3], h0: [1], h1: [0, 1], h2: [1, 2], h3: [1], h4: [2], h5: [2] };
+  span = { h0: [8.1, 9.3], h1: [11.33, 11.6], h2: [12.53, 12.71], h3: [14.92, 15.24], h4: [18.3, 18.7], h5: [20.9, 22], yours: [17.6, 17.6], dawn: [22, 22] } as World['span'];
+  views = VIEWS;
+  /** `hotel`: the same rooms all alike, with their awnings and flags. */
+  constructor(text: () => { name: string }, private hotel = false) { super(text, { out: CHAINS.rentals.out, two: false }); this.list = turns(this.choice); this.crew = people(this.choice); }
 
+  shell(kit: Kit) { shell(kit, this.hotel); }
   plan(choice: Choice) { this.choice = choice; this.list = turns(choice); this.crew = people(choice); }
-  as(trade: Trade) { if (trade !== this.trade) { if ((trade > 1 || this.trade > 1)) this.since = this.clock; this.trade = trade; } }
-  where(id: string): Now { return whereIs(this.crew.find((q) => q.id === id)!, this.hour); }
+  where(id: string): Now { const n = whereIs(this.crew.find((q) => q.id === id)!, this.hour); return n.act === 'clean' && id === 'marco' ? { ...n, p: [n.p[0] + 0.7, n.p[1], n.p[2]] } : n; }
   state(room: number): State { return stateOf(ROOMS[room].n, this.hour, this.list); }
+  tip(i: number): Tip {
+    const state = this.state(i), n = ROOMS[i].n, t = this.list.find((x) => x.n === n);
+    return { state, at: !t ? 0 : state === 'o' ? t.out : state === 'c' ? t.ready : t.in - 0.5, who: n === STORY && this.choice.two ? 'both' : { 101: 3, 102: 3, 204: 0, 303: 2 }[n] ?? 0 };
+  }
+  said(): Line { const E = this.where('elena').p, M = this.where('marco').p; return [[E[0], E[1] + 1.5, E[2]], [M[0], M[1] + 1.7, M[2]], 3.2]; }
+  noted(): Line[] { return [102, 201].map((n) => { const [a, , c] = this.corners(roomOf(n)); return [NOTEBOOK, [(a[0] + c[0]) / 2, a[1] + 0.2, a[2]], 0.4]; }); }
 
   draw(add: Add, time: number) {
-    this.clock = time;
     lamps(this.hour, this.list, this.cells);
-    const plain = this.trade < 2;
-    if (!plain) for (let i = 0; i < 20; i++) this.cells[i] = Math.max(this.cells[i], this.hour > 18.4 ? 1 : 0);
     ROOMS.forEach((r, i) => {
-      const x = X + r.b * B, y = Y + r.f * FH + 0.03, st = this.state(i), late = time - this.since - (r.f - 1) * 0.12 - r.b * 0.05;
-      const k = late < 0 ? 0 : late > 0.7 ? 1 : 1 - Math.pow(1 - late / 0.7, 3) * Math.cos(late * 9); // it lands with a little bounce
-      const put: Add = (shape, p, s, col, kind) => add(shape, [x + p[0], y + p[1] * k, BACK + p[2]], [s[0], s[1] * k, s[2]], col, kind);
-      if (plain) this.flat(put, i, r.n, st, time); else this.other(put, i, time);
-      add('box', [x + B / 2, Y + r.f * FH - 0.17, F + 0.12], [B - 0.16, 0.19, 0.06], plain ? STATE[st] : this.own, KIND.sign);
+      const x = X + r.b * B, y = Y + r.f * FH + 0.03, st = this.state(i);
+      const put: Add = (shape, p, s, col, kind) => add(shape, [x + p[0], y + p[1], BACK + p[2]], s, col, kind);
+      this.flat(put, i, r.n, st);
+      if (this.hotel) for (const u of [0.16, B - 0.16]) add('soft', [x + u, y, F - 0.25], [0.2, FH - 0.3, 0.3], this.own, S); // curtains
+      add('box', [x + B / 2, Y + r.f * FH - 0.17, F + 0.12], [B - 0.16, 0.19, 0.06], STATE[st], KIND.sign);
       add('cone', [x + 1.5, y + FH - 0.72, BACK + 1.9], [0.46, 0.26, 0.46], WHITE, S); add('box', [x + 1.5, y + FH - 0.46, BACK + 1.9], [0.025, 0.28, 0.025], DARK, S);
       add('puff', [x + 1.5, y + FH - 0.72, BACK + 1.9], [0.1, 0.09, 0.1], LAMP, this.cells[r.f * H.bays + r.b] > 0.5 ? KIND.lamp : S);
     });
     for (const b of [0, 1, 3, 4]) for (const u of b < 2 ? [0.95, 2.4] : [1.7]) { add('cone', [X + b * B + u, Y + 1.72, BACK + 2.1], [0.5, 0.26, 0.5], this.own, S); add('box', [X + b * B + u, Y + 1.98, BACK + 2.1], [0.025, 0.28, 0.025], DARK, S); }
     // The visitor's colour: the band over the ground floor, the board on the roof, the parasols.
     add('box', [MID, Y + FH - 0.17, F + 0.13], [W + 0.4, 0.2, 0.08], this.own, KIND.sign);
-    add('box', [MID - 2.6, TOP + 0.62, F - 0.25], [9.9, 1.55, 0.16], this.own, KIND.sign);
-    for (const s of [-4, 4]) add('box', [MID - 2.6 + s, TOP - 0.02, F - 0.3], [0.12, 0.7, 0.12], STEEL, S);
-    for (const [x, z, y] of [[MID - 0.5, 6.4, Y], [X + 2.2, BACK + 1.6, TOP], [X + 5.6, BACK + 1.2, TOP]]) { add('box', [x, y, z], [0.07, 1.8, 0.07], WOOD, S); add('cone', [x, y + 1.55, z], [2.1, 0.5, 2.1], this.own, S); add('cone', [x, y + 1.9, z], [0.7, 0.18, 0.7], WHITE, S); }
+    this.putBoard(add, 0.64);
+    if (this.hotel) {
+      for (const s of [-1, 1]) for (let i = 0; i < 5; i++) add('box', [MID + s * 11.2 + 0.2 + i * 0.38, Y + 5.7 + Math.sin(time * 2.6 - i * 0.9) * 0.05 * i, 5.2 + Math.sin(time * 2.2 - i * 0.8) * 0.06 * i], [0.4, 1.3, 0.05], i % 2 ? WHITE : this.own, KIND.sign);
+      for (let i = 0; i < 6; i++) add('box', [MID - 1.25 + i * 0.5, Y + 2 - 0.02, F + 0.85], [0.5, 0.12, 1.7], i % 2 ? WHITE : this.own, S);
+    }
+    for (const [x, z, y] of [...(this.hotel ? [] : [[MID - 0.5, 6.4, Y]]), [X + 2.2, BACK + 1.6, TOP], [X + 5.6, BACK + 1.2, TOP]]) { add('box', [x, y, z], [0.07, 1.8, 0.07], WOOD, S); add('cone', [x, y + 1.55, z], [2.1, 0.5, 2.1], this.own, S); add('cone', [x, y + 1.9, z], [0.7, 0.18, 0.7], WHITE, S); }
 
     if (this.hour > 16 && this.hour < 20.3) { // the notebook, open on the breakfast table, and the phone over it
       const [nx, ny, nz] = NOTEBOOK; for (const s of [-1, 1]) add('box', [nx + s * 0.125, ny, nz], [0.24, 0.02, 0.32], WHITE, S); add('box', [nx, ny - 0.008, nz], [0.52, 0.015, 0.35], INK, S);
@@ -125,22 +146,21 @@ export class Life implements Live {
     let cabin: number | null = null;
     const seen = this.crew.map((who) => ({ who, n: whereIs(who, this.hour) })).filter(({ n }) => n.seen && n.size > 0.02);
     for (const { who, n } of seen) {
-      if (!plain && n.p[1] > Y + 1 && n.p[1] < TOP - 0.5) continue; // the other trades have their own people
       if (n.ride) { cabin ??= n.p[1]; if (Math.abs(n.p[1] - cabin) > 0.2) continue; }
-      this.person(add, who, n, time);
+      this.guest(add, who, n, time);
     }
     const x = X + 2 * B + 2.62, y = this.cabin = cabin ?? this.cabin;
     add('box', [x, y - 0.035, BACK + 0.95], [1.15, 0.08, 1], STEEL, S); add('box', [x, y + 1.85, BACK + 0.95], [1.15, 0.08, 1], STEEL, S); add('box', [x, y, BACK + 0.42], [1.15, 1.9, 0.05], this.own, S);
-    if (this.drip) { const [dx, dy, dz] = TAP, q = (time * 0.9) % 1; add('puff', [dx, dy - q * q * 0.62, dz], [0.035, 0.05, 0.035], c('#2FA8E0'), S); add('cylinder', [dx - 0.02, dy - 0.79, dz + 0.1], [0.55, 0.015, 0.4], c('#7CCBEA'), S); }
+    if (this.scene === 'h2' || (this.hour > 12.4 && this.hour < 14.3)) { const [dx, dy, dz] = TAP, q = (time * 0.9) % 1; add('puff', [dx, dy - q * q * 0.62, dz], [0.035, 0.05, 0.035], c('#2FA8E0'), S); add('cylinder', [dx - 0.02, dy - 0.79, dz + 0.1], [0.55, 0.015, 0.4], c('#7CCBEA'), S); }
   }
   private cabin: number = Y;
 
   /** A holiday apartment or a hotel room, as its guests or the cleaner have left it. */
-  private flat(put: Add, i: number, n: number, st: State, time: number) {
+  private flat(put: Add, i: number, n: number, st: State) {
     const t = this.list.find((q) => q.n === n), h = this.hour, done = t && st === 'c' ? Math.max(0, (h - t.clean[0]) / (t.clean[1] - t.clean[0])) : st === 'r' || (t && h >= t.in) ? 1 : -1;
-    const throwC = i % 3 === 1 ? c('#F2B84B') : this.own;
+    const throwC = !this.hotel && i % 3 === 1 ? c('#F2B84B') : this.own;
     // The bed, along the back wall.
-    put('soft', [1.02, 0.02, 0.8], [1.86, 0.3, 1.16], WOOD, S); put('soft', [0.12, 0, 0.8], [0.14, 0.95, 1.2], DARK, S);
+    put('soft', [1.02, 0.02, 0.8], [1.86, 0.3, 1.16], WOOD, S); put('soft', [0.12, 0, 0.8], [0.14, this.hotel ? 1.25 : 0.95, 1.2], this.hotel ? this.own : DARK, S);
     put('soft', [1.04, 0.26, 0.8], [1.76, 0.24, 1.08], c('#F3EEE2'), S);
     const pillow = (k = 0) => { for (const z of [0.55, 1.06]) put('soft', [0.4 + k * (z > 0.8 ? 0.25 : 0.05), 0.46, z], [0.36, 0.2, 0.42], WHITE, S); };
     if (done < 0) { // slept in
@@ -154,48 +174,18 @@ export class Life implements Live {
     }
     put('box', [1.02, 1.12, 0.05], [0.9, 0.55, 0.05], WHITE, S); put('box', [1.02, 1.17, 0.08], [0.78, 0.45, 0.03], [c('#7CC4D8'), c('#F2B07C'), c('#8FBF9A')][i % 3], S); put('puff', [1.02 + ((i % 3) - 1) * 0.2, 1.4, 0.1], [0.09, 0.09, 0.02], c('#FFE9B0'), S);
     // A rug, a table by the light and a plant.
-    put('box', [1.35, 0, 2.3], [1.9, 0.02, 1.2], [c('#EFD9C2'), c('#BFD5E6'), c('#D6E3C6')][i % 3], S);
+    put('box', [1.35, 0, 2.3], [1.9, 0.02, 1.2], this.hotel ? c('#D9C3A5') : [c('#EFD9C2'), c('#BFD5E6'), c('#D6E3C6')][i % 3], S);
     put('soft', [0.45, 0, 2.6], [0.62, 0.36, 0.64], c('#7FA8C9'), S); put('soft', [0.2, 0.1, 2.6], [0.2, 0.75, 0.64], c('#7FA8C9'), S);
     if (n !== 303) { put('cylinder', [3, 0, 2.75], [0.3, 0.32, 0.3], POT, S); put('ball', [3, 0.66, 2.75], [0.3, 0.42, 0.3], LEAF, S); } // in 303 it would hide the tap
     // The bathroom.
     put('soft', [2.98, 0, 0.42], [0.2, 0.62, 0.2], WHITE, S); put('soft', [2.98, 0.6, 0.45], [0.56, 0.16, 0.42], WHITE, S); put('box', [2.98, 0.76, 0.28], [0.05, 0.2, 0.05], STEEL, S); put('box', [2.98, 0.92, 0.36], [0.05, 0.04, 0.18], STEEL, S);
     put('box', [2.98, 1.12, 0.07], [0.5, 0.62, 0.03], c('#E8F4FA'), S); put('box', [3.36, 0.7, 1.1], [0.05, 0.5, 0.34], done >= 0.6 || done < 0 ? WHITE : throwC, S);
-    if (st === 'c' && done > 0 && done < 1) this.cart(put, 2.15, 2.95, time);
+    if (st === 'c' && done > 0 && done < 1) this.cart(put, 2.15, 2.95);
     if (st === 'g' || st === 'o') { put('soft', [2.15, 0, 1.55], [0.44, 0.6, 0.26], [c('#F2B84B'), c('#5DB5D6'), c('#E98F6B')][i % 3], S); put('box', [2.15, 0.6, 1.55], [0.2, 0.12, 0.05], DARK, S); }
   }
-  private cart(put: Add, u: number, w: number, _t: number) {
+  private cart(put: Add, u: number, w: number) {
     put('box', [u, 0.12, w], [0.8, 0.06, 0.42], STEEL, S); put('box', [u, 0.55, w], [0.8, 0.05, 0.42], STEEL, S); for (const s of [-0.38, 0.38]) put('box', [u + s, 0.08, w], [0.04, 0.8, 0.42], STEEL, S);
     put('soft', [u - 0.17, 0.6, w], [0.34, 0.26, 0.34], WHITE, S); put('soft', [u + 0.18, 0.6, w], [0.28, 0.18, 0.32], this.own, S); put('soft', [u, 0.18, w], [0.6, 0.3, 0.34], c('#F9CF62'), S);
-  }
-
-  /** The same rooms, put to the work of another trade. */
-  private other(put: Add, i: number, time: number) {
-    const sway = Math.sin(time * 1.6 + i * 1.7), own = this.own;
-    const chair = (u: number, w: number, s: number, col: V3) => { put('soft', [u, 0.3, w], [0.36, 0.1, 0.36], col, S); put('soft', [u + s * 0.17, 0.32, w], [0.07, 0.5, 0.36], col, S); put('box', [u, 0, w], [0.18, 0.3, 0.18], DARK, S); };
-    const worker = (u: number, w: number, look: number, y = 0) => this.figure(put, [u, y, w], look, true, 0, time + i, 'clean', own);
-    if (this.trade === 2) { // a restaurant
-      for (const [u, w] of i % 2 ? [[0.95, 1.9], [2.5, 2.5]] : [[1.7, 2.2]]) {
-        const long = i % 2 ? 0.85 : 1.9; put('soft', [u, 0.5, w], [long, 0.1, 0.8], WHITE, S); put('box', [u, 0, w], [0.14, 0.5, 0.14], DARK, S);
-        for (let q = -1; q <= 1; q += 2) { put('cylinder', [u + q * long * 0.28, 0.6, w], [0.26, 0.02, 0.26], c('#CFE3EE'), S); put('cylinder', [u + q * long * 0.28, 0.62, w - 0.22], [0.07, 0.16, 0.07], c('#F2A07C'), S); chair(u + q * (long / 2 + 0.3), w, q, own); }
-        put('ball', [u, 0.72, w], [0.08, 0.13, 0.08], c('#EE9CC0'), S);
-      }
-      put('box', [1.2, 1.1, 0.18], [1.9, 0.05, 0.28], WOOD, S); for (let q = 0; q < 7; q++) put('cylinder', [0.45 + q * 0.25, 1.15, 0.18], [0.11, 0.3, 0.11], [c('#3F7D5A'), c('#8A3F4B'), c('#E8C36A')][q % 3], S);
-      if (i % 3 !== 1) worker(i % 2 ? 1.75 : 0.5, i % 2 ? 1.4 : 1.3, i);
-    } else if (this.trade === 3) { // offices to be cleaned
-      for (const u of [0.95, 2.45]) { put('box', [u, 0.55, 1.1], [1.15, 0.06, 0.62], OAK, S); for (const s of [-0.5, 0.5]) put('box', [u + s, 0, 1.1], [0.05, 0.55, 0.55], STEEL, S); put('soft', [u, 0.72, 0.98], [0.6, 0.38, 0.05], INK, S); put('box', [u, 0.6, 0.98], [0.08, 0.14, 0.08], STEEL, S); chair(u, 1.75, 0, own); }
-      put('box', [0.5, 1.2, 0.1], [0.5, 0.65, 0.06], c('#BFD5E6'), S); put('soft', [3, 0, 2.7], [0.42, 0.55, 0.42], c('#9FB4CC'), S);
-      if (i % 2) { worker(1.7 + sway * 0.35, 2.55, i); put('box', [2.05 + sway * 0.35, 0.03, 2.75], [0.04, 1, 0.04], WOOD, S); put('soft', [2.05 + sway * 0.35, 0, 2.75], [0.5, 0.08, 0.2], WHITE, S); }
-    } else if (this.trade === 4) { // building work
-      const tiles = 4 + (i * 5) % 9; for (let q = 0; q < 15; q++) put('box', [0.4 + (q % 5) * 0.62, 0, 1.1 + Math.floor(q / 5) * 0.62], [0.58, q < tiles ? 0.05 : 0.012, 0.58], q < tiles ? c('#E9E4DA') : c('#B9AE9C'), S);
-      put('box', [0.8, 0, 0.09], [1.3, 1.5, 0.03], own, S); for (const s of [-0.22, 0.22]) put('box', [2.3 + s, 0, 0.7], [0.06, 1.7, 0.06], c('#F2B84B'), S); for (let q = 1; q < 6; q++) put('box', [2.3, q * 0.27, 0.7], [0.44, 0.05, 0.06], c('#F2B84B'), S);
-      put('cylinder', [3.05, 0, 1.4], [0.32, 0.34, 0.32], WHITE, S); put('cylinder', [3.05, 0.34, 1.4], [0.27, 0.02, 0.27], own, S); for (let q = 0; q < 3; q++) put('box', [3, q * 0.12, 2.7], [0.55, 0.1, 0.5], c('#E9E4DA'), S);
-      if (i % 3 !== 2) worker(i % 2 ? 1.5 : 0.9, i % 2 ? 2.2 : 0.62, i);
-    } else { // boilers and pipes
-      put('soft', [0.75, 0.75, 0.3], [0.7, 1.05, 0.42], WHITE, S); put('puff', [0.75, 1.05, 0.52], [0.1, 0.1, 0.03], own, S); for (const [q, col] of [[0.55, '#D98F66'], [0.75, '#D98F66'], [0.95, '#7FA8C9']] as const) put('cylinder', [q, 0, 0.28], [0.07, 0.8, 0.07], c(col), S);
-      put('cylinder', [1.95, 0, 0.7], [0.72, 1.4, 0.72], c('#DCE4EE'), S); put('ball', [1.95, 1.4, 0.7], [0.36, 0.16, 0.36], c('#DCE4EE'), S); put('box', [2, 1.75, 0.2], [2.9, 0.09, 0.09], c('#D98F66'), S);
-      put('soft', [2.85, 0, 2.3], [0.62, 0.32, 0.32], own, S); put('box', [2.85, 0.32, 2.3], [0.3, 0.08, 0.05], DARK, S);
-      if (i % 2 === 0) worker(1.15, 1.25, i);
-    }
   }
 
   /** Where someone stands around their spot, from what they do there: `k` is how much of it is done. */
@@ -211,7 +201,7 @@ export class Life implements Live {
     const way = (who.look >> 1) % 3; // at home, each does their own thing
     return who.dx ? { u: [-0.72, 1.05, 0.55][way], w: [-0.05, -0.2, 0.35][way], low: way === 0 } : { u: way * 0.2, w: way === 2 ? -0.35 : 0.05 };
   }
-  private person(add: Add, who: Person, n: Now, time: number) {
+  private guest(add: Add, who: Person, n: Now, time: number) {
     const [x, y, z] = n.p, k = n.size, phase = time * 1.3 + who.look * 1.9 + who.dx;
     let { u, w, low, walk = n.walk } = this.around(who, n.act, n.k);
     if (n.way) { // side by side on the way; they leave one place and reach the other without a jump
@@ -223,39 +213,21 @@ export class Life implements Live {
     this.figure(put, [u, low ? 0.02 : 0, w], who.look, who.staff, walk, walk ? time * 2.2 + who.dx : phase, low ? 'sit' : n.act, who.staff ? c(STAFF[who.look]) : SHIRT[(who.look * 3) % SHIRT.length]);
     if (n.bag) { put('soft', [u - 0.42, 0.04, w + 0.1], [0.38, 0.58, 0.24], [c('#F2B84B'), c('#5DB5D6'), c('#E98F6B')][who.look % 3], S); put('box', [u - 0.42, 0.62, w + 0.1], [0.18, 0.2, 0.04], DARK, S); }
   }
-  /** One of the little people: legs, body, two arms and a head. */
-  private figure(put: Add, [x, y, z]: V3, look: number, staff: boolean, walk: number, t: number, act: string, shirt: V3) {
-    const step = walk ? Math.sin(t * 5) : 0, bob = walk ? Math.abs(step) * 0.04 : Math.sin(t) * 0.012, low = act === 'sit' ? 0.12 : 0, busy = act === 'clean' || act === 'fix' || act === 'serve', arm = busy ? 0.16 + Math.sin(t * 2.4) * 0.07 : 0.02;
-    const skin = SKIN[(look * 2 + (staff ? 0 : 1)) % SKIN.length], hair = HAIR[(look * 5 + (staff ? 1 : 0)) % HAIR.length], legs = staff ? INK : TROUSER[look % TROUSER.length];
-    for (const s of [-1, 1]) put('soft', [x + s * 0.1, y + Math.max(0, s * step) * 0.06, z + s * step * 0.12 + (low ? 0.12 : 0)], [0.15, 0.5 - low, low ? 0.36 : 0.18], legs, S);
-    const b = y + 0.42 - low + bob;
-    put('soft', [x, b, z], [0.42, 0.56, 0.3], shirt, S);
-    if (staff) put('soft', [x, b - 0.03, z + 0.05], [0.3, 0.42, 0.25], WHITE, S);
-    for (const s of [-1, 1]) { put('soft', [x + s * 0.25, b + 0.1 + (busy ? 0.08 : 0), z + arm + s * (busy ? Math.sin(t * 2.4) * 0.06 : -step * 0.08)], [0.12, 0.42 - (busy ? 0.12 : 0), busy ? 0.3 : 0.14], shirt, S); put('puff', [x + s * 0.25, b + (busy ? 0.2 : 0.08), z + arm + (busy ? 0.17 : -s * step * 0.08)], [0.06, 0.06, 0.06], skin, S); }
-    put('ball', [x, b + 0.76, z], [0.19, 0.21, 0.19], skin, S); put('ball', [x, b + 0.83, z - 0.045], [0.205, 0.19, 0.195], hair, S);
-    if (look % 2 === (staff ? 0 : 1)) put('ball', [x, b + 0.7, z - 0.14], [0.17, 0.24, 0.11], hair, S);
-  }
-
   /** The name on the roof and the numbers of the rooms, as pictures of text. */
   labels(g: CanvasRenderingContext2D) {
-    const { name } = this.text(), font = getComputedStyle(document.body).fontFamily;
-    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    let size = 150; g.font = `600 ${size}px ${font}`; size = Math.min(size, (size * 960) / g.measureText(name).width); g.font = `600 ${size}px ${font}`;
-    g.fillText(name, 512, 84);
-    g.font = `600 54px ${font}`;
+    super.labels(g);
+    g.font = `600 54px ${getComputedStyle(document.body).fontFamily}`;
     ROOMS.forEach((r, i) => g.fillText(String(r.n), 64 + (i % 6) * 128, 208 + Math.floor(i / 6) * 64));
   }
-  get signs() {
-    const out: { p: V3; w: number; h: number; uv: [number, number, number, number]; lit: number }[] = [{ p: [MID - 2.6, TOP + 0.64, F - 0.155], w: 9.4, h: 1.5, uv: [0, 0, 1024, 163], lit: 1 }];
-    ROOMS.forEach((r, i) => out.push({ p: [X + r.b * B + 2.12, Y + r.f * FH + 1.12, BACK + 0.05], w: 0.6, h: 0.3, uv: [(i % 6) * 128, 176 + Math.floor(i / 6) * 64, 128, 64], lit: 0 }));
-    return out;
+  get signs(): Live['signs'] {
+    return [...super.signs, ...ROOMS.map((r, i) => ({ p: [X + r.b * B + 2.12, Y + r.f * FH + 1.12, BACK + 0.05] as V3, w: 0.6, h: 0.3, uv: [(i % 6) * 128, 176 + Math.floor(i / 6) * 64, 128, 64] as [number, number, number, number], lit: 0 }))];
   }
 
   /** The corners of a room, for finding it on the screen. */
-  static corners(i: number): V3[] { const { f, b } = ROOMS[i], x = X + b * B, y = Y + f * FH; return [[x, y, F], [x + B, y, F], [x + B, y + FH, F], [x, y + FH, F]]; }
+  corners(i: number): V3[] { const { f, b } = ROOMS[i], x = X + b * B, y = Y + f * FH; return [[x, y, F], [x + B, y, F], [x + B, y + FH, F], [x, y + FH, F]]; }
 }
 /** Where Elena writes, at the breakfast table where nobody is left. */
-export const NOTEBOOK: V3 = (([x, y, z]) => [x - 0.24, y + 0.63, z + 0.16] as V3)(point(TABLES[1]));
+const NOTEBOOK: V3 = (([x, y, z]) => [x - 0.24, y + 0.63, z + 0.16] as V3)(point(TABLES[1]));
 const r303 = ROOMS.find((r) => r.n === 303)!;
 /** The tap that drips. */
-export const TAP: V3 = [X + r303.b * B + 2.98, Y + r303.f * FH + 0.93, BACK + 0.46];
+const TAP: V3 = [X + r303.b * B + 2.98, Y + r303.f * FH + 0.93, BACK + 0.46];

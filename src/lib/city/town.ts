@@ -1,4 +1,4 @@
-import { CITIES, KIND, hex, shore, type City, type Tree } from './cities';
+import { CITIES, KIND, hex, shore, type City, type Kit, type Tree } from './cities';
 import { own } from './own';
 import type { V3 } from './math';
 import type { Shape } from './shapes';
@@ -38,7 +38,8 @@ export const ROUTE: [number, number][] = [
   [-2 * PITCH, -1.5 * PITCH], [0.5 * PITCH, -1.5 * PITCH], [0.5 * PITCH, -0.5 * PITCH], [2 * PITCH, -0.5 * PITCH],
 ];
 
-export function buildTown(): Town {
+/** The hands that build: the same sequence of chances on every visit. */
+function hands() {
   const rnd = random(1914);
   const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
   const out: Record<Shape, Item[]> = { box: [], gableX: [], gableZ: [], ball: [], cylinder: [], cone: [], pyramid: [], ring: [], arc: [], wheel: [], palm: [], soft: [], puff: [] };
@@ -60,6 +61,18 @@ export function buildTown(): Town {
       add('box', [x, 0.2, z], [0.14, 0.9 * k, 0.14], bark, KIND.tree); add('ball', [x, 0.75 * k + r, z], [r, r * 1.15, r], leaf, KIND.tree);
     }
   };
+  return { rnd, pick, out, add, tree };
+}
+const pack = (items: Item[]) => new Float32Array(items.flatMap((o) => [...o.p, ...o.s, ...o.c, o.kind, o.seed]));
+/** A building by itself, which can take the place of another. */
+export function buildSet(build: (kit: Kit) => void): Town {
+  const { add, tree, rnd, out } = hands();
+  build({ add, tree, rnd });
+  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, pack(v)])) as Town;
+}
+
+export function buildTown(): Town {
+  const { rnd, pick, out, add, tree } = hands();
 
   const house = (x: number, z: number, w: number, d: number, h: number, flat = rnd() < CITY.flat) => {
     add('box', [x, 0.2, z], [w, h, d], pick(CITY.walls), KIND.wall);
@@ -78,7 +91,6 @@ export function buildTown(): Town {
     }
   };
 
-  const pack = (items: Item[]) => new Float32Array(items.flatMap((o) => [...o.p, ...o.s, ...o.c, o.kind, o.seed]));
   const packed = () => {
     for (const o of [...out.box, ...out.gableX, ...out.gableZ]) if (o.kind !== KIND.tree && o.kind !== KIND.carX && o.kind !== KIND.carZ) roofs.push([o.p[0], o.p[2], o.s[0] / 2, o.s[2] / 2, o.p[1] + o.s[1]]);
     return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, pack(v)])) as Town;

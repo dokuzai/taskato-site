@@ -38,9 +38,14 @@ Para añadir un idioma: `src/i18n/lang.ts`, un diccionario, sus rutas, sus texto
 
 La versión para otros negocios, que empieza por el alojamiento, vive en `/pro/`, `/en/pro/` y `/it/pro/` (los idiomas de la app). Todo lo suyo está en `src/pro/`; comparte motor 3D, formulario y textos legales con el resto.
 
-- `routes.ts` (direcciones), `text.ts` (todos los textos), `plan.ts` (las cuentas del cambio de huéspedes), `day.ts` (quién está dónde y cómo está cada apartamento a cada hora: solo números, con pruebas), `hotel.ts` (el edificio abierto por delante y lo que se mueve dentro), `look.ts`, `scene.ts`, `Layout.astro`, `Home.astro`, `Contact.astro`, `Thanks.astro`, `home.ts` (portada), `still.ts` (el edificio detrás de contacto y gracias), `pro.css`.
+- **Lo primero es el oficio.** Quien entra elige a qué se dedica en la primera pantalla y cambia todo: palabras, horas, precio y escena 3D. Cada oficio (`TRADES` en `routes.ts`) tiene su página estática en cada idioma; `/pro/` es la de pisos turísticos. Sin JavaScript los botones son enlaces; con él, `switch.ts` trae la otra página, cambia lo que es distinto y levanta la escena nueva.
+- Textos: `text.ts` (los comunes y los de pisos turísticos) y `trades.ts` (lo que cambia en cada oficio). `plan.ts` y `day.ts` son las cuentas del día: solo números, con pruebas.
+- Escenas: `worlds/` tiene una por oficio (`hotel.ts` lleva pisos y hotel, y además `restaurant`, `cleaning`, `building`, `service`), todas sobre `world.ts`. Todo lo que se mueve es función de la hora.
+- Precio (`price.ts`): los pisos turísticos cuentan por pisos; los demás oficios, por personas.
+- Para añadir un oficio: `routes.ts`, `trades.ts`, su cadena en `plan.ts`, su escena en `worlds/`, su icono en `Pick.astro` y sus imágenes con `tools/stills.mjs`.
+- Lo demás: `Pick.astro` (el selector), `Layout`, `Home`, `Contact`, `Thanks`, `home.ts` (portada), `still.ts` (la escena detrás de contacto y gracias), `pro.css` (cada regla dentro de `.pro`).
 - El pueblo de la bahía es inventado: `src/lib/city/bay.ts`, activado con `data-town="bay"` en `<html>`.
-- **No está abierto al público**: la página lo dice y separa «Ya funciona» de «En construcción» (`state` en `text.ts`). Al terminar algo, moverlo de una lista a la otra. No hay precio decidido.
+- **No está abierto al público**: la página lo dice y separa «Ya funciona» de «En construcción» (`state` en `text.ts`). Al terminar algo, moverlo de una lista a la otra. Los precios están en `price.ts`.
 - El formulario envía `product=pro`: los correos dicen «Taskato Pro».
 
 ## Buscadores

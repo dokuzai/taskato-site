@@ -24,7 +24,7 @@ export const getStaticPaths = () =>
     .filter(({ id, lang }) => id !== 'notfound' || lang !== 'es') // that one is 404.astro
     .map(({ id, lang }) => ({ params: { path: ROUTES[id][lang].slice(1, -1) || undefined }, props: { id, lang, pro: undefined as ProPage | undefined } }))
     .concat(PRO_PAGES.flatMap((pro) => PRO_LANGS.map((lang) => ({ params: { path: PRO_ROUTES[pro][lang].slice(1, -1) }, props: { id: 'home' as const, lang, pro } }))));
-const PRO: Record<ProPage, AstroComponentFactory> = { home: ProHome, contact: ProContact, thanks: ProThanks };
+const PRO: Record<ProPage, AstroComponentFactory> = { home: ProHome, hotel: ProHome, restaurant: ProHome, cleaning: ProHome, building: ProHome, service: ProHome, contact: ProContact, thanks: ProThanks };
 
 const VIEWS: Partial<Record<PageId, AstroComponentFactory>> = {
   home: Home, product: Product, pricing: Pricing, faq: Questions, security: Security, contact: Contact, about: About, help: Help, thanks: Thanks, error: NotSent, notfound: NotFound,

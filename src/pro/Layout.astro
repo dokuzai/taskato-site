@@ -11,15 +11,15 @@ import Mark from '../components/Mark.astro';
 import { LANG_NAME, LOCALE } from '../i18n/lang';
 import { GA_ID, SITE, img, u } from '../lib/site';
 import { proHere } from './here';
-import { PRO_FALLBACK, PRO_FOUND, PRO_LANGS, PRO_ROUTES } from './routes';
+import { PRO_FALLBACK, PRO_FOUND, PRO_LANGS, PRO_ROUTES, stillOf } from './routes';
 
 interface Props { jsonld?: Record<string, unknown>[] }
 const { jsonld = [] } = Astro.props;
-const { id, lang, p, to, site } = proHere(Astro.url), c = site.t.chrome;
-const { title, desc } = p.pages[id], found = PRO_FOUND.includes(id), NAME = `${SITE.name} Pro`;
+const { id, lang, trade, isHome, p, to, site } = proHere(Astro.url), c = site.t.chrome;
+const { title, desc } = p.pages[isHome ? 'home' : id as 'contact' | 'thanks'], found = PRO_FOUND.includes(id), NAME = `${SITE.name} Pro`;
 const at = (l: (typeof PRO_LANGS)[number], page = id) => `${SITE.origin.replace(/\/$/, '')}${u(PRO_ROUTES[page][l])}`;
 const image = `${SITE.origin.replace(/\/$/, '')}${img(`pro/og-${lang}.jpg`)}`;
-const home = id === 'home' ? '' : to('home');
+const home = isHome ? '' : to('home'), talk = to('contact') + (isHome && trade !== 'rentals' ? `?t=${trade}` : '');
 const nav = [['sabado', p.nav.day], ['hace', p.nav.does], ['preguntas', p.nav.faq]];
 const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, isPartOf: { '@id': `${SITE.origin.replace(/\/$/, '')}${u('/')}#site` }, publisher: { '@type': 'Person', name: SITE.owner, email: SITE.email } }, ...jsonld];
 ---
@@ -63,19 +63,19 @@ const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, 
       <details class="lang-menu"><summary aria-label={`${c.language}: ${LANG_NAME[lang]}`}>{LANG_NAME[lang]}</summary>
         <ul class="langs">{PRO_LANGS.map((l) => <li><a href={u(PRO_ROUTES[id][l])} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a></li>)}</ul>
       </details>
-      {id !== 'contact' && <a class="btn btn-sm" href={to('contact')}>{p.nav.talk}</a>}
+      {id !== 'contact' && <a class="btn btn-sm" href={talk}>{p.nav.talk}</a>}
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={c.menu}><i></i><i></i></button>
     </header>
     <main id="main" tabindex="-1">
       <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}.dial{visibility:hidden!important}</style></noscript>
-      <div class="stage" data-stage data-sign={p.yours.first} style={`--poster:url(${img('pro/bay.webp')})`} aria-hidden="true">{id === 'home' && <Still name={`pro-${lang}`} />}<canvas></canvas><div class="mist"></div>{id === 'home' && <svg class="arcs"><path data-arc /></svg>}</div>
+      <div class="stage" data-stage data-sign={p.yours.first} style={`--poster:url(${img('pro/bay.webp')})`} aria-hidden="true">{isHome && <Still name={stillOf(trade, lang)} />}<canvas></canvas><div class="mist"></div>{isHome && <svg class="arcs"><path data-arc /></svg>}</div>
       <slot />
     </main>
     <footer class="foot">
       <div class="wrap foot-in">
         <p class="brand"><Mark pro /><span>{SITE.name} <b>Pro</b></span></p>
         <nav aria-label={c.foot}>
-          <ul>{nav.map(([a, name]) => <li><a href={`${home}#${a}`}>{name}</a></li>)}<li><a href={to('contact')}>{p.nav.talk}</a></li></ul>
+          <ul>{nav.map(([a, name]) => <li><a href={`${home}#${a}`}>{name}</a></li>)}<li><a href={talk}>{p.nav.talk}</a></li></ul>
           <ul><li><a href={site.to('home')}>{p.nav.siteOf}</a></li><li><a href={site.to('security')}>{site.t.pages.security.name}</a></li><li><a href={site.to('about')}>{site.t.pages.about.name}</a></li></ul>
           <ul>{(['notice', 'privacy', 'cookies'] as const).map((k) => <li><a href={site.to(k)}>{site.t.pages[k].name}</a></li>)}{GA_ID && <li><button type="button" class="link-btn" data-cc-open>{c.cookies}</button></li>}</ul>
         </nav>
