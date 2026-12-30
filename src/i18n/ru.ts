@@ -30,7 +30,7 @@ export const ru: Dict = {
   },
   chrome: {
     skip: 'Перейти к содержанию', home: 'главная', main: 'Главное меню', foot: 'Нижнее меню', menu: 'Меню', language: 'Язык',
-    login: 'Войти', access: 'Начать', accessFree: 'Начать бесплатно', talk: 'Написать нам', android: 'Приложение Android', favorite: 'Добавьте нас в избранное Google', cookies: 'Настройки cookies',
+    login: 'Войти', access: 'Начать', accessFree: 'Начать бесплатно', talk: 'Написать нам', android: 'Приложение Android', favorite: ['Помогите нам расти в Google', 'добавьте Taskato в избранное'], cookies: 'Настройки cookies',
     offer: 'Сайт Taskato есть и на русском', close: 'Закрыть',
   },
   cta: { title: 'Попробуйте со своей командой', lead: 'Вы просите доступ, мы его открываем, и можно раздавать задачи. Бесплатно навсегда.' },

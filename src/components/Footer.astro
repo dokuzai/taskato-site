@@ -1,5 +1,4 @@
 ---
-import Favorite from './Favorite.astro';
 import Mark from './Mark.astro';
 import Langs from './Langs.astro';
 import { here } from '../i18n';
@@ -26,7 +25,6 @@ const columns = [
       ))}
       <Langs />
     </nav>
-    <Favorite text={c.favorite} />
     <p class="small">© {SITE.year} {SITE.owner}. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
   </div>
 </footer>

@@ -59,6 +59,7 @@ const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, 
         {nav.map(([a, name]) => <a href={`${home}#${a}`}>{name}</a>)}
         <ul class="langs">{PRO_LANGS.map((l) => <li><a href={u(PRO_ROUTES[id][l])} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a></li>)}</ul>
       </nav>
+      <Favorite text={c.favorite} />
       <details class="lang-menu"><summary aria-label={`${c.language}: ${LANG_NAME[lang]}`}>{LANG_NAME[lang]}</summary>
         <ul class="langs">{PRO_LANGS.map((l) => <li><a href={u(PRO_ROUTES[id][l])} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAME[l]}</a></li>)}</ul>
       </details>
@@ -78,7 +79,6 @@ const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, 
           <ul><li><a href={site.to('home')}>{p.nav.siteOf}</a></li><li><a href={site.to('security')}>{site.t.pages.security.name}</a></li><li><a href={site.to('about')}>{site.t.pages.about.name}</a></li></ul>
           <ul>{(['notice', 'privacy', 'cookies'] as const).map((k) => <li><a href={site.to(k)}>{site.t.pages[k].name}</a></li>)}{GA_ID && <li><button type="button" class="link-btn" data-cc-open>{c.cookies}</button></li>}</ul>
         </nav>
-        <Favorite text={c.favorite} />
         <p class="small">© {SITE.year} {SITE.owner}. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       </div>
     </footer>

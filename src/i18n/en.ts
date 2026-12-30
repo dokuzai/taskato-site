@@ -30,7 +30,7 @@ export const en: Dict = {
   },
   chrome: {
     skip: 'Skip to content', home: 'home', main: 'Main', foot: 'Footer', menu: 'Menu', language: 'Language',
-    login: 'Sign in', access: 'Ask for access', accessFree: 'Ask for free access', talk: 'Talk to us', android: 'Android app', favorite: 'Add us to your favorites on Google', cookies: 'Cookie settings',
+    login: 'Sign in', access: 'Ask for access', accessFree: 'Ask for free access', talk: 'Talk to us', android: 'Android app', favorite: ['Help us grow on Google', 'add Taskato to your favorites'], cookies: 'Cookie settings',
     offer: 'Taskato is also in English', close: 'Close',
   },
   cta: { title: 'Try it with your team', lead: 'You ask for access, we set you up and you start handing out tasks. Free forever.' },

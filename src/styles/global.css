@@ -594,10 +594,6 @@ code{font-size:.95em;background:var(--haze);border-radius:6px;padding:.1em .35em
 .foot ul{list-style:none;margin:0;padding:0}
 .foot li a,.foot .link-btn{display:block;padding:.3em 0;color:inherit;text-decoration:none}
 .foot li a:hover,.foot .link-btn:hover{text-decoration:underline}
-.foot .fav{grid-column:1/-1;margin:0}
-.foot .fav a{display:inline-flex;align-items:center;gap:.55em;min-height:44px;padding:.4em 1.1em;border-radius:99px;color:inherit;text-decoration:none;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .2s,color .2s}
-.foot .fav a:hover{background:var(--ink);color:#fff}
-.foot .fav svg{flex:none;width:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .foot .small{grid-column:1/-1;margin:0;color:var(--soft)}
 @media (max-width:760px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot .langs{display:flex;flex-wrap:wrap;gap:0 22px;width:100%}}
 
@@ -640,6 +636,17 @@ html[lang=ar] body{line-height:1.7}
 html[lang=ar] body *,html[lang=ar] body :is(.task,.with){letter-spacing:0}
 html[lang=ar] body :is(h1,h2){line-height:1.25}
 html[lang=ar] body :is(h3,p,li,dt,label,legend,summary,figcaption,.say textarea,.chain strong,.prices dd span,.feats dd){line-height:1.5}
+/* the invitation to add the site to the favorites on Google */
+.fav{display:inline-flex;align-items:center;gap:.5em;min-height:44px;color:inherit;font-weight:500;text-decoration:none;white-space:nowrap}
+.fav:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.fav svg{flex:none;width:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+@media (max-width:1180px){
+  .fav{position:absolute;top:calc(100% - 8px);inset-inline-start:var(--pad);font-size:1rem;transition:opacity .25s,visibility .25s}
+  .fav.gone,.open .fav{opacity:0;visibility:hidden}
+  :root:not(.has-city) .fav,:root:has(.offer:not([hidden])) .fav{display:none}
+  :root:has(.fav) .hero{padding-top:max(108px,13vh)}
+  :root:has(.fav) .pro-hero>.wrap{padding-top:104px}
+}
 [dir=rtl] .offer{right:auto;left:max(var(--pad),calc(50vw - 780px + var(--pad)))}
 html[lang=ar] body .guide section p.spoken{line-height:2.4}
 html[lang=ar] body .spoken b{line-height:1.45}

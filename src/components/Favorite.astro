@@ -1,6 +1,15 @@
 ---
-// Adds the site to the visitor's favorites on Google. A plain link: Google's own button would load its script on every page.
+// Asks for a place among the visitor's favorites on Google. In the header on a wide screen; on a phone, a line under it that leaves with the first scroll.
+// A plain link: Google's own button would load its script on every page.
 import { FAVORITE, FAVORITE_URL } from '../lib/site';
-interface Props { text: string }
+interface Props { text: string[] }
+const [ask, what] = Astro.props.text;
 ---
-{FAVORITE && <p class="fav"><a href={FAVORITE_URL} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" /></svg><span>{Astro.props.text}</span></a></p>}
+{FAVORITE && <a class="fav" href={FAVORITE_URL} target="_blank" rel="noopener" title={`${ask}: ${what}`} aria-label={`${ask}: ${what}`}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" /></svg><span>{ask}</span></a>}
+{FAVORITE && <script is:inline>
+  (function () {
+    var f = document.querySelector('.fav');
+    function set() { f.classList.toggle('gone', scrollY > 24); }
+    addEventListener('scroll', set, { passive: true }); set();
+  })();
+</script>}

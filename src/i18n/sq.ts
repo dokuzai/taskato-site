@@ -30,7 +30,7 @@ export const sq: Dict = {
   },
   chrome: {
     skip: 'Kalo te përmbajtja', home: 'faqja kryesore', main: 'Menuja kryesore', foot: 'Menuja e poshtme', menu: 'Menuja', language: 'Gjuha',
-    login: 'Hyni', access: 'Filloni', accessFree: 'Filloni falas', talk: 'Na shkruani', android: 'Aplikacioni Android', favorite: 'Na shtoni te të preferuarat në Google', cookies: 'Cilësimet e cookies',
+    login: 'Hyni', access: 'Filloni', accessFree: 'Filloni falas', talk: 'Na shkruani', android: 'Aplikacioni Android', favorite: ['Na ndihmoni të rritemi në Google', 'shtoni Taskato te të preferuarat'], cookies: 'Cilësimet e cookies',
     offer: 'Taskato është edhe në shqip', close: 'Mbyll',
   },
   cta: { title: 'Provojeni me ekipin tuaj', lead: 'Ju kërkoni hyrjen, ne jua hapim dhe filloni të ndani detyra. Falas përgjithmonë.' },
