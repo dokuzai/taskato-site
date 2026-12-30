@@ -1,30 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ARRIVE, clock, LAST_OUT, plan } from '../src/pro/plan.ts';
+import { CHAINS, clock, plan } from '../src/pro/plan.ts';
 import { people, ROOMS, SEAT, stateOf, STORY, TABLES, turns, whereIs, type Choice } from '../src/pro/day.ts';
-import { PRO_FOUND, PRO_LANGS, PRO_PAGES, PRO_ROUTES, proPageAt, proPath } from '../src/pro/routes.ts';
+import { PRO_FOUND, PRO_LANGS, PRO_PAGES, PRO_ROUTES, proPageAt, proPath, tradeOf, TRADES } from '../src/pro/routes.ts';
 import { planFor, PLANS } from '../src/pro/price.ts';
 import { PHOTO } from '../src/pro/ready.ts';
 import { PRO_TEXT } from '../src/pro/text.ts';
+import { forTrade } from '../src/pro/trades.ts';
 import { pageAt, ROUTES } from '../src/i18n/routes.ts';
 import { existsSync } from 'node:fs';
 import { notifyEmail, parseLead } from '../src/lib/lead.ts';
 
+const { deadline: ARRIVE, last: LAST_OUT } = CHAINS.rentals;
 const texts = (o: unknown, at = ''): [string, string][] => (typeof o === 'string' ? [[at, o]] : Object.entries(o as object).flatMap(([k, v]) => texts(v, `${at}.${k}`)));
 const marks = (s: string) => [...s.matchAll(/\{\w+\}|<\/?\w+[^>]*>/g)].map((m) => m[0]).sort().join(' ');
 
 test('Taskato Pro says the same in its three languages', () => {
-  const base = texts(PRO_TEXT.es);
-  for (const l of PRO_LANGS) {
-    const t = texts(PRO_TEXT[l]);
+  for (const trade of TRADES) for (const l of PRO_LANGS) {
+    const base = texts(forTrade(PRO_TEXT.es, 'es', trade)), t = texts(forTrade(PRO_TEXT[l], l, trade));
     assert.deepEqual(t.map((x) => x[0]), base.map((x) => x[0]));
     t.forEach(([at, s], i) => { assert.ok(s.trim(), at); assert.equal(marks(s), marks(base[i][1]), at); });
   }
 });
 test('its titles and descriptions fit in a search result', () => {
   for (const l of PRO_LANGS) for (const id of PRO_FOUND) {
-    const { title, desc } = PRO_TEXT[l].pages[id];
+    const trade = tradeOf(id), { title, desc } = trade ? forTrade(PRO_TEXT[l], l, trade).pages.home : PRO_TEXT[l].pages.contact;
     assert.ok(title.length <= 62, `${l} ${id}: ${title.length}`);
     assert.ok(desc.length >= 70 && desc.length <= 165, `${l} ${id}: ${desc.length}`);
   }
@@ -95,10 +96,11 @@ test('at breakfast nobody sits inside somebody else', () => {
   seats.forEach((a, i) => seats.slice(i + 1).forEach((b) => assert.ok(Math.abs(a.x - b.x) > 0.62 || Math.abs(a.w - b.w) > 0.5, `${a.x} ${b.x}`)));
 });
 test('the page of the notebook ends in tasks, with one thing left for Elena to choose', () => {
-  for (const l of PRO_LANGS) {
-    const { lines } = PRO_TEXT[l].hours.find((h) => h.page)!.page!;
+  for (const trade of TRADES) for (const l of PRO_LANGS) {
+    const p = forTrade(PRO_TEXT[l], l, trade), { lines } = p.hours.find((h) => h.page)!.page!;
     assert.equal(lines.filter((x) => x[3] === 'ask').length, 1);
-    assert.ok(PRO_TEXT[l].hours.at(-1)!.card.rows.some((r) => r[1] === String(lines.length)), 'the evening counts the tasks of the page');
+    for (const [hand] of lines) assert.ok(hand.length <= 28, `it runs out of the page on a phone: ${hand}`);
+    assert.ok(p.hours.at(-1)!.card.rows.some((r) => r[1] === String(lines.length)), 'the evening counts the tasks of the page');
   }
 });
 test('each language has its own screens of the app', () => {
@@ -116,4 +118,30 @@ test('the question on the price says the same as the plans', () => {
 test('the plan follows the flats', () => {
   assert.deepEqual([1, 2, 15, 16, 40].map((n) => planFor(n)?.euros), [0, 49, 49, 99, 99]);
   assert.equal(planFor(41), null);
+});
+
+test('for the other trades the price counts people, and says the same as the plans', () => {
+  assert.deepEqual([5, 6, 10, 11, 30].map((n) => planFor(n, 'people')?.euros), [0, 49, 49, 99, 99]);
+  assert.equal(planFor(31, 'people'), null);
+  for (const trade of TRADES) if (trade !== 'rentals') for (const l of PRO_LANGS) {
+    const said = forTrade(PRO_TEXT[l], l, trade).faq.items.map(([, a]) => a).find((a) => /49/.test(a))!;
+    for (const n of PLANS.flatMap((x) => [x.euros, x.people]).filter((n) => n > 1)) assert.match(said, new RegExp(`\\b${n}\\b`));
+  }
+});
+test('no other trade is promised what only holiday flats have', () => {
+  for (const trade of TRADES) if (trade !== 'rentals') for (const l of PRO_LANGS) assert.doesNotMatch(JSON.stringify(forTrade(PRO_TEXT[l], l, trade)), /Airbnb/, `${trade} ${l}`);
+});
+test('every trade opens with somebody about to wait, and a second person saves the day', () => {
+  for (const trade of TRADES) {
+    const k = CHAINS[trade];
+    assert.ok(plan(k.out, false, k).slack < 0 && plan(k.out, true, k).slack >= 0, trade);
+    assert.ok(plan(k.last, true, k).prep[1] <= k.close && k.open <= k.out - 1, trade);
+  }
+});
+test('the trade of whoever writes reaches us, and only if it is one of ours', () => {
+  const form = { name: 'Ana García', email: 'ana@example.com', country: 'ES', privacy: 'on', ts: '1799999990000', product: 'pro' }, at = 1_800_000_000_000;
+  const asked = (trade: string) => { const r = parseLead({ ...form, trade }, at); assert.ok(r.ok); return r.lead; };
+  assert.match(notifyEmail(asked('restaurant'), 'Taskato Pro').text, /Oficio: Restaurante/);
+  assert.equal(asked('<b>').trade, '');
+  assert.doesNotMatch(notifyEmail(asked(''), 'Taskato Pro').text, /Oficio/);
 });

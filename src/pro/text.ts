@@ -5,7 +5,7 @@ type Row = [what: string, detail: string, tone?: 'wait' | 'done'];
 type Hour = { time: string; h2: string; p: string; card: { title: string; quote?: string; rows: Row[]; note?: string };
   /** A page of the notebook: what she writes, the task it becomes, and who or when; `ask`: still to be chosen. */
   page?: { title: string; shoot: string; again: string; lines: [hand: string, task: string, detail: string, tone?: 'ask'][] } };
-type Trade = { name: string; task: string; fields: [string, string][] };
+type Job = { name: string; task: string; fields: [string, string][] };
 
 export type ProText = {
   pages: Record<'home' | 'contact' | 'thanks', { title: string; desc: string }>;
@@ -18,11 +18,13 @@ export type ProText = {
   /** The day under the visitor's finger. `crew`: whoever cleans, welcomes, runs the place, and cleans too. */
   dial: { title: string; hour: string; play: string; pause: string; counts: Record<'g' | 'o' | 'c' | 'r', string>; tips: Record<'g' | 'o' | 'c' | 'r', string> };
   crew: [string, string, string, string];
+  /** The places by name, or one name with its number; without it, the number on the door. */
+  place?: string[];
   hours: [Hour, Hour, Hour, Hour, Hour, Hour];
   all: string;
   /** Real screens of the app (the second waits for PHOTO): who holds the phone, what they see, and what the picture shows. */
   screens: { h2: string; lead: string; items: [who: string, what: string, alt: string][] };
-  yours: { h2: string; lead: string; name: string; first: string; sign: string; colour: string; colours: string[]; trade: string; today: string; who: string; confirm: string; later: string; trades: Trade[] };
+  yours: { h2: string; lead: string; name: string; first: string; sign: string; colour: string; colours: string[]; trade: string; /** For whoever does something else, and the page where they say it. */ other: string; otherAsk: { h1: string; lead: string; company: string; crm: string; crmHint: string; message: string }; today: string; who: string; confirm: string; later: string; trades: Job[] };
   state: { h2: string; lead: string; done: [string, string[]]; trying: [string, string[]]; doing: [string, string[]]; photo: string };
   price: { h2: string; lead: string; label: string; month: string; free: string; paid: string; big: string; bigNote: string; notes: string };
   faq: { h2: string; items: [string, string][] };
@@ -66,7 +68,7 @@ const es: ProText = {
     ['Quien limpia', 'marca la lista del 204 y acaba con una foto.', 'Pantalla de tareas: la limpieza del apartamento 204, con seis de ocho puntos de la lista ya marcados.'],
   ] },
   yours: {
-    h2: 'Con tu nombre, a tu manera', lead: 'Empezamos por el alojamiento. Los demás oficios vienen después, y cada uno trae los datos que necesita.', name: 'Cómo se llama tu negocio', first: 'Casas del Puerto', sign: 'Escríbelo y mira la azotea.', colour: 'Tu color', colours: ['Azul', 'Verde', 'Violeta', 'Ocre', 'Tinta'], trade: 'A qué te dedicas', today: 'Hoy', who: 'Para ti, 11:15', confirm: 'Hecha', later: 'Más tarde',
+    h2: 'Con tu nombre, a tu manera', lead: 'Tu nombre y tu color en la app, y en cada tarea los datos de tu oficio.', name: 'Cómo se llama tu negocio', first: 'Casas del Puerto', sign: 'Escríbelo y mira la azotea.', colour: 'Tu color', colours: ['Azul', 'Verde', 'Violeta', 'Ocre', 'Tinta'], trade: '¿A qué te dedicas?', other: 'Otro', otherAsk: { h1: '¿A qué te dedicas?', lead: 'Una tienda, una clínica, una flota: si hay personas, lugares y horas, nos interesa. Cuéntanos cómo es un día y vemos si Taskato Pro te sirve.', company: 'Negocio o empresa', crm: 'Cómo repartes hoy el trabajo', crmHint: 'p. ej. WhatsApp, Excel, papel…', message: '¿Qué hace cada uno en un día normal, y qué se os complica más?' }, today: 'Hoy', who: 'Para ti, 11:15', confirm: 'Hecha', later: 'Más tarde',
     trades: [
       { name: 'Apartamentos turísticos', task: 'Limpiar y cambiar las sábanas', fields: [['Casa', 'Limón'], ['Huéspedes', '4'], ['Llaves', 'Cajetín junto a la puerta']] },
       { name: 'Hotel', task: 'Preparar la habitación', fields: [['Habitación', '204'], ['Huésped', 'Familia Ortega'], ['Departamento', 'Pisos']] },
@@ -136,7 +138,7 @@ const en: ProText = {
     ['Whoever cleans', 'ticks off the list for 204 and ends with a photo.', 'Tasks screen: the cleaning of flat 204, with six of the eight points on the list ticked.'],
   ] },
   yours: {
-    h2: 'Your name, your way', lead: 'We’re starting with hospitality. Other trades come next, each with the details it needs.', name: 'What’s your business called?', first: 'Harbour Homes', sign: 'Type it and look at the roof.', colour: 'Your colour', colours: ['Blue', 'Green', 'Violet', 'Ochre', 'Ink'], trade: 'What do you do?', today: 'Today', who: 'For you, 11:15', confirm: 'Done', later: 'Later',
+    h2: 'Your name, your way', lead: 'Your name and colour on the app, and the details of your trade on every task.', name: 'What’s your business called?', first: 'Harbour Homes', sign: 'Type it and look at the roof.', colour: 'Your colour', colours: ['Blue', 'Green', 'Violet', 'Ochre', 'Ink'], trade: 'What do you do?', other: 'Something else', otherAsk: { h1: 'What do you do?', lead: 'A shop, a clinic, a fleet: if there are people, places and times, we’re interested. Tell us what a day looks like and we’ll see whether Taskato Pro suits you.', company: 'Business or company', crm: 'How you share out work today', crmHint: 'e.g. WhatsApp, Excel, paper…', message: 'What does everyone do on a normal day, and what gets tricky?' }, today: 'Today', who: 'For you, 11:15', confirm: 'Done', later: 'Later',
     trades: [
       { name: 'Holiday homes', task: 'Clean and change the sheets', fields: [['House', 'Lemon'], ['Guests', '4'], ['Keys', 'Key box by the door']] },
       { name: 'Hotel', task: 'Get the room ready', fields: [['Room', '204'], ['Guest', 'The Taylors'], ['Department', 'Housekeeping']] },
@@ -206,7 +208,7 @@ const it: ProText = {
     ['Chi pulisce', 'spunta la lista del 204 e chiude con una foto.', 'Schermata delle attività: la pulizia dell’appartamento 204, con sei punti su otto della lista già spuntati.'],
   ] },
   yours: {
-    h2: 'Con il tuo nome, a modo tuo', lead: 'Cominciamo dall’ospitalità. Gli altri mestieri vengono dopo, ognuno con i dati che gli servono.', name: 'Come si chiama la tua attività?', first: 'Case del Porto', sign: 'Scrivilo e guarda il tetto.', colour: 'Il tuo colore', colours: ['Blu', 'Verde', 'Viola', 'Ocra', 'Inchiostro'], trade: 'Di cosa ti occupi?', today: 'Oggi', who: 'Per te, 11:15', confirm: 'Fatta', later: 'Più tardi',
+    h2: 'Con il tuo nome, a modo tuo', lead: 'Il tuo nome e il tuo colore sull’app, e in ogni attività i dati del tuo mestiere.', name: 'Come si chiama la tua attività?', first: 'Case del Porto', sign: 'Scrivilo e guarda il tetto.', colour: 'Il tuo colore', colours: ['Blu', 'Verde', 'Viola', 'Ocra', 'Inchiostro'], trade: 'Di cosa ti occupi?', other: 'Altro', otherAsk: { h1: 'Di cosa ti occupi?', lead: 'Un negozio, uno studio, una flotta: se ci sono persone, luoghi e orari, ci interessa. Raccontaci com’è una giornata e vediamo se Taskato Pro fa per te.', company: 'Attività o azienda', crm: 'Come dividi il lavoro oggi', crmHint: 'es. WhatsApp, Excel, carta…', message: 'Cosa fa ognuno in una giornata normale, e cosa vi complica di più il lavoro?' }, today: 'Oggi', who: 'Per te, 11:15', confirm: 'Fatta', later: 'Più tardi',
     trades: [
       { name: 'Case vacanza', task: 'Pulire e cambiare le lenzuola', fields: [['Casa', 'Limone'], ['Ospiti', '4'], ['Chiavi', 'Cassetta accanto alla porta']] },
       { name: 'Hotel', task: 'Preparare la camera', fields: [['Camera', '204'], ['Ospite', 'Famiglia Conti'], ['Reparto', 'Piani']] },

@@ -22,7 +22,7 @@ const texts = { ...f.live, errors: ERRORS[lang], thanks: thanks ?? to('thanks') 
       <small class="f-err" data-for="email"></small>
     </label>
     <label class="f">
-      <span>{f.company}</span>
+      <span data-ask="company">{f.company}</span>
       <input name="company" autocomplete="organization" maxlength="150" />
     </label>
     <label class="f">
@@ -38,12 +38,12 @@ const texts = { ...f.live, errors: ERRORS[lang], thanks: thanks ?? to('thanks') 
       <select name="teamSize"><option value="">—</option>{Object.entries(TEAM_SIZES).map(([v, c]) => <option value={v}>{c[lang]}</option>)}</select>
     </label>
     {pro && <label class="f">
-      <span>{f.crm}</span>
+      <span data-ask="crm">{f.crm}</span>
       <input name="crm" maxlength="100" placeholder={f.crmHint} />
     </label>}
   </div>
   <label class="f">
-    <span>{f.message}</span>
+    <span data-ask="message">{f.message}</span>
     <textarea name="message" rows="4" maxlength="2000"></textarea>
   </label>
   {!pro && <details class="f-more">
@@ -68,6 +68,7 @@ const texts = { ...f.live, errors: ERRORS[lang], thanks: thanks ?? to('thanks') 
   <div class="hp" aria-hidden="true"><label>No rellenar <input name="website" tabindex="-1" autocomplete="off" /></label></div>
   <input type="hidden" name="lang" value={lang} />
   {pro && <input type="hidden" name="product" value="pro" />}
+  {pro && <input type="hidden" name="trade" value="" />}
   <input type="hidden" name="ts" value={String(Date.now())} /><!-- build time without JS; JS sets page-load time -->
 
   <label class="f-check">

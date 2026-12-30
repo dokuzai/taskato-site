@@ -1,6 +1,7 @@
 // A changeover Saturday in a building of twelve apartments, as numbers: who is where at every hour. Nothing here draws.
 // Everything is a function of the hour, so the visitor can drag the day back and forth.
-import { plan } from './plan.ts';
+import { plan, type Choice } from './plan.ts';
+export type { Choice };
 
 /* ---------- the building: four floors of five bays; the middle bay has the lift ---------- */
 
@@ -16,8 +17,6 @@ export const roomOf = (n: number) => ROOMS.findIndex((r) => r.n === n);
 /* ---------- the work of the day ---------- */
 
 export type State = 'g' | 'o' | 'c' | 'r';
-/** `two`: a second person helps in 204. */
-export type Choice = { out: number; two: boolean };
 export type Turn = { n: number; out: number; clean: [number, number]; ready: number; in: number };
 export const STORY = 204;
 export function turns({ out, two }: Choice): Turn[] {

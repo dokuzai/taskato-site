@@ -1,6 +1,7 @@
 // Contact form: field definitions, validation and the emails sent through Resend.
 // Pure functions (no I/O) so they can be tested without network access.
 
+import { TRADES } from '../pro/routes.ts';
 import { dirOf, fill, LANG_NAME, LANGS, region, type Lang } from '../i18n/lang.ts';
 
 /** ISO codes: the form shows each country in the visitor's language. «XX» is any other. */
@@ -38,6 +39,8 @@ export const ERRORS: Record<Lang, { name: string; email: string; country: string
 export type Lead = {
   /** Written from the pages of Taskato Pro. */
   pro: boolean;
+  /** The trade they were looking at there. */
+  trade: string;
   lang: Lang; name: string; email: string; company: string; country: string; teamSize: string; levels: string;
   crm: string; channel: string; message: string; waitlist: boolean;
 };
@@ -63,6 +66,7 @@ export function parseLead(form: Record<string, unknown>, now = Date.now()): Lead
   const lead: Lead = {
     lang,
     pro: form.product === 'pro',
+    trade: form.product === 'pro' ? [...TRADES, 'other'].find((t) => t === form.trade) ?? '' : '',
     name: clean(form.name, 100).replace(/\s+/g, ' '),
     email: clean(form.email, 254).toLowerCase(),
     company: clean(form.company, 150),
@@ -103,13 +107,15 @@ const val = (l: Lead, k: keyof Lead) => {
   return ({ teamSize: TEAM_SIZES, levels: LEVELS, channel: CHANNELS } as Partial<Record<keyof Lead, Choice>>)[k]?.[v]?.es ?? v;
 };
 
+const TRADE: Record<string, string> = { rentals: 'Apartamentos turísticos', hotel: 'Hotel', restaurant: 'Restaurante', cleaning: 'Limpieza', building: 'Reformas', service: 'Asistencia técnica', other: 'Otro' };
 /** Internal notification to the team. */
 export function notifyEmail(l: Lead, product: string) {
   const subject = `Nuevo mensaje: ${l.name}${l.company ? ` (${l.company})` : ''} · ${countryName(l.country, 'es')}`.slice(0, 180);
-  const text = ROWS.map(([k, t]) => `${t}: ${val(l, k)}`).join('\n');
+  const rows = [...(l.trade ? [['Oficio', TRADE[l.trade]]] : []), ...ROWS.map(([k, t]) => [t, val(l, k)])];
+  const text = rows.map(([t, v]) => `${t}: ${v}`).join('\n');
   const html = `<h2 style="font-family:sans-serif">Nuevo mensaje desde la web de ${esc(product)}</h2>
-<table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${ROWS.map(
-    ([k, t]) => `<tr><td style="padding:4px 12px 4px 0;color:#5b6878;vertical-align:top">${t}</td><td style="padding:4px 0;white-space:pre-wrap">${esc(val(l, k))}</td></tr>`,
+<table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${rows.map(
+    ([t, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5b6878;vertical-align:top">${t}</td><td style="padding:4px 0;white-space:pre-wrap">${esc(v)}</td></tr>`,
   ).join('')}</table>
 <p style="font-family:sans-serif;font-size:13px;color:#5b6878">Responde a este correo para contestar directamente a ${esc(l.email)}.</p>`;
   return { subject, text, html };
