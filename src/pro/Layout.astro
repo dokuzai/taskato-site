@@ -5,6 +5,7 @@ import '../styles/global.css';
 import './pro.css';
 import font from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
 import CookieConsent from '../components/CookieConsent.astro';
+import Still from '../components/Still.astro';
 import Mark from '../components/Mark.astro';
 import { LANG_NAME, LOCALE } from '../i18n/lang';
 import { GA_ID, SITE, img, u } from '../lib/site';
@@ -64,8 +65,8 @@ const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, 
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={c.menu}><i></i><i></i></button>
     </header>
     <main id="main" tabindex="-1">
-      <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}.dial{display:none!important}</style></noscript>
-      <div class="stage" data-stage data-sign={p.yours.first} style={`--poster:url(${img('pro/bay.webp')})`} aria-hidden="true"><canvas></canvas><div class="mist"></div>{id === 'home' && <svg class="arcs"><path data-arc /></svg>}</div>
+      <noscript><style is:inline>.stage{background:#CFE7FD var(--poster) center/cover!important}.dial{visibility:hidden!important}</style></noscript>
+      <div class="stage" data-stage data-sign={p.yours.first} style={`--poster:url(${img('pro/bay.webp')})`} aria-hidden="true">{id === 'home' && <Still name={`pro-${lang}`} />}<canvas></canvas><div class="mist"></div>{id === 'home' && <svg class="arcs"><path data-arc /></svg>}</div>
       <slot />
     </main>
     <footer class="foot">

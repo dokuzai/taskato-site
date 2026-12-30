@@ -1,5 +1,5 @@
 import { shapes, type Shape } from './shapes';
-import { at, buildTown, CITY, ROUTE, type Place } from './town';
+import { at, buildTown, CITY, ROUTE, type Place, type Town } from './town';
 import { clamp, cross, lerp, lookAt, mix3, mul, norm, ortho, perspective, project, smooth, sub, type V3 } from './math';
 import { SHADOW_FS, SHADOW_VS, SIGN_FS, SIGN_VS, SKY_FS, SKY_VS, TOWN_FS, TOWN_VS, WAY_FS, WAY_VS } from './shaders';
 
@@ -106,9 +106,48 @@ export type Live = {
 };
 const PICTURE = [1024, 320];
 
+type Program = { p: WebGLProgram; u: Record<string, WebGLUniformLocation> };
+type Programs = Record<'town' | 'shadow' | 'sky' | 'way' | 'sign', Program>;
+/** `?3d` draws the town on any machine, for tools/stills.mjs and for looking at it without a graphics chip; `?3d=centro` leaves out what depends on where the words end. */
+export const ASKED = new URLSearchParams(location.search).get('3d');
+
+/** Without a graphics chip the processor draws each picture, for tenths of a second, and nothing else on the page answers meanwhile. */
+function byProcessor(gl: WebGL2RenderingContext): boolean {
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+}
+
+/** Lets the page answer and paint between two pieces of work. */
+const pause = () => new Promise<void>((go) => setTimeout(go));
+
+/** Compiles everything at once and waits without holding the page, where the browser can say when it is done. */
+async function compile(gl: WebGL2RenderingContext): Promise<Programs> {
+  const start = (vs: string, fs: string) => {
+    const p = gl.createProgram()!;
+    const parts = ([[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as const).map(([type, src]) => {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, CITY.rooms ? src.replace('\n', '\n#define ROOMS\n') : src); gl.compileShader(s); gl.attachShader(p, s);
+      return s;
+    });
+    gl.linkProgram(p);
+    return { p, parts };
+  };
+  const all = { town: start(TOWN_VS, TOWN_FS), shadow: start(SHADOW_VS, SHADOW_FS), sky: start(SKY_VS, SKY_FS), way: start(WAY_VS, WAY_FS), sign: start(SIGN_VS, SIGN_FS) };
+  const ext = gl.getExtension('KHR_parallel_shader_compile');
+  if (ext) while (!gl.isContextLost() && !Object.values(all).every(({ p }) => gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR))) await new Promise((go) => setTimeout(go, 16));
+  const out = {} as Programs;
+  for (const k of Object.keys(all) as (keyof Programs)[]) {
+    const { p, parts } = all[k];
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(parts.map((s) => gl.getShaderInfoLog(s)).join('') || (gl.getProgramInfoLog(p) ?? 'program'));
+    const u: Program['u'] = {};
+    for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i)!.name; u[n.replace('[0]', '')] = gl.getUniformLocation(p, n)!; }
+    out[k] = { p, u };
+    await pause();
+  }
+  return out;
+}
+
 export class City {
-  private gl: WebGL2RenderingContext;
-  private prog: Record<'town' | 'shadow' | 'sky' | 'way' | 'sign', { p: WebGLProgram; u: Record<string, WebGLUniformLocation> }>;
   private parts: { vao: WebGLVertexArrayObject; verts: number; count: number; /** how many of them, the first ones, can cast a shadow that is seen */ near: number }[] = [];
   private moving = new Map<Shape, { vao: WebGLVertexArrayObject; buf: WebGLBuffer; verts: number; data: Float32Array; n: number }>();
   private signs?: { vao: WebGLVertexArrayObject; tex: WebGLTexture; count: number; g: CanvasRenderingContext2D };
@@ -125,27 +164,18 @@ export class City {
   private cast = '';
   from: V3 = at('oficina');
 
-  constructor(public canvas: HTMLCanvasElement) {
+  /** Prepares the town in small pieces. Fails where there is no WebGL 2 or no graphics chip: there the page keeps its picture. */
+  static async open(canvas: HTMLCanvasElement): Promise<City> {
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
     if (!gl) throw new Error('WebGL 2 not available');
-    this.gl = gl;
-    const make = (vs: string, fs: string) => {
-      const p = gl.createProgram()!;
-      for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as const) {
-        const s = gl.createShader(type)!;
-        gl.shaderSource(s, CITY.rooms ? src.replace('\n', '\n#define ROOMS\n') : src); gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) ?? 'shader');
-        gl.attachShader(p, s);
-      }
-      gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'program');
-      const u: Record<string, WebGLUniformLocation> = {};
-      for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i)!.name; u[n.replace('[0]', '')] = gl.getUniformLocation(p, n)!; }
-      return { p, u };
-    };
-    this.prog = { town: make(TOWN_VS, TOWN_FS), shadow: make(SHADOW_VS, SHADOW_FS), sky: make(SKY_VS, SKY_FS), way: make(WAY_VS, WAY_FS), sign: make(SIGN_VS, SIGN_FS) };
+    if (ASKED === null && byProcessor(gl)) { gl.getExtension('WEBGL_lose_context')?.loseContext(); throw new Error('no graphics chip'); }
+    const prog = await compile(gl), town = buildTown();
+    await pause();
+    return new City(canvas, gl, prog, town);
+  }
 
-    const town = buildTown(), geo = shapes();
+  private constructor(public canvas: HTMLCanvasElement, private gl: WebGL2RenderingContext, private prog: Programs, town: Town) {
+    const geo = shapes();
     const fill = (data: Float32Array) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); };
     const attr = (i: number, n: number, stride: number, off: number, each = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(i, each); };
     for (const k of Object.keys(geo) as Shape[]) {
@@ -239,7 +269,21 @@ export class City {
     return w <= 0 ? null : { x: (x * 0.5 + 0.5) * this.canvas.clientWidth, y: (0.5 - y * 0.5) * this.canvas.clientHeight };
   }
 
+  /** While it is on trial, one picture at a time, and how long the machine took to finish each: the browser alone would accept them faster than they are drawn. */
+  trial: number[] | null = null;
+  private asked: { done: WebGLSync; at: number } | null = null;
+
   draw(f: Frame, time: number) {
+    if (this.asked) {
+      if (this.gl.getSyncParameter(this.asked.done, this.gl.SYNC_STATUS) !== this.gl.SIGNALED) return;
+      this.trial?.push(performance.now() - this.asked.at); this.gl.deleteSync(this.asked.done); this.asked = null;
+    }
+    this.paint(f, time);
+    const done = this.trial && this.gl.fenceSync(this.gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (done) { this.asked = { done, at: performance.now() }; this.gl.flush(); }
+  }
+
+  private paint(f: Frame, time: number) {
     const { gl, canvas } = this, L = lightAt(f.hour);
     const w = Math.round(canvas.clientWidth * this.scale), h = Math.round(canvas.clientHeight * this.scale);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }

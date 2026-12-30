@@ -1,0 +1,14 @@
+---
+// The first view of the live town, as a picture: it is there from the first paint and the town takes its place without a change.
+// Its pictures come from tools/stills.mjs; make them again when that view changes.
+import { img } from '../lib/site';
+interface Props { name: string }
+const { name } = Astro.props, at = (shape: string) => img(`inicio/${name}-${shape}.webp`);
+const NONE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+---
+<picture class="still">
+  <source media="(max-aspect-ratio:5/8)" srcset={at('movil')} />
+  <source media="(max-aspect-ratio:20/21)" srcset={at('tableta')} />
+  <source media="(min-width:821px)" srcset={at('ancha')} />
+  <img src={NONE} alt="" decoding="async" />
+</picture>
