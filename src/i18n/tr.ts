@@ -178,7 +178,7 @@ export const tr: Dict = {
       who: { k: 'gizlilik yetki patron izin güvenlik', q: 'Görevlerimi kimler görür?', a: 'Siz, görevi veren kişi ve organizasyon şemasında üstünüzdeki yöneticiler. Yönetici kendi ofislerini, danışman ise yalnızca kendi görevlerini ve paylaştığı randevuları görür.' },
       voice: { k: 'ses kaydı saklamak silmek dinlemek gizlilik', q: 'Ses kayıtlarına ne olur?', a: 'Ses 30 gün sonra kendiliğinden silinir. Yazıya dökülür ve görevi hazırlayan dil modeline yalnızca metin gider; ses o modele hiç ulaşmaz.' },
       langs: { k: 'dil türkçe ispanyolca ingilizce italyanca', q: 'Hangi dillerde kullanılıyor?', a: 'Uygulama ve sesli görev İspanyolca, İngilizce ve İtalyanca; herkes kendi dilini seçer. Türkçe henüz yok. Ofisiniz için gerekiyorsa bize yazın.' },
-      us: { k: 'şirket iletişim destek dokuz telefon', q: 'Arkasında kim var?', a: 'DOKUZ AI FZCO. gert@dokuz.ai adresine yazın, bir insan yanıtlasın.' },
+      us: { k: 'şirket iletişim destek gert meleqi telefon', q: 'Arkasında kim var?', a: 'Gert Meleqi. gert@dokuz.ai adresine yazın, bir insan yanıtlasın.' },
     },
   },
 
@@ -197,7 +197,7 @@ export const tr: Dict = {
       ],
     },
     also: { h2: 'Ayrıca', items: [['Her şeyin kaydı var', 'Her görevi kim, saat kaçta oluşturdu, değiştirdi, kabul etti ya da kapattı.'], ['Şifre yok', 'İş e-postanıza gelen kodla girersiniz; o da ancak ofisiniz sizi davet ettiyse.']] },
-    lack: { h2: 'Henüz sahip olmadıklarımız', items: [['Sertifikalar', 'Bugün ne ISO 27001 ne de SOC 2 belgemiz var.'], ['Kesinleşmiş hukuki metinler', 'Hukuki inceleme bekleyen taslaklar. DOKUZ AI FZCO bir Birleşik Arap Emirlikleri şirketi; bu konu da inceleniyor.']] },
+    lack: { h2: 'Henüz sahip olmadıklarımız', items: [['Sertifikalar', 'Bugün ne ISO 27001 ne de SOC 2 belgemiz var.'], ['Kesinleşmiş hukuki metinler', 'Hukuki inceleme bekleyen taslaklar.']] },
     more: 'Hizmet sağlayıcıların listesi ve saklama süreleri <a app>uygulama gizliliği sayfasında</a>. Ofisinizin başka bir şeye ihtiyacı varsa <a contact>bize sorun</a>.',
   },
 
@@ -206,7 +206,7 @@ export const tr: Dict = {
     heard: ['“Bağdat Caddesi’nin anahtarı kimde?”', '“Ayşe, Kemal Bey’i sen arar mısın?”', '“Yarın biri şu fotoğrafları çeksin”', '“Tapu kaydını istedik mi?”'],
     big: ['Bir yer gösterme, bir anahtar, bir <strong>tapu kaydı</strong>. Emlak ofisinde neredeyse her şey <strong>ayaküstü</strong>, başka bir işe giderken istenir. Ayaküstü istenen de <strong>unutulur</strong>.', 'Taskato bu yüzden dinler, yazar, doğru kişiye verir ve <strong>iş bitene kadar peşini bırakmaz</strong>.'],
     whom: ['Kimin için', 'İspanya, İtalya, Türkiye, Latin Amerika ve ötesinde, birden çok ofisi olan ve ekibi bilgisayar başında pek oturmayan emlak ofisleri için.'],
-    we: ['Biz kimiz', 'DOKUZ AI FZCO, Dubai’deki (Birleşik Arap Emirlikleri) IFZA serbest bölgesinde kayıtlı bir şirket. Yapay zekâ ile yazılım geliştiriyoruz.', 'Şirket bilgileri <a notice>künyede</a>.'],
+    we: ['Biz kimiz', 'Taskato’nun arkasında Gert Meleqi var. Yapay zekâ ile yazılım geliştiriyoruz.', 'Sahibinin bilgileri <a notice>künyede</a>.'],
     end: ['Size bir insan yazacak', 'Emlak ofislerine erişimi tek tek veriyoruz. Erişim isteyin ya da nasıl çalıştığınızı anlatın.'],
   },
 
@@ -217,7 +217,7 @@ export const tr: Dict = {
   form: {
     name: 'Ad soyad', email: 'E-posta', company: 'Emlak ofisi', country: 'Ülke', choose: 'Seçin…', team: 'Ekipteki kişi sayısı', levels: 'Yönetim kademesi', crm: 'Kullandığınız CRM', crmHint: 'örn. HubSpot, Salesforce…', channel: 'Tercih ettiğiniz kanal', more: 'Daha fazla ayrıntı ekleyin (isteğe bağlı)', message: 'Bilmemiz gereken başka bir şey var mı?',
     waitlist: 'Taskato’dan e-postayla haber almak istiyorum. Zorunlu değil, istediğim zaman çıkabilirim.',
-    privacy: '<a privacy>Gizlilik politikasını</a> okudum; DOKUZ AI FZCO’nun bu isteği yanıtlamak için verilerimi işlemesini kabul ediyorum.',
+    privacy: '<a privacy>Gizlilik politikasını</a> okudum; Gert Meleqi’nin bu isteği yanıtlamak için verilerimi işlemesini kabul ediyorum.',
     send: 'Mesajı gönder', mail: 'E-posta mı tercih edersiniz? <a mail>gert@dokuz.ai adresine yazın</a>.',
     live: {
       sending: 'Gönderiliyor…', rate: 'Art arda birkaç mesaj gönderdiniz. Birkaç dakika bekleyin ya da bize e-postayla yazın.', send: 'Mesajınızı şu anda gönderemedik. Birkaç dakika sonra yeniden deneyin ya da bize e-postayla yazın.', invalid: 'İşaretli alanları kontrol edin.', net: 'Bağlantı yok. İnternetinizi kontrol edip yeniden deneyin.',

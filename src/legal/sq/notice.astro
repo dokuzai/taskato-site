@@ -5,20 +5,18 @@ import { SITE } from '../../lib/site';
 <Legal title="Njoftim ligjor" lead="Informacion i përgjithshëm se kujt i përket kjo faqe.">
   <h2>1. Pronari i faqes</h2>
   <div class="kv">
-    <strong>Emri i kompanisë</strong><span>{SITE.company}</span>
-    <strong>Forma e kompanisë</strong><span>FZCO (kompani e zonës së lirë), IFZA, Dubai, Emiratet e Bashkuara Arabe [PËR T’U PLOTËSUAR: të konfirmohet]</span>
-    <strong>Selia</strong><span>[PËR T’U PLOTËSUAR: adresa e plotë]</span>
-    <strong>Numri i licencës ose i regjistrimit</strong><span>[PËR T’U PLOTËSUAR: numri]</span>
+    <strong>Pronari</strong><span>{SITE.owner}</span>
+    <strong>Adresa</strong><span>{SITE.address || '[PËR T’U PLOTËSUAR: adresa]'}</span>
     <strong>Email</strong><span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
   </div>
   <h2>2. Qëllimi</h2>
   <p>Faqja paraqet produktin «{SITE.name}» për qëllime informuese dhe tregtare. Hyrja në produkt u jepet agjencive me kërkesë.</p>
   <h2>3. Pronësia intelektuale</h2>
-  <p>Tekstet, figurat dhe qyteti i kësaj faqeje i përkasin {SITE.company} ose përdoren me leje, përveçse kur thuhet ndryshe. Nuk lejohet riprodhimi i tyre pa leje. Emrat e të tretëve (CRM, aplikacione mesazhesh) u përkasin pronarëve të tyre dhe përmenden vetëm për informacion.</p>
+  <p>Tekstet, figurat dhe qyteti i kësaj faqeje i përkasin {SITE.owner} ose përdoren me leje, përveçse kur thuhet ndryshe. Nuk lejohet riprodhimi i tyre pa leje. Emrat e të tretëve (CRM, aplikacione mesazhesh) u përkasin pronarëve të tyre dhe përmenden vetëm për informacion.</p>
   <h2>4. Të dhëna demonstruese</h2>
   <p>Shembujt, emrat e personave dhe të klientëve dhe pronat janë të trilluara dhe shërbejnë vetëm si ilustrim. Nuk pasqyrojnë klientë, rezultate ose shifra të vërteta.</p>
   <h2>5. Përgjegjësia</h2>
-  <p>Përmbajtja është orientuese. Çmimet dhe funksionet mund të ndryshojnë pa njoftim. [PËR T’U PLOTËSUAR: të shqyrtohen klauzolat e kufizimit të përgjegjësisë.]</p>
+  <p>Përmbajtja është orientuese. Çmimet dhe funksionet mund të ndryshojnë pa njoftim.</p>
   <h2>6. Ligji dhe juridiksioni</h2>
   <p>[PËR T’U PLOTËSUAR: të përcaktohen me këshilltar ligjor ligji i zbatueshëm dhe gjykatat kompetente, si dhe nëse duhen të dhënat që kërkojnë rregullat spanjolle për shërbimet e shoqërisë së informacionit (LSSI) dhe për mbrojtjen e konsumatorit.]</p>
 </Legal>

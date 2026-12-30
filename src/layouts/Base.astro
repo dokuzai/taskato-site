@@ -24,7 +24,7 @@ const origin = SITE.origin.replace(/\/$/, '');
 const at = (p: PageId, l = lang) => `${origin}${u(ROUTES[p][l])}`;
 const canonical = at(id), image = `${origin}${img(lang === 'es' ? 'og-image.jpg' : `og-image-${lang}.jpg`)}`;
 // Structured data: who makes Taskato and the site on every page, the way here from the home page, plus whatever the page adds.
-const maker = { '@type': 'Organization', '@id': `${at('home', 'es')}#maker`, name: SITE.company, url: at('home', 'es'), email: SITE.email, logo: `${origin}${img('apple-touch-icon.png')}`, brand: { '@type': 'Brand', name: SITE.name } };
+const maker = { '@type': 'Person', '@id': `${at('home', 'es')}#maker`, name: SITE.owner, url: at('home', 'es'), email: SITE.email };
 const ld = [
   maker,
   { '@type': 'WebSite', '@id': `${at('home')}#site`, name: SITE.name, url: at('home'), inLanguage: lang, publisher: { '@id': maker['@id'] } },

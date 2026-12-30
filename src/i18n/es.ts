@@ -179,7 +179,7 @@ export const es = {
       who: { k: 'privacidad permisos jefe ver seguridad', q: '¿Quién ve mis tareas?', a: 'Tú, quien te las ha dado y los responsables que están por encima en el organigrama. Un responsable ve sus oficinas; un agente, solo lo suyo y las citas que comparte.' },
       voice: { k: 'audio grabacion voz privacidad borrar guardar', q: '¿Qué pasa con las notas de voz?', a: 'El audio se borra solo a los 30 días. Se transcribe, y el texto pasa a un modelo de lenguaje que prepara la tarea; el audio nunca llega a ese modelo.' },
       langs: { k: 'idioma ingles italiano catalan lengua', q: '¿En qué idiomas está?', a: 'La app está en español, inglés e italiano, y cada persona elige el suyo.' },
-      us: { k: 'empresa contacto soporte dokuz telefono hablar', q: '¿Quién está detrás?', a: 'DOKUZ AI FZCO. Escríbenos a gert@dokuz.ai y te contesta una persona.' },
+      us: { k: 'empresa contacto soporte gert meleqi telefono hablar', q: '¿Quién está detrás?', a: 'Gert Meleqi. Escríbenos a gert@dokuz.ai y te contesta una persona.' },
     },
   },
 
@@ -198,7 +198,7 @@ export const es = {
       ],
     },
     also: { h2: 'También', items: [['Todo queda anotado', 'Quién creó, cambió, aceptó o cerró cada tarea, con su hora.'], ['Sin contraseñas', 'Se entra con un código que llega al correo de trabajo, y solo si la agencia te ha invitado.']] },
-    lack: { h2: 'Lo que nos falta', items: [['Certificaciones', 'Hoy no tenemos ISO 27001 ni SOC 2.'], ['Textos legales definitivos', 'Son borradores pendientes de revisión jurídica. DOKUZ AI FZCO es una sociedad de los Emiratos Árabes Unidos, y eso también se está revisando.']] },
+    lack: { h2: 'Lo que nos falta', items: [['Certificaciones', 'Hoy no tenemos ISO 27001 ni SOC 2.'], ['Textos legales definitivos', 'Son borradores pendientes de revisión jurídica.']] },
     more: 'La lista de proveedores y los plazos están en la <a app>privacidad de la app</a>. Si tu agencia necesita algo más, <a contact>pregúntanos</a>.',
   },
 
@@ -207,7 +207,7 @@ export const es = {
     heard: ['«¿Quién tiene las llaves de Triana?»', '«Lupita, llama tú al señor Pérez»', '«Que alguien haga las fotos mañana»', '«¿Se pidió la nota simple?»'],
     big: ['Una visita, unas llaves, una <strong>nota simple</strong>. En una inmobiliaria casi todo se pide <strong>de pasada</strong>, de camino a otra cosa. Y lo que se pide de pasada <strong>se olvida</strong>.', 'Por eso Taskato escucha, lo apunta, se lo da a quien toca y <strong>no lo suelta hasta que está hecho</strong>.'],
     whom: ['Para quién', 'Inmobiliarias de España, Italia y América Latina, con varias oficinas y personas que casi nunca están delante de un ordenador.'],
-    we: ['Quiénes somos', 'DOKUZ AI FZCO, una sociedad registrada en la zona libre de IFZA, en Dubái (Emiratos Árabes Unidos). Hacemos software con inteligencia artificial.', 'Los datos de la sociedad están en el <a notice>aviso legal</a>.'],
+    we: ['Quiénes somos', 'Detrás de Taskato está Gert Meleqi. Hacemos software con inteligencia artificial.', 'Los datos del titular están en el <a notice>aviso legal</a>.'],
     end: ['Te contestamos nosotros', 'Damos acceso a las agencias una a una. Pídelo o cuéntanos cómo trabajáis.'],
   },
 
@@ -218,7 +218,7 @@ export const es = {
   form: {
     name: 'Nombre y apellidos', email: 'Correo electrónico', company: 'Agencia', country: 'País', choose: 'Elige…', team: 'Personas en el equipo', levels: 'Niveles en el organigrama', crm: 'CRM que usáis', crmHint: 'p. ej. Inmovilla, EasyBroker, Wasi…', channel: 'Canal preferido', more: 'Añadir más detalles (opcional)', message: '¿Algo más que debamos saber?',
     waitlist: 'Quiero recibir novedades de Taskato por correo. Es opcional y puedo darme de baja cuando quiera.',
-    privacy: 'He leído la <a privacy>política de privacidad</a> y acepto que DOKUZ AI FZCO trate mis datos para responder a esta solicitud.',
+    privacy: 'He leído la <a privacy>política de privacidad</a> y acepto que Gert Meleqi trate mis datos para responder a esta solicitud.',
     send: 'Enviar mensaje', mail: '¿Prefieres el correo? <a mail>Escríbenos a gert@dokuz.ai</a>.',
     live: {
       sending: 'Enviando…', rate: 'Has enviado varios mensajes seguidos. Espera unos minutos o escríbenos por correo.', send: 'No hemos podido enviar tu mensaje ahora mismo. Inténtalo de nuevo en unos minutos o escríbenos por correo.', invalid: 'Revisa los campos marcados.', net: 'Sin conexión. Comprueba tu red e inténtalo de nuevo.',

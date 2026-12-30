@@ -1,39 +1,44 @@
 ---
 import Legal from '../../components/Legal.astro';
 import { here } from '../../i18n';
-import { SITE } from '../../lib/site';
+import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
-<Legal title="Çerez politikası" lead="Bu sitenin cihazınızda hangi çerezleri ve depolama alanlarını kullandığı ve tercihinizi nasıl değiştireceğiniz.">
-  <p><em>Son güncelleme: [TAMAMLANACAK: tarih].</em></p>
+<Legal title="Çerez politikası" lead={GA_ID ? 'Bu sitenin cihazınızda hangi çerezleri ve depolama alanlarını kullandığı ve tercihinizi nasıl değiştireceğiniz.' : 'Bu site bugün çerez kullanmıyor. Bunun ne anlama geldiğini ve değişirse ne yapacağımızı burada anlatıyoruz.'}>
+  <p><em>Son güncelleme: 30 Aralık 2026.</em></p>
 
   <h2>1. Çerez nedir</h2>
   <p>Çerezler, bir web sitesinin tarayıcınıza kaydettiği küçük dosyalardır. Bazıları sitenin çalışması için gereklidir; analiz çerezleri gibi diğerleri yalnızca kabul ederseniz kullanılır.</p>
 
   <h2>2. Neler kullanıyoruz</h2>
+  {GA_ID ? <>
   <div class="tbl-wrap" tabindex="0">
     <table class="tbl">
       <thead><tr><th>Ad</th><th>Sahibi</th><th>Tür ve amaç</th><th>Süre</th></tr></thead>
       <tbody>
-        <tr><td><code>et-consent</code> (yerel depolama)</td><td>{SITE.company}</td><td><strong>Teknik, zorunlu.</strong> Analizi kabul mü ret mi ettiğinizi hatırlar. Sizi tanımlamaz.</td><td>12 ay; sonra yeniden sorarız</td></tr>
+        <tr><td><code>et-consent</code> (yerel depolama)</td><td>{SITE.owner}</td><td><strong>Teknik, zorunlu.</strong> Analizi kabul mü ret mi ettiğinizi hatırlar. Sizi tanımlamaz.</td><td>12 ay; sonra yeniden sorarız</td></tr>
         <tr><td><code>_ga</code></td><td>Google (Google Analytics 4)</td><td><strong>Analiz, yalnızca onayınızla.</strong> Ziyaretleri saymak için ziyaretçileri takma adla ayırt eder.</td><td>2 yıl</td></tr>
         <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google (Google Analytics 4)</td><td><strong>Analiz, yalnızca onayınızla.</strong> Oturumun durumunu saklar.</td><td>2 yıl</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Siz kabul edene kadar site <strong>Google Analytics’i</strong> ya da başka bir Google kodunu <strong>yüklemez</strong>. Reklam ya da sosyal medya çerezi kullanmıyoruz, Google Analytics’in reklam özelliklerini de açmadık. [TAMAMLANACAK: yayından önce teknik bir denetimle doğrulanacak.]</p>
+  <p>Siz kabul edene kadar site <strong>Google Analytics’i</strong> ya da başka bir Google kodunu <strong>yüklemez</strong>. Reklam ya da sosyal medya çerezi kullanmıyoruz, Google Analytics’in reklam özelliklerini de açmadık.</p>
 
   <h2>3. Google Analytics’i ne için kullanıyoruz</h2>
-  <p>Siteyi kaç kişinin ziyaret ettiğini, hangi sayfalara baktığını, hangi ülkeden ve cihaz türünden geldiğini ve kaç kişinin iletişim formunu gönderdiğini toplu olarak bilmek için. Reklam profili çıkarmak için kullanmayız. Google Analytics 4, IP adreslerini kaydetmez ve saklamaz. Analytics verilerini [TAMAMLANACAK: GA4 saklama ayarına göre 2 ya da 14 ay] saklarız.</p>
-  <p>Google veri işleyen olarak hareket eder ve verileri, Amerika Birleşik Devletleri dahil, ülkenizin dışında işleyebilir. Daha fazla bilgi: <a href="https://policies.google.com/technologies/partner-sites?hl=tr" rel="noopener">Google, hizmetlerini kullanan sitelerden gelen verileri nasıl kullanır</a>. [TAMAMLANACAK: aktarım güvenceleri (AB-ABD Veri Gizliliği Çerçevesi / standart sözleşme maddeleri) doğrulanacak ve Google Analytics veri işleme koşulları kabul edilecek.]</p>
+  <p>Siteyi kaç kişinin ziyaret ettiğini, hangi sayfalara baktığını, hangi ülkeden ve cihaz türünden geldiğini ve kaç kişinin iletişim formunu gönderdiğini toplu olarak bilmek için. Reklam profili çıkarmak için kullanmayız. Google Analytics 4, IP adreslerini kaydetmez ve saklamaz. Analytics verilerini 2 ay saklarız.</p>
+  <p>Google veri işleyen olarak hareket eder ve verileri, Amerika Birleşik Devletleri dahil, ülkenizin dışında işleyebilir. Daha fazla bilgi: <a href="https://policies.google.com/technologies/partner-sites?hl=tr" rel="noopener">Google, hizmetlerini kullanan sitelerden gelen verileri nasıl kullanır</a>.</p>
 
   <h2>4. Tercihinizi nasıl verir ya da değiştirirsiniz</h2>
   <p>Analiz etkinse, ilk ziyaretinizde “Kabul et”, “Reddet” ve “Ayarla” seçeneklerini içeren bir bildirim gösteririz. Fikrinizi istediğiniz zaman <button type="button" class="link-btn" data-cc-open>Çerez ayarları</button> bağlantısından (her sayfanın altında da vardır) değiştirebilirsiniz. Onayınızı geri çekerseniz Google Analytics’i yüklemeyi bırakır ve bu sitedeki çerezlerini sileriz.</p>
   <p>Çerezleri tarayıcınızın ayarlarından da engelleyebilir ya da silebilirsiniz.</p>
+  </> : <>
+  <p><strong>Çerez yok.</strong> Taskato Pro sayfaları dahil bu site bugün çerez yerleştirmez, tarayıcınızın depolama alanına hiçbir şey kaydetmez; analiz, reklam ya da sosyal medya aracı yüklemez. Bu yüzden size bir bildirim göstermiyoruz.</p>
+  </>}
+  <p>taskato-app.vercel.app adresindeki uygulama ayrı bir hizmettir: yalnızca oturumunuzu açık tutmak ve dilinizi hatırlamak için gereken çerezleri kullanır.</p>
 
-  <h2>5. Barındırma ve form</h2>
-  <p>Site Vercel’de barındırılıyor. Vercel, ziyaretiniz sırasında tarayıcınıza çerez yerleştirmez; ancak sayfayı sunmak ve korumak için teknik bağlantı verilerini (IP adresi gibi) işler. İletişim formu çerez kullanmaz. [TAMAMLANACAK: doğrulanacak.] Ayrıntılar <a href={to('privacy')}>gizlilik politikasında</a>.</p>
+  <h2>{GA_ID ? 5 : 3}. Barındırma ve form</h2>
+  <p>Site Vercel’de barındırılıyor. Vercel, ziyaretiniz sırasında tarayıcınıza çerez yerleştirmez; ancak sayfayı sunmak ve korumak için teknik bağlantı verilerini (IP adresi gibi) işler. İletişim formu çerez kullanmaz. Ayrıntılar <a href={to('privacy')}>gizlilik politikasında</a>.</p>
 
-  <h2>6. Değişiklikler</h2>
+  <h2>{GA_ID ? 6 : 4}. Değişiklikler</h2>
   <p>Yeni çerezler ya da amaçlar eklersek bu politikayı günceller ve onayınızı yeniden isteriz. İletişim: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 </Legal>
