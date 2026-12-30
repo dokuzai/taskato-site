@@ -177,7 +177,7 @@ export const en: Dict = {
       who: { k: 'privacy permissions boss see security', q: 'Who can see my tasks?', a: 'You, whoever gave them to you and the managers above in the organisation chart. A manager sees their own offices; an agent, only their own tasks and the appointments they share.' },
       voice: { k: 'audio recording voice privacy erase delete keep stored', q: 'What happens to voice notes?', a: 'The audio deletes itself after 30 days. It is transcribed, and the text goes to a language model that prepares the task; the audio never reaches that model.' },
       langs: { k: 'language spanish english italian', q: 'Which languages is it in?', a: 'The app is in Spanish, English and Italian, and each person chooses their own.' },
-      us: { k: 'company contact support dokuz phone talk', q: 'Who is behind it?', a: 'DOKUZ AI FZCO. Write to gert@dokuz.ai and a person will answer.' },
+      us: { k: 'company contact support gert meleqi phone talk', q: 'Who is behind it?', a: 'Gert Meleqi. Write to hi@taskato.eu and a person will answer.' },
     },
   },
 
@@ -196,7 +196,7 @@ export const en: Dict = {
       ],
     },
     also: { h2: 'Also', items: [['Everything is on record', 'Who created, changed, accepted or closed each task, and at what time.'], ['No passwords', 'You sign in with a code sent to your work email, and only if the agency has invited you.']] },
-    lack: { h2: 'What we don’t have yet', items: [['Certifications', 'Today we have neither ISO 27001 nor SOC 2.'], ['Final legal texts', 'They are drafts awaiting legal review. DOKUZ AI FZCO is a company in the United Arab Emirates, and that is being reviewed too.']] },
+    lack: { h2: 'What we don’t have yet', items: [['Certifications', 'Today we have neither ISO 27001 nor SOC 2.'], ['Final legal texts', 'They are drafts awaiting legal review.']] },
     more: 'The list of providers and retention periods is in the <a app>app privacy page</a>. If your agency needs anything else, <a contact>ask us</a>.',
   },
 
@@ -205,7 +205,7 @@ export const en: Dict = {
     heard: ['“Who has the keys to Mill Lane?”', '“Josie, can you call Mr Perry?”', '“Someone take those photos tomorrow”', '“Did we order the title register?”'],
     big: ['A viewing, a set of keys, a <strong>title register</strong>. In an estate agency almost everything is asked for <strong>in passing</strong>, on the way to something else. And what’s asked for in passing <strong>gets forgotten</strong>.', 'So Taskato listens, writes it down, gives it to the right person and <strong>doesn’t let go until it’s done</strong>.'],
     whom: ['Who it’s for', 'Estate agencies in Spain, Italy, Latin America and beyond, with several offices and people who are hardly ever at a computer.'],
-    we: ['Who we are', 'DOKUZ AI FZCO, a company registered in the IFZA free zone in Dubai (United Arab Emirates). We make software with artificial intelligence.', 'The company details are in the <a notice>legal notice</a>.'],
+    we: ['Who we are', 'Gert Meleqi is behind Taskato. We make software with artificial intelligence.', 'The owner’s details are in the <a notice>legal notice</a>.'],
     end: ['You’ll hear from us in person', 'We give agencies access one by one. Ask for it, or tell us how you work.'],
   },
 
@@ -216,14 +216,14 @@ export const en: Dict = {
   form: {
     name: 'Full name', email: 'Email', company: 'Agency', country: 'Country', choose: 'Choose…', team: 'People on the team', levels: 'Levels in the organisation', crm: 'CRM you use', crmHint: 'e.g. HubSpot, Reapit, Salesforce…', channel: 'Preferred channel', more: 'Add more details (optional)', message: 'Anything else we should know?',
     waitlist: 'I’d like to receive news about Taskato by email. It’s optional and I can unsubscribe whenever I want.',
-    privacy: 'I have read the <a privacy>privacy policy</a> and I agree to DOKUZ AI FZCO processing my data to answer this request.',
-    send: 'Send message', mail: 'Prefer email? <a mail>Write to gert@dokuz.ai</a>.',
+    privacy: 'I have read the <a privacy>privacy policy</a> and I agree to Gert Meleqi processing my data to answer this request.',
+    send: 'Send message', mail: 'Prefer email? <a mail>Write to hi@taskato.eu</a>.',
     live: {
       sending: 'Sending…', rate: 'You’ve sent several messages in a row. Wait a few minutes or write to us by email.', send: 'We couldn’t send your message just now. Try again in a few minutes or write to us by email.', invalid: 'Check the marked fields.', net: 'No connection. Check your network and try again.',
     },
   },
   thanks: { title: 'We’ve got it', lead: 'We’ve sent you a confirmation by email. We’ll reply in one or two working days.', pin: 'Your message', back: 'Back to the home page' },
-  error: { title: 'Your message wasn’t sent', lead: 'The name, email, country or privacy box may be missing. It also happens when you send several times in a row.', back: 'Back to the form', write: 'Write to gert@dokuz.ai' },
+  error: { title: 'Your message wasn’t sent', lead: 'The name, email, country or privacy box may be missing. It also happens when you send several times in a row.', back: 'Back to the form', write: 'Write to hi@taskato.eu' },
   notfound: { title: 'Nobody lives at this address', lead: 'The link may be wrong, or the page may have moved.', pin: 'Not here either', back: 'Back to the home page', ask: 'Ask a question' },
 
   help: {
@@ -238,7 +238,7 @@ export const en: Dict = {
     ],
     spokenLabel: 'Example: Josie, show the penthouse at 14 Mill Lane tomorrow at eleven',
     spoken: '“<b>Josie<small>who</small></b>, <b>show<small>what</small></b> <b>the penthouse at 14 Mill Lane<small>where</small></b> <b>tomorrow at eleven<small>when</small></b>”',
-    still: 'Still not working?', write: 'Write to <a mail>gert@dokuz.ai</a>. We answer on working days.', app: 'App privacy',
+    still: 'Still not working?', write: 'Write to <a mail>hi@taskato.eu</a>. We answer on working days.', app: 'App privacy',
   },
 
   cookies: {

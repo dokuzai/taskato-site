@@ -1,6 +1,6 @@
 # Taskato, sitio web
 
-Sitio web público (en **español, inglés, italiano, turco, árabe, ruso, griego y albanés**) de **Taskato**, la app de tareas para inmobiliarias. Un producto de DOKUZ AI FZCO. La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
+Sitio web público (en **español, inglés, italiano, turco, árabe, ruso, griego y albanés**) de **Taskato**, la app de tareas para inmobiliarias. Titular y responsable de los datos: Gert Meleqi (`SITE.owner` en `src/lib/site.ts`). La app está en `taskato-app.vercel.app`; el acceso se pide en `/alta` y se revisa a mano.
 
 Stack: [Astro 7](https://astro.build) con el adaptador de Vercel. Todas las páginas son estáticas salvo una función serverless (`/api/lead/`) que envía el formulario con [Resend](https://resend.com). CSS plano y una sola tipografía (Familjen Grotesk). La ciudad de la portada es WebGL 2 propio, sin librerías.
 
@@ -44,7 +44,7 @@ La versión para otros negocios, que empieza por el alojamiento, vive en `/pro/`
 
 Cada página tiene título y descripción propios, dirección canónica, `hreflang` recíproco (con inglés como `x-default`), imagen para compartir en su idioma y datos estructurados. `sitemap.xml` y `robots.txt` se generan solos. Los textos legales en borrador, los avisos del formulario y la 404 llevan `noindex`: cuando los legales sean definitivos, sácalos de `HIDDEN`.
 
-**Al tener dominio propio**: 1) añadirlo en Vercel al proyecto y marcar `taskato-site.vercel.app` como redirección hacia él; 2) si la dirección canónica no cambia sola, poner `SITE_ORIGIN`; 3) volver a desplegar; 4) verificar el dominio en Google Search Console y Bing Webmaster Tools y enviar `/sitemap.xml`.
+**Dominio**: la dirección oficial es `https://taskato.eu` (`astro.config.mjs`), ya añadida al proyecto en Vercel. Pendiente: marcar `taskato-site.vercel.app` y `equipo-tareas-nine.vercel.app` como redirección hacia ella (las apps y las fichas de las tiendas enlazan la segunda) y verificar el dominio en Google Search Console y Bing Webmaster Tools, con `/sitemap.xml`.
 
 ## Desarrollo
 
@@ -67,10 +67,10 @@ python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recu
    |---|---|---|
    | `RESEND_API_KEY` | sí (secreta) | API key de Resend con permiso de envío |
    | `RESEND_FROM` | sí | remitente de un dominio **verificado en Resend**, p. ej. `Taskato <hola@dokuz.ai>` |
-   | `LEAD_NOTIFY_TO` | no | dónde llegan las solicitudes (por defecto `gert@dokuz.ai`) |
+   | `LEAD_NOTIFY_TO` | no | dónde llegan las solicitudes (por defecto `hi@taskato.eu`) |
    | `RESEND_SEGMENT_ID` | no | segmento de Resend para las novedades |
    | `PUBLIC_GA_ID` | no | ID de medición de GA4 (`G-…`). Vacío = sin analítica, sin cookies, sin banner |
-   | `SITE_ORIGIN` | no | con dominio propio, p. ej. `https://taskato.com` (por defecto, la URL de producción de Vercel) |
+   | `SITE_ORIGIN` | no | para usar otra dirección (por defecto, `https://taskato.eu`) |
 
 3. Cada push a `main` despliega a producción; cada rama, una vista previa. Tras cambiar variables, vuelve a desplegar.
 
@@ -91,7 +91,7 @@ Antispam: campo trampa oculto, tiempo mínimo de rellenado (3 s), límite de 5 e
 
 `src/components/CookieConsent.astro`: banner con «Aceptar», «Rechazar» y «Configurar» al mismo nivel. **Google Analytics no se carga hasta que se acepta** (Consent Mode v2, implementación básica; señales publicitarias denegadas). La elección se guarda 12 meses en `localStorage` y se puede cambiar con «Configurar cookies» en el pie. Al retirar el consentimiento se borran las cookies `_ga*`. Si se añaden nuevas finalidades, sube `CONSENT_VERSION` para volver a preguntar y actualiza la política de cookies.
 
-En GA4: marca `generate_lead` como evento clave y ajusta la retención de datos (2 o 14 meses; refléjalo en la política de cookies).
+En GA4: marca `generate_lead` como evento clave y ajusta la retención de datos (la política de cookies dice 2 meses: si eliges 14, cámbialo allí).
 
 ## Estructura
 
@@ -112,7 +112,7 @@ Precios: Taskato es gratis para siempre; las funciones de IA cuestan 20 € al m
 - [ ] **Contratar la IA**: cuando la app tenga cobro, cambiar «Escríbenos para activarla» en los cuatro diccionarios.
 - [ ] **WhatsApp**: hoy se anuncia como «en preparación»; actualizar cuando funcione.
 - [ ] **Dominio propio** (ver «Buscadores»).
-- [ ] **Textos legales**: aviso legal, privacidad, cookies y términos son **BORRADORES** con campos `[PENDIENTE: …]`; requieren revisión jurídica (incluido representante en la UE, art. 27 RGPD, y normativa de cada país de LatAm) antes de publicar el servicio.
+- [ ] **Textos legales**: aviso legal, privacidad, cookies y términos son **BORRADORES**; falta la ley aplicable del aviso legal; requieren revisión jurídica (incluido representante en la UE, art. 27 RGPD, si el titular no reside en la UE, y normativa de cada país de LatAm) antes de publicar el servicio.
 - [ ] **Privacidad de la app** (`legal/privacidad-app`): revisar lo que dice de contactos, calendario, fotos y avisos, que la app usa ahora.
 - [ ] Añadir testimonios, logos o cifras **solo cuando sean reales** (ahora no hay ninguno).
 

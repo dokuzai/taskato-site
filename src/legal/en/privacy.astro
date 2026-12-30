@@ -1,22 +1,22 @@
 ---
 import Legal from '../../components/Legal.astro';
 import { here } from '../../i18n';
-import { SITE } from '../../lib/site';
+import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Privacy policy" lead="How we process the personal data you give us through this site, whether you are in the EU, the United Kingdom, Latin America or elsewhere.">
-  <p><em>Last updated: [PENDING: date].</em></p>
+  <p><em>Last updated: 30 December 2026.</em></p>
 
   <h2>1. Controller</h2>
-  <p>{SITE.company}, [PENDING: address and registration number]. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-  <p>{SITE.company} is established outside the European Union and offers its services to people in the EU, so the General Data Protection Regulation (GDPR) applies to it. [PENDING: appoint and name a representative in the EU (art. 27 GDPR) and, where applicable, a data protection officer.]</p>
+  <p>{SITE.owner}. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{SITE.owner} is the person who decides what data is processed on this site, including the Taskato Pro pages, and why. The processing follows the General Data Protection Regulation (GDPR).</p>
 
   <h2>2. What data we process and why</h2>
   <ul>
     <li><strong>Contact form:</strong> name, email, company, country, team size, levels of hierarchy, CRM, preferred channel, the language of the page and whatever you write in the message. Purpose: to answer your request, send you an automatic confirmation and, if you ask for it, offer you a demonstration or a pilot.</li>
     <li><strong>News by email (optional):</strong> if you tick the box, we save your name and email in our contact list to send you news about Taskato. You can unsubscribe at any time.</li>
     <li><strong>Emails you send us</strong> directly: the data you include, to answer you.</li>
-    <li><strong>Analytics (only with your consent):</strong> pseudonymous browsing data through Google Analytics 4. Details in the <a href={to('cookies')}>cookie policy</a>.</li>
+    {GA_ID && <li><strong>Analytics (only with your consent):</strong> pseudonymous browsing data through Google Analytics 4. Details in the <a href={to('cookies')}>cookie policy</a>.</li>}
     <li><strong>Technical data:</strong> the hosting provider processes connection data, such as the IP address, to serve the site and protect it from abuse (for example, limiting repeated form submissions).</li>
   </ul>
 
@@ -24,13 +24,12 @@ const { to } = here(Astro.url);
   <ul>
     <li>Answering your request: pre-contractual steps at your request and your consent when sending the form (art. 6.1.b and 6.1.a GDPR).</li>
     <li>News by email: your consent, given by ticking the box, which you can withdraw whenever you want (art. 6.1.a).</li>
-    <li>Analytics: your consent to analytics cookies (art. 6.1.a GDPR and the national rules on cookies).</li>
+    {GA_ID && <li>Analytics: your consent to analytics cookies (art. 6.1.a GDPR and the national rules on cookies).</li>}
     <li>Security of the site: our legitimate interest in preventing abuse (art. 6.1.f).</li>
   </ul>
-  <p>[PENDING: review with legal counsel.]</p>
 
   <h2>4. How long we keep it</h2>
-  <p>Contact messages: for as long as the conversation lasts and, at most, [PENDING: period, e.g. 24 months] from the last contact. News by email: until you unsubscribe. Analytics: as stated in the <a href={to('cookies')}>cookie policy</a>. [PENDING: confirm periods.]</p>
+  <p>Contact messages: for as long as the conversation lasts and, at most, 24 months from the last contact. News by email: until you unsubscribe.{GA_ID && <> Analytics: as stated in the <a href={to('cookies')}>cookie policy</a>.</>}</p>
 
   <h2>5. Providers (processors)</h2>
   <div class="tbl-wrap" tabindex="0">
@@ -39,15 +38,15 @@ const { to } = here(Astro.url);
       <tbody>
         <tr><td><strong>Vercel Inc.</strong></td><td>Hosting of the site and the form</td><td>US (global network)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Sending the form’s emails and contact list</td><td>US</td></tr>
-        <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, only with consent</td><td>EU and US</td></tr>
-        <tr><td>[PENDING: provider of the {SITE.email} mailbox]</td><td>Email</td><td>[PENDING]</td></tr>
+        {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, only with consent</td><td>EU and US</td></tr>}
+        <tr><td><strong>Google</strong> (Google Workspace)</td><td>Email</td><td>EU and US</td></tr>
       </tbody>
     </table>
   </div>
-  <p>We do not sell your data or give it to third parties for their own advertising. [PENDING: confirm each provider’s company name and sign their data processing agreements (DPA).]</p>
+  <p>We do not sell your data or give it to third parties for their own advertising.</p>
 
   <h2>6. International transfers</h2>
-  <p>Both {SITE.company} and several providers are outside the EU, so your data may be processed in the United Arab Emirates and the United States. For transfers from the EU we rely on the GDPR safeguards: the EU-US Data Privacy Framework when the provider is certified and, otherwise, the European Commission’s standard contractual clauses. [PENDING: verify each provider’s certification and the safeguard that applies to {SITE.company} in the UAE.]</p>
+  <p>Some providers are outside the EU, so your data may be processed in the United States. For transfers from the EU we rely on the GDPR safeguards: the EU-US Data Privacy Framework when the provider is certified and, otherwise, the European Commission’s standard contractual clauses.</p>
 
   <h2>7. Your rights</h2>
   <p>You can ask for access, rectification, erasure, objection, restriction and portability of your data, and withdraw your consent at any time, by writing to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We will answer within the period set by the applicable law (one month in the EU).</p>
@@ -58,7 +57,6 @@ const { to } = here(Astro.url);
     <li><strong>United Kingdom:</strong> Information Commissioner’s Office (ICO).</li>
     <li><strong>Mexico, Argentina, Colombia, Chile, Peru and other countries:</strong> the corresponding data protection authority.</li>
   </ul>
-  <p>[PENDING: review with legal counsel the specific obligations of each country where contacts are collected (privacy notice, database registration, transfers).]</p>
 
   <h2>8. The product</h2>
   <p>The processing of data of client networks and their end customers in “{SITE.name}” is covered by a specific policy, the <a href={to('app')}>app privacy page</a>, and by a data processing agreement. This policy does not cover that service.</p>

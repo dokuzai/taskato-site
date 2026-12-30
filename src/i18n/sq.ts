@@ -177,7 +177,7 @@ export const sq: Dict = {
       who: { k: 'privatësi leje shef shikojnë siguri', q: 'Kush i sheh detyrat e mia?', a: 'Ju, kush jua dha dhe drejtuesit më lart në strukturë. Drejtuesi sheh zyrat e veta, agjenti vetëm detyrat e veta dhe takimet ku merr pjesë.' },
       voice: { k: 'audio regjistrim zë fshij fshihet ruhet ruani', q: 'Çfarë ndodh me mesazhet zanore?', a: 'Audioja fshihet vetë pas 30 ditësh. Ajo kthehet në tekst dhe teksti shkon te një model gjuhësor që përgatit detyrën. Audioja nuk arrin kurrë te ai model.' },
       langs: { k: 'gjuhë shqip anglisht spanjisht italisht', q: 'Në cilat gjuhë është?', a: 'Aplikacioni dhe diktimi punojnë në spanjisht, anglisht dhe italisht, dhe secili zgjedh të vetën. Shqipja ende nuk është gati. Nëse i duhet agjencisë suaj, na shkruani.' },
-      us: { k: 'kompani kontakt mbështetje dokuz telefon', q: 'Kush qëndron pas Taskato?', a: 'DOKUZ AI FZCO. Shkruani te gert@dokuz.ai dhe do t’ju përgjigjet një njeri.' },
+      us: { k: 'kompani kontakt mbështetje gert meleqi telefon', q: 'Kush qëndron pas Taskato?', a: 'Gert Meleqi. Shkruani te hi@taskato.eu dhe do t’ju përgjigjet një njeri.' },
     },
   },
 
@@ -196,7 +196,7 @@ export const sq: Dict = {
       ],
     },
     also: { h2: 'Dhe gjithashtu', items: [['Gjithçka shënohet', 'Kush e krijoi, e ndryshoi, e pranoi ose e mbylli çdo detyrë, dhe në ç’orë.'], ['Pa fjalëkalime', 'Hyni me një kod që vjen në email-in e punës, dhe vetëm nëse ju ka ftuar agjencia.']] },
-    lack: { h2: 'Çfarë nuk kemi ende', items: [['Certifikime', 'Sot nuk kemi as ISO 27001, as SOC 2.'], ['Tekste ligjore përfundimtare', 'Janë drafte që presin shqyrtim ligjor. DOKUZ AI FZCO është kompani e Emirateve të Bashkuara Arabe, dhe edhe kjo po shqyrtohet.']] },
+    lack: { h2: 'Çfarë nuk kemi ende', items: [['Certifikime', 'Sot nuk kemi as ISO 27001, as SOC 2.'], ['Tekste ligjore përfundimtare', 'Janë drafte që presin shqyrtim ligjor.']] },
     more: 'Lista e ofruesve dhe afatet e ruajtjes janë te faqja e <a app>privatësisë së aplikacionit</a>. Nëse agjencisë suaj i duhet diçka tjetër, <a contact>na pyesni</a>.',
   },
 
@@ -205,7 +205,7 @@ export const sq: Dict = {
     heard: ['«Kush i ka çelësat e Rrugës së Ullinjve?»', '«Bona, a i telefonon zotit Marku?»', '«Dikush t’i bëjë fotot nesër»', '«E kërkuam certifikatën e pronësisë?»'],
     big: ['Një vizitë, ca çelësa, një <strong>certifikatë pronësie</strong>. Në një agjenci imobiliare pothuajse gjithçka kërkohet <strong>kalimthi</strong>, mes një pune dhe tjetrës. Dhe ajo që kërkohet kalimthi <strong>harrohet</strong>.', 'Prandaj Taskato dëgjon, shënon, ia jep personit të duhur dhe <strong>nuk e lëshon derisa të kryhet</strong>.'],
     whom: ['Për kë është', 'Për agjenci imobiliare në Spanjë, Itali, Shqipëri, Amerikën Latine e më gjerë, me disa zyra dhe me njerëz që rrallë rrinë para kompjuterit.'],
-    we: ['Kush jemi', 'DOKUZ AI FZCO, kompani e regjistruar në zonën e lirë IFZA në Dubai (Emiratet e Bashkuara Arabe). Bëjmë programe me inteligjencë artificiale.', 'Të dhënat e kompanisë janë te <a notice>njoftimi ligjor</a>.'],
+    we: ['Kush jemi', 'Pas Taskato qëndron Gert Meleqi. Bëjmë programe me inteligjencë artificiale.', 'Të dhënat e pronarit janë te <a notice>njoftimi ligjor</a>.'],
     end: ['Do t’ju përgjigjet një njeri', 'Agjencive ua hapim hyrjen një nga një. Kërkojeni ose na tregoni si punoni.'],
   },
 
@@ -216,14 +216,14 @@ export const sq: Dict = {
   form: {
     name: 'Emri dhe mbiemri', email: 'Email', company: 'Agjencia', country: 'Shteti', choose: 'Zgjidhni…', team: 'Persona në ekip', levels: 'Nivele drejtimi', crm: 'CRM-ja që përdorni', crmHint: 'p.sh. HubSpot, Salesforce…', channel: 'Kanali i preferuar', more: 'Shtoni më shumë hollësi (jo e detyrueshme)', message: 'Çfarë tjetër duhet të dimë?',
     waitlist: 'Dua të marr lajme për Taskato me email. Nuk është e detyrueshme dhe mund të çregjistrohem kur të dua.',
-    privacy: 'E lexova <a privacy>politikën e privatësisë</a> dhe pranoj që DOKUZ AI FZCO t’i përpunojë të dhënat e mia për t’iu përgjigjur kësaj kërkese.',
-    send: 'Dërgo mesazhin', mail: 'Preferoni email-in? <a mail>Shkruani te gert@dokuz.ai</a>.',
+    privacy: 'E lexova <a privacy>politikën e privatësisë</a> dhe pranoj që Gert Meleqi t’i përpunojë të dhënat e mia për t’iu përgjigjur kësaj kërkese.',
+    send: 'Dërgo mesazhin', mail: 'Preferoni email-in? <a mail>Shkruani te hi@taskato.eu</a>.',
     live: {
       sending: 'Po dërgohet…', rate: 'Dërguat disa mesazhe radhazi. Prisni pak minuta ose na shkruani me email.', send: 'Nuk mundëm ta dërgonim mesazhin tuaj tani. Provoni përsëri pas pak minutash ose na shkruani me email.', invalid: 'Kontrolloni fushat e shënuara.', net: 'Nuk ka lidhje. Kontrolloni rrjetin dhe provoni përsëri.',
     },
   },
   thanks: { title: 'E morëm', lead: 'Ju dërguam një konfirmim me email. Do t’ju përgjigjemi brenda një ose dy ditëve pune.', pin: 'Mesazhi juaj', back: 'Kthehu te faqja kryesore' },
-  error: { title: 'Mesazhi nuk u dërgua', lead: 'Mund të mungojë emri, email-i, shteti ose pranimi i politikës së privatësisë. Ndodh edhe pas disa dërgimeve radhazi.', back: 'Kthehu te formulari', write: 'Shkruani te gert@dokuz.ai' },
+  error: { title: 'Mesazhi nuk u dërgua', lead: 'Mund të mungojë emri, email-i, shteti ose pranimi i politikës së privatësisë. Ndodh edhe pas disa dërgimeve radhazi.', back: 'Kthehu te formulari', write: 'Shkruani te hi@taskato.eu' },
   notfound: { title: 'Në këtë adresë nuk banon njeri', lead: 'Mund të jetë gabim lidhja ose faqja mund të jetë zhvendosur.', pin: 'As këtu', back: 'Kthehu te faqja kryesore', ask: 'Bëni një pyetje' },
 
   help: {
@@ -238,7 +238,7 @@ export const sq: Dict = {
     ],
     spokenLabel: 'Shembull: Bona, trego atikun në Rrugën e Ullinjve 14 nesër në orën njëmbëdhjetë',
     spoken: '«<b>Bona<small>kush</small></b>, <b>trego<small>çfarë</small></b> <b>atikun në Rrugën e Ullinjve 14<small>ku</small></b> <b>nesër në orën njëmbëdhjetë<small>kur</small></b>»',
-    still: 'Prapë nuk punon?', write: 'Shkruani te <a mail>gert@dokuz.ai</a>. Përgjigjemi në ditë pune.', app: 'Privatësia e aplikacionit',
+    still: 'Prapë nuk punon?', write: 'Shkruani te <a mail>hi@taskato.eu</a>. Përgjigjemi në ditë pune.', app: 'Privatësia e aplikacionit',
   },
 
   cookies: {

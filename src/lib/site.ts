@@ -12,8 +12,9 @@ export const LINKS = { login: `${APP}/login`, access: `${APP}/alta`, android: `$
 
 export const SITE = {
   name: 'Taskato',
-  company: 'DOKUZ AI FZCO',
-  email: 'gert@dokuz.ai',
+  /** Who runs Taskato and decides what happens with people’s data (the controller). A person, not a company. */
+  owner: 'Gert Meleqi',
+  email: 'hi@taskato.eu',
   origin: import.meta.env.SITE ?? 'http://localhost:4321',
   year: new Date().getFullYear(), // build year; the site is rebuilt on every deploy
 };
