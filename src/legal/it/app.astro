@@ -5,13 +5,13 @@ import { SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Privacy dell’app Taskato" lead="Quali dati usano le app Taskato per iPhone e Android, il servizio web e il bot di Telegram, per cosa e con chi.">
-  <p><em>Ultimo aggiornamento: 9 dicembre 2026.</em></p>
+  <p><em>Ultimo aggiornamento: 30 dicembre 2026.</em></p>
 
   <h2>1. Chi è chi</h2>
-  <p>Taskato è un servizio per team immobiliari: un responsabile affida attività (anche dettandole a voce) e ogni agente le accetta, le rifiuta o le chiude. Lo fornisce {SITE.company}, [DA COMPLETARE: indirizzo e numero di registro], contatto <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>Taskato è un servizio per team immobiliari: un responsabile affida attività (anche dettandole a voce) e ogni agente le accetta, le rifiuta o le chiude. Lo fornisce {SITE.owner}, contatto <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <ul>
     <li><strong>La tua agenzia</strong> (l’azienda che ti ha invitato) decide quali attività si registrano e chi le vede: è il <strong>titolare del trattamento</strong> di quei dati.</li>
-    <li><strong>{SITE.company}</strong> tratta i dati per conto della tua agenzia, secondo un accordo sul trattamento dei dati: è il <strong>responsabile del trattamento</strong>. Per i dati del tuo account che ci servono per l’accesso e la sicurezza, agiamo [DA COMPLETARE: confermare con un legale se come titolari o responsabili].</li>
+    <li><strong>{SITE.owner}</strong> tratta i dati per conto della tua agenzia, secondo un accordo sul trattamento dei dati: è il <strong>responsabile del trattamento</strong>. Per i dati del tuo account che servono per l’accesso e la sicurezza, {SITE.owner} è il <strong>titolare del trattamento</strong>.</li>
   </ul>
   <p>Si può entrare solo con l’invito di un’agenzia cliente. L’app ha anche una <strong>modalità demo</strong> con dati inventati che funziona senza account: in quella modalità nulla esce dal telefono.</p>
 
@@ -22,14 +22,18 @@ const { to } = here(Astro.url);
       <tbody>
         <tr><td><strong>Account:</strong> email di lavoro, nome, agenzia, ufficio e ruolo</td><td>Darti l’accesso con un codice via email e mostrarti ciò che ti riguarda</td><td>Finché la tua agenzia ti mantiene nel servizio, o finché chiedi di eliminare l’account</td></tr>
         <tr><td><strong>Attività:</strong> titolo, tipo, data, note, motivo del rifiuto, risultato e cronologia delle modifiche</td><td>Il funzionamento del servizio</td><td>Finché la tua agenzia è cliente; poi, secondo il contratto con lei</td></tr>
-        <tr><td><strong>Note vocali</strong> (solo responsabili): l’audio che registri e la sua trascrizione</td><td>Trasformare quello che detti in una proposta di attività che controlli e confermi</td><td>Audio: 30 giorni, poi si cancella automaticamente. Trascrizione: con l’attività</td></tr>
+        <tr><td><strong>Contatti e immobili</strong> dell’agenzia: nome, telefono, email, indirizzo e note</td><td>Collegare le attività alle persone e agli immobili che riguardano</td><td>Finché la tua agenzia è cliente; poi, secondo il contratto con lei</td></tr>
+        <tr><td><strong>Foto e documenti</strong> che alleghi, e la foto del profilo se la metti</td><td>Mostrarli a chi lavora con te</td><td>Con l’attività, l’immobile o il profilo a cui appartengono</td></tr>
+        <tr><td><strong>Notifiche</strong> (se le attivi): identificativo del telefono</td><td>Avvisarti delle novità</td><td>Finché usi l’app con il tuo account su quel telefono</td></tr>
+        <tr><td><strong>Note vocali</strong>: l’audio che registri e la sua trascrizione</td><td>Trasformare quello che detti in una proposta di attività che controlli e confermi</td><td>Audio: 30 giorni, poi si cancella automaticamente. Trascrizione: con l’attività</td></tr>
         <tr><td><strong>Telegram</strong> (se lo colleghi): identificativo della chat e nome utente</td><td>Mandarti avvisi e ricevere le tue risposte con pulsanti o note vocali</td><td>Finché non lo scolleghi in Opzioni</td></tr>
-        <tr><td><strong>Dati tecnici:</strong> indirizzo IP, tipo di dispositivo, registri degli errori</td><td>Sicurezza e risoluzione dei guasti</td><td>[DA COMPLETARE: conservazione dei registri, es. 30 giorni]</td></tr>
+        <tr><td><strong>Dati tecnici:</strong> indirizzo IP, tipo di dispositivo, registri degli errori</td><td>Sicurezza e risoluzione dei guasti</td><td>Il tempo breve per cui li conservano i nostri fornitori di hosting</td></tr>
       </tbody>
     </table>
   </div>
-  <p>L’app usa il <strong>microfono</strong> solo mentre premi il pulsante di registrazione. Non accede ai tuoi contatti, alle foto o alla posizione. La tua sessione è salvata cifrata sul telefono stesso (Portachiavi su iPhone, memoria privata dell’app su Android).</p>
-  <p><strong>Non</strong> c’è pubblicità, <strong>non</strong> c’è tracciamento tra app o siti, <strong>non</strong> c’è analisi di terzi nelle app e <strong>non</strong> vendiamo dati. <strong>Non</strong> usiamo le tue note vocali né le tue attività per addestrare modelli di intelligenza artificiale: Anthropic non si addestra con i dati che riceve dalla sua API, Google nemmeno con quelli della sua API a pagamento (quella che usiamo) e su Deepgram abbiamo disattivato il miglioramento dei modelli con il nostro audio. [DA COMPLETARE: confermare le condizioni di ElevenLabs se è il fornitore scelto.]</p>
+  <p>L’app usa il <strong>microfono</strong> solo mentre registri. Dalla <strong>rubrica</strong> prende solo il contatto che scegli di importare; dalle <strong>foto</strong> e dalla <strong>fotocamera</strong>, solo ciò che decidi di allegare. Se lo permetti, legge il <strong>calendario</strong> per mostrarti gli appuntamenti di oggi: restano sul telefono. Non usa la tua posizione. La tua sessione è salvata cifrata sul telefono stesso (Portachiavi su iPhone, memoria privata dell’app su Android).</p>
+  <p>Se colleghi a Taskato un assistente come Claude, quell’assistente può leggere e modificare, con il tuo permesso, le attività che vedi tu.</p>
+  <p><strong>Non</strong> c’è pubblicità, <strong>non</strong> c’è tracciamento tra app o siti, <strong>non</strong> c’è analisi di terzi nelle app e <strong>non</strong> vendiamo dati. <strong>Non</strong> usiamo le tue note vocali né le tue attività per addestrare modelli di intelligenza artificiale: Anthropic non si addestra con i dati che riceve dalla sua API, Google nemmeno con quelli della sua API a pagamento (quella che usiamo) e su Deepgram abbiamo disattivato il miglioramento dei modelli con il nostro audio.</p>
 
   <h2>3. Intelligenza artificiale</h2>
   <p>Quando un responsabile detta un’attività, l’audio viene trascritto con un servizio di riconoscimento vocale e la trascrizione viene inviata a un modello linguistico (Claude di Anthropic o Gemini di Google, secondo la scelta della tua agenzia) che propone l’attività (chi, cosa, quando). <strong>Nulla arriva a un agente finché il responsabile non controlla e conferma la proposta.</strong> L’audio non viene mai inviato al modello linguistico, solo il testo.</p>
@@ -39,16 +43,17 @@ const { to } = here(Astro.url);
     <table>
       <thead><tr><th>Fornitore</th><th>Servizio</th><th>Luogo</th></tr></thead>
       <tbody>
-        <tr><td><strong>Supabase</strong></td><td>Database, accesso e conservazione dell’audio</td><td>UE (Francoforte)</td></tr>
+        <tr><td><strong>Supabase</strong></td><td>Database, accesso, audio, foto e documenti</td><td>UE (Francoforte)</td></tr>
         <tr><td><strong>Vercel</strong></td><td>Server dell’app e del sito</td><td>UE (Francoforte) per il servizio; rete globale per il sito</td></tr>
         <tr><td><strong>Anthropic</strong> (Claude) o <strong>Google</strong> (Gemini), secondo la scelta della tua agenzia</td><td>Proposta di attività a partire dalla trascrizione</td><td>USA</td></tr>
-        <tr><td><strong>Deepgram</strong> o <strong>ElevenLabs</strong> [DA COMPLETARE: indicare quello scelto]</td><td>Trascrizione dell’audio</td><td>USA [o UE, secondo il piano]</td></tr>
-        <tr><td><strong>Resend</strong></td><td>Email con il codice di accesso</td><td>USA</td></tr>
+        <tr><td><strong>Deepgram</strong></td><td>Trascrizione dell’audio</td><td>USA</td></tr>
+        <tr><td><strong>Resend</strong></td><td>Email: codice di accesso, inviti, avvisi e riepilogo settimanale</td><td>USA</td></tr>
+        <tr><td><strong>Apple</strong> (iPhone), <strong>Google</strong> (Android)</td><td>Consegna delle notifiche sul telefono, se le attivi</td><td>UE e USA</td></tr>
         <tr><td><strong>Telegram</strong></td><td>Solo se colleghi il tuo account: messaggi del bot</td><td>Secondo l’informativa di Telegram</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Per i trasferimenti fuori dallo Spazio economico europeo ci basiamo sul Data Privacy Framework UE-USA quando il fornitore è certificato e, altrimenti, sulle clausole contrattuali tipo. [DA COMPLETARE: verificare la garanzia di ogni fornitore e firmare i loro accordi sul trattamento dei dati.]</p>
+  <p>Per i trasferimenti fuori dallo Spazio economico europeo ci basiamo sul Data Privacy Framework UE-USA quando il fornitore è certificato e, altrimenti, sulle clausole contrattuali tipo.</p>
 
   <h2>5. Sicurezza</h2>
   <p>Tutte le comunicazioni sono cifrate (HTTPS). Ogni persona vede solo ciò che le compete per ruolo e ufficio; questa regola la applica il database stesso. L’audio è conservato in uno spazio privato.</p>

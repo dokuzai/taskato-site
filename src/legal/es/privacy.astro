@@ -1,22 +1,22 @@
 ---
 import Legal from '../../components/Legal.astro';
 import { here } from '../../i18n';
-import { SITE } from '../../lib/site';
+import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Política de privacidad" lead="Cómo tratamos los datos personales que nos facilitas a través de este sitio, estés en España, en otro país de la UE o en América Latina.">
-  <p><em>Última actualización: [PENDIENTE: fecha].</em></p>
+  <p><em>Última actualización: 30 de diciembre de 2026.</em></p>
 
   <h2>1. Responsable del tratamiento</h2>
-  <p>{SITE.company}, [PENDIENTE: domicilio y número de registro]. Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-  <p>{SITE.company} está establecida fuera de la Unión Europea y ofrece sus servicios a personas en la UE, por lo que se le aplica el Reglamento General de Protección de Datos (RGPD). [PENDIENTE: designar e indicar un representante en la UE (art. 27 RGPD) y, si procede, un delegado de protección de datos.]</p>
+  <p>{SITE.owner}. Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>{SITE.owner} es la persona que decide qué datos se tratan en este sitio, incluidas las páginas de Taskato Pro, y para qué. El tratamiento sigue el Reglamento General de Protección de Datos (RGPD).</p>
 
   <h2>2. Qué datos tratamos y para qué</h2>
   <ul>
     <li><strong>Formulario de contacto:</strong> nombre, correo electrónico, empresa, país, tamaño del equipo, niveles de jerarquía, CRM, canal preferido y lo que escribas en el mensaje. Finalidad: responder a tu solicitud, enviarte una confirmación automática y, si nos lo pides, ofrecerte una demostración o un piloto.</li>
     <li><strong>Novedades por correo (opcional):</strong> si marcas la casilla correspondiente, guardamos tu nombre y correo en nuestra lista de contactos para enviarte novedades de Taskato. Puedes darte de baja en cualquier momento.</li>
     <li><strong>Correos que nos envíes</strong> directamente: los datos que incluyas, para responderte.</li>
-    <li><strong>Analítica (solo con tu consentimiento):</strong> datos de navegación seudónimos a través de Google Analytics 4. Detalles en la <a href={to('cookies')}>política de cookies</a>.</li>
+    {GA_ID && <li><strong>Analítica (solo con tu consentimiento):</strong> datos de navegación seudónimos a través de Google Analytics 4. Detalles en la <a href={to('cookies')}>política de cookies</a>.</li>}
     <li><strong>Datos técnicos:</strong> el proveedor de alojamiento trata datos de conexión, como la dirección IP, para servir la web y protegerla frente a abusos (por ejemplo, limitar envíos repetidos del formulario).</li>
   </ul>
 
@@ -24,13 +24,12 @@ const { to } = here(Astro.url);
   <ul>
     <li>Responder a tu solicitud: medidas precontractuales a petición tuya y tu consentimiento al enviar el formulario (art. 6.1.b y 6.1.a RGPD).</li>
     <li>Novedades por correo: tu consentimiento, que das marcando la casilla y puedes retirar cuando quieras (art. 6.1.a).</li>
-    <li>Analítica: tu consentimiento a las cookies de analítica (art. 6.1.a RGPD y art. 22.2 LSSI).</li>
+    {GA_ID && <li>Analítica: tu consentimiento a las cookies de analítica (art. 6.1.a RGPD y art. 22.2 LSSI).</li>}
     <li>Seguridad de la web: nuestro interés legítimo en evitar abusos (art. 6.1.f).</li>
   </ul>
-  <p>[PENDIENTE: revisar con asesoría jurídica.]</p>
 
   <h2>4. Conservación</h2>
-  <p>Mensajes de contacto: mientras dure la conversación y, como máximo, [PENDIENTE: plazo, p. ej. 24 meses] desde el último contacto. Novedades por correo: hasta que te des de baja. Analítica: según la <a href={to('cookies')}>política de cookies</a>. [PENDIENTE: confirmar plazos.]</p>
+  <p>Mensajes de contacto: mientras dure la conversación y, como máximo, 24 meses desde el último contacto. Novedades por correo: hasta que te des de baja.{GA_ID && <> Analítica: según la <a href={to('cookies')}>política de cookies</a>.</>}</p>
 
   <h2>5. Proveedores (encargados del tratamiento)</h2>
   <div class="tbl-wrap" tabindex="0">
@@ -39,15 +38,15 @@ const { to } = here(Astro.url);
       <tbody>
         <tr><td><strong>Vercel Inc.</strong></td><td>Alojamiento de la web y del formulario</td><td>EE. UU. (red global)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Envío de correos del formulario y lista de contactos</td><td>EE. UU.</td></tr>
-        <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, solo con consentimiento</td><td>UE y EE. UU.</td></tr>
-        <tr><td>[PENDIENTE: proveedor del buzón {SITE.email}]</td><td>Correo electrónico</td><td>[PENDIENTE]</td></tr>
+        {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, solo con consentimiento</td><td>UE y EE. UU.</td></tr>}
+        <tr><td><strong>Google</strong> (Google Workspace)</td><td>Correo electrónico</td><td>UE y EE. UU.</td></tr>
       </tbody>
     </table>
   </div>
-  <p>No vendemos tus datos ni los cedemos a terceros para su propia publicidad. [PENDIENTE: confirmar la razón social de cada proveedor y firmar sus acuerdos de tratamiento de datos (DPA).]</p>
+  <p>No vendemos tus datos ni los cedemos a terceros para su propia publicidad.</p>
 
   <h2>6. Transferencias internacionales</h2>
-  <p>Tanto {SITE.company} como varios proveedores están fuera de la UE, así que tus datos pueden tratarse en los Emiratos Árabes Unidos y en Estados Unidos. Para las transferencias desde la UE nos apoyamos en las garantías del RGPD: el Marco de Privacidad de Datos UE-EE. UU. cuando el proveedor está certificado y, en otro caso, cláusulas contractuales tipo de la Comisión Europea. [PENDIENTE: verificar la certificación de cada proveedor y la garantía aplicable a {SITE.company} en EAU.]</p>
+  <p>Algunos proveedores están fuera de la UE, así que tus datos pueden tratarse en Estados Unidos. Para las transferencias desde la UE nos apoyamos en las garantías del RGPD: el Marco de Privacidad de Datos UE-EE. UU. cuando el proveedor está certificado y, en otro caso, cláusulas contractuales tipo de la Comisión Europea.</p>
 
   <h2>7. Tus derechos</h2>
   <p>Puedes solicitar el acceso, la rectificación, la supresión, la oposición, la limitación y la portabilidad de tus datos, y retirar tu consentimiento en cualquier momento, escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Te responderemos en el plazo que marque la ley aplicable (en la UE, un mes).</p>
@@ -59,8 +58,7 @@ const { to } = here(Astro.url);
     <li><strong>Colombia:</strong> Superintendencia de Industria y Comercio (SIC).</li>
     <li><strong>Chile, Perú y otros países:</strong> la autoridad de protección de datos que corresponda.</li>
   </ul>
-  <p>[PENDIENTE: revisar con asesoría jurídica las obligaciones específicas de cada país latinoamericano en el que se capten contactos (aviso de privacidad, registro de bases de datos, transferencias).]</p>
 
-  <h2>8. El futuro producto</h2>
-  <p>Cuando el servicio «{SITE.name}» esté disponible, el tratamiento de datos de las redes cliente y de sus clientes finales se regulará en una política específica y en un contrato de encargo de tratamiento. Esta política no cubre ese servicio.</p>
+  <h2>8. El producto</h2>
+  <p>El tratamiento de los datos de las redes cliente y de sus clientes finales en «{SITE.name}» se describe en una política específica, la <a href={to('app')}>privacidad de la app</a>, y se regula en un contrato de encargo de tratamiento. Esta política no cubre ese servicio.</p>
 </Legal>

@@ -1,39 +1,44 @@
 ---
 import Legal from '../../components/Legal.astro';
 import { here } from '../../i18n';
-import { SITE } from '../../lib/site';
+import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
-<Legal title="Politika e cookies" lead="Cilat cookies dhe cilën hapësirë ruajtjeje përdor kjo faqe në pajisjen tuaj dhe si ta ndryshoni zgjedhjen.">
-  <p><em>Përditësimi i fundit: [PËR T’U PLOTËSUAR: data].</em></p>
+<Legal title="Politika e cookies" lead={GA_ID ? 'Cilat cookies dhe cilën hapësirë ruajtjeje përdor kjo faqe në pajisjen tuaj dhe si ta ndryshoni zgjedhjen.' : 'Sot kjo faqe nuk përdor cookies. Këtu shpjegojmë çfarë do të thotë kjo dhe çfarë do të bënim nëse ndryshon.'}>
+  <p><em>Përditësimi i fundit: 30 dhjetor 2026.</em></p>
 
   <h2>1. Çfarë janë cookies</h2>
   <p>Cookies janë skedarë të vegjël që një faqe i ruan në shfletuesin tuaj. Disa duhen që faqja të punojë, të tjerat, si ato analitike, përdoren vetëm nëse i pranoni.</p>
 
   <h2>2. Çfarë përdorim</h2>
+  {GA_ID ? <>
   <div class="tbl-wrap" tabindex="0">
     <table class="tbl">
       <thead><tr><th>Emri</th><th>Pronari</th><th>Lloji dhe qëllimi</th><th>Kohëzgjatja</th></tr></thead>
       <tbody>
-        <tr><td><code>et-consent</code> (hapësirë lokale)</td><td>{SITE.company}</td><td><strong>Teknike, e nevojshme.</strong> Mban mend nëse e pranuat ose e refuzuat analitikën. Nuk ju identifikon.</td><td>12 muaj, pastaj ju pyesim përsëri</td></tr>
+        <tr><td><code>et-consent</code> (hapësirë lokale)</td><td>{SITE.owner}</td><td><strong>Teknike, e nevojshme.</strong> Mban mend nëse e pranuat ose e refuzuat analitikën. Nuk ju identifikon.</td><td>12 muaj, pastaj ju pyesim përsëri</td></tr>
         <tr><td><code>_ga</code></td><td>Google (Google Analytics 4)</td><td><strong>Analitike, vetëm me pëlqimin tuaj.</strong> I dallon vizitorët me pseudonim për të numëruar vizitat.</td><td>2 vjet</td></tr>
         <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google (Google Analytics 4)</td><td><strong>Analitike, vetëm me pëlqimin tuaj.</strong> Ruan gjendjen e sesionit.</td><td>2 vjet</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Derisa të pranoni, faqja <strong>nuk ngarkon Google Analytics</strong> dhe asnjë kod tjetër të Google. Nuk përdorim cookies reklamash ose rrjetesh sociale dhe nuk i kemi aktivizuar funksionet reklamuese të Google Analytics. [PËR T’U PLOTËSUAR: të verifikohet me kontroll teknik para publikimit.]</p>
+  <p>Derisa të pranoni, faqja <strong>nuk ngarkon Google Analytics</strong> dhe asnjë kod tjetër të Google. Nuk përdorim cookies reklamash ose rrjetesh sociale dhe nuk i kemi aktivizuar funksionet reklamuese të Google Analytics.</p>
 
   <h2>3. Për çfarë e përdorim Google Analytics</h2>
-  <p>Për të ditur, në mënyrë të përgjithshme, sa njerëz e vizitojnë faqen, cilat faqe shohin, nga cili vend dhe lloj pajisjeje, dhe sa e dërgojnë formularin e kontaktit. Nuk e përdorim për profile reklamuese. Google Analytics 4 nuk regjistron dhe nuk ruan adresa IP. Të dhënat e Analytics i ruajmë për [PËR T’U PLOTËSUAR: 2 ose 14 muaj, sipas cilësimit të GA4].</p>
-  <p>Google vepron si përpunues dhe mund të përpunojë të dhëna jashtë vendit tuaj, edhe në Shtetet e Bashkuara. Më shumë te <a href="https://policies.google.com/technologies/partner-sites?hl=sq" rel="noopener">si i përdor Google të dhënat nga faqet që përdorin shërbimet e tij</a>. [PËR T’U PLOTËSUAR: të konfirmohen garancitë e transferimit (Kuadri i Privatësisë së të Dhënave BE-SHBA / klauzolat standarde kontraktore) dhe të pranohen kushtet e përpunimit të Google Analytics.]</p>
+  <p>Për të ditur, në mënyrë të përgjithshme, sa njerëz e vizitojnë faqen, cilat faqe shohin, nga cili vend dhe lloj pajisjeje, dhe sa e dërgojnë formularin e kontaktit. Nuk e përdorim për profile reklamuese. Google Analytics 4 nuk regjistron dhe nuk ruan adresa IP. Të dhënat e Analytics i ruajmë për 2 muaj.</p>
+  <p>Google vepron si përpunues dhe mund të përpunojë të dhëna jashtë vendit tuaj, edhe në Shtetet e Bashkuara. Më shumë te <a href="https://policies.google.com/technologies/partner-sites?hl=sq" rel="noopener">si i përdor Google të dhënat nga faqet që përdorin shërbimet e tij</a>.</p>
 
   <h2>4. Si ta pranoni, ta refuzoni ose ta ndryshoni zgjedhjen</h2>
   <p>Nëse analitika është aktive, herën e parë shfaqim një njoftim me zgjedhjet «Prano», «Refuzo» dhe «Cilësimet». Mund të ndërroni mendje kur të doni nga lidhja <button type="button" class="link-btn" data-cc-open>Cilësimet e cookies</button> (gjendet edhe në fund të çdo faqeje). Nëse e tërhiqni pëlqimin, nuk e ngarkojmë më Google Analytics dhe i fshijmë cookies të tij nga kjo faqe.</p>
   <p>Mund t’i bllokoni ose t’i fshini cookies edhe nga cilësimet e shfletuesit.</p>
+  </> : <>
+  <p><strong>Asnjë cookie.</strong> Sot kjo faqe, përfshirë faqet e Taskato Pro, nuk vendos cookies, nuk ruan asgjë në shfletuesin tuaj dhe nuk ngarkon mjete analitike, reklamash ose rrjetesh sociale. Prandaj nuk ju shfaqim asnjë njoftim.</p>
+  </>}
+  <p>Aplikacioni te taskato-app.vercel.app është shërbim më vete: përdor vetëm cookies që duhen për t’ju mbajtur të lidhur dhe për të mbajtur mend gjuhën.</p>
 
-  <h2>5. Strehimi dhe formulari</h2>
-  <p>Faqja strehohet te Vercel. Vercel nuk vendos cookies në shfletuesin tuaj kur na vizitoni, por përpunon të dhëna teknike lidhjeje (si adresa IP) për ta shfaqur dhe mbrojtur faqen. Formulari i kontaktit nuk përdor cookies. [PËR T’U PLOTËSUAR: të konfirmohet.] Më shumë te <a href={to('privacy')}>politika e privatësisë</a>.</p>
+  <h2>{GA_ID ? 5 : 3}. Strehimi dhe formulari</h2>
+  <p>Faqja strehohet te Vercel. Vercel nuk vendos cookies në shfletuesin tuaj kur na vizitoni, por përpunon të dhëna teknike lidhjeje (si adresa IP) për ta shfaqur dhe mbrojtur faqen. Formulari i kontaktit nuk përdor cookies. Më shumë te <a href={to('privacy')}>politika e privatësisë</a>.</p>
 
-  <h2>6. Ndryshime</h2>
+  <h2>{GA_ID ? 6 : 4}. Ndryshime</h2>
   <p>Nëse shtojmë cookies ose qëllime të reja, do ta përditësojmë këtë politikë dhe do t’ju kërkojmë përsëri pëlqimin. Kontakt: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 </Legal>

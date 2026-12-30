@@ -5,13 +5,13 @@ import { SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Privatësia e aplikacionit Taskato" lead="Cilat të dhëna përdorin aplikacionet Taskato për iPhone dhe Android, shërbimi web dhe boti në Telegram, përse dhe me kë.">
-  <p><em>Përditësimi i fundit: 9 dhjetor 2026.</em></p>
+  <p><em>Përditësimi i fundit: 30 dhjetor 2026.</em></p>
 
   <h2>1. Kush është kush</h2>
-  <p>Taskato është një shërbim për ekipet imobiliare: drejtuesi jep detyra (edhe duke i diktuar) dhe çdo agjent i pranon, i refuzon ose i mbyll. E ofron {SITE.company}, [PËR T’U PLOTËSUAR: adresa dhe numri i regjistrimit], kontakt <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>Taskato është një shërbim për ekipet imobiliare: drejtuesi jep detyra (edhe duke i diktuar) dhe çdo agjent i pranon, i refuzon ose i mbyll. E ofron {SITE.owner}, kontakt <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <ul>
     <li><strong>Agjencia juaj</strong> (kompania që ju ftoi) vendos cilat detyra regjistrohen dhe kush i sheh: ajo është <strong>kontrolluesi</strong> i këtyre të dhënave.</li>
-    <li><strong>{SITE.company}</strong> i përpunon të dhënat për llogari të agjencisë suaj, me marrëveshje përpunimi: ajo është <strong>përpunuesi</strong>. Për të dhënat e llogarisë që na duhen për hyrjen dhe sigurinë veprojmë [PËR T’U PLOTËSUAR: të konfirmohet me këshilltar ligjor nëse si kontrollues apo si përpunues].</li>
+    <li><strong>{SITE.owner}</strong> i përpunon të dhënat për llogari të agjencisë suaj, me marrëveshje përpunimi: pra është <strong>përpunuesi</strong>. Për të dhënat e llogarisë që duhen për hyrjen dhe sigurinë, <strong>kontrolluesi</strong> është {SITE.owner}.</li>
   </ul>
   <p>Mund të hyni vetëm me ftesë nga një agjenci kliente. Aplikacioni ka edhe një <strong>mënyrë demo</strong> me të dhëna të trilluara, pa llogari: në të asgjë nuk del nga telefoni.</p>
 
@@ -22,14 +22,18 @@ const { to } = here(Astro.url);
       <tbody>
         <tr><td><strong>Llogaria:</strong> email-i i punës, emri, agjencia, zyra dhe roli</td><td>Që të hyni me një kod në email dhe të shihni çfarë ju takon</td><td>Sa kohë agjencia ju mban në shërbim ose derisa të kërkoni fshirjen e llogarisë</td></tr>
         <tr><td><strong>Detyrat:</strong> titulli, lloji, data, shënimet, arsyeja e refuzimit, rezultati dhe historiku i ndryshimeve</td><td>Që shërbimi të punojë</td><td>Sa kohë agjencia është kliente, pastaj siç thotë kontrata me të</td></tr>
-        <tr><td><strong>Mesazhet zanore</strong> (vetëm drejtuesit): audioja që regjistroni dhe teksti i saj</td><td>Që diktimi të bëhet një propozim detyre që ju e kontrolloni dhe e konfirmoni</td><td>Audioja: 30 ditë, pastaj fshihet vetë. Teksti: bashkë me detyrën</td></tr>
+        <tr><td><strong>Kontaktet dhe pronat</strong> e agjencisë: emri, telefoni, email-i, adresa dhe shënimet</td><td>Që detyrat të lidhen me njerëzit dhe pronat përkatëse</td><td>Sa kohë agjencia është kliente, pastaj siç thotë kontrata me të</td></tr>
+        <tr><td><strong>Fotot dhe dokumentet</strong> që bashkëngjitni, dhe fotoja e profilit nëse e vendosni</td><td>Që t’i shohin ata që punojnë me ju</td><td>Bashkë me detyrën, pronën ose profilin ku bëjnë pjesë</td></tr>
+        <tr><td><strong>Njoftimet</strong> (nëse i aktivizoni): identifikuesi i telefonit</td><td>Për t’ju treguar çfarë ka të re</td><td>Sa kohë e përdorni aplikacionin me llogarinë tuaj në atë telefon</td></tr>
+        <tr><td><strong>Mesazhet zanore</strong>: audioja që regjistroni dhe teksti i saj</td><td>Që diktimi të bëhet një propozim detyre që ju e kontrolloni dhe e konfirmoni</td><td>Audioja: 30 ditë, pastaj fshihet vetë. Teksti: bashkë me detyrën</td></tr>
         <tr><td><strong>Telegram</strong> (nëse e lidhni): identifikuesi i bisedës dhe emri i përdoruesit</td><td>Për t’ju dërguar njoftime dhe për të marrë përgjigjet me butona ose me zë</td><td>Derisa ta shkëputni te Settings</td></tr>
-        <tr><td><strong>Të dhëna teknike:</strong> adresa IP, lloji i pajisjes, regjistrat e gabimeve</td><td>Siguria dhe ndreqja e defekteve</td><td>[PËR T’U PLOTËSUAR: ruajtja e regjistrave, p.sh. 30 ditë]</td></tr>
+        <tr><td><strong>Të dhëna teknike:</strong> adresa IP, lloji i pajisjes, regjistrat e gabimeve</td><td>Siguria dhe ndreqja e defekteve</td><td>Koha e shkurtër që i ruajnë ofruesit tanë të strehimit</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Aplikacioni e përdor <strong>mikrofonin</strong> vetëm sa mbani shtypur butonin e regjistrimit. Nuk hyn te kontaktet, fotot ose vendndodhja juaj. Sesioni ruhet i koduar në vetë telefonin (Keychain në iPhone, hapësira private e aplikacionit në Android).</p>
-  <p>Në aplikacione <strong>nuk</strong> ka reklama, <strong>nuk</strong> ka gjurmim nëpër aplikacione ose faqe të tjera, <strong>nuk</strong> ka analitikë nga të tretë dhe <strong>nuk</strong> shesim të dhëna. <strong>Nuk</strong> i përdorim mesazhet zanore ose detyrat tuaja për të stërvitur modele të inteligjencës artificiale: Anthropic nuk stërvit me të dhënat që merr përmes API-t të vet, as Google në API-n me pagesë (atë që përdorim), dhe te Deepgram e kemi çaktivizuar përmirësimin e modeleve me audion tonë. [PËR T’U PLOTËSUAR: të konfirmohen kushtet e ElevenLabs, nëse zgjidhet.]</p>
+  <p>Aplikacioni e përdor <strong>mikrofonin</strong> vetëm gjatë regjistrimit. Nga <strong>kontaktet</strong> merr vetëm atë që zgjidhni të importoni, dhe nga <strong>fotot</strong> e <strong>kamera</strong> vetëm atë që vendosni të bashkëngjitni. Nëse e lejoni, lexon <strong>kalendarin</strong> për t’ju treguar takimet e sotme: ato mbeten në telefon. Nuk e përdor vendndodhjen tuaj. Sesioni ruhet i koduar në vetë telefonin (Keychain në iPhone, hapësira private e aplikacionit në Android).</p>
+  <p>Nëse lidhni me Taskato një asistent si Claude, ai mund t’i lexojë dhe t’i ndryshojë, me lejen tuaj, detyrat që shihni ju.</p>
+  <p>Në aplikacione <strong>nuk</strong> ka reklama, <strong>nuk</strong> ka gjurmim nëpër aplikacione ose faqe të tjera, <strong>nuk</strong> ka analitikë nga të tretë dhe <strong>nuk</strong> shesim të dhëna. <strong>Nuk</strong> i përdorim mesazhet zanore ose detyrat tuaja për të stërvitur modele të inteligjencës artificiale: Anthropic nuk stërvit me të dhënat që merr përmes API-t të vet, as Google në API-n me pagesë (atë që përdorim), dhe te Deepgram e kemi çaktivizuar përmirësimin e modeleve me audion tonë.</p>
 
   <h2>3. Inteligjenca artificiale</h2>
   <p>Kur një drejtues dikton një detyrë, audioja kthehet në tekst nga një shërbim transkriptimi dhe teksti i dërgohet një modeli gjuhësor (Claude i Anthropic ose Gemini i Google, cilin të zgjedhë agjencia juaj), që propozon detyrën (kush, çfarë, kur). <strong>Asgjë nuk i shkon një agjenti para se drejtuesi ta kontrollojë dhe ta konfirmojë propozimin.</strong> Audioja nuk i dërgohet kurrë modelit gjuhësor, vetëm teksti.</p>
@@ -39,16 +43,17 @@ const { to } = here(Astro.url);
     <table>
       <thead><tr><th>Ofruesi</th><th>Shërbimi</th><th>Vendi</th></tr></thead>
       <tbody>
-        <tr><td><strong>Supabase</strong></td><td>Baza e të dhënave, hyrja dhe ruajtja e audios</td><td>BE (Frankfurt)</td></tr>
+        <tr><td><strong>Supabase</strong></td><td>Baza e të dhënave, hyrja, audioja, fotot dhe dokumentet</td><td>BE (Frankfurt)</td></tr>
         <tr><td><strong>Vercel</strong></td><td>Serverët e aplikacionit dhe të faqes</td><td>BE (Frankfurt) për shërbimin, rrjet botëror për faqen</td></tr>
         <tr><td><strong>Anthropic</strong> (Claude) ose <strong>Google</strong> (Gemini), cilin të zgjedhë agjencia</td><td>Propozimi i detyrës nga teksti</td><td>SHBA</td></tr>
-        <tr><td><strong>Deepgram</strong> ose <strong>ElevenLabs</strong> [PËR T’U PLOTËSUAR: të thuhet cili]</td><td>Kthimi i audios në tekst</td><td>SHBA [ose BE, sipas planit]</td></tr>
-        <tr><td><strong>Resend</strong></td><td>Email-et me kodin e hyrjes</td><td>SHBA</td></tr>
+        <tr><td><strong>Deepgram</strong></td><td>Kthimi i audios në tekst</td><td>SHBA</td></tr>
+        <tr><td><strong>Resend</strong></td><td>Email-et: kodi i hyrjes, ftesat, njoftimet dhe përmbledhja javore</td><td>SHBA</td></tr>
+        <tr><td><strong>Apple</strong> (iPhone), <strong>Google</strong> (Android)</td><td>Dërgimi i njoftimeve në telefon, nëse i aktivizoni</td><td>BE dhe SHBA</td></tr>
         <tr><td><strong>Telegram</strong></td><td>Vetëm nëse e lidhni llogarinë: mesazhet e botit</td><td>Sipas politikës së Telegram</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Për transferimet jashtë Zonës Ekonomike Evropiane mbështetemi te Kuadri i Privatësisë së të Dhënave BE-SHBA kur ofruesi është i certifikuar dhe, nëse jo, te klauzolat standarde kontraktore. [PËR T’U PLOTËSUAR: të verifikohet garancia e çdo ofruesi dhe të nënshkruhen marrëveshjet e përpunimit.]</p>
+  <p>Për transferimet jashtë Zonës Ekonomike Evropiane mbështetemi te Kuadri i Privatësisë së të Dhënave BE-SHBA kur ofruesi është i certifikuar dhe, nëse jo, te klauzolat standarde kontraktore.</p>
 
   <h2>5. Siguria</h2>
   <p>I gjithë komunikimi është i koduar (HTTPS). Secili sheh vetëm atë që i lejojnë roli dhe zyra, dhe këtë rregull e zbaton vetë baza e të dhënave. Audioja ruhet në hapësirë private.</p>

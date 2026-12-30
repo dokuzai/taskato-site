@@ -1,22 +1,22 @@
 ---
 import Legal from '../../components/Legal.astro';
 import { here } from '../../i18n';
-import { SITE } from '../../lib/site';
+import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Gizlilik politikası" lead="AB’de, Birleşik Krallık’ta, Türkiye’de, Latin Amerika’da ya da başka bir yerde olun, bu site üzerinden bize verdiğiniz kişisel verileri nasıl işlediğimiz.">
-  <p><em>Son güncelleme: [TAMAMLANACAK: tarih].</em></p>
+  <p><em>Son güncelleme: 30 Aralık 2026.</em></p>
 
   <h2>1. Veri sorumlusu</h2>
-  <p>{SITE.company}, [TAMAMLANACAK: adres ve sicil numarası]. İletişim: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-  <p>{SITE.company} Avrupa Birliği dışında kuruludur ve AB’deki kişilere hizmet sunar; bu nedenle Genel Veri Koruma Tüzüğü’ne (GDPR) tabidir. [TAMAMLANACAK: AB’de bir temsilci (GDPR md. 27) ve gerekiyorsa bir veri koruma görevlisi atanıp adı yazılacak.]</p>
+  <p>{SITE.owner}. İletişim: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>Taskato Pro sayfaları dahil bu sitede hangi verilerin neden işlendiğine {SITE.owner} karar verir. İşleme, Genel Veri Koruma Tüzüğü’ne (GDPR) uygun yapılır.</p>
 
   <h2>2. Hangi verileri, neden işliyoruz</h2>
   <ul>
     <li><strong>İletişim formu:</strong> ad, e-posta, şirket, ülke, ekip büyüklüğü, yönetim kademesi, CRM, tercih edilen kanal, sayfanın dili ve mesajda yazdıklarınız. Amaç: isteğinizi yanıtlamak, size otomatik bir onay göndermek ve isterseniz bir tanıtım ya da pilot uygulama sunmak.</li>
     <li><strong>E-postayla haberler (isteğe bağlı):</strong> kutuyu işaretlerseniz Taskato ile ilgili haberleri göndermek için adınızı ve e-postanızı iletişim listemize kaydederiz. İstediğiniz zaman çıkabilirsiniz.</li>
     <li><strong>Bize doğrudan gönderdiğiniz e-postalar:</strong> size yanıt vermek için, içine yazdığınız veriler.</li>
-    <li><strong>Analiz (yalnızca onayınızla):</strong> Google Analytics 4 aracılığıyla takma adlı gezinme verileri. Ayrıntılar <a href={to('cookies')}>çerez politikasında</a>.</li>
+    {GA_ID && <li><strong>Analiz (yalnızca onayınızla):</strong> Google Analytics 4 aracılığıyla takma adlı gezinme verileri. Ayrıntılar <a href={to('cookies')}>çerez politikasında</a>.</li>}
     <li><strong>Teknik veriler:</strong> barındırma sağlayıcısı, siteyi sunmak ve kötüye kullanımdan korumak için (örneğin art arda form gönderimini sınırlamak) IP adresi gibi bağlantı verilerini işler.</li>
   </ul>
 
@@ -24,13 +24,12 @@ const { to } = here(Astro.url);
   <ul>
     <li>İsteğinizi yanıtlamak: isteğiniz üzerine sözleşme öncesi adımlar ve formu gönderirken verdiğiniz onay (GDPR md. 6.1.b ve 6.1.a).</li>
     <li>E-postayla haberler: kutuyu işaretleyerek verdiğiniz ve istediğiniz zaman geri çekebileceğiniz onay (md. 6.1.a).</li>
-    <li>Analiz: analiz çerezlerine verdiğiniz onay (GDPR md. 6.1.a ve ulusal çerez kuralları).</li>
+    {GA_ID && <li>Analiz: analiz çerezlerine verdiğiniz onay (GDPR md. 6.1.a ve ulusal çerez kuralları).</li>}
     <li>Sitenin güvenliği: kötüye kullanımı önlemeye yönelik meşru menfaatimiz (md. 6.1.f).</li>
   </ul>
-  <p>[TAMAMLANACAK: hukuk danışmanıyla incelenecek.]</p>
 
   <h2>4. Ne kadar süre saklıyoruz</h2>
-  <p>İletişim mesajları: görüşme sürdükçe ve son temastan itibaren en çok [TAMAMLANACAK: süre, örn. 24 ay]. E-postayla haberler: siz çıkana kadar. Analiz: <a href={to('cookies')}>çerez politikasında</a> belirtildiği gibi. [TAMAMLANACAK: süreler doğrulanacak.]</p>
+  <p>İletişim mesajları: görüşme sürdükçe ve son temastan itibaren en çok 24 ay. E-postayla haberler: siz çıkana kadar.{GA_ID && <> Analiz: <a href={to('cookies')}>çerez politikasında</a> belirtildiği gibi.</>}</p>
 
   <h2>5. Hizmet sağlayıcılar (veri işleyenler)</h2>
   <div class="tbl-wrap" tabindex="0">
@@ -39,15 +38,15 @@ const { to } = here(Astro.url);
       <tbody>
         <tr><td><strong>Vercel Inc.</strong></td><td>Sitenin ve formun barındırılması</td><td>ABD (küresel ağ)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Form e-postalarının gönderimi ve iletişim listesi</td><td>ABD</td></tr>
-        <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, yalnızca onayla</td><td>AB ve ABD</td></tr>
-        <tr><td>[TAMAMLANACAK: {SITE.email} posta kutusunun sağlayıcısı]</td><td>E-posta</td><td>[TAMAMLANACAK]</td></tr>
+        {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, yalnızca onayla</td><td>AB ve ABD</td></tr>}
+        <tr><td><strong>Google</strong> (Google Workspace)</td><td>E-posta</td><td>AB ve ABD</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Verilerinizi satmayız ve kendi reklamları için üçüncü taraflara vermeyiz. [TAMAMLANACAK: her sağlayıcının şirket adı doğrulanacak ve veri işleme sözleşmeleri (DPA) imzalanacak.]</p>
+  <p>Verilerinizi satmayız ve kendi reklamları için üçüncü taraflara vermeyiz.</p>
 
   <h2>6. Uluslararası aktarımlar</h2>
-  <p>Hem {SITE.company} hem de bazı sağlayıcılar AB dışındadır; bu nedenle verileriniz Birleşik Arap Emirlikleri’nde ve Amerika Birleşik Devletleri’nde işlenebilir. AB’den aktarımlarda GDPR güvencelerine dayanırız: sağlayıcı sertifikalıysa AB-ABD Veri Gizliliği Çerçevesi, değilse Avrupa Komisyonu’nun standart sözleşme maddeleri. [TAMAMLANACAK: her sağlayıcının sertifikası ve {SITE.company} için BAE’de geçerli güvence doğrulanacak.]</p>
+  <p>Bazı sağlayıcılar AB dışındadır; bu nedenle verileriniz Amerika Birleşik Devletleri’nde işlenebilir. AB’den aktarımlarda GDPR güvencelerine dayanırız: sağlayıcı sertifikalıysa AB-ABD Veri Gizliliği Çerçevesi, değilse Avrupa Komisyonu’nun standart sözleşme maddeleri.</p>
 
   <h2>7. Haklarınız</h2>
   <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a> adresine yazarak verilerinize erişmeyi, düzeltilmesini, silinmesini, işlenmesine itiraz etmeyi, işlemenin sınırlanmasını ve taşınmasını isteyebilir, onayınızı istediğiniz zaman geri çekebilirsiniz. Yürürlükteki yasanın belirlediği sürede (AB’de bir ay) yanıt veririz.</p>
@@ -59,7 +58,6 @@ const { to } = here(Astro.url);
     <li><strong>Birleşik Krallık:</strong> Information Commissioner’s Office (ICO).</li>
     <li><strong>Meksika, Arjantin, Kolombiya, Şili, Peru ve diğer ülkeler:</strong> ilgili veri koruma kurumu.</li>
   </ul>
-  <p>[TAMAMLANACAK: iletişim bilgisi toplanan her ülkenin özel yükümlülükleri (aydınlatma metni, veri sorumluları siciline kayıt, aktarımlar; Türkiye için 6698 sayılı Kanun) hukuk danışmanıyla incelenecek.]</p>
 
   <h2>8. Ürün</h2>
   <p>“{SITE.name}” içindeki müşteri ağlarının ve onların müşterilerinin verileri, ayrı bir politika olan <a href={to('app')}>uygulama gizliliği sayfası</a> ve bir veri işleme sözleşmesi kapsamındadır. Bu politika o hizmeti kapsamaz.</p>

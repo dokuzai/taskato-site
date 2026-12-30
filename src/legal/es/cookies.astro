@@ -1,39 +1,44 @@
 ---
 import Legal from '../../components/Legal.astro';
 import { here } from '../../i18n';
-import { SITE } from '../../lib/site';
+import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
-<Legal title="Política de cookies" lead="Qué cookies y qué almacenamiento utiliza este sitio en tu dispositivo, y cómo cambiar tu elección.">
-  <p><em>Última actualización: [PENDIENTE: fecha].</em></p>
+<Legal title="Política de cookies" lead={GA_ID ? 'Qué cookies y qué almacenamiento utiliza este sitio en tu dispositivo, y cómo cambiar tu elección.' : 'Hoy este sitio no usa cookies. Aquí explicamos qué significa y qué haríamos si cambiara.'}>
+  <p><em>Última actualización: 30 de diciembre de 2026.</em></p>
 
   <h2>1. Qué son las cookies</h2>
   <p>Las cookies son pequeños archivos que un sitio web guarda en tu navegador. Algunas son necesarias para que la web funcione; otras, como las de analítica, solo se usan si las aceptas.</p>
 
   <h2>2. Qué usamos</h2>
+  {GA_ID ? <>
   <div class="tbl-wrap" tabindex="0">
     <table class="tbl">
       <thead><tr><th>Nombre</th><th>Titular</th><th>Tipo y finalidad</th><th>Duración</th></tr></thead>
       <tbody>
-        <tr><td><code>et-consent</code> (almacenamiento local)</td><td>{SITE.company}</td><td><strong>Técnica, necesaria.</strong> Recuerda si aceptaste o rechazaste la analítica. No te identifica.</td><td>12 meses; después volvemos a preguntarte</td></tr>
+        <tr><td><code>et-consent</code> (almacenamiento local)</td><td>{SITE.owner}</td><td><strong>Técnica, necesaria.</strong> Recuerda si aceptaste o rechazaste la analítica. No te identifica.</td><td>12 meses; después volvemos a preguntarte</td></tr>
         <tr><td><code>_ga</code></td><td>Google (Google Analytics 4)</td><td><strong>Analítica, solo con tu consentimiento.</strong> Distingue visitantes de forma seudónima para contar visitas.</td><td>2 años</td></tr>
         <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google (Google Analytics 4)</td><td><strong>Analítica, solo con tu consentimiento.</strong> Mantiene el estado de la sesión.</td><td>2 años</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Hasta que aceptas, la web <strong>no carga Google Analytics</strong> ni ningún otro código de Google. No usamos cookies de publicidad ni de redes sociales, y no hemos activado las funciones publicitarias de Google Analytics. [PENDIENTE: verificar con una auditoría técnica antes de publicar.]</p>
+  <p>Hasta que aceptas, la web <strong>no carga Google Analytics</strong> ni ningún otro código de Google. No usamos cookies de publicidad ni de redes sociales, y no hemos activado las funciones publicitarias de Google Analytics.</p>
 
   <h2>3. Para qué usamos Google Analytics</h2>
-  <p>Para saber, de forma agregada, cuántas personas visitan la web, qué páginas consultan, desde qué país y tipo de dispositivo, y cuántas envían el formulario de demo. No lo usamos para hacer perfiles publicitarios. Google Analytics 4 no registra ni almacena direcciones IP. Conservamos los datos de Analytics durante [PENDIENTE: 2 o 14 meses, según la configuración de retención de GA4].</p>
-  <p>Google actúa como encargado del tratamiento y puede tratar datos fuera de tu país, incluido en Estados Unidos. Más información en <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener">cómo usa Google los datos de los sitios que usan sus servicios</a>. [PENDIENTE: confirmar garantías de transferencia (Marco de Privacidad de Datos UE-EE. UU. / cláusulas contractuales tipo) y aceptar las condiciones de tratamiento de datos de Google Analytics.]</p>
+  <p>Para saber, de forma agregada, cuántas personas visitan la web, qué páginas consultan, desde qué país y tipo de dispositivo, y cuántas envían el formulario de demo. No lo usamos para hacer perfiles publicitarios. Google Analytics 4 no registra ni almacena direcciones IP. Conservamos los datos de Analytics durante 2 meses.</p>
+  <p>Google actúa como encargado del tratamiento y puede tratar datos fuera de tu país, incluido en Estados Unidos. Más información en <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener">cómo usa Google los datos de los sitios que usan sus servicios</a>.</p>
 
   <h2>4. Cómo aceptar, rechazar o cambiar tu elección</h2>
   <p>La primera vez que entras te mostramos un aviso con las opciones «Aceptar», «Rechazar» y «Configurar». Puedes cambiar de opinión en cualquier momento desde el enlace <button type="button" class="link-btn" data-cc-open>Configurar cookies</button> (también en el pie de cada página). Si retiras el consentimiento, dejamos de cargar Google Analytics y borramos sus cookies de este sitio.</p>
   <p>También puedes bloquear o borrar cookies desde la configuración de tu navegador.</p>
+  </> : <>
+  <p><strong>Ninguna cookie.</strong> Hoy este sitio, incluidas las páginas de Taskato Pro, no instala cookies, no guarda nada en el almacenamiento de tu navegador y no carga herramientas de analítica, publicidad ni redes sociales. Por eso no te mostramos ningún aviso.</p>
+  </>}
+  <p>La app en taskato-app.vercel.app es un servicio aparte: solo usa las cookies necesarias para mantener tu sesión y recordar el idioma.</p>
 
-  <h2>5. Alojamiento y formulario</h2>
-  <p>La web se aloja en Vercel. Vercel no instala cookies en tu navegador al visitarla, pero trata datos técnicos de la conexión (como la dirección IP) para servir la página y protegerla. El formulario de demo no usa cookies. [PENDIENTE: confirmar.] Más detalles en la <a href={to('privacy')}>política de privacidad</a>.</p>
+  <h2>{GA_ID ? 5 : 3}. Alojamiento y formulario</h2>
+  <p>La web se aloja en Vercel. Vercel no instala cookies en tu navegador al visitarla, pero trata datos técnicos de la conexión (como la dirección IP) para servir la página y protegerla. El formulario de demo no usa cookies. Más detalles en la <a href={to('privacy')}>política de privacidad</a>.</p>
 
-  <h2>6. Cambios</h2>
+  <h2>{GA_ID ? 6 : 4}. Cambios</h2>
   <p>Si añadimos nuevas cookies o finalidades, actualizaremos esta política y volveremos a pedirte el consentimiento. Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 </Legal>

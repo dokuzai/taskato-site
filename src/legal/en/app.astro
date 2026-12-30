@@ -5,13 +5,13 @@ import { SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Privacy of the Taskato app" lead="What data the Taskato apps for iPhone and Android, the web service and the Telegram bot use, what for and with whom.">
-  <p><em>Last updated: 9 December 2026.</em></p>
+  <p><em>Last updated: 30 December 2026.</em></p>
 
   <h2>1. Who is who</h2>
-  <p>Taskato is a service for real estate teams: a manager gives tasks (also by dictating them) and each agent accepts, rejects or closes them. It is provided by {SITE.company}, [PENDING: address and registration number], contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  <p>Taskato is a service for real estate teams: a manager gives tasks (also by dictating them) and each agent accepts, rejects or closes them. It is provided by {SITE.owner}, contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
   <ul>
     <li><strong>Your agency</strong> (the company that invited you) decides which tasks are recorded and who sees them: it is the <strong>controller</strong> of that data.</li>
-    <li><strong>{SITE.company}</strong> processes the data on behalf of your agency, under a data processing agreement: it is the <strong>processor</strong>. For the account data we need to provide access and security, we act [PENDING: confirm with legal counsel whether as controller or processor].</li>
+    <li><strong>{SITE.owner}</strong> processes the data on behalf of your agency, under a data processing agreement: it is the <strong>processor</strong>. For the account data needed for access and security, {SITE.owner} is the <strong>controller</strong>.</li>
   </ul>
   <p>You can only sign in with an invitation from a client agency. The app also has a <strong>demo mode</strong> with invented data that works without an account: in that mode nothing leaves the phone.</p>
 
@@ -22,14 +22,18 @@ const { to } = here(Astro.url);
       <tbody>
         <tr><td><strong>Account:</strong> work email, name, agency, office and role</td><td>Giving you access with a code by email and showing you what concerns you</td><td>For as long as your agency keeps you in the service, or until you ask to delete the account</td></tr>
         <tr><td><strong>Tasks:</strong> title, type, date, notes, reason for rejecting, result and history of changes</td><td>Running the service</td><td>For as long as your agency is a client; then, as set in the contract with it</td></tr>
-        <tr><td><strong>Voice notes</strong> (managers only): the audio you record and its transcript</td><td>Turning what you dictate into a proposed task that you check and confirm</td><td>Audio: 30 days, then deleted automatically. Transcript: with the task</td></tr>
+        <tr><td><strong>Contacts and properties</strong> of the agency: name, phone, email, address and notes</td><td>Linking tasks to the people and properties they are about</td><td>For as long as your agency is a client; then, as set in the contract with it</td></tr>
+        <tr><td><strong>Photos and documents</strong> you attach, and your profile photo if you add one</td><td>Showing them to the people you work with</td><td>With the task, property or profile they belong to</td></tr>
+        <tr><td><strong>Notifications</strong> (if you turn them on): an identifier of the phone</td><td>Telling you what is new</td><td>While you use the app with your account on that phone</td></tr>
+        <tr><td><strong>Voice notes</strong>: the audio you record and its transcript</td><td>Turning what you dictate into a proposed task that you check and confirm</td><td>Audio: 30 days, then deleted automatically. Transcript: with the task</td></tr>
         <tr><td><strong>Telegram</strong> (if you connect it): chat identifier and username</td><td>Sending you notifications and receiving your answers with buttons or voice notes</td><td>Until you disconnect it in Settings</td></tr>
-        <tr><td><strong>Technical data:</strong> IP address, type of device, error logs</td><td>Security and fixing faults</td><td>[PENDING: log retention, e.g. 30 days]</td></tr>
+        <tr><td><strong>Technical data:</strong> IP address, type of device, error logs</td><td>Security and fixing faults</td><td>The short time our hosting providers keep them</td></tr>
       </tbody>
     </table>
   </div>
-  <p>The app uses the <strong>microphone</strong> only while you press the record button. It does not access your contacts, photos or location. Your session is stored encrypted on the phone itself (Keychain on iPhone, the app’s private storage on Android).</p>
-  <p>There is <strong>no</strong> advertising, <strong>no</strong> tracking across apps or websites and <strong>no</strong> third-party analytics in the apps, and we do <strong>not</strong> sell data. We do <strong>not</strong> use your voice notes or tasks to train artificial intelligence models: Anthropic does not train on the data it receives through its API, neither does Google on its paid API (the one we use), and on Deepgram we have turned off model improvement with our audio. [PENDING: confirm the terms of ElevenLabs if it is the chosen provider.]</p>
+  <p>The app uses the <strong>microphone</strong> only while you record. From your <strong>address book</strong> it takes only the contact you choose to import; from your <strong>photos</strong> and <strong>camera</strong>, only what you decide to attach. If you allow it, it reads your <strong>calendar</strong> to show you today’s appointments: they stay on the phone. It does not use your location. Your session is stored encrypted on the phone itself (Keychain on iPhone, the app’s private storage on Android).</p>
+  <p>If you connect an assistant such as Claude to Taskato, that assistant can read and change, with your permission, the tasks you can see.</p>
+  <p>There is <strong>no</strong> advertising, <strong>no</strong> tracking across apps or websites and <strong>no</strong> third-party analytics in the apps, and we do <strong>not</strong> sell data. We do <strong>not</strong> use your voice notes or tasks to train artificial intelligence models: Anthropic does not train on the data it receives through its API, neither does Google on its paid API (the one we use), and on Deepgram we have turned off model improvement with our audio.</p>
 
   <h2>3. Artificial intelligence</h2>
   <p>When a manager dictates a task, the audio is transcribed with a speech-to-text service and the transcript is sent to a language model (Claude by Anthropic or Gemini by Google, whichever your agency chooses) that proposes the task (who, what, when). <strong>Nothing reaches an agent until the manager checks and confirms the proposal.</strong> The audio is never sent to the language model, only the text.</p>
@@ -39,16 +43,17 @@ const { to } = here(Astro.url);
     <table>
       <thead><tr><th>Provider</th><th>Service</th><th>Location</th></tr></thead>
       <tbody>
-        <tr><td><strong>Supabase</strong></td><td>Database, sign-in and audio storage</td><td>EU (Frankfurt)</td></tr>
+        <tr><td><strong>Supabase</strong></td><td>Database, sign-in, audio, photos and documents</td><td>EU (Frankfurt)</td></tr>
         <tr><td><strong>Vercel</strong></td><td>Servers of the app and the website</td><td>EU (Frankfurt) for the service; global network for the website</td></tr>
         <tr><td><strong>Anthropic</strong> (Claude) or <strong>Google</strong> (Gemini), whichever your agency chooses</td><td>Proposing the task from the transcript</td><td>US</td></tr>
-        <tr><td><strong>Deepgram</strong> or <strong>ElevenLabs</strong> [PENDING: state which one]</td><td>Transcribing the audio</td><td>US [or EU, depending on the plan]</td></tr>
-        <tr><td><strong>Resend</strong></td><td>Emails with the access code</td><td>US</td></tr>
+        <tr><td><strong>Deepgram</strong></td><td>Transcribing the audio</td><td>US</td></tr>
+        <tr><td><strong>Resend</strong></td><td>Emails: access code, invitations, notices and weekly summary</td><td>US</td></tr>
+        <tr><td><strong>Apple</strong> (iPhone), <strong>Google</strong> (Android)</td><td>Delivering notifications to the phone, if you turn them on</td><td>EU and US</td></tr>
         <tr><td><strong>Telegram</strong></td><td>Only if you connect your account: the bot’s messages</td><td>According to Telegram’s policy</td></tr>
       </tbody>
     </table>
   </div>
-  <p>For transfers outside the European Economic Area we rely on the EU-US Data Privacy Framework when the provider is certified and, if not, on standard contractual clauses. [PENDING: verify each provider’s safeguard and sign their data processing agreements.]</p>
+  <p>For transfers outside the European Economic Area we rely on the EU-US Data Privacy Framework when the provider is certified and, if not, on standard contractual clauses.</p>
 
   <h2>5. Security</h2>
   <p>All communications are encrypted (HTTPS). Each person only sees what their role and office allow; the database itself applies this rule. Audio is kept in private storage.</p>
