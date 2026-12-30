@@ -178,7 +178,7 @@ export const tr: Dict = {
       who: { k: 'gizlilik yetki patron izin güvenlik', q: 'Görevlerimi kimler görür?', a: 'Siz, görevi veren kişi ve organizasyon şemasında üstünüzdeki yöneticiler. Yönetici kendi ofislerini, danışman ise yalnızca kendi görevlerini ve paylaştığı randevuları görür.' },
       voice: { k: 'ses kaydı saklamak silmek dinlemek gizlilik', q: 'Ses kayıtlarına ne olur?', a: 'Ses 30 gün sonra kendiliğinden silinir. Yazıya dökülür ve görevi hazırlayan dil modeline yalnızca metin gider; ses o modele hiç ulaşmaz.' },
       langs: { k: 'dil türkçe ispanyolca ingilizce italyanca', q: 'Hangi dillerde kullanılıyor?', a: 'Uygulama ve sesli görev İspanyolca, İngilizce ve İtalyanca; herkes kendi dilini seçer. Türkçe henüz yok. Ofisiniz için gerekiyorsa bize yazın.' },
-      us: { k: 'şirket iletişim destek gert meleqi telefon', q: 'Arkasında kim var?', a: 'Gert Meleqi. gert@dokuz.ai adresine yazın, bir insan yanıtlasın.' },
+      us: { k: 'şirket iletişim destek gert meleqi telefon', q: 'Arkasında kim var?', a: 'Gert Meleqi. hi@taskato.eu adresine yazın, bir insan yanıtlasın.' },
     },
   },
 
@@ -218,13 +218,13 @@ export const tr: Dict = {
     name: 'Ad soyad', email: 'E-posta', company: 'Emlak ofisi', country: 'Ülke', choose: 'Seçin…', team: 'Ekipteki kişi sayısı', levels: 'Yönetim kademesi', crm: 'Kullandığınız CRM', crmHint: 'örn. HubSpot, Salesforce…', channel: 'Tercih ettiğiniz kanal', more: 'Daha fazla ayrıntı ekleyin (isteğe bağlı)', message: 'Bilmemiz gereken başka bir şey var mı?',
     waitlist: 'Taskato’dan e-postayla haber almak istiyorum. Zorunlu değil, istediğim zaman çıkabilirim.',
     privacy: '<a privacy>Gizlilik politikasını</a> okudum; Gert Meleqi’nin bu isteği yanıtlamak için verilerimi işlemesini kabul ediyorum.',
-    send: 'Mesajı gönder', mail: 'E-posta mı tercih edersiniz? <a mail>gert@dokuz.ai adresine yazın</a>.',
+    send: 'Mesajı gönder', mail: 'E-posta mı tercih edersiniz? <a mail>hi@taskato.eu adresine yazın</a>.',
     live: {
       sending: 'Gönderiliyor…', rate: 'Art arda birkaç mesaj gönderdiniz. Birkaç dakika bekleyin ya da bize e-postayla yazın.', send: 'Mesajınızı şu anda gönderemedik. Birkaç dakika sonra yeniden deneyin ya da bize e-postayla yazın.', invalid: 'İşaretli alanları kontrol edin.', net: 'Bağlantı yok. İnternetinizi kontrol edip yeniden deneyin.',
     },
   },
   thanks: { title: 'Mesajınız bizde', lead: 'Size e-postayla bir onay gönderdik. Bir iki iş günü içinde yanıtlayacağız.', pin: 'Mesajınız', back: 'Ana sayfaya dön' },
-  error: { title: 'Mesajınız gönderilemedi', lead: 'Ad, e-posta, ülke ya da gizlilik kutusu eksik olabilir. Art arda birkaç kez gönderince de olur.', back: 'Forma dön', write: 'gert@dokuz.ai adresine yazın' },
+  error: { title: 'Mesajınız gönderilemedi', lead: 'Ad, e-posta, ülke ya da gizlilik kutusu eksik olabilir. Art arda birkaç kez gönderince de olur.', back: 'Forma dön', write: 'hi@taskato.eu adresine yazın' },
   notfound: { title: 'Bu adreste kimse oturmuyor', lead: 'Bağlantı yanlış olabilir ya da sayfa taşınmıştır.', pin: 'Burada da yok', back: 'Ana sayfaya dön', ask: 'Soru sorun' },
 
   help: {
@@ -239,7 +239,7 @@ export const tr: Dict = {
     ],
     spokenLabel: 'Örnek: Ayşe yarın saat on birde Bağdat Caddesi 14’teki çatı katını göstersin',
     spoken: '“<b>Ayşe<small>kim</small></b> <b>yarın saat on birde<small>ne zaman</small></b> <b>Bağdat Caddesi 14’teki çatı katını<small>nerede</small></b> <b>göstersin<small>ne</small></b>”',
-    still: 'Hâlâ olmadı mı?', write: '<a mail>gert@dokuz.ai</a> adresine yazın. İş günlerinde yanıtlıyoruz.', app: 'Uygulama gizliliği',
+    still: 'Hâlâ olmadı mı?', write: '<a mail>hi@taskato.eu</a> adresine yazın. İş günlerinde yanıtlıyoruz.', app: 'Uygulama gizliliği',
   },
 
   cookies: {

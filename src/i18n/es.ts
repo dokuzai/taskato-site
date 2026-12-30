@@ -179,7 +179,7 @@ export const es = {
       who: { k: 'privacidad permisos jefe ver seguridad', q: '¿Quién ve mis tareas?', a: 'Tú, quien te las ha dado y los responsables que están por encima en el organigrama. Un responsable ve sus oficinas; un agente, solo lo suyo y las citas que comparte.' },
       voice: { k: 'audio grabacion voz privacidad borrar guardar', q: '¿Qué pasa con las notas de voz?', a: 'El audio se borra solo a los 30 días. Se transcribe, y el texto pasa a un modelo de lenguaje que prepara la tarea; el audio nunca llega a ese modelo.' },
       langs: { k: 'idioma ingles italiano catalan lengua', q: '¿En qué idiomas está?', a: 'La app está en español, inglés e italiano, y cada persona elige el suyo.' },
-      us: { k: 'empresa contacto soporte gert meleqi telefono hablar', q: '¿Quién está detrás?', a: 'Gert Meleqi. Escríbenos a gert@dokuz.ai y te contesta una persona.' },
+      us: { k: 'empresa contacto soporte gert meleqi telefono hablar', q: '¿Quién está detrás?', a: 'Gert Meleqi. Escríbenos a hi@taskato.eu y te contesta una persona.' },
     },
   },
 
@@ -219,13 +219,13 @@ export const es = {
     name: 'Nombre y apellidos', email: 'Correo electrónico', company: 'Agencia', country: 'País', choose: 'Elige…', team: 'Personas en el equipo', levels: 'Niveles en el organigrama', crm: 'CRM que usáis', crmHint: 'p. ej. Inmovilla, EasyBroker, Wasi…', channel: 'Canal preferido', more: 'Añadir más detalles (opcional)', message: '¿Algo más que debamos saber?',
     waitlist: 'Quiero recibir novedades de Taskato por correo. Es opcional y puedo darme de baja cuando quiera.',
     privacy: 'He leído la <a privacy>política de privacidad</a> y acepto que Gert Meleqi trate mis datos para responder a esta solicitud.',
-    send: 'Enviar mensaje', mail: '¿Prefieres el correo? <a mail>Escríbenos a gert@dokuz.ai</a>.',
+    send: 'Enviar mensaje', mail: '¿Prefieres el correo? <a mail>Escríbenos a hi@taskato.eu</a>.',
     live: {
       sending: 'Enviando…', rate: 'Has enviado varios mensajes seguidos. Espera unos minutos o escríbenos por correo.', send: 'No hemos podido enviar tu mensaje ahora mismo. Inténtalo de nuevo en unos minutos o escríbenos por correo.', invalid: 'Revisa los campos marcados.', net: 'Sin conexión. Comprueba tu red e inténtalo de nuevo.',
     },
   },
   thanks: { title: 'Lo tenemos', lead: 'Te hemos enviado una confirmación por correo. Te respondemos en uno o dos días laborables.', pin: 'Tu mensaje', back: 'Volver al inicio' },
-  error: { title: 'Tu mensaje no se ha enviado', lead: 'Puede faltar el nombre, el correo, el país o la casilla de privacidad. También ocurre al enviar varias veces seguidas.', back: 'Volver al formulario', write: 'Escribir a gert@dokuz.ai' },
+  error: { title: 'Tu mensaje no se ha enviado', lead: 'Puede faltar el nombre, el correo, el país o la casilla de privacidad. También ocurre al enviar varias veces seguidas.', back: 'Volver al formulario', write: 'Escribir a hi@taskato.eu' },
   notfound: { title: 'En esta dirección no vive nadie', lead: 'Puede que el enlace esté mal o que la página se haya mudado.', pin: 'Aquí tampoco', back: 'Volver al inicio', ask: 'Preguntar' },
 
   help: {
@@ -240,7 +240,7 @@ export const es = {
     ],
     spokenLabel: 'Ejemplo: que Lupita enseñe mañana a las once el ático de Triana 14',
     spoken: '«Que <b>Lupita<small>quién</small></b> <b>enseñe<small>qué</small></b> <b>mañana a las once<small>cuándo</small></b> <b>el ático de Triana 14<small>dónde</small></b>»',
-    still: '¿Sigue sin funcionar?', write: 'Escríbenos a <a mail>gert@dokuz.ai</a>. Respondemos en días laborables.', app: 'Privacidad de la app',
+    still: '¿Sigue sin funcionar?', write: 'Escríbenos a <a mail>hi@taskato.eu</a>. Respondemos en días laborables.', app: 'Privacidad de la app',
   },
 
   cookies: {

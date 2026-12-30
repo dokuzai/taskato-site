@@ -177,7 +177,7 @@ export const sq: Dict = {
       who: { k: 'privatësi leje shef shikojnë siguri', q: 'Kush i sheh detyrat e mia?', a: 'Ju, kush jua dha dhe drejtuesit më lart në strukturë. Drejtuesi sheh zyrat e veta, agjenti vetëm detyrat e veta dhe takimet ku merr pjesë.' },
       voice: { k: 'audio regjistrim zë fshij fshihet ruhet ruani', q: 'Çfarë ndodh me mesazhet zanore?', a: 'Audioja fshihet vetë pas 30 ditësh. Ajo kthehet në tekst dhe teksti shkon te një model gjuhësor që përgatit detyrën. Audioja nuk arrin kurrë te ai model.' },
       langs: { k: 'gjuhë shqip anglisht spanjisht italisht', q: 'Në cilat gjuhë është?', a: 'Aplikacioni dhe diktimi punojnë në spanjisht, anglisht dhe italisht, dhe secili zgjedh të vetën. Shqipja ende nuk është gati. Nëse i duhet agjencisë suaj, na shkruani.' },
-      us: { k: 'kompani kontakt mbështetje gert meleqi telefon', q: 'Kush qëndron pas Taskato?', a: 'Gert Meleqi. Shkruani te gert@dokuz.ai dhe do t’ju përgjigjet një njeri.' },
+      us: { k: 'kompani kontakt mbështetje gert meleqi telefon', q: 'Kush qëndron pas Taskato?', a: 'Gert Meleqi. Shkruani te hi@taskato.eu dhe do t’ju përgjigjet një njeri.' },
     },
   },
 
@@ -217,13 +217,13 @@ export const sq: Dict = {
     name: 'Emri dhe mbiemri', email: 'Email', company: 'Agjencia', country: 'Shteti', choose: 'Zgjidhni…', team: 'Persona në ekip', levels: 'Nivele drejtimi', crm: 'CRM-ja që përdorni', crmHint: 'p.sh. HubSpot, Salesforce…', channel: 'Kanali i preferuar', more: 'Shtoni më shumë hollësi (jo e detyrueshme)', message: 'Çfarë tjetër duhet të dimë?',
     waitlist: 'Dua të marr lajme për Taskato me email. Nuk është e detyrueshme dhe mund të çregjistrohem kur të dua.',
     privacy: 'E lexova <a privacy>politikën e privatësisë</a> dhe pranoj që Gert Meleqi t’i përpunojë të dhënat e mia për t’iu përgjigjur kësaj kërkese.',
-    send: 'Dërgo mesazhin', mail: 'Preferoni email-in? <a mail>Shkruani te gert@dokuz.ai</a>.',
+    send: 'Dërgo mesazhin', mail: 'Preferoni email-in? <a mail>Shkruani te hi@taskato.eu</a>.',
     live: {
       sending: 'Po dërgohet…', rate: 'Dërguat disa mesazhe radhazi. Prisni pak minuta ose na shkruani me email.', send: 'Nuk mundëm ta dërgonim mesazhin tuaj tani. Provoni përsëri pas pak minutash ose na shkruani me email.', invalid: 'Kontrolloni fushat e shënuara.', net: 'Nuk ka lidhje. Kontrolloni rrjetin dhe provoni përsëri.',
     },
   },
   thanks: { title: 'E morëm', lead: 'Ju dërguam një konfirmim me email. Do t’ju përgjigjemi brenda një ose dy ditëve pune.', pin: 'Mesazhi juaj', back: 'Kthehu te faqja kryesore' },
-  error: { title: 'Mesazhi nuk u dërgua', lead: 'Mund të mungojë emri, email-i, shteti ose pranimi i politikës së privatësisë. Ndodh edhe pas disa dërgimeve radhazi.', back: 'Kthehu te formulari', write: 'Shkruani te gert@dokuz.ai' },
+  error: { title: 'Mesazhi nuk u dërgua', lead: 'Mund të mungojë emri, email-i, shteti ose pranimi i politikës së privatësisë. Ndodh edhe pas disa dërgimeve radhazi.', back: 'Kthehu te formulari', write: 'Shkruani te hi@taskato.eu' },
   notfound: { title: 'Në këtë adresë nuk banon njeri', lead: 'Mund të jetë gabim lidhja ose faqja mund të jetë zhvendosur.', pin: 'As këtu', back: 'Kthehu te faqja kryesore', ask: 'Bëni një pyetje' },
 
   help: {
@@ -238,7 +238,7 @@ export const sq: Dict = {
     ],
     spokenLabel: 'Shembull: Bona, trego atikun në Rrugën e Ullinjve 14 nesër në orën njëmbëdhjetë',
     spoken: '«<b>Bona<small>kush</small></b>, <b>trego<small>çfarë</small></b> <b>atikun në Rrugën e Ullinjve 14<small>ku</small></b> <b>nesër në orën njëmbëdhjetë<small>kur</small></b>»',
-    still: 'Prapë nuk punon?', write: 'Shkruani te <a mail>gert@dokuz.ai</a>. Përgjigjemi në ditë pune.', app: 'Privatësia e aplikacionit',
+    still: 'Prapë nuk punon?', write: 'Shkruani te <a mail>hi@taskato.eu</a>. Përgjigjemi në ditë pune.', app: 'Privatësia e aplikacionit',
   },
 
   cookies: {

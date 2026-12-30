@@ -44,7 +44,7 @@ La versión para otros negocios, que empieza por el alojamiento, vive en `/pro/`
 
 Cada página tiene título y descripción propios, dirección canónica, `hreflang` recíproco (con inglés como `x-default`), imagen para compartir en su idioma y datos estructurados. `sitemap.xml` y `robots.txt` se generan solos. Los textos legales en borrador, los avisos del formulario y la 404 llevan `noindex`: cuando los legales sean definitivos, sácalos de `HIDDEN`.
 
-**Al tener dominio propio**: 1) añadirlo en Vercel al proyecto y marcar `taskato-site.vercel.app` como redirección hacia él; 2) si la dirección canónica no cambia sola, poner `SITE_ORIGIN`; 3) volver a desplegar; 4) verificar el dominio en Google Search Console y Bing Webmaster Tools y enviar `/sitemap.xml`.
+**Dominio**: la dirección oficial es `https://taskato.eu` (`astro.config.mjs`), ya añadida al proyecto en Vercel. Pendiente: marcar `taskato-site.vercel.app` y `equipo-tareas-nine.vercel.app` como redirección hacia ella (las apps y las fichas de las tiendas enlazan la segunda) y verificar el dominio en Google Search Console y Bing Webmaster Tools, con `/sitemap.xml`.
 
 ## Desarrollo
 
@@ -67,10 +67,10 @@ python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recu
    |---|---|---|
    | `RESEND_API_KEY` | sí (secreta) | API key de Resend con permiso de envío |
    | `RESEND_FROM` | sí | remitente de un dominio **verificado en Resend**, p. ej. `Taskato <hola@dokuz.ai>` |
-   | `LEAD_NOTIFY_TO` | no | dónde llegan las solicitudes (por defecto `gert@dokuz.ai`) |
+   | `LEAD_NOTIFY_TO` | no | dónde llegan las solicitudes (por defecto `hi@taskato.eu`) |
    | `RESEND_SEGMENT_ID` | no | segmento de Resend para las novedades |
    | `PUBLIC_GA_ID` | no | ID de medición de GA4 (`G-…`). Vacío = sin analítica, sin cookies, sin banner |
-   | `SITE_ORIGIN` | no | con dominio propio, p. ej. `https://taskato.com` (por defecto, la URL de producción de Vercel) |
+   | `SITE_ORIGIN` | no | para usar otra dirección (por defecto, `https://taskato.eu`) |
 
 3. Cada push a `main` despliega a producción; cada rama, una vista previa. Tras cambiar variables, vuelve a desplegar.
 

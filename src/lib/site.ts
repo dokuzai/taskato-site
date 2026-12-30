@@ -16,7 +16,7 @@ export const SITE = {
   owner: 'Gert Meleqi',
   /** Postal address for the legal pages. Empty = they show it as pending. */
   address: '',
-  email: 'gert@dokuz.ai',
+  email: 'hi@taskato.eu',
   origin: import.meta.env.SITE ?? 'http://localhost:4321',
   year: new Date().getFullYear(), // build year; the site is rebuilt on every deploy
 };

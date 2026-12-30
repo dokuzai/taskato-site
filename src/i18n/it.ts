@@ -177,7 +177,7 @@ export const it: Dict = {
       who: { k: 'privacy permessi capo vedere sicurezza', q: 'Chi vede le mie attività?', a: 'Tu, chi te le ha affidate e i responsabili che stanno sopra nell’organigramma. Un responsabile vede i suoi uffici; un agente, solo le sue attività e gli appuntamenti che condivide.' },
       voice: { k: 'audio registrazione voce privacy cancellare conservare salva', q: 'Che fine fanno le note vocali?', a: 'L’audio si cancella da solo dopo 30 giorni. Viene trascritto, e il testo passa a un modello linguistico che prepara l’attività; l’audio non arriva mai a quel modello.' },
       langs: { k: 'lingua inglese spagnolo italiano', q: 'In quali lingue è?', a: 'L’app è in spagnolo, inglese e italiano, e ogni persona sceglie la sua.' },
-      us: { k: 'azienda societa contatto assistenza gert meleqi telefono parlare', q: 'Chi c’è dietro?', a: 'Gert Meleqi. Scrivi a gert@dokuz.ai e ti risponde una persona.' },
+      us: { k: 'azienda societa contatto assistenza gert meleqi telefono parlare', q: 'Chi c’è dietro?', a: 'Gert Meleqi. Scrivi a hi@taskato.eu e ti risponde una persona.' },
     },
   },
 
@@ -217,13 +217,13 @@ export const it: Dict = {
     name: 'Nome e cognome', email: 'Email', company: 'Agenzia', country: 'Paese', choose: 'Scegli…', team: 'Persone nel team', levels: 'Livelli nell’organigramma', crm: 'CRM che usate', crmHint: 'es. Getrix, Miogest, HubSpot…', channel: 'Canale preferito', more: 'Aggiungi altri dettagli (facoltativo)', message: 'C’è altro che dovremmo sapere?',
     waitlist: 'Voglio ricevere novità su Taskato per email. È facoltativo e posso cancellarmi quando voglio.',
     privacy: 'Ho letto l’<a privacy>informativa sulla privacy</a> e accetto che Gert Meleqi tratti i miei dati per rispondere a questa richiesta.',
-    send: 'Invia il messaggio', mail: 'Preferisci l’email? <a mail>Scrivi a gert@dokuz.ai</a>.',
+    send: 'Invia il messaggio', mail: 'Preferisci l’email? <a mail>Scrivi a hi@taskato.eu</a>.',
     live: {
       sending: 'Invio in corso…', rate: 'Hai inviato diversi messaggi di fila. Aspetta qualche minuto o scrivici per email.', send: 'Non siamo riusciti a inviare il tuo messaggio. Riprova tra qualche minuto o scrivici per email.', invalid: 'Controlla i campi segnati.', net: 'Nessuna connessione. Controlla la rete e riprova.',
     },
   },
   thanks: { title: 'Ce l’abbiamo', lead: 'Ti abbiamo mandato una conferma per email. Ti rispondiamo entro uno o due giorni lavorativi.', pin: 'Il tuo messaggio', back: 'Torna alla pagina iniziale' },
-  error: { title: 'Il tuo messaggio non è partito', lead: 'Forse mancano il nome, l’email, il paese o la casella della privacy. Succede anche quando si invia più volte di fila.', back: 'Torna al modulo', write: 'Scrivi a gert@dokuz.ai' },
+  error: { title: 'Il tuo messaggio non è partito', lead: 'Forse mancano il nome, l’email, il paese o la casella della privacy. Succede anche quando si invia più volte di fila.', back: 'Torna al modulo', write: 'Scrivi a hi@taskato.eu' },
   notfound: { title: 'A questo indirizzo non abita nessuno', lead: 'Forse il link è sbagliato o la pagina ha traslocato.', pin: 'Nemmeno qui', back: 'Torna alla pagina iniziale', ask: 'Fai una domanda' },
 
   help: {
@@ -238,7 +238,7 @@ export const it: Dict = {
     ],
     spokenLabel: 'Esempio: Giusy deve mostrare domani alle undici l’attico di via Margutta 14',
     spoken: '«<b>Giusy<small>chi</small></b> deve <b>mostrare<small>cosa</small></b> <b>domani alle undici<small>quando</small></b> <b>l’attico di via Margutta 14<small>dove</small></b>»',
-    still: 'Ancora non funziona?', write: 'Scrivi a <a mail>gert@dokuz.ai</a>. Rispondiamo nei giorni lavorativi.', app: 'Privacy dell’app',
+    still: 'Ancora non funziona?', write: 'Scrivi a <a mail>hi@taskato.eu</a>. Rispondiamo nei giorni lavorativi.', app: 'Privacy dell’app',
   },
 
   cookies: {
