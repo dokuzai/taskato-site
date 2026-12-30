@@ -31,7 +31,7 @@ export const ar: Dict = {
   },
   chrome: {
     skip: 'انتقل إلى المحتوى', home: 'الصفحة الرئيسية', main: 'القائمة الرئيسية', foot: 'قائمة أسفل الصفحة', menu: 'القائمة', language: 'اللغة',
-    login: 'الدخول', access: 'اطلب حسابًا', accessFree: 'ابدأ مجانًا', talk: 'راسلنا', android: 'تطبيق Android', cookies: 'إعدادات ملفات الارتباط',
+    login: 'الدخول', access: 'اطلب حسابًا', accessFree: 'ابدأ مجانًا', talk: 'راسلنا', android: 'تطبيق Android', favorite: 'أضفنا إلى مفضلتك على Google', cookies: 'إعدادات ملفات الارتباط',
     offer: 'موقع Taskato متاح بالعربية أيضًا', close: 'إغلاق',
   },
   cta: { title: 'جرّبه مع فريقك', lead: 'تطلب حسابًا، فنفتحه لك، وتبدأ بتوزيع المهام. مجاني إلى الأبد.' },

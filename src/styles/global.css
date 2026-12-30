@@ -594,6 +594,10 @@ code{font-size:.95em;background:var(--haze);border-radius:6px;padding:.1em .35em
 .foot ul{list-style:none;margin:0;padding:0}
 .foot li a,.foot .link-btn{display:block;padding:.3em 0;color:inherit;text-decoration:none}
 .foot li a:hover,.foot .link-btn:hover{text-decoration:underline}
+.foot .fav{grid-column:1/-1;margin:0}
+.foot .fav a{display:inline-flex;align-items:center;gap:.55em;min-height:44px;padding:.4em 1.1em;border-radius:99px;color:inherit;text-decoration:none;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .2s,color .2s}
+.foot .fav a:hover{background:var(--ink);color:#fff}
+.foot .fav svg{flex:none;width:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .foot .small{grid-column:1/-1;margin:0;color:var(--soft)}
 @media (max-width:760px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot .langs{display:flex;flex-wrap:wrap;gap:0 22px;width:100%}}
 

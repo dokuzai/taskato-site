@@ -27,7 +27,8 @@ const canonical = at(id), image = `${origin}${img(lang === 'es' ? 'og-image.jpg'
 const maker = { '@type': 'Person', '@id': `${at('home', 'es')}#maker`, name: SITE.owner, url: at('home', 'es'), email: SITE.email };
 const ld = [
   maker,
-  { '@type': 'WebSite', '@id': `${at('home')}#site`, name: SITE.name, url: at('home'), inLanguage: lang, publisher: { '@id': maker['@id'] } },
+  // One site for Google, whatever the language: it takes the name of a site from its root, never from a folder such as /it/.
+  { '@type': 'WebSite', '@id': `${at('home', 'es')}#site`, name: SITE.name, alternateName: new URL(SITE.origin).hostname, url: at('home', 'es'), inLanguage: LANGS, publisher: { '@id': maker['@id'] } },
   ...(id === 'home' || hidden ? [] : [{ '@type': 'BreadcrumbList', itemListElement: (['home', id] as PageId[]).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p === 'home' ? SITE.name : t.pages[p].name, item: at(p) })) }]),
   ...jsonld,
 ];

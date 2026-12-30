@@ -1,0 +1,6 @@
+---
+// Adds the site to the visitor's favorites on Google. A plain link: Google's own button would load its script on every page.
+import { FAVORITE, FAVORITE_URL } from '../lib/site';
+interface Props { text: string }
+---
+{FAVORITE && <p class="fav"><a href={FAVORITE_URL} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" /></svg><span>{Astro.props.text}</span></a></p>}

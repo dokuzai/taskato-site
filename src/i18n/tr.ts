@@ -31,7 +31,7 @@ export const tr: Dict = {
   },
   chrome: {
     skip: 'İçeriğe geç', home: 'ana sayfa', main: 'Ana menü', foot: 'Alt menü', menu: 'Menü', language: 'Dil',
-    login: 'Giriş', access: 'Erişim isteyin', accessFree: 'Ücretsiz başlayın', talk: 'Bize yazın', android: 'Android uygulaması', cookies: 'Çerez ayarları',
+    login: 'Giriş', access: 'Erişim isteyin', accessFree: 'Ücretsiz başlayın', talk: 'Bize yazın', android: 'Android uygulaması', favorite: 'Bizi Google favorilerinize ekleyin', cookies: 'Çerez ayarları',
     offer: 'Taskato’nun sitesi Türkçe de var', close: 'Kapat',
   },
   cta: { title: 'Ekibinizle deneyin', lead: 'Erişim istersiniz, hesabınızı açarız, görev vermeye başlarsınız. Sonsuza kadar ücretsiz.' },

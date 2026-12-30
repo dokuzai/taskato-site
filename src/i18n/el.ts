@@ -30,7 +30,7 @@ export const el: Dict = {
   },
   chrome: {
     skip: 'Μετάβαση στο περιεχόμενο', home: 'αρχική', main: 'Κύριο μενού', foot: 'Μενού υποσέλιδου', menu: 'Μενού', language: 'Γλώσσα',
-    login: 'Σύνδεση', access: 'Ξεκινήστε', accessFree: 'Ξεκινήστε δωρεάν', talk: 'Μιλήστε μας', android: 'Εφαρμογή Android', cookies: 'Ρυθμίσεις cookies',
+    login: 'Σύνδεση', access: 'Ξεκινήστε', accessFree: 'Ξεκινήστε δωρεάν', talk: 'Μιλήστε μας', android: 'Εφαρμογή Android', favorite: 'Προσθέστε μας στα αγαπημένα σας στο Google', cookies: 'Ρυθμίσεις cookies',
     offer: 'Το Taskato είναι και στα ελληνικά', close: 'Κλείσιμο',
   },
   cta: { title: 'Δοκιμάστε το με την ομάδα σας', lead: 'Ζητάτε πρόσβαση, σας την ανοίγουμε και αρχίζετε να μοιράζετε εργασίες. Δωρεάν για πάντα.' },
