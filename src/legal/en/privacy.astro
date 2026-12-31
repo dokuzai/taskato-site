@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Privacy policy" lead="How we process the personal data you give us through this site, whether you are in the EU, the United Kingdom, Latin America or elsewhere.">
-  <p><em>Last updated: 30 December 2026.</em></p>
+  <p><em>Last updated: 31 December 2026.</em></p>
 
   <h2>1. Controller</h2>
   <p>{SITE.owner}. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
@@ -16,6 +16,7 @@ const { to } = here(Astro.url);
     <li><strong>Contact form:</strong> name, email, company, country, team size, levels of hierarchy, CRM, preferred channel, the language of the page and whatever you write in the message. Purpose: to answer your request, send you an automatic confirmation and, if you ask for it, offer you a demonstration or a pilot.</li>
     <li><strong>News by email (optional):</strong> if you tick the box, we save your name and email in our contact list to send you news about Taskato. You can unsubscribe at any time.</li>
     <li><strong>Emails you send us</strong> directly: the data you include, to answer you.</li>
+    <li><strong>Counting visits:</strong> page viewed, referring site, country and approximate area, type of device, system and browser, without cookies, through Vercel Web Analytics. Purpose: to know how many people visit the site and which pages are useful. Details in the <a href={to('cookies')}>cookie policy</a>.</li>
     {GA_ID && <li><strong>Analytics (only with your consent):</strong> pseudonymous browsing data through Google Analytics 4. Details in the <a href={to('cookies')}>cookie policy</a>.</li>}
     <li><strong>Technical data:</strong> the hosting provider processes connection data, such as the IP address, to serve the site and protect it from abuse (for example, limiting repeated form submissions).</li>
   </ul>
@@ -24,19 +25,20 @@ const { to } = here(Astro.url);
   <ul>
     <li>Answering your request: pre-contractual steps at your request and your consent when sending the form (art. 6.1.b and 6.1.a GDPR).</li>
     <li>News by email: your consent, given by ticking the box, which you can withdraw whenever you want (art. 6.1.a).</li>
+    <li>Counting visits: our legitimate interest in knowing, in aggregate, how the site is used (art. 6.1.f). You can object by writing to us.</li>
     {GA_ID && <li>Analytics: your consent to analytics cookies (art. 6.1.a GDPR and the national rules on cookies).</li>}
     <li>Security of the site: our legitimate interest in preventing abuse (art. 6.1.f).</li>
   </ul>
 
   <h2>4. How long we keep it</h2>
-  <p>Contact messages: for as long as the conversation lasts and, at most, 24 months from the last contact. News by email: until you unsubscribe.{GA_ID && <> Analytics: as stated in the <a href={to('cookies')}>cookie policy</a>.</>}</p>
+  <p>Contact messages: for as long as the conversation lasts and, at most, 24 months from the last contact. News by email: until you unsubscribe. Counting visits: the code that tells visitors apart, 24 hours; the aggregated statistics, at least one month, under Vercel’s terms.{GA_ID && <> Analytics: as stated in the <a href={to('cookies')}>cookie policy</a>.</>}</p>
 
   <h2>5. Providers (processors)</h2>
   <div class="tbl-wrap" tabindex="0">
     <table>
       <thead><tr><th>Provider</th><th>Service</th><th>Location</th></tr></thead>
       <tbody>
-        <tr><td><strong>Vercel Inc.</strong></td><td>Hosting of the site and the form</td><td>US (global network)</td></tr>
+        <tr><td><strong>Vercel Inc.</strong></td><td>Hosting of the site and the form, counting visits</td><td>US (global network)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Sending the form’s emails and contact list</td><td>US</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, only with consent</td><td>EU and US</td></tr>}
         <tr><td><strong>Google</strong> (Google Workspace)</td><td>Email</td><td>EU and US</td></tr>

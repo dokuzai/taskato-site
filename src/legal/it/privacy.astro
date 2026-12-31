@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Informativa sulla privacy" lead="Come trattiamo i dati personali che ci fornisci attraverso questo sito, che tu sia in Italia, in un altro paese dell’UE o altrove.">
-  <p><em>Ultimo aggiornamento: 30 dicembre 2026.</em></p>
+  <p><em>Ultimo aggiornamento: 31 dicembre 2026.</em></p>
 
   <h2>1. Titolare del trattamento</h2>
   <p>{SITE.owner}. Contatto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
@@ -16,6 +16,7 @@ const { to } = here(Astro.url);
     <li><strong>Modulo di contatto:</strong> nome, email, azienda, paese, dimensione del team, livelli gerarchici, CRM, canale preferito, lingua della pagina e quello che scrivi nel messaggio. Finalità: rispondere alla tua richiesta, inviarti una conferma automatica e, se ce lo chiedi, offrirti una dimostrazione o una prova.</li>
     <li><strong>Novità per email (facoltativo):</strong> se spunti la casella, salviamo il tuo nome e la tua email nella nostra lista di contatti per mandarti novità su Taskato. Puoi cancellarti in qualsiasi momento.</li>
     <li><strong>Email che ci mandi</strong> direttamente: i dati che includi, per risponderti.</li>
+    <li><strong>Conteggio delle visite:</strong> pagina vista, sito di provenienza, paese e zona approssimativa, tipo di dispositivo, sistema e browser, senza cookie, tramite Vercel Web Analytics. Finalità: sapere quante persone visitano il sito e quali pagine servono. Dettagli nell’<a href={to('cookies')}>informativa sui cookie</a>.</li>
     {GA_ID && <li><strong>Analisi (solo con il tuo consenso):</strong> dati di navigazione pseudonimi tramite Google Analytics 4. Dettagli nell’<a href={to('cookies')}>informativa sui cookie</a>.</li>}
     <li><strong>Dati tecnici:</strong> il fornitore di hosting tratta dati di connessione, come l’indirizzo IP, per fornire il sito e proteggerlo dagli abusi (per esempio, limitando gli invii ripetuti del modulo).</li>
   </ul>
@@ -24,19 +25,20 @@ const { to } = here(Astro.url);
   <ul>
     <li>Rispondere alla tua richiesta: misure precontrattuali su tua richiesta e il tuo consenso all’invio del modulo (art. 6.1.b e 6.1.a GDPR).</li>
     <li>Novità per email: il tuo consenso, che dai spuntando la casella e puoi ritirare quando vuoi (art. 6.1.a).</li>
+    <li>Conteggio delle visite: il nostro legittimo interesse a sapere, in forma aggregata, come si usa il sito (art. 6.1.f). Puoi opporti scrivendoci.</li>
     {GA_ID && <li>Analisi: il tuo consenso ai cookie analitici (art. 6.1.a GDPR e norme nazionali sui cookie).</li>}
     <li>Sicurezza del sito: il nostro legittimo interesse a evitare abusi (art. 6.1.f).</li>
   </ul>
 
   <h2>4. Conservazione</h2>
-  <p>Messaggi di contatto: finché dura la conversazione e, al massimo, 24 mesi dall’ultimo contatto. Novità per email: finché non ti cancelli.{GA_ID && <> Analisi: secondo l’<a href={to('cookies')}>informativa sui cookie</a>.</>}</p>
+  <p>Messaggi di contatto: finché dura la conversazione e, al massimo, 24 mesi dall’ultimo contatto. Novità per email: finché non ti cancelli. Conteggio delle visite: il codice che distingue i visitatori, 24 ore; le statistiche aggregate, almeno un mese, secondo i termini di Vercel.{GA_ID && <> Analisi: secondo l’<a href={to('cookies')}>informativa sui cookie</a>.</>}</p>
 
   <h2>5. Fornitori (responsabili del trattamento)</h2>
   <div class="tbl-wrap" tabindex="0">
     <table>
       <thead><tr><th>Fornitore</th><th>Servizio</th><th>Luogo</th></tr></thead>
       <tbody>
-        <tr><td><strong>Vercel Inc.</strong></td><td>Hosting del sito e del modulo</td><td>USA (rete globale)</td></tr>
+        <tr><td><strong>Vercel Inc.</strong></td><td>Hosting del sito e del modulo, conteggio delle visite</td><td>USA (rete globale)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Invio delle email del modulo e lista dei contatti</td><td>USA</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, solo con il consenso</td><td>UE e USA</td></tr>}
         <tr><td><strong>Google</strong> (Google Workspace)</td><td>Posta elettronica</td><td>UE e USA</td></tr>

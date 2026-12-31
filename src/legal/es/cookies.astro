@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Política de cookies" lead={GA_ID ? 'Qué cookies y qué almacenamiento utiliza este sitio en tu dispositivo, y cómo cambiar tu elección.' : 'Hoy este sitio no usa cookies. Aquí explicamos qué significa y qué haríamos si cambiara.'}>
-  <p><em>Última actualización: 30 de diciembre de 2026.</em></p>
+  <p><em>Última actualización: 31 de diciembre de 2026.</em></p>
 
   <h2>1. Qué son las cookies</h2>
   <p>Las cookies son pequeños archivos que un sitio web guarda en tu navegador. Algunas son necesarias para que la web funcione; otras, como las de analítica, solo se usan si las aceptas.</p>
@@ -32,9 +32,10 @@ const { to } = here(Astro.url);
   <p>La primera vez que entras te mostramos un aviso con las opciones «Aceptar», «Rechazar» y «Configurar». Puedes cambiar de opinión en cualquier momento desde el enlace <button type="button" class="link-btn" data-cc-open>Configurar cookies</button> (también en el pie de cada página). Si retiras el consentimiento, dejamos de cargar Google Analytics y borramos sus cookies de este sitio.</p>
   <p>También puedes bloquear o borrar cookies desde la configuración de tu navegador.</p>
   </> : <>
-  <p><strong>Ninguna cookie.</strong> Hoy este sitio, incluidas las páginas de Taskato Pro, no instala cookies, no guarda nada en el almacenamiento de tu navegador y no carga herramientas de analítica, publicidad ni redes sociales. Por eso no te mostramos ningún aviso.</p>
+  <p><strong>Ninguna cookie.</strong> Hoy este sitio, incluidas las páginas de Taskato Pro, no instala cookies, no guarda nada en el almacenamiento de tu navegador y no carga herramientas de publicidad ni de redes sociales. Por eso no te mostramos ningún aviso.</p>
   </>}
-  <p>La app en taskato-app.vercel.app es un servicio aparte: solo usa las cookies necesarias para mantener tu sesión y recordar el idioma.</p>
+  <p><strong>Recuento de visitas.</strong> Para saber cuántas personas visitan la web usamos Vercel Web Analytics, que funciona sin cookies. Registra la página vista, el sitio desde el que llegas, el país y la zona aproximada, el tipo de dispositivo, el sistema y el navegador. Para no contarte dos veces crea un código a partir de los datos técnicos de la petición y lo elimina en 24 horas. Solo vemos totales, no quién eres.</p>
+  <p>La app en app.taskato.eu es un servicio aparte: solo usa las cookies necesarias para mantener tu sesión y recordar el idioma.</p>
 
   <h2>{GA_ID ? 5 : 3}. Alojamiento y formulario</h2>
   <p>La web se aloja en Vercel. Vercel no instala cookies en tu navegador al visitarla, pero trata datos técnicos de la conexión (como la dirección IP) para servir la página y protegerla. El formulario de demo no usa cookies. Más detalles en la <a href={to('privacy')}>política de privacidad</a>.</p>

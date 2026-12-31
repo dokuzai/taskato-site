@@ -78,7 +78,7 @@ python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recu
    | `RESEND_FROM` | sí | remitente de un dominio **verificado en Resend**, p. ej. `Taskato <hola@dokuz.ai>` |
    | `LEAD_NOTIFY_TO` | no | dónde llegan las solicitudes (por defecto `hi@taskato.eu`) |
    | `RESEND_SEGMENT_ID` | no | segmento de Resend para las novedades |
-   | `PUBLIC_GA_ID` | no | ID de medición de GA4 (`G-…`). Vacío = sin analítica, sin cookies, sin banner |
+   | `PUBLIC_GA_ID` | no | ID de medición de GA4 (`G-…`). Vacío = sin Google Analytics, sin cookies, sin banner |
    | `SITE_ORIGIN` | no | para usar otra dirección (por defecto, `https://taskato.eu`) |
 
 3. Cada push a `main` despliega a producción; cada rama, una vista previa. Tras cambiar variables, vuelve a desplegar.
@@ -97,6 +97,10 @@ python3 tools/check_links.py http://localhost:4330/      # revisa enlaces y recu
 Antispam: campo trampa oculto, tiempo mínimo de rellenado (3 s), límite de 5 envíos/10 min por IP y por instancia, y la protección CSRF de Astro. Para un límite estricto, añade una regla de rate limit en Vercel Firewall.
 
 ## Cookies y analítica
+
+**Visitas**: `src/components/Visits.astro` las cuenta con Vercel Web Analytics en todas las páginas (también las de Pro), sin cookies ni aviso. Se activa una vez en Vercel → `taskato-site` → **Analytics** y se ve ahí mismo. El plan gratuito incluye 50.000 visitas al mes y enseña el último mes. Quien envía el formulario llega a la página de gracias: sus visitas son los contactos. Las políticas de privacidad y cookies describen lo que recoge.
+
+Lo que sigue es para Google Analytics, que está apagado:
 
 `src/components/CookieConsent.astro`: banner con «Aceptar», «Rechazar» y «Configurar» al mismo nivel. **Google Analytics no se carga hasta que se acepta** (Consent Mode v2, implementación básica; señales publicitarias denegadas). La elección se guarda 12 meses en `localStorage` y se puede cambiar con «Configurar cookies» en el pie. Al retirar el consentimiento se borran las cookies `_ga*`. Si se añaden nuevas finalidades, sube `CONSENT_VERSION` para volver a preguntar y actualiza la política de cookies.
 

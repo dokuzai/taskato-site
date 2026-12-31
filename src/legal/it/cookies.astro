@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Informativa sui cookie" lead={GA_ID ? 'Quali cookie e quale memoria usa questo sito sul tuo dispositivo, e come cambiare la tua scelta.' : 'Oggi questo sito non usa cookie. Qui spieghiamo cosa significa e cosa faremmo se cambiasse.'}>
-  <p><em>Ultimo aggiornamento: 30 dicembre 2026.</em></p>
+  <p><em>Ultimo aggiornamento: 31 dicembre 2026.</em></p>
 
   <h2>1. Cosa sono i cookie</h2>
   <p>I cookie sono piccoli file che un sito web salva nel tuo browser. Alcuni sono necessari perché il sito funzioni; altri, come quelli analitici, si usano solo se li accetti.</p>
@@ -32,9 +32,10 @@ const { to } = here(Astro.url);
   <p>Se l’analisi è attiva, la prima volta che entri ti mostriamo un avviso con le opzioni «Accetta», «Rifiuta» e «Personalizza». Puoi cambiare idea in qualsiasi momento dal link <button type="button" class="link-btn" data-cc-open>Impostazioni cookie</button> (anche in fondo a ogni pagina). Se ritiri il consenso, smettiamo di caricare Google Analytics e cancelliamo i suoi cookie da questo sito.</p>
   <p>Puoi anche bloccare o cancellare i cookie dalle impostazioni del tuo browser.</p>
   </> : <>
-  <p><strong>Nessun cookie.</strong> Oggi questo sito, comprese le pagine di Taskato Pro, non installa cookie, non salva nulla nella memoria del tuo browser e non carica strumenti di statistica, pubblicità o social network. Per questo non ti mostriamo nessun avviso.</p>
+  <p><strong>Nessun cookie.</strong> Oggi questo sito, comprese le pagine di Taskato Pro, non installa cookie, non salva nulla nella memoria del tuo browser e non carica strumenti di pubblicità o social network. Per questo non ti mostriamo nessun avviso.</p>
   </>}
-  <p>L’app su taskato-app.vercel.app è un servizio a parte: usa solo i cookie necessari per tenerti connesso e ricordare la lingua.</p>
+  <p><strong>Conteggio delle visite.</strong> Per sapere quante persone visitano il sito usiamo Vercel Web Analytics, che funziona senza cookie. Registra la pagina vista, il sito da cui arrivi, il paese e la zona approssimativa, il tipo di dispositivo, il sistema e il browser. Per non contarti due volte crea un codice dai dati tecnici della richiesta e lo elimina entro 24 ore. Vediamo solo totali, non chi sei.</p>
+  <p>L’app su app.taskato.eu è un servizio a parte: usa solo i cookie necessari per tenerti connesso e ricordare la lingua.</p>
 
   <h2>{GA_ID ? 5 : 3}. Hosting e modulo</h2>
   <p>Il sito è ospitato su Vercel. Vercel non installa cookie nel tuo browser quando lo visiti, ma tratta dati tecnici della connessione (come l’indirizzo IP) per fornire la pagina e proteggerla. Il modulo di contatto non usa cookie. Maggiori dettagli nell’<a href={to('privacy')}>informativa sulla privacy</a>.</p>

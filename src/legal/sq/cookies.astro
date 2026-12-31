@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Politika e cookies" lead={GA_ID ? 'Cilat cookies dhe cilën hapësirë ruajtjeje përdor kjo faqe në pajisjen tuaj dhe si ta ndryshoni zgjedhjen.' : 'Sot kjo faqe nuk përdor cookies. Këtu shpjegojmë çfarë do të thotë kjo dhe çfarë do të bënim nëse ndryshon.'}>
-  <p><em>Përditësimi i fundit: 30 dhjetor 2026.</em></p>
+  <p><em>Përditësimi i fundit: 31 dhjetor 2026.</em></p>
 
   <h2>1. Çfarë janë cookies</h2>
   <p>Cookies janë skedarë të vegjël që një faqe i ruan në shfletuesin tuaj. Disa duhen që faqja të punojë, të tjerat, si ato analitike, përdoren vetëm nëse i pranoni.</p>
@@ -32,9 +32,10 @@ const { to } = here(Astro.url);
   <p>Nëse analitika është aktive, herën e parë shfaqim një njoftim me zgjedhjet «Prano», «Refuzo» dhe «Cilësimet». Mund të ndërroni mendje kur të doni nga lidhja <button type="button" class="link-btn" data-cc-open>Cilësimet e cookies</button> (gjendet edhe në fund të çdo faqeje). Nëse e tërhiqni pëlqimin, nuk e ngarkojmë më Google Analytics dhe i fshijmë cookies të tij nga kjo faqe.</p>
   <p>Mund t’i bllokoni ose t’i fshini cookies edhe nga cilësimet e shfletuesit.</p>
   </> : <>
-  <p><strong>Asnjë cookie.</strong> Sot kjo faqe, përfshirë faqet e Taskato Pro, nuk vendos cookies, nuk ruan asgjë në shfletuesin tuaj dhe nuk ngarkon mjete analitike, reklamash ose rrjetesh sociale. Prandaj nuk ju shfaqim asnjë njoftim.</p>
+  <p><strong>Asnjë cookie.</strong> Sot kjo faqe, përfshirë faqet e Taskato Pro, nuk vendos cookies, nuk ruan asgjë në shfletuesin tuaj dhe nuk ngarkon mjete reklamash ose rrjetesh sociale. Prandaj nuk ju shfaqim asnjë njoftim.</p>
   </>}
-  <p>Aplikacioni te taskato-app.vercel.app është shërbim më vete: përdor vetëm cookies që duhen për t’ju mbajtur të lidhur dhe për të mbajtur mend gjuhën.</p>
+  <p><strong>Numërimi i vizitave.</strong> Për të ditur sa njerëz e vizitojnë faqen përdorim Vercel Web Analytics, që punon pa cookies. Regjistron faqen e parë, sajtin nga i cili vini, shtetin dhe zonën e përafërt, llojin e pajisjes, sistemin dhe shfletuesin. Që të mos ju numërojë dy herë, krijon një kod nga të dhënat teknike të kërkesës dhe e fshin brenda 24 orëve. Shohim vetëm shifra të përgjithshme, jo kush jeni.</p>
+  <p>Aplikacioni te app.taskato.eu është shërbim më vete: përdor vetëm cookies që duhen për t’ju mbajtur të lidhur dhe për të mbajtur mend gjuhën.</p>
 
   <h2>{GA_ID ? 5 : 3}. Strehimi dhe formulari</h2>
   <p>Faqja strehohet te Vercel. Vercel nuk vendos cookies në shfletuesin tuaj kur na vizitoni, por përpunon të dhëna teknike lidhjeje (si adresa IP) për ta shfaqur dhe mbrojtur faqen. Formulari i kontaktit nuk përdor cookies. Më shumë te <a href={to('privacy')}>politika e privatësisë</a>.</p>

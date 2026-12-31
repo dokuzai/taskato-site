@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Çerez politikası" lead={GA_ID ? 'Bu sitenin cihazınızda hangi çerezleri ve depolama alanlarını kullandığı ve tercihinizi nasıl değiştireceğiniz.' : 'Bu site bugün çerez kullanmıyor. Bunun ne anlama geldiğini ve değişirse ne yapacağımızı burada anlatıyoruz.'}>
-  <p><em>Son güncelleme: 30 Aralık 2026.</em></p>
+  <p><em>Son güncelleme: 31 Aralık 2026.</em></p>
 
   <h2>1. Çerez nedir</h2>
   <p>Çerezler, bir web sitesinin tarayıcınıza kaydettiği küçük dosyalardır. Bazıları sitenin çalışması için gereklidir; analiz çerezleri gibi diğerleri yalnızca kabul ederseniz kullanılır.</p>
@@ -32,9 +32,10 @@ const { to } = here(Astro.url);
   <p>Analiz etkinse, ilk ziyaretinizde “Kabul et”, “Reddet” ve “Ayarla” seçeneklerini içeren bir bildirim gösteririz. Fikrinizi istediğiniz zaman <button type="button" class="link-btn" data-cc-open>Çerez ayarları</button> bağlantısından (her sayfanın altında da vardır) değiştirebilirsiniz. Onayınızı geri çekerseniz Google Analytics’i yüklemeyi bırakır ve bu sitedeki çerezlerini sileriz.</p>
   <p>Çerezleri tarayıcınızın ayarlarından da engelleyebilir ya da silebilirsiniz.</p>
   </> : <>
-  <p><strong>Çerez yok.</strong> Taskato Pro sayfaları dahil bu site bugün çerez yerleştirmez, tarayıcınızın depolama alanına hiçbir şey kaydetmez; analiz, reklam ya da sosyal medya aracı yüklemez. Bu yüzden size bir bildirim göstermiyoruz.</p>
+  <p><strong>Çerez yok.</strong> Taskato Pro sayfaları dahil bu site bugün çerez yerleştirmez, tarayıcınızın depolama alanına hiçbir şey kaydetmez; reklam ya da sosyal medya aracı yüklemez. Bu yüzden size bir bildirim göstermiyoruz.</p>
   </>}
-  <p>taskato-app.vercel.app adresindeki uygulama ayrı bir hizmettir: yalnızca oturumunuzu açık tutmak ve dilinizi hatırlamak için gereken çerezleri kullanır.</p>
+  <p><strong>Ziyaret sayımı.</strong> Siteyi kaç kişinin ziyaret ettiğini bilmek için çerezsiz çalışan Vercel Web Analytics’i kullanıyoruz. Görüntülenen sayfayı, geldiğiniz siteyi, ülkenizi ve yaklaşık bölgenizi, cihaz türünü, işletim sistemini ve tarayıcıyı kaydeder. Sizi iki kez saymamak için isteğin teknik verilerinden bir kod oluşturur ve 24 saat içinde siler. Yalnızca toplamları görürüz, kim olduğunuzu değil.</p>
+  <p>app.taskato.eu adresindeki uygulama ayrı bir hizmettir: yalnızca oturumunuzu açık tutmak ve dilinizi hatırlamak için gereken çerezleri kullanır.</p>
 
   <h2>{GA_ID ? 5 : 3}. Barındırma ve form</h2>
   <p>Site Vercel’de barındırılıyor. Vercel, ziyaretiniz sırasında tarayıcınıza çerez yerleştirmez; ancak sayfayı sunmak ve korumak için teknik bağlantı verilerini (IP adresi gibi) işler. İletişim formu çerez kullanmaz. Ayrıntılar <a href={to('privacy')}>gizlilik politikasında</a>.</p>

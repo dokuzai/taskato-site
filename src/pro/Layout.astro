@@ -5,6 +5,7 @@ import '../styles/global.css';
 import './pro.css';
 import font from '@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2?url';
 import CookieConsent from '../components/CookieConsent.astro';
+import Visits from '../components/Visits.astro';
 import Favorite from '../components/Favorite.astro';
 import Still from '../components/Still.astro';
 import Mark from '../components/Mark.astro';
@@ -83,6 +84,7 @@ const ld = [{ '@type': 'WebPage', name: title, url: at(lang), inLanguage: lang, 
       </div>
     </footer>
     <CookieConsent />
+    <Visits />
     <script>
       const top = document.querySelector<HTMLElement>('.top')!, b = top.querySelector<HTMLButtonElement>('.menu-btn')!, l = top.querySelector<HTMLDetailsElement>('.lang-menu')!;
       const set = (o: boolean) => { top.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); };

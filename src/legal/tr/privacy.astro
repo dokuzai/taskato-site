@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Gizlilik politikası" lead="AB’de, Birleşik Krallık’ta, Türkiye’de, Latin Amerika’da ya da başka bir yerde olun, bu site üzerinden bize verdiğiniz kişisel verileri nasıl işlediğimiz.">
-  <p><em>Son güncelleme: 30 Aralık 2026.</em></p>
+  <p><em>Son güncelleme: 31 Aralık 2026.</em></p>
 
   <h2>1. Veri sorumlusu</h2>
   <p>{SITE.owner}. İletişim: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
@@ -16,6 +16,7 @@ const { to } = here(Astro.url);
     <li><strong>İletişim formu:</strong> ad, e-posta, şirket, ülke, ekip büyüklüğü, yönetim kademesi, CRM, tercih edilen kanal, sayfanın dili ve mesajda yazdıklarınız. Amaç: isteğinizi yanıtlamak, size otomatik bir onay göndermek ve isterseniz bir tanıtım ya da pilot uygulama sunmak.</li>
     <li><strong>E-postayla haberler (isteğe bağlı):</strong> kutuyu işaretlerseniz Taskato ile ilgili haberleri göndermek için adınızı ve e-postanızı iletişim listemize kaydederiz. İstediğiniz zaman çıkabilirsiniz.</li>
     <li><strong>Bize doğrudan gönderdiğiniz e-postalar:</strong> size yanıt vermek için, içine yazdığınız veriler.</li>
+    <li><strong>Ziyaret sayımı:</strong> Vercel Web Analytics aracılığıyla, çerezsiz olarak, görüntülenen sayfa, gelinen site, ülke ve yaklaşık bölge, cihaz türü, işletim sistemi ve tarayıcı. Amaç: siteyi kaç kişinin ziyaret ettiğini ve hangi sayfaların işe yaradığını bilmek. Ayrıntılar <a href={to('cookies')}>çerez politikasında</a>.</li>
     {GA_ID && <li><strong>Analiz (yalnızca onayınızla):</strong> Google Analytics 4 aracılığıyla takma adlı gezinme verileri. Ayrıntılar <a href={to('cookies')}>çerez politikasında</a>.</li>}
     <li><strong>Teknik veriler:</strong> barındırma sağlayıcısı, siteyi sunmak ve kötüye kullanımdan korumak için (örneğin art arda form gönderimini sınırlamak) IP adresi gibi bağlantı verilerini işler.</li>
   </ul>
@@ -24,19 +25,20 @@ const { to } = here(Astro.url);
   <ul>
     <li>İsteğinizi yanıtlamak: isteğiniz üzerine sözleşme öncesi adımlar ve formu gönderirken verdiğiniz onay (GDPR md. 6.1.b ve 6.1.a).</li>
     <li>E-postayla haberler: kutuyu işaretleyerek verdiğiniz ve istediğiniz zaman geri çekebileceğiniz onay (md. 6.1.a).</li>
+    <li>Ziyaret sayımı: sitenin nasıl kullanıldığını toplu olarak bilmeye yönelik meşru menfaatimiz (md. 6.1.f). Bize yazarak itiraz edebilirsiniz.</li>
     {GA_ID && <li>Analiz: analiz çerezlerine verdiğiniz onay (GDPR md. 6.1.a ve ulusal çerez kuralları).</li>}
     <li>Sitenin güvenliği: kötüye kullanımı önlemeye yönelik meşru menfaatimiz (md. 6.1.f).</li>
   </ul>
 
   <h2>4. Ne kadar süre saklıyoruz</h2>
-  <p>İletişim mesajları: görüşme sürdükçe ve son temastan itibaren en çok 24 ay. E-postayla haberler: siz çıkana kadar.{GA_ID && <> Analiz: <a href={to('cookies')}>çerez politikasında</a> belirtildiği gibi.</>}</p>
+  <p>İletişim mesajları: görüşme sürdükçe ve son temastan itibaren en çok 24 ay. E-postayla haberler: siz çıkana kadar. Ziyaret sayımı: ziyaretçileri ayırt eden kod 24 saat; toplu istatistikler, Vercel’in koşullarına göre en az bir ay.{GA_ID && <> Analiz: <a href={to('cookies')}>çerez politikasında</a> belirtildiği gibi.</>}</p>
 
   <h2>5. Hizmet sağlayıcılar (veri işleyenler)</h2>
   <div class="tbl-wrap" tabindex="0">
     <table>
       <thead><tr><th>Sağlayıcı</th><th>Hizmet</th><th>Yer</th></tr></thead>
       <tbody>
-        <tr><td><strong>Vercel Inc.</strong></td><td>Sitenin ve formun barındırılması</td><td>ABD (küresel ağ)</td></tr>
+        <tr><td><strong>Vercel Inc.</strong></td><td>Sitenin ve formun barındırılması, ziyaret sayımı</td><td>ABD (küresel ağ)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Form e-postalarının gönderimi ve iletişim listesi</td><td>ABD</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, yalnızca onayla</td><td>AB ve ABD</td></tr>}
         <tr><td><strong>Google</strong> (Google Workspace)</td><td>E-posta</td><td>AB ve ABD</td></tr>
