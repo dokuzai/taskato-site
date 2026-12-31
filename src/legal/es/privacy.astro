@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Política de privacidad" lead="Cómo tratamos los datos personales que nos facilitas a través de este sitio, estés en España, en otro país de la UE o en América Latina.">
-  <p><em>Última actualización: 30 de diciembre de 2026.</em></p>
+  <p><em>Última actualización: 31 de diciembre de 2026.</em></p>
 
   <h2>1. Responsable del tratamiento</h2>
   <p>{SITE.owner}. Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
@@ -16,6 +16,7 @@ const { to } = here(Astro.url);
     <li><strong>Formulario de contacto:</strong> nombre, correo electrónico, empresa, país, tamaño del equipo, niveles de jerarquía, CRM, canal preferido y lo que escribas en el mensaje. Finalidad: responder a tu solicitud, enviarte una confirmación automática y, si nos lo pides, ofrecerte una demostración o un piloto.</li>
     <li><strong>Novedades por correo (opcional):</strong> si marcas la casilla correspondiente, guardamos tu nombre y correo en nuestra lista de contactos para enviarte novedades de Taskato. Puedes darte de baja en cualquier momento.</li>
     <li><strong>Correos que nos envíes</strong> directamente: los datos que incluyas, para responderte.</li>
+    <li><strong>Recuento de visitas:</strong> página vista, sitio de procedencia, país y zona aproximada, tipo de dispositivo, sistema y navegador, sin cookies, a través de Vercel Web Analytics. Finalidad: saber cuántas personas visitan la web y qué páginas les sirven. Detalles en la <a href={to('cookies')}>política de cookies</a>.</li>
     {GA_ID && <li><strong>Analítica (solo con tu consentimiento):</strong> datos de navegación seudónimos a través de Google Analytics 4. Detalles en la <a href={to('cookies')}>política de cookies</a>.</li>}
     <li><strong>Datos técnicos:</strong> el proveedor de alojamiento trata datos de conexión, como la dirección IP, para servir la web y protegerla frente a abusos (por ejemplo, limitar envíos repetidos del formulario).</li>
   </ul>
@@ -24,19 +25,20 @@ const { to } = here(Astro.url);
   <ul>
     <li>Responder a tu solicitud: medidas precontractuales a petición tuya y tu consentimiento al enviar el formulario (art. 6.1.b y 6.1.a RGPD).</li>
     <li>Novedades por correo: tu consentimiento, que das marcando la casilla y puedes retirar cuando quieras (art. 6.1.a).</li>
+    <li>Recuento de visitas: nuestro interés legítimo en saber, de forma agregada, cómo se usa la web (art. 6.1.f). Puedes oponerte escribiéndonos.</li>
     {GA_ID && <li>Analítica: tu consentimiento a las cookies de analítica (art. 6.1.a RGPD y art. 22.2 LSSI).</li>}
     <li>Seguridad de la web: nuestro interés legítimo en evitar abusos (art. 6.1.f).</li>
   </ul>
 
   <h2>4. Conservación</h2>
-  <p>Mensajes de contacto: mientras dure la conversación y, como máximo, 24 meses desde el último contacto. Novedades por correo: hasta que te des de baja.{GA_ID && <> Analítica: según la <a href={to('cookies')}>política de cookies</a>.</>}</p>
+  <p>Mensajes de contacto: mientras dure la conversación y, como máximo, 24 meses desde el último contacto. Novedades por correo: hasta que te des de baja. Recuento de visitas: el código que distingue a los visitantes, 24 horas; las estadísticas agregadas, al menos un mes, según las condiciones de Vercel.{GA_ID && <> Analítica: según la <a href={to('cookies')}>política de cookies</a>.</>}</p>
 
   <h2>5. Proveedores (encargados del tratamiento)</h2>
   <div class="tbl-wrap" tabindex="0">
     <table>
       <thead><tr><th>Proveedor</th><th>Servicio</th><th>Ubicación</th></tr></thead>
       <tbody>
-        <tr><td><strong>Vercel Inc.</strong></td><td>Alojamiento de la web y del formulario</td><td>EE. UU. (red global)</td></tr>
+        <tr><td><strong>Vercel Inc.</strong></td><td>Alojamiento de la web y del formulario, recuento de visitas</td><td>EE. UU. (red global)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Envío de correos del formulario y lista de contactos</td><td>EE. UU.</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, solo con consentimiento</td><td>UE y EE. UU.</td></tr>}
         <tr><td><strong>Google</strong> (Google Workspace)</td><td>Correo electrónico</td><td>UE y EE. UU.</td></tr>

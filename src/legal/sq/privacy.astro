@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Politika e privatësisë" lead="Si i përpunojmë të dhënat personale që na jepni përmes kësaj faqeje, qoftë kur jeni në BE, në Mbretërinë e Bashkuar, në Amerikën Latine ose gjetkë.">
-  <p><em>Përditësimi i fundit: 30 dhjetor 2026.</em></p>
+  <p><em>Përditësimi i fundit: 31 dhjetor 2026.</em></p>
 
   <h2>1. Kontrolluesi</h2>
   <p>{SITE.owner}. Kontakt: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
@@ -16,6 +16,7 @@ const { to } = here(Astro.url);
     <li><strong>Formulari i kontaktit:</strong> emri, email-i, kompania, shteti, madhësia e ekipit, nivelet e drejtimit, CRM-ja, kanali i preferuar, gjuha e faqes dhe çfarë shkruani në mesazh. Qëllimi: t’i përgjigjemi kërkesës suaj, t’ju dërgojmë një konfirmim automatik dhe, nëse e kërkoni, t’ju ofrojmë një prezantim ose një provë.</li>
     <li><strong>Lajme me email (sipas dëshirës):</strong> nëse e shënoni kutinë, ruajmë emrin dhe email-in tuaj në listën tonë të kontakteve për t’ju dërguar lajme për Taskato. Mund të çregjistroheni në çdo kohë.</li>
     <li><strong>Mesazhet që na dërgoni</strong> drejtpërdrejt: të dhënat që përmbajnë, për t’ju përgjigjur.</li>
+    <li><strong>Numërimi i vizitave:</strong> faqja e parë, sajti nga i cili vini, shteti dhe zona e përafërt, lloji i pajisjes, sistemi dhe shfletuesi, pa cookies, përmes Vercel Web Analytics. Qëllimi: të dimë sa njerëz e vizitojnë faqen dhe cilat faqe janë të dobishme. Hollësitë te <a href={to('cookies')}>politika e cookies</a>.</li>
     {GA_ID && <li><strong>Analitika (vetëm me pëlqimin tuaj):</strong> të dhëna lundrimi me pseudonim përmes Google Analytics 4. Hollësitë te <a href={to('cookies')}>politika e cookies</a>.</li>}
     <li><strong>Të dhëna teknike:</strong> ofruesi i strehimit përpunon të dhëna lidhjeje, si adresa IP, që faqja të punojë dhe të mbrohet nga abuzimi (për shembull, duke kufizuar dërgimet e përsëritura të formularit).</li>
   </ul>
@@ -24,19 +25,20 @@ const { to } = here(Astro.url);
   <ul>
     <li>Përgjigjja ndaj kërkesës suaj: masa parakontraktore me kërkesën tuaj dhe pëlqimi juaj kur dërgoni formularin (neni 6.1.b dhe 6.1.a GDPR).</li>
     <li>Lajmet me email: pëlqimi juaj kur shënoni kutinë, të cilin mund ta tërhiqni kur të doni (neni 6.1.a).</li>
+    <li>Numërimi i vizitave: interesi ynë i ligjshëm për të ditur, në mënyrë të përgjithshme, si përdoret faqja (neni 6.1.f). Mund ta kundërshtoni duke na shkruar.</li>
     {GA_ID && <li>Analitika: pëlqimi juaj për cookies analitike (neni 6.1.a GDPR dhe rregullat kombëtare për cookies).</li>}
     <li>Siguria e faqes: interesi ynë i ligjshëm për të parandaluar abuzimin (neni 6.1.f).</li>
   </ul>
 
   <h2>4. Sa kohë i ruajmë</h2>
-  <p>Mesazhet e kontaktit: sa zgjat biseda dhe, e shumta, 24 muaj nga kontakti i fundit. Lajmet me email: derisa të çregjistroheni.{GA_ID && <> Analitika: siç thotë <a href={to('cookies')}>politika e cookies</a>.</>}</p>
+  <p>Mesazhet e kontaktit: sa zgjat biseda dhe, e shumta, 24 muaj nga kontakti i fundit. Lajmet me email: derisa të çregjistroheni. Numërimi i vizitave: kodi që dallon vizitorët, 24 orë; statistikat e përgjithshme, të paktën një muaj, sipas kushteve të Vercel.{GA_ID && <> Analitika: siç thotë <a href={to('cookies')}>politika e cookies</a>.</>}</p>
 
   <h2>5. Ofruesit (përpunuesit)</h2>
   <div class="tbl-wrap" tabindex="0">
     <table>
       <thead><tr><th>Ofruesi</th><th>Shërbimi</th><th>Vendi</th></tr></thead>
       <tbody>
-        <tr><td><strong>Vercel Inc.</strong></td><td>Strehimi i faqes dhe i formularit</td><td>SHBA (rrjet botëror)</td></tr>
+        <tr><td><strong>Vercel Inc.</strong></td><td>Strehimi i faqes dhe i formularit, numërimi i vizitave</td><td>SHBA (rrjet botëror)</td></tr>
         <tr><td><strong>Resend</strong> (Plus Five Five, Inc.)</td><td>Dërgimi i email-eve të formularit dhe lista e kontakteve</td><td>SHBA</td></tr>
         {GA_ID && <tr><td><strong>Google</strong> (Google Ireland Ltd. / Google LLC)</td><td>Google Analytics 4, vetëm me pëlqim</td><td>BE dhe SHBA</td></tr>}
         <tr><td><strong>Google</strong> (Google Workspace)</td><td>Email</td><td>BE dhe SHBA</td></tr>

@@ -1,5 +1,7 @@
 // Another trade without leaving the page. Every trade has a page of its own, and its links work by themselves; here its
 // words take the place of the ones in view, so that the building can change in front of the visitor.
+import { pageview } from '@vercel/analytics';
+
 const pages = new Map<string, Promise<Document>>(), after: (() => void)[] = [];
 /** Called once the words of another trade are in place. */
 export const onTrade = (fn: () => void) => void after.push(fn);
@@ -46,6 +48,7 @@ async function go(url: string, from?: Element, push = true) {
   for (const s of HEAD) { const next = page.querySelectorAll(s); document.querySelectorAll(s).forEach((el, i) => { if (next[i]) sync(el, next[i]); }); }
   here = to.pathname;
   if (push) history.pushState(null, '', to.pathname);
+  pageview({ path: to.pathname, route: to.pathname }); // Visits.astro only counts the page that was opened; without it, this does nothing.
   after.forEach((fn) => fn());
   // The words before it may be longer now: what the visitor touched stays under the finger.
   if (stay && top !== undefined) scrollBy({ top: stay.getBoundingClientRect().top - top, behavior: 'instant' });

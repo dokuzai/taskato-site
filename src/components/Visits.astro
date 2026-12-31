@@ -1,0 +1,7 @@
+---
+// Counts visits with Vercel Web Analytics: no cookies, nothing stored in the browser, so no banner is needed for it.
+// Only on Vercel (elsewhere its script does not exist). It has to be turned on in Vercel → taskato-site → Analytics.
+// What it collects is described in the cookie and privacy policies: change them if this changes.
+import Analytics from '@vercel/analytics/astro';
+---
+{process.env.VERCEL && <Analytics />}

@@ -5,7 +5,7 @@ import { GA_ID, SITE } from '../../lib/site';
 const { to } = here(Astro.url);
 ---
 <Legal title="Cookie policy" lead={GA_ID ? 'Which cookies and storage this site uses on your device, and how to change your choice.' : 'Today this site uses no cookies. Here is what that means and what we would do if it changed.'}>
-  <p><em>Last updated: 30 December 2026.</em></p>
+  <p><em>Last updated: 31 December 2026.</em></p>
 
   <h2>1. What cookies are</h2>
   <p>Cookies are small files that a website saves in your browser. Some are needed for the site to work; others, such as analytics cookies, are used only if you accept them.</p>
@@ -32,9 +32,10 @@ const { to } = here(Astro.url);
   <p>If analytics is active, the first time you visit we show a notice with the options “Accept”, “Reject” and “Settings”. You can change your mind at any time from the <button type="button" class="link-btn" data-cc-open>Cookie settings</button> link (also at the foot of every page). If you withdraw your consent, we stop loading Google Analytics and delete its cookies from this site.</p>
   <p>You can also block or delete cookies in your browser settings.</p>
   </> : <>
-  <p><strong>No cookies.</strong> Today this site, including the Taskato Pro pages, sets no cookies, saves nothing in your browser’s storage and loads no analytics, advertising or social media tools. That is why we show you no notice.</p>
+  <p><strong>No cookies.</strong> Today this site, including the Taskato Pro pages, sets no cookies, saves nothing in your browser’s storage and loads no advertising or social media tools. That is why we show you no notice.</p>
   </>}
-  <p>The app at taskato-app.vercel.app is a separate service: it only uses the cookies needed to keep you signed in and remember your language.</p>
+  <p><strong>Counting visits.</strong> To know how many people visit the site we use Vercel Web Analytics, which works without cookies. It records the page viewed, the site you came from, your country and approximate area, the type of device, the system and the browser. So as not to count you twice, it creates a code from the technical data of the request and discards it within 24 hours. We only see totals, not who you are.</p>
+  <p>The app at app.taskato.eu is a separate service: it only uses the cookies needed to keep you signed in and remember your language.</p>
 
   <h2>{GA_ID ? 5 : 3}. Hosting and form</h2>
   <p>The site is hosted on Vercel. Vercel does not set cookies in your browser when you visit, but it processes technical connection data (such as the IP address) to serve and protect the page. The contact form does not use cookies. More details in the <a href={to('privacy')}>privacy policy</a>.</p>

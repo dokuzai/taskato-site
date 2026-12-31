@@ -19,7 +19,7 @@ export const SITE = {
   year: new Date().getFullYear(), // build year; the site is rebuilt on every deploy
 };
 
-/** GA4 Measurement ID (G-XXXXXXX). Empty = no analytics and no cookie banner. Set PUBLIC_GA_ID in Vercel. */
+/** GA4 Measurement ID (G-XXXXXXX). Empty = no Google Analytics and no cookie banner (visits are counted without cookies, see Visits.astro). Set PUBLIC_GA_ID in Vercel. */
 export const GA_ID: string = import.meta.env.PUBLIC_GA_ID ?? '';
 
 /**
